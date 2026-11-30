@@ -10,3 +10,165 @@ html[lang=vi] [data-copy=en],html[lang=en] [data-copy=vi]{display:none}.wrap{wid
 @media(max-width:900px){.hero-layout{gap:1.8rem}.guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:675px){.wrap{width:calc(100% - 2rem)}.header-inner{gap:.65rem;flex-wrap:wrap;padding-block:.7rem}.brand{margin-right:auto}.header-inner nav{order:3;width:100%;margin:0;justify-content:space-between;gap:.6rem;padding-block:.3rem}.hero-layout{grid-template-columns:1fr;padding-block:2.6rem}.preview{max-width:40rem}.guides{padding-block:2.2rem}.community-layout{grid-template-columns:1fr;gap:1.2rem;padding-block:2.2rem}.plc{padding-left:0;border-left:0;border-top:1px solid #b9d3d3;padding-top:1rem}}
 @media(max-width:390px){.guides-grid{grid-template-columns:1fr}.actions .button{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Homepage layout. Shared navigation, privacy and control styles are unchanged. */
+.home .showcase {
+  padding-bottom: 1.75rem;
+  background: linear-gradient(180deg, var(--ocean) 0 53%, var(--light) 53% 100%);
+}
+.home .community-hero {
+  padding-block: clamp(1.65rem, 3.2vw, 3rem) 1.65rem;
+  text-align: center;
+  background: transparent;
+}
+.home .community-hero h1 {
+  max-width: 59rem;
+  margin-inline: auto;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.home .community-hero .intro {
+  max-width: 50rem;
+  margin: .8rem auto 0;
+  text-wrap: balance;
+}
+.home .product-jumps { display: none; }
+.home .product-grid,
+.home .guide-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 2vw, 1.45rem);
+}
+.home .product-card {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  gap: .75rem;
+  min-width: 0;
+  padding: clamp(.85rem, 2vw, 1.2rem);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  box-shadow: 0 .4rem 1.4rem #09243a18;
+}
+.home .product-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+.home .product-heading h2 span {
+  color: var(--teal);
+  background: #e2f3ee;
+  border-radius: .35rem;
+  padding: .25em .5em;
+  font-size: .55em;
+  letter-spacing: 0;
+}
+.home .product-heading p {
+  margin: .28rem 0 0;
+  color: var(--muted);
+}
+.home .product-heading .product-availability {
+  color: var(--teal);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .055em;
+}
+.home .product-card .preview {
+  max-width: none;
+  border-color: var(--line);
+  border-radius: .52rem;
+  background: var(--ocean);
+  box-shadow: none;
+}
+.home .product-card .preview-title { padding: .48rem .7rem; }
+.home .product-card .preview img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.home .product-features {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+  font-weight: 650;
+}
+.home .product-card .actions { gap: .55rem; }
+.home .product-card .button { min-height: 2.75rem; }
+.home .outline {
+  color: var(--teal);
+  border: 1px solid #aad2ca;
+}
+.home .outline:hover { background: var(--light); }
+.home .product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+.home #plcwork-downloads {
+  grid-row: 6;
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.home #plcwork-downloads span[data-download-count] { font-weight: 700; }
+.home .guide-groups { margin-top: 1rem; }
+.home .product-guide {
+  padding: clamp(.85rem, 2.4vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.home .product-guide .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home .guide-detail { color: var(--muted); }
+.home .safety-note {
+  margin: .9rem 0 0;
+  padding: .7rem .8rem;
+  border-inline-start: .22rem solid var(--teal);
+  background: var(--light);
+  font-size: .93rem;
+}
+.home .community-layout {
+  display: block;
+  padding-block: 1.7rem;
+}
+@media (min-width: 721px) {
+  .home .community-hero {
+    padding-block: clamp(1.35rem, 2.2vw, 2.1rem) 1rem;
+  }
+}
+@media (min-width: 721px) and (max-height: 800px) {
+  .home .product-card .preview img { max-height: 25vh; }
+}
+@media (max-width: 720px) {
+  .home .community-hero { background-color: var(--ocean); }
+  .home .product-jumps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .9rem;
+  }
+  .home .product-jumps .button {
+    min-height: 2.6rem;
+    padding: .45rem .85rem;
+  }
+  .home .product-grid,
+  .home .guide-groups { grid-template-columns: minmax(0, 1fr); }
+  .home .product-card {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .home .product-card .actions .button {
+    width: auto;
+    flex: 1 1 auto;
+  }
+  .home #plcwork-downloads { grid-row: auto; }
+  .home .showcase { background: var(--light); }
+}
+@media (max-width: 390px) {
+  .home .product-guide .guides-grid { grid-template-columns: minmax(0, 1fr); }
+  .home .header-inner nav a { font-size: .84rem; }
+}
+
