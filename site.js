@@ -22,3 +22,20 @@
   for (const toggle of toggles) toggle.addEventListener('click', () => setLanguage(toggle.dataset.language));
   setLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'vi');
 })();
+
+(() => {
+  const download = document.getElementById('plcwork-download');
+  const metric = document.getElementById('plcwork-downloads');
+  if (!download || !metric) return;
+
+  const endpoint = 'https://api.github.com/repos/Electro-Industrial-Works/EIW-Automation-Releases/releases/tags/PLCWork-v2.4.0';
+  fetch(endpoint, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(response => response.ok ? response.json() : null)
+    .then(release => {
+      const setup = release?.assets?.find(asset => asset.browser_download_url === download.href);
+      if (!Number.isSafeInteger(setup?.download_count) || setup.download_count < 0) return;
+      metric.querySelector('[data-download-count]').textContent = String(setup.download_count);
+      metric.hidden = false;
+    })
+    .catch(() => {});
+})();
