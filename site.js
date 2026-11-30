@@ -19,8 +19,21 @@
       }
     }
   };
-  for (const toggle of toggles) toggle.addEventListener('click', () => setLanguage(toggle.dataset.language));
-  setLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'vi');
+  const home = document.body.classList.contains('home');
+  const staticEnglish = document.documentElement.lang === 'en';
+  for (const toggle of toggles) {
+    toggle.addEventListener('click', () => {
+      if (!home) {
+        setLanguage(toggle.dataset.language);
+        return;
+      }
+      const route = toggle.dataset.language === 'en' ? './en/' : './';
+      if ((staticEnglish ? 'en' : 'vi') !== toggle.dataset.language || document.documentElement.lang !== toggle.dataset.language) {
+        location.assign(route + location.hash);
+      }
+    });
+  }
+  setLanguage(staticEnglish || new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'vi');
 })();
 
 (() => {

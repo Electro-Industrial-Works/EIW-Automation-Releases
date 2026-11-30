@@ -57,6 +57,7 @@ code{background:#eef5f4;padding:.1em .3em;border-radius:3px}
   </details>
 </aside>
 <main>
+<noscript><p>Đọc hướng dẫn và quy trình thiết kế lặp khi JavaScript bị tắt · <a href="../../products/relaywork/#vi-ai-iteration" lang="vi">Tiếng Việt</a> · <a href="../../en/products/relaywork/#en-ai-iteration" lang="en">English</a></p></noscript>
   <section id="search-results" hidden>
     <h2 id="result-heading">Kết quả tìm kiếm</h2>
     <p id="result-count" role="status"></p>
@@ -199,7 +200,29 @@ code{background:#eef5f4;padding:.1em .3em;border-radius:3px}
 <h3>Phạm vi và an toàn điện</h3>
 <p>Dùng prompt cho mạch điều khiển relay và timer DC một trang. Các nhóm thiết bị được hỗ trợ gồm PB, LS, ES, RELAY, TIMER (TON, TOF, TP), PULSE (tương đương TP) và LOAD. Thư viện ứng dụng có 85 mục để vẽ thủ công. Phần động lực ba pha DOL, đảo chiều và dựng tự động nhiều trang nằm ngoài phạm vi. Hãy xác minh sơ đồ và kết quả mô phỏng. Cần người có chuyên môn kiểm tra và phê duyệt trước khi áp dụng vào thiết bị mang điện.</p>
 <p>Trước khi gửi prompt, hãy bỏ thông tin kỹ thuật mật nếu chưa được phép chia sẻ. AI có thể trả về văn bản sai cú pháp hoặc sơ đồ hoạt động khác yêu cầu.</p>
-<p>Kênh YouTube <a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A" target="_blank" rel="noopener noreferrer">Điện tử - Góc nhìn NGƯỜI ĐI LÀM</a> chia sẻ kiến thức về điện, điện tử và tự động hóa. Video hướng dẫn RelayWork đang được chuẩn bị. Video YouTube cần kết nối Internet.</p></section>
+<p>Kênh YouTube <a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A" target="_blank" rel="noopener noreferrer">Điện tử - Góc nhìn NGƯỜI ĐI LÀM</a> chia sẻ kiến thức về điện, điện tử và tự động hóa. Video hướng dẫn RelayWork đang được chuẩn bị. Video YouTube cần kết nối Internet.</p>
+<h4 id="vi-ai-iteration">Thiết kế lặp với sự hỗ trợ của AI</h4>
+<p>AI có thể thiết kế sai. Điều quan trọng là bạn có công cụ để phát hiện, sửa chữa và kiểm chứng thiết kế đó.</p>
+<ol>
+<li>Mô tả yêu cầu, các đầu vào và kết quả mong muốn.</li>
+<li>Dùng chức năng tạo prompt của phần mềm và xem lại prompt.</li>
+<li>Sao chép prompt, rồi gửi đến một công cụ AI bên ngoài.</li>
+<li>Lưu bản đang làm và nhập toàn bộ kết quả AI vào phần mềm.</li>
+<li>Kiểm tra tính hợp lệ của dữ liệu và đọc các lỗi hoặc cảnh báo.</li>
+<li>Chạy mô phỏng và so sánh kết quả với yêu cầu.</li>
+<li>Nếu có lỗi, quay lại cuộc hội thoại AI ban đầu và gửi phản hồi cụ thể.</li>
+<li>Lưu bản trước khi thay thế và nhập toàn bộ kết quả đã sửa.</li>
+<li>Kiểm tra lại dữ liệu và mô phỏng cả tình huống vừa sửa lẫn các tình huống đã chạy đúng. Lặp lại cho đến khi đáp ứng yêu cầu.</li>
+</ol>
+<h5>A. Không nhập được kết quả AI</h5>
+<p>Sao chép nguyên văn thông báo lỗi và gửi trong cùng cuộc hội thoại AI.</p>
+<blockquote><p>Phần mềm không nhập được thiết kế bạn vừa tạo. Đây là thông báo lỗi: [nội dung lỗi]. Hãy xác định nguyên nhân, sửa lỗi và gửi lại toàn bộ dữ liệu thiết kế đúng định dạng yêu cầu ban đầu.</p></blockquote>
+<h5>B. Nhập thành công nhưng mô phỏng không đúng</h5>
+<p>Ghi rõ các bước tái hiện, kết quả thực tế và kết quả mong muốn.</p>
+<blockquote><p>Thiết kế đã được nhập thành công. Tuy nhiên, khi mô phỏng xảy ra hiện tượng sau: [mô tả hiện tượng]. Kết quả mong muốn là: [mô tả yêu cầu]. Hãy kiểm tra lại thiết kế, sửa lỗi và gửi lại toàn bộ dữ liệu đã sửa.</p></blockquote>
+<p>Nhập thành công chỉ xác nhận dữ liệu được chấp nhận. Hãy dùng mô phỏng để kiểm tra hành vi của thiết kế.</p>
+<p><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/relaywork/">RelayWork · Giới thiệu và tải xuống</a></p>
+</section>
 <section class="document" id="vi-devices" lang="vi" data-keywords="" hidden><h2>Tra cứu linh kiện · EIW RelayWork 2.4</h2>
 <p>Copyright © 2026 James Dang – EIW. All rights reserved.</p>
 <p>Ký hiệu, chân và trường thuộc tính được trích từ ứng dụng. Thiết bị đã liên kết có thể thay đổi nhãn chân hoặc trường cấu hình.</p>
@@ -876,7 +899,29 @@ code{background:#eef5f4;padding:.1em .3em;border-radius:3px}
 <h3>Scope and electrical safety</h3>
 <p>Use the generated prompt for single-page DC relay and timer control circuits. The supported device families are PB, LS, ES, RELAY, TIMER (TON, TOF, TP), PULSE (equivalent to TP) and LOAD. The application palette contains 85 entries for manual drawing. Keep three-phase motor power circuits, reversing power circuits and automatic multi-page design out of the request. Verify the generated design and the simulation independently. Have a qualified person review and approve any design before applying it to live equipment.</p>
 <p>Remove confidential technical details unless you have permission to share them. AI can return invalid circuit text or a design that behaves differently from your requirements.</p>
-<p>The YouTube channel <a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A" target="_blank" rel="noopener noreferrer">Điện tử - Góc nhìn NGƯỜI ĐI LÀM</a> shares electrical engineering, electronics and automation resources. RelayWork tutorials are in preparation. YouTube videos require an Internet connection.</p></section>
+<p>The YouTube channel <a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A" target="_blank" rel="noopener noreferrer">Điện tử - Góc nhìn NGƯỜI ĐI LÀM</a> shares electrical engineering, electronics and automation resources. RelayWork tutorials are in preparation. YouTube videos require an Internet connection.</p>
+<h4 id="en-ai-iteration">AI-Assisted Iterative Design</h4>
+<p>AI-generated designs can contain errors. What matters is having the tools to identify, correct, and verify them.</p>
+<ol>
+<li>Describe the requirements, inputs and expected behavior.</li>
+<li>Use the software’s prompt generator and review the prompt.</li>
+<li>Copy the prompt and send it to an external AI tool.</li>
+<li>Save your current work and import the complete AI result.</li>
+<li>Validate the data and review any errors or warnings.</li>
+<li>Run the simulation and compare the results with your requirements.</li>
+<li>If a problem occurs, return to the original AI conversation and give specific feedback.</li>
+<li>Keep the previous version and import the complete corrected result.</li>
+<li>Validate and simulate again. Retest the corrected case and the cases that worked before. Repeat until the design meets the requirements.</li>
+</ol>
+<h5>A. The AI result fails to import</h5>
+<p>Copy the exact error message into the original AI conversation.</p>
+<blockquote><p>The software could not import the design you generated. Here is the error message: [error text]. Identify the cause, fix it and return the complete design data in the original required format.</p></blockquote>
+<h5>B. The result imports but behaves incorrectly</h5>
+<p>Describe the steps to reproduce the issue, what actually happened and what you expected.</p>
+<blockquote><p>The design imported successfully. However, the simulation did this: [actual behavior]. I expected: [expected behavior]. Review and correct the design, then return the complete corrected result.</p></blockquote>
+<p>A successful import confirms that the software accepted the data. Use simulation to verify the design’s behavior.</p>
+<p><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/relaywork/">RelayWork · Overview and downloads</a></p>
+</section>
 <section class="document" id="en-devices" lang="en" data-keywords="" hidden><h2>Device Reference · EIW RelayWork 2.4</h2>
 <p>Copyright © 2026 James Dang – EIW. All rights reserved.</p>
 <p>Symbols, terminals, and property fields come from the app. Linking a device can change terminal labels or available fields.</p>
