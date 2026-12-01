@@ -1,0 +1,15 @@
+EIW PLCWork 2.4.0 · Bài 5 / Lesson 5
+Phiếu quan sát / Observation worksheet
+Dùng bài có sẵn trong PLCWork. / Use the built-in lesson in PLCWork.
+
+Bật I0.0 trong khi RUN, rồi ghi nhận màu đèn và trạng thái timer.
+Turn on I0.0 while in RUN, then record the lamp colour and timer state.
+
+Mốc / Time       Màu đèn / Lamp colour       Timer quan sát / Timer observed
+ 5 s             _____________________       _______________________________
+ 7 s             _____________________       _______________________________
+12 s             _____________________       _______________________________
+
+Sau khi tắt I0.0 / After turning off I0.0
+Đèn tắt? / Are the lamps off?                _______________________________
+Timer về 0? / Did the timers reset to zero?  _______________________________
