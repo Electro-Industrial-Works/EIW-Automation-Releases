@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RW01 — Design and simulate a 24 VDC START–STOP circuit with AI · EIW Automation Community</title>
+  <meta name="description" content="Use AI to create a 24 VDC START–STOP circuit in text, import it into RelayWork and verify START, the K1 seal-in, STOP and lamp H1.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw01-start-stop-24vdc/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw01-start-stop-24vdc/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="RW01 — Design and simulate a 24 VDC START–STOP circuit with AI">
+  <meta property="og:description" content="Use AI to create a 24 VDC START–STOP circuit in text, import it into RelayWork and verify START, the K1 seal-in, STOP and lamp H1.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw01-start-stop-24vdc/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp">
+  <meta property="og:image:alt" content="A 24 VDC START–STOP circuit in RelayWork 2.4 at the start of simulation, with H1 off.">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW01 — Design and simulate a 24 VDC START–STOP circuit with AI", "description": "Use AI to create a 24 VDC START–STOP circuit in text, import it into RelayWork and verify START, the K1 seal-in, STOP and lamp H1.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw01-start-stop-24vdc/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw01-start-stop-24vdc/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Practice guides</a><a href="../../../knowledge/rw01-start-stop-24vdc/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../../en/products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW01</p>
+      <h1>RW01 — Design and simulate a 24 VDC START–STOP circuit with AI</h1>
+      <p class="answer">Generate a prompt in RelayWork, send it to an AI tool and import its complete circuit text. In simulation, press START to light H1, release START to check the seal-in and press STOP to turn H1 off.</p>
+      <div class="actions"><a class="button primary" href="../../../relaywork/EIW_RelayWork_2.4.html">Open RelayWork for free</a><a class="button secondary" href="../../../assets/knowledge/rw01-start-stop-24vdc/start-stop.txt" download>Download the circuit exercise (.txt)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><img src="../../../assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp" width="1440" height="810" alt="A 24 VDC START–STOP circuit in RelayWork 2.4 at the start of simulation, with H1 off."><figcaption>Actual RW01 footage. R1 controls K1 and R2 controls H1. The lamp is off in the initial state.</figcaption></figure>
+        <section aria-labelledby="problem"><h2 id="problem">Practical problem</h2><p>Simulate a 24 VDC control circuit with a normally open START button, a normally closed STOP button, relay K1 and run lamp H1. Pressing START once should turn H1 on and keep it on until STOP is pressed.</p></section>
+        <section aria-labelledby="principle"><h2 id="principle">How the seal-in works</h2><p>In rung R1, the first normally open K1 contact is wired in parallel with START. When K1 energises, that contact closes and keeps the K1 coil energised after START is released. Pressing STOP opens the control path and drops out K1. In rung R2, the second normally open K1 contact switches power to H1.</p></section>
+        <section aria-labelledby="steps"><h2 id="steps">Practise in RelayWork</h2><ol><li>Save your current drawing. In <strong>Text</strong>, open <strong>AI-Assisted Design</strong> and describe START, the seal-in after START is released, STOP and the run lamp.</li><li>Select <strong>Generate Prompt</strong>, copy the prompt and send it to an external AI tool. Copy the entire returned circuit-text block. You can also open the tested exercise file to use the exact RW01 data.</li><li>Paste the circuit text into <strong>Text</strong>. Valid text can redraw the active page automatically. If you opened the text from a file or still see the previous drawing, select <strong>Redraw from text</strong>. Review the two rungs and the check messages before selecting <strong>Run</strong>.</li><li>Run the sequence in the table. Check that H1 stays on after you release START and stays off after you release STOP.</li></ol></section>
+        <section aria-labelledby="results"><h2 id="results">RW01 test results</h2><table aria-labelledby="results"><thead><tr><th scope="col">Action</th><th scope="col">Observed H1 state</th></tr></thead><tbody><tr><th scope="row">Start simulation</th><td>Off</td></tr><tr><th scope="row">Press START</th><td>On</td></tr><tr><th scope="row">Release START</th><td>Stays on</td></tr><tr><th scope="row">Press STOP</th><td>Off</td></tr><tr><th scope="row">Release STOP</th><td>Stays off</td></tr><tr><th scope="row">Press START again</th><td>On, and stays on after release</td></tr></tbody></table><p>The RW01 record shows PASS for all six states. RelayWork imported two rungs and drew 24 components and 19 wires. K1 used 2 of 2 NO contacts and the import reported no warnings. The first AI design met the criteria, so the correction and re-import case was skipped.</p></section>
+        <section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><details><summary>Why does H1 stay on after I release START?</summary><p>K1 closes its seal-in contact in parallel with START, keeping the K1 coil energised. Its second contact continues to supply H1.</p></details><details><summary>Why is STOP normally closed in this exercise?</summary><p>When released, STOP provides a closed control path. Pressing it opens the contact and interrupts the supply to the K1 coil in simulation.</p></details><details><summary>What do the two normally open K1 contacts do?</summary><p>One holds K1 on in rung R1. The other switches the run lamp H1 in rung R2.</p></details><details><summary>What if the AI result imports but H1 goes off when I release START?</summary><p>This is a hypothetical case. Check the seal-in branch, then give the AI the action, actual outcome and expected outcome. Ask for the complete corrected circuit text in the required format and rerun the entire sequence.</p></details></section>
+      </div>
+      <aside aria-label="Documentation and downloads">
+        <section class="panel" aria-labelledby="requirements"><h2 id="requirements">Before you start</h2><p>RelayWork 2.4.0 runs in Chrome or Edge. The exercise is DSL text for the circuit-text panel. You only need an external AI tool if you want to generate a new design.</p></section>
+        <section class="panel" aria-labelledby="resources"><h2 id="resources">Documentation and downloads</h2><ul><li><a href="../../../relaywork/help/index.html#en-manual--ai-design">Help Center · AI-Assisted Design</a></li><li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0">Offline RelayWork and VI/EN PDFs</a></li></ul></section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation scope</h2><p>These results apply to this simulation exercise. Real electrical systems require independent engineering and safety assessment.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
