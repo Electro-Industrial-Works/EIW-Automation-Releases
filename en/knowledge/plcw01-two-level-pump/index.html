@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCW01 — Two-level pump control using low and high level sensors · EIW Automation Community</title>
+  <meta name="description" content="Use PLCWork Lesson 6 to see how a pump seal-in contact works and follow both level sensors in Ladder and the Animation Canvas.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw01-two-level-pump/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw01-two-level-pump/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="PLCW01 — Two-level pump control using low and high level sensors">
+  <meta property="og:description" content="Use PLCWork Lesson 6 to see how a pump seal-in contact works and follow both level sensors in Ladder and the Animation Canvas.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw01-two-level-pump/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg">
+  <meta property="og:image:alt" content="PLCWork Lesson 6 at 70% tank level, with the BOM seal-in branch energized and the pump running in the Animation Canvas.">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW01 — Two-level pump control using low and high level sensors", "description": "Use PLCWork Lesson 6 to see how a pump seal-in contact works and follow both level sensors in Ladder and the Animation Canvas.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw01-two-level-pump/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw01-two-level-pump/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/plcw01-two-level-pump/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../../en/products/plcwork/">EIW PLCWork</a> · 2.4 · Lesson 6</p>
+      <h1>PLCW01 — Two-level pump control using low and high level sensors</h1>
+      <p class="answer">The pump keeps running after the water passes the low sensor because its BOM (Q0.0) seal-in contact is closed. At the high sensor, a normally closed contact opens, breaking both the start and seal-in paths and stopping the pump.</p>
+      <div class="actions"><a class="button primary" href="../../../assets/knowledge/plcw01-two-level-pump/plcw01-two-level-pump.plcw" download>Download the PLCWork project (.plcw)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><img src="../../../assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg" width="1502" height="858" alt="PLCWork Lesson 6 at 70% tank level, with the BOM seal-in branch energized and the pump running in the Animation Canvas."><figcaption>PLCWork Lesson 6 at 70% tank level, with the BOM seal-in branch energized and the pump running in the Animation Canvas.</figcaption></figure>
+        <section aria-labelledby="purpose"><h2 id="purpose">What the system does</h2><p>The pump fills the tank when the water falls below the low sensor and stops when it reaches the high sensor. The gap gives the pump separate start and stop thresholds and prevents repeated switching when the water fluctuates around one level.</p></section>
+        <section aria-labelledby="ladder"><h2 id="ladder">Why the pump keeps running</h2><p>In Network 1, the normally closed (NC) MUC_THAP contact is in parallel with the normally open (NO) BOM contact. When the tank is empty, the MUC_THAP branch starts the pump. Once Q0.0 turns on, the BOM contact uses that same output state to hold the run command. After the two branches join, NC MUC_CAO and NO AUTO are in series, so a high-level signal or switching AUTO off cuts the run command. Network 2 turns the full indicator on when MUC_CAO is active.</p></section>
+        <section aria-labelledby="steps"><h2 id="steps">Practise in PLCWork</h2><ol><li>Open the downloaded project in PLCWork 2.4, or load Lesson 6 in the practice lessons panel. The table uses Siemens S7-200 (STEP 7-Micro/WIN) addresses.</li><li>Leave AUTO on and VAN XẢ (drain valve) closed. Click RUN. Watch Network 1, the I/O indicators and the pump color in the Animation Canvas. As water passes the low sensor, look for the green path through the BOM contact.</li><li>Wait for the full indicator, then open VAN XẢ on the Canvas. Watch the pump stay off as water first drops below the high sensor. Once water falls below the low sensor and the pump restarts, close the valve to refill the tank. The Canvas updates both sensor inputs from the water level.</li></ol></section>
+        <section aria-labelledby="sequence"><h2 id="sequence">Simulation sequence</h2><table><thead><tr><th scope="col">State</th><th scope="col">I0.0</th><th scope="col">I0.1</th><th scope="col">Q0.0</th><th scope="col">Q0.1</th></tr></thead><tbody>
+<tr><th scope="row">Below the low sensor, before RUN</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Click RUN with AUTO on</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Water rises past the low sensor</th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Water reaches the high sensor</th><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Water drains below the high sensor</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Water drains below the low sensor</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+</tbody></table></section>
+        <section aria-labelledby="mistakes"><h2 id="mistakes">Common mistakes</h2><ul><li><strong>Low and high sensors swapped.</strong> Check that I0.0 is the lower sensor and I0.1 is the upper sensor.</li><li><strong>Pump stops as water passes the low sensor.</strong> Check that NO BOM is in parallel with NC MUC_THAP.</li><li><strong>Pump loses its state between the sensors.</strong> Check that the seal-in contact and pump coil both use Q0.0. At the same intermediate level, the pump can be on while filling or off while draining after a full tank.</li><li><strong>Sensor states are inconsistent.</strong> If the high sensor reads 1, the low sensor should also read 1. Check the Canvas water level and avoid toggling the two sensor inputs manually.</li><li><strong>Reset or STOP behaves unexpectedly.</strong> RUN and STOP control the simulator. Reset in the practice lessons panel is a PLCWork interface control. In the Lesson 6 Ladder, turn AUTO off to cut the pump command and check that I0.2 reads 0. The lesson uses AUTO, both sensors and the seal-in branch.</li></ul></section>
+      </div>
+      <aside>
+        <section class="panel" aria-labelledby="io"><h2 id="io">I/O addresses</h2><table><thead><tr><th scope="col">Address</th><th scope="col">Device and role</th></tr></thead><tbody>
+<tr><th scope="row">I0.0</th><td>Low level sensor MUC_THAP, 1 when water reaches the low level.</td></tr>
+<tr><th scope="row">I0.1</th><td>High level sensor MUC_CAO, 1 when water reaches the high level.</td></tr>
+<tr><th scope="row">I0.2</th><td>AUTO switch, 1 to allow automatic operation.</td></tr>
+<tr><th scope="row">Q0.0</th><td>BOM pump output and its seal-in contact.</td></tr>
+<tr><th scope="row">Q0.1</th><td>DEN_DAY full indicator, on when the high sensor is active.</td></tr>
+</tbody></table><p>The drain valve (VAN XẢ) is operated on the Canvas and has no PLC I/O address.</p></section>
+        <section class="panel" aria-labelledby="resources"><h2 id="resources">Related resources</h2><ul>
+          <li><a href="../../../en/products/plcwork/">PLCWork product page</a></li>
+          <li><a href="../../../plcwork/help/">PLCWork Help Center</a></li>
+          <li><a href="../plcwork-traffic-lights/">Lesson 5 · Traffic lights</a></li>
+        </ul></section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>The simulation cannot replace pump protection design, dry-run protection, overflow protection or real-world safety checks. Dry-run protection is an extension outside Lesson 6.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
