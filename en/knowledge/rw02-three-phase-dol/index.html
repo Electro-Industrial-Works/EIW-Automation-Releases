@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RW02 — Direct-on-line starting of a three-phase motor (DOL) · EIW Automation Community</title>
+  <meta name="description" content="Learn how a direct-on-line starter works and practise START, contactor seal-in, STOP and overload trip in RelayWork Lesson 12.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw02-three-phase-dol/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw02-three-phase-dol/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="RW02 — Direct-on-line starting of a three-phase motor (DOL)">
+  <meta property="og:description" content="Learn how a direct-on-line starter works and practise START, contactor seal-in, STOP and overload trip in RelayWork Lesson 12.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw02-three-phase-dol/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw02-three-phase-dol/relaywork-rw02-dol.png">
+  <meta property="og:image:alt" content="RelayWork Lesson 12 schematic with the control circuit on the left and the three-phase power circuit on the right.">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW02 — Direct-on-line starting of a three-phase motor (DOL)", "description": "Learn how a direct-on-line starter works and practise START, contactor seal-in, STOP and overload trip in RelayWork Lesson 12.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw02-three-phase-dol/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw02-three-phase-dol/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw02-three-phase-dol/relaywork-rw02-dol.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Practical guides"><a href="../">Practical guides</a><a href="../../../knowledge/rw02-three-phase-dol/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../../en/products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW02</p>
+      <h1>RW02 — Direct-on-line starting of a three-phase motor (DOL)</h1>
+      <p class="answer">A direct-on-line (DOL) starter applies full three-phase line voltage to a motor when the contactor closes. In this exercise, you will see why the motor keeps running after you release START and what happens when you press STOP or trip the overload relay.</p>
+      <div class="actions"><a class="button primary" href="../../../relaywork/EIW_RelayWork_2.4.html">Open RelayWork for free</a><a class="button secondary" href="../../../assets/knowledge/rw02-three-phase-dol/dol.json" download>Download the DOL exercise (.json)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><img src="../../../assets/knowledge/rw02-three-phase-dol/relaywork-rw02-dol.png" width="1366" height="768" alt="RelayWork Lesson 12 schematic with the control circuit on the left and the three-phase power circuit on the right."><figcaption>Lesson 12 image from the official RelayWork Help Center. The same CB1, KM1, OL1 and M1 labels appear in both languages.</figcaption></figure>
+        <section aria-labelledby="problem"><h2 id="problem">When is DOL used?</h2><p>DOL suits simple starting where the supply and mechanical load can handle the starting current and torque. In RelayWork, the goal is to track circuit states, without calculating starting current.</p></section>
+        <section aria-labelledby="principle"><h2 id="principle">Power circuit and control circuit</h2><p>The power circuit supplies M1. Trace the three phases through CB1, the three main poles of contactor KM1 and overload relay OL1 to motor terminals U, V and W.</p><p>The 24 VDC control circuit decides when KM1 energizes. Normally closed STOP interrupts the run command. Normally open START gives the run command. KM1's normally open auxiliary contact keeps the coil energized after START is released. When OL1 trips, its normally closed contact opens and KM1 drops out. K1 refers to the contactor, labelled KM1 in the RelayWork schematic.</p></section>
+        <section aria-labelledby="steps"><h2 id="steps">Practise with RelayWork Lesson 12</h2><ol><li>Save your current drawing. Under <strong>Examples…</strong>, select <strong>12. Three-phase direct-on-line starter</strong>, or use <strong>Open…</strong> to open the downloaded JSON file.</li><li>Click <strong>Run</strong> and close CB1 on the schematic. Watch the KM1 coil, auxiliary contact and M1 motor symbol. Check the M1 status line to see whether all three phase paths to U, V and W are closed.</li><li>Try the actions in the table. After STOP, press START again and trip OL1 while the motor is running. After Reset, check that M1 remains stopped until you press START.</li></ol></section>
+        <section aria-labelledby="results"><h2 id="results">Operating sequence and observed results</h2><table aria-labelledby="results"><thead><tr><th scope="col">Action</th><th scope="col">What to watch</th></tr></thead><tbody><tr><th scope="row">Before pressing START</th><td>CB1 is closed, KM1 is de-energized, the seal-in contact is open and M1 is stopped.</td></tr><tr><th scope="row">Press START</th><td>KM1 energizes and closes its three main poles. M1 runs when all three phase paths are present.</td></tr><tr><th scope="row">Release START</th><td>The auxiliary contact stays closed, KM1 remains energized and M1 keeps running.</td></tr><tr><th scope="row">Press STOP</th><td>KM1 drops out, opening the three main poles and the seal-in contact. M1 stops.</td></tr><tr><th scope="row">Trip OL1 while running</th><td>OL1&#x27;s normally closed contact opens. KM1 drops out and M1 stops.</td></tr><tr><th scope="row">Reset OL1, then press START again</th><td>Reset makes OL1 ready again. M1 restarts only after a new START command.</td></tr></tbody></table></section>
+        <section aria-labelledby="faults"><h2 id="faults">Common mistakes</h2><ul><li><strong>Missing seal-in contact</strong> — KM1 energizes while START is held and drops out as soon as it is released.</li><li><strong>Wrong STOP or OL1 contact</strong> — Both are normally closed in this exercise. Using the wrong contact can prevent starting or prevent the intended stop.</li><li><strong>Wrong coil voltage</strong> — Check the rated coil voltage and AC/DC type against the control supply. Lesson 12 uses a 24 VDC control supply.</li><li><strong>Mixing up the two circuits</strong> — The three phases feeding M1 are in the power circuit. START, STOP and the KM1 coil belong to the control circuit.</li></ul></section>
+      </div>
+      <aside aria-label="Related resources">
+        <section class="panel" aria-labelledby="resources"><h2 id="resources">Related resources</h2><ul>
+          <li><a href="../rw01-start-stop-24vdc/">RW01 · 24 VDC START–STOP and seal-in</a></li>
+          <li><a href="../../../relaywork/help/index.html#en-lesson-12">Help Center · Lesson 12</a></li>
+          <li><a href="../../../en/products/relaywork/">About RelayWork</a></li>
+        </ul></section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>In Lesson 12, overload is triggered manually using Trip/Reset. Simulation does not replace engineering verification and electrical safety checks on real equipment.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RW02 — Khởi động trực tiếp động cơ ba pha (DOL) · EIW Automation Community</title>
+  <meta name="description" content="Tìm hiểu mạch khởi động trực tiếp DOL và thực hành Bài 12 RelayWork: START, tự giữ contactor, STOP và tác động rơ-le nhiệt.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw02-three-phase-dol/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="RW02 — Khởi động trực tiếp động cơ ba pha (DOL)">
+  <meta property="og:description" content="Tìm hiểu mạch khởi động trực tiếp DOL và thực hành Bài 12 RelayWork: START, tự giữ contactor, STOP và tác động rơ-le nhiệt.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw02-three-phase-dol/relaywork-rw02-dol.png">
+  <meta property="og:image:alt" content="Sơ đồ Bài 12 trong RelayWork với mạch điều khiển bên trái và mạch động lực ba pha bên phải.">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW02 — Khởi động trực tiếp động cơ ba pha (DOL)", "description": "Tìm hiểu mạch khởi động trực tiếp DOL và thực hành Bài 12 RelayWork: START, tự giữ contactor, STOP và tác động rơ-le nhiệt.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw02-three-phase-dol/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw02-three-phase-dol/relaywork-rw02-dol.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/rw02-three-phase-dol/" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW02</p>
+      <h1>RW02 — Khởi động trực tiếp động cơ ba pha (DOL)</h1>
+      <p class="answer">DOL (Direct-on-line) là cách cấp trực tiếp điện áp lưới ba pha cho động cơ khi contactor đóng. Trong bài này, bạn sẽ thấy vì sao thả START mà động cơ vẫn chạy, và điều gì xảy ra khi nhấn STOP hoặc rơ-le nhiệt tác động.</p>
+      <div class="actions"><a class="button primary" href="../../relaywork/EIW_RelayWork_2.4.html">Mở RelayWork miễn phí</a><a class="button secondary" href="../../assets/knowledge/rw02-three-phase-dol/dol.json" download>Tải bài tập DOL (.json)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><img src="../../assets/knowledge/rw02-three-phase-dol/relaywork-rw02-dol.png" width="1366" height="768" alt="Sơ đồ Bài 12 trong RelayWork với mạch điều khiển bên trái và mạch động lực ba pha bên phải."><figcaption>Hình từ Help Center chính thức của RelayWork, Bài 12. Nhãn tiếng Anh trên hình dùng cùng ký hiệu CB1, KM1, OL1 và M1 như bản tiếng Việt.</figcaption></figure>
+        <section aria-labelledby="problem"><h2 id="problem">Khi nào dùng DOL?</h2><p>DOL phù hợp khi cần khởi động đơn giản và nguồn điện cùng tải cơ khí chịu được dòng và mô-men lúc khởi động. Trong RelayWork, mục tiêu là theo dõi trạng thái của mạch, không phải tính dòng khởi động.</p></section>
+        <section aria-labelledby="principle"><h2 id="principle">Mạch động lực và mạch điều khiển</h2><p>Mạch động lực cấp điện cho M1. Theo dõi ba pha qua CB1, ba cực chính của contactor KM1 và rơ-le nhiệt OL1 đến các đầu U, V, W của động cơ.</p><p>Mạch điều khiển 24 VDC quyết định khi nào KM1 hút. STOP thường đóng dùng để ngắt lệnh chạy. START thường mở cấp lệnh chạy. Tiếp điểm phụ thường mở của KM1 duy trì cuộn hút sau khi thả START. Khi OL1 tác động, tiếp điểm thường đóng của nó mở và làm KM1 nhả. K1 là cách gọi contactor trong bài viết, còn sơ đồ RelayWork ghi KM1.</p></section>
+        <section aria-labelledby="steps"><h2 id="steps">Thực hành với RelayWork Bài 12</h2><ol><li>Lưu bản vẽ đang làm. Trong <strong>Ví dụ…</strong>, chọn <strong>12. DOL ba pha</strong>, hoặc dùng <strong>Mở…</strong> để mở tệp JSON tải ở trên.</li><li>Bấm <strong>Chạy</strong> và đóng CB1 trên sơ đồ. Quan sát trạng thái cuộn KM1, tiếp điểm phụ và ký hiệu động cơ M1. Xem dòng trạng thái M1 để biết đã đóng đủ ba đường pha đến U, V, W hay chưa.</li><li>Thử lần lượt các thao tác trong bảng. Sau STOP, nhấn START lại rồi tác động OL1 khi động cơ đang chạy. Sau Reset, kiểm tra M1 vẫn dừng và chỉ chạy lại khi nhấn START.</li></ol></section>
+        <section aria-labelledby="results"><h2 id="results">Trình tự và kết quả quan sát</h2><table aria-labelledby="results"><thead><tr><th scope="col">Thao tác</th><th scope="col">Quan sát trên sơ đồ</th></tr></thead><tbody><tr><th scope="row">Chưa nhấn START</th><td>CB1 đã đóng, KM1 nhả, tiếp điểm tự giữ mở, M1 dừng.</td></tr><tr><th scope="row">Nhấn START</th><td>KM1 hút và đóng ba cực chính. M1 chạy khi đủ đường ba pha.</td></tr><tr><th scope="row">Thả START</th><td>Tiếp điểm phụ vẫn đóng, KM1 tiếp tục hút và M1 vẫn chạy.</td></tr><tr><th scope="row">Nhấn STOP</th><td>KM1 nhả, mở ba cực chính và tiếp điểm tự giữ. M1 dừng.</td></tr><tr><th scope="row">Tác động OL1 khi đang chạy</th><td>Tiếp điểm thường đóng của OL1 mở. KM1 nhả và M1 dừng.</td></tr><tr><th scope="row">Reset OL1 rồi nhấn START lại</th><td>Reset đưa OL1 về trạng thái sẵn sàng. M1 chỉ chạy lại khi có lệnh START mới.</td></tr></tbody></table></section>
+        <section aria-labelledby="faults"><h2 id="faults">Lỗi thường gặp</h2><ul><li><strong>Thiếu tiếp điểm tự giữ</strong> — KM1 chỉ hút khi giữ START và nhả ngay khi thả.</li><li><strong>Dùng sai tiếp điểm STOP hoặc OL1</strong> — Trong bài này cả hai là tiếp điểm thường đóng. Dùng nhầm tiếp điểm có thể làm mạch không chạy hoặc không ngắt theo thiết kế.</li><li><strong>Chọn sai điện áp cuộn hút</strong> — Đối chiếu điện áp định mức và loại AC/DC của cuộn hút với nguồn điều khiển. Bài 12 dùng nguồn điều khiển 24 VDC.</li><li><strong>Nhầm hai mạch</strong> — Ba pha cấp cho M1 thuộc mạch động lực. START, STOP và cuộn KM1 thuộc mạch điều khiển.</li></ul></section>
+      </div>
+      <aside aria-label="Tài liệu liên quan">
+        <section class="panel" aria-labelledby="resources"><h2 id="resources">Tài liệu liên quan</h2><ul>
+          <li><a href="../rw01-start-stop-24vdc/">RW01 · Mạch START–STOP 24 VDC và tự giữ</a></li>
+          <li><a href="../../relaywork/help/index.html#vi-lesson-12">Help Center · Bài 12</a></li>
+          <li><a href="../../products/relaywork/">Giới thiệu RelayWork</a></li>
+        </ul></section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>Trong Bài 12, quá tải được kích hoạt thủ công bằng Trip/Reset. Mô phỏng không thay thế kiểm tra kỹ thuật và an toàn điện trên thiết bị thực tế.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
