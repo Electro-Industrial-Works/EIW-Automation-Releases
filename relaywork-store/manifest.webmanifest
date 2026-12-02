@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "EIW RelayWork",
+  "short_name": "RelayWork",
+  "description": "Design and simulate electrical relay circuits in Vietnamese or English.",
+  "lang": "vi",
+  "start_url": "./EIW_RelayWork_2.4.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#174688",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
