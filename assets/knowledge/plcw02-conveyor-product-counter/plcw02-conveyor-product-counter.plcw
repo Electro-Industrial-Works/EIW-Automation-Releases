@@ -1,0 +1,216 @@
+{
+ "version": 2,
+ "cols": 9,
+ "nets": [
+  {
+   "comment": "Băng tải tự giữ, dừng khi đủ lô",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "START"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "STOP"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BANG_TAI"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "BANG_TAI"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "Đếm sản phẩm khi băng tải chạy, lô = 3; chân R nối tiếp điểm RESET_DEM",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BANG_TAI"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "CB_SP"
+     }
+    },
+    "0,2": {
+     "op": "CTU",
+     "p": {
+      "C": "C0",
+      "PV": "3"
+     }
+    },
+    "1,0": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "1,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "RESET_DEM"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Báo đủ lô",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "DEN_DU"
+     }
+    }
+   },
+   "links": []
+  }
+ ],
+ "symbols": {
+  "START": "I0.0",
+  "STOP": "I0.1",
+  "CB_SP": "I0.2",
+  "RESET_DEM": "I0.3",
+  "BANG_TAI": "Q0.0",
+  "DEN_DU": "Q0.1"
+ },
+ "watch": [
+  [
+   "C0",
+   "Có dấu"
+  ],
+  [
+   "Q0.0",
+   "Bit"
+  ],
+  [
+   "Q0.1",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "lesson_canvas": "conveyor",
+ "plc": "S7-200",
+ "cpu": "CPU226"
+}

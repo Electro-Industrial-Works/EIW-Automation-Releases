@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCW02 — Counting products on a conveyor using a sensor · EIW Automation Community</title>
+  <meta name="description" content="Use PLCWork Lesson 9 to count rising edges, stop the conveyor after a batch of three, and test RESET in the Animation Canvas.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw02-conveyor-product-counter/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw02-conveyor-product-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="PLCW02 — Counting products on a conveyor using a sensor">
+  <meta property="og:description" content="Use PLCWork Lesson 9 to count rising edges, stop the conveyor after a batch of three, and test RESET in the Animation Canvas.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw02-conveyor-product-counter/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png">
+  <meta property="og:image:alt" content="PLCWork Lesson 9 with CTU C0 at 3/3, the conveyor stopped and the DEN_DU lamp on in the Animation Canvas.">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW02 — Counting products on a conveyor using a sensor", "description": "Use PLCWork Lesson 9 to count rising edges, stop the conveyor after a batch of three, and test RESET in the Animation Canvas.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw02-conveyor-product-counter/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw02-conveyor-product-counter/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/plcw02-conveyor-product-counter/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../../en/products/plcwork/">EIW PLCWork</a> · 2.4 · Lesson 9</p>
+      <h1>PLCW02 — Counting products on a conveyor using a sensor</h1>
+      <p class="answer">Batch counting lets a line stop when it has enough products to pack. In PLCWork Lesson 9, CTU counter C0 counts a rising edge at CU when the conveyor is running and the sensor detects a product. A signal that stays ON across several scans counts only once. After three products, the conveyor stops and the batch-complete lamp turns on.</p>
+      <div class="actions"><a class="button primary" href="../../../assets/knowledge/plcw02-conveyor-product-counter/plcw02-conveyor-product-counter.plcw" download>Download the PLCWork project (.plcw)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><a href="../../../assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png"><img src="../../../assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png" width="1502" height="952" alt="PLCWork Lesson 9 with CTU C0 at 3/3, the conveyor stopped and the DEN_DU lamp on in the Animation Canvas."></a><figcaption>Lesson 9 at the end of a batch. Network 2 shows CV/PV = 3/3. In the Animation Canvas, the DEN_DU lamp is on and the product is stationary.</figcaption></figure>
+        <section aria-labelledby="ladder">
+          <h2 id="ladder">How does the Ladder program control a batch?</h2>
+          <p><strong>Network 1 · Start and seal in.</strong> Press START to energize BANG_TAI (Q0.0). The normally open (NO) BANG_TAI contact is in parallel with START so the conveyor keeps running when you release the button. Normally closed (NC) STOP and C0 contacts are in series with that branch. Pressing STOP or completing the batch removes the run command.</p>
+          <p><strong>Network 2 · Count rising edges.</strong> The CU input of CTU counter C0 is fed through two NO contacts in series, BANG_TAI and CB_SP (I0.2). While the belt is running, a product entering the detection zone changes the sensor from 0 to 1. CV (current value) then increases once and stays there while the sensor remains ON. When the product leaves the sensor, CU goes back to 0 so it can register the next rising edge. If Q0.0 is 0, a CB_SP pulse cannot reach CU.</p>
+          <p><strong>Network 3 · Indicate a complete batch.</strong> When CV reaches PV (the preset value of 3), the C0 done bit turns on. Its NC contact in Network 1 opens and stops the conveyor. Its NO contact in Network 3 closes and lights DEN_DU (Q0.1). RESET_DEM (I0.3) goes to the R input in Network 2, clearing the count and the done bit. Press START to begin the next batch.</p>
+          <p>The counter detects the rising edge at <strong>CU</strong>. If CB_SP is already ON when you press START, Q0.0 turning on can create a rising edge and add one to CV. In the normal practice sequence, check that CB_SP is OFF before starting a new batch.</p>
+        </section>
+        <section aria-labelledby="practice">
+          <h2 id="practice">Practice in PLCWork 2.4</h2>
+          <ol>
+            <li>Download the <code>.plcw</code> file and choose <strong>Open</strong> in PLCWork 2.4. Click <strong>RUN</strong> to start scanning. Keep Network 2, the I/O panel and the Animation Canvas in view.</li>
+            <li>Press <strong>START</strong> in the Canvas. The orange product travels to the right. At the end of the belt, the sensor detects it and the Canvas returns the object to the start to represent the next product. Watch <strong>CV/PV</strong> on the CTU block and verify the count goes 0 → 1 → 2 → 3.</li>
+            <li>At the end of the batch, check that the conveyor stops and DEN_DU lights. Press <strong>RESET</strong> in the Canvas to clear C0. Confirm the belt stays stopped, then press START for a new batch.</li>
+          </ol>
+          <p>To test a signal held ON or a pulse with the conveyor stopped, open <strong>Watch / V</strong>, add <code>I0.2</code> and use Force OFF followed by Force ON. Watch the C0 value and Q0.0. Select <strong>Remove Force</strong> after the test to return control of the sensor to the Canvas.</p>
+        </section>
+        <section aria-labelledby="checks">
+          <h2 id="checks">PASS/FAIL checklist</h2>
+          <table aria-labelledby="checks"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+            <tr><th scope="row">Click RUN before pressing START</th><td>CV = 0, conveyor stopped, batch-complete lamp off.</td><td><select aria-label="Result for Click RUN before pressing START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Activate CB_SP with the conveyor stopped</th><td>CV stays at 0.</td><td><select aria-label="Result for Activate CB_SP with the conveyor stopped"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Press and release START</th><td>Q0.0 turns on and seals in. The product starts moving.</td><td><select aria-label="Result for Press and release START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">First product reaches the sensor</th><td>CV increases from 0 to 1.</td><td><select aria-label="Result for First product reaches the sensor"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Hold CB_SP ON across several scans</th><td>CV stays at 1.</td><td><select aria-label="Result for Hold CB_SP ON across several scans"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Let CB_SP go OFF, then apply another rising edge</th><td>CV stays at 1 when OFF, then increases to 2.</td><td><select aria-label="Result for Let CB_SP go OFF, then apply another rising edge"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Apply the third rising edge</th><td>CV reaches 3/3, Q0.0 turns off and Q0.1 turns on.</td><td><select aria-label="Result for Apply the third rising edge"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Pulse CB_SP again after the batch is complete</th><td>CV stays at 3 and the conveyor stays stopped.</td><td><select aria-label="Result for Pulse CB_SP again after the batch is complete"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Press and release RESET in the Canvas</th><td>CV returns to 0, the lamp goes out and the conveyor stays stopped.</td><td><select aria-label="Result for Press and release RESET in the Canvas"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Press START for a new batch</th><td>The conveyor starts and counts again from 0 when CB_SP starts OFF.</td><td><select aria-label="Result for Press START for a new batch"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+          </tbody></table>
+        </section>
+        <section aria-labelledby="faults">
+          <h2 id="faults">Common faults</h2>
+          <ul>
+            <li>CV keeps increasing while CB_SP stays ON. Check that the counter is a CTU with rising-edge counting at CU.</li>
+            <li>The count changes with the conveyor stopped. Check that the NO BANG_TAI contact is in series with CB_SP ahead of CU.</li>
+            <li>The next product passes without adding to CV. Check that CB_SP returns to OFF between products so it can produce a new rising edge.</li>
+            <li>The conveyor keeps running at the end of the batch. Check that the C0 contact in Network 1 is NC and the one in Network 3 is NO. Verify that PV matches the intended batch size.</li>
+            <li>The conveyor starts as soon as you press RESET. Check that START has been released and that the seal-in path dropped out at the end of the batch.</li>
+            <li>The Canvas motion disagrees with Ladder or I/O. Compare Q0.0 with conveyor motion, I0.2 with the sensor and Q0.1 with the batch-complete lamp.</li>
+          </ul>
+        </section>
+      </div>
+      <aside>
+        <section class="panel" aria-labelledby="io">
+          <h2 id="io">S7-200 addresses</h2>
+          <table aria-labelledby="io"><thead><tr><th scope="col">Address</th><th scope="col">Signal</th></tr></thead><tbody>
+            <tr><th scope="row">I0.0</th><td>START · Start button</td></tr>
+            <tr><th scope="row">I0.1</th><td>STOP · Conveyor stop button</td></tr>
+            <tr><th scope="row">I0.2</th><td>CB_SP · Product sensor</td></tr>
+            <tr><th scope="row">I0.3</th><td>RESET_DEM · Clear count</td></tr>
+            <tr><th scope="row">Q0.0</th><td>BANG_TAI · Conveyor run command and seal-in contact</td></tr>
+            <tr><th scope="row">Q0.1</th><td>DEN_DU · Batch-complete lamp</td></tr>
+            <tr><th scope="row">C0</th><td>CTU · Current value CV, preset PV = 3</td></tr>
+          </tbody></table>
+        </section>
+        <section class="panel" aria-labelledby="resources">
+          <h2 id="resources">Related resources</h2>
+          <ul>
+            <li><a href="../../../en/products/plcwork/">PLCWork overview</a></li>
+            <li><a href="../../../en/plcwork/help/">PLCWork Help Center</a></li>
+            <li><a href="../plcw01-two-level-pump/">PLCW01 · Two-level pump control</a></li>
+            <li><a href="../plcwork-traffic-lights/">Lesson 5 · Traffic lights</a></li>
+          </ul>
+        </section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>Use the simulator to learn Ladder logic. Real equipment needs its own design and validation, including provisions for closely spaced products, sensor noise, a product stopped in front of the sensor, belt slip and an emergency stop. Lesson 9 does not model these conditions or safeguards.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

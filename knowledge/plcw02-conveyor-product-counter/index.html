@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến · EIW Automation Community</title>
+  <meta name="description" content="Thực hành PLCWork Bài 9 để đếm theo cạnh lên, dừng băng tải khi đủ lô 3 sản phẩm và thử RESET trên Animation Canvas.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw02-conveyor-product-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến">
+  <meta property="og:description" content="Thực hành PLCWork Bài 9 để đếm theo cạnh lên, dừng băng tải khi đủ lô 3 sản phẩm và thử RESET trên Animation Canvas.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png">
+  <meta property="og:image:alt" content="PLCWork Bài 9 với CTU C0 đạt 3/3, băng tải dừng và đèn DEN_DU sáng trên Animation Canvas.">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến", "description": "Thực hành PLCWork Bài 9 để đếm theo cạnh lên, dừng băng tải khi đủ lô 3 sản phẩm và thử RESET trên Animation Canvas.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw02-conveyor-product-counter/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcw02-conveyor-product-counter/" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4 · Bài 9</p>
+      <h1>PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến</h1>
+      <p class="answer">Đếm theo lô giúp dây chuyền dừng đúng số lượng cần đóng gói. Trong PLCWork Bài 9, CTU C0 chỉ tăng theo cạnh lên ở chân CU, khi băng tải chạy và cảm biến báo có sản phẩm. Giữ tín hiệu ON qua nhiều vòng quét chỉ tạo một lần đếm. Đến 3 sản phẩm, băng tải dừng và đèn đủ lô sáng.</p>
+      <div class="actions"><a class="button primary" href="../../assets/knowledge/plcw02-conveyor-product-counter/plcw02-conveyor-product-counter.plcw" download>Tải bài tập PLCWork (.plcw)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><a href="../../assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png"><img src="../../assets/knowledge/plcw02-conveyor-product-counter/plcw02-lesson-9.png" width="1502" height="952" alt="PLCWork Bài 9 với CTU C0 đạt 3/3, băng tải dừng và đèn DEN_DU sáng trên Animation Canvas."></a><figcaption>Bài 9 ở cuối lô. Mạng 2 hiển thị CV/PV = 3/3. Trên Animation Canvas, đèn DEN_DU sáng và vật thể dừng trên băng tải.</figcaption></figure>
+        <section aria-labelledby="ladder">
+          <h2 id="ladder">Ladder điều khiển lô như thế nào?</h2>
+          <p><strong>Mạng 1 · Chạy và tự giữ.</strong> Nhấn START để bật BANG_TAI (Q0.0). Tiếp điểm thường mở (NO) BANG_TAI mắc song song với START để giữ lệnh sau khi thả nút. Hai tiếp điểm thường đóng (NC) STOP và C0 nối tiếp với nhánh này. Nhấn STOP hoặc hoàn thành lô sẽ cắt lệnh chạy.</p>
+          <p><strong>Mạng 2 · Đếm theo cạnh lên.</strong> Chân CU của CTU C0 nhận điều kiện BANG_TAI và CB_SP (I0.2) qua hai tiếp điểm NO nối tiếp. Khi băng tải đang chạy, sản phẩm vào vùng phát hiện làm cảm biến chuyển từ 0 lên 1. CV (số đếm hiện tại) tăng một lần và giữ nguyên khi cảm biến vẫn ON. Khi sản phẩm rời vùng phát hiện, CU trở về 0 để nhận cạnh lên tiếp theo. Nếu Q0.0 bằng 0, xung CB_SP không tới CU.</p>
+          <p><strong>Mạng 3 · Báo đủ lô.</strong> Khi CV đạt PV (giá trị đặt trước là 3), bit hoàn thành C0 bật. Tiếp điểm NC C0 ở Mạng 1 mở, làm băng tải dừng. Tiếp điểm NO C0 ở Mạng 3 đóng, bật đèn DEN_DU (Q0.1). RESET_DEM (I0.3) đưa tín hiệu vào chân R ở Mạng 2 để xóa số đếm và bit hoàn thành. Sau khi xóa lô, nhấn START để chạy lại.</p>
+          <p>CTU đếm cạnh lên của <strong>CU</strong>. Nếu CB_SP đã ON khi nhấn START, Q0.0 chuyển sang 1 cũng có thể tạo cạnh lên và làm CV tăng một. Khi thử lô mới theo trình tự thông thường, kiểm tra CB_SP đang OFF trước khi nhấn START.</p>
+        </section>
+        <section aria-labelledby="practice">
+          <h2 id="practice">Thực hành trong PLCWork 2.4</h2>
+          <ol>
+            <li>Tải tệp <code>.plcw</code> và mở bằng <strong>Mở</strong> trong PLCWork 2.4. Bấm <strong>RUN</strong> để bắt đầu quét. Quan sát Mạng 2, bảng I/O và Animation Canvas.</li>
+            <li>Nhấn <strong>START</strong> trên Canvas. Vật thể màu cam chạy sang phải. Ở cuối băng tải, cảm biến phát hiện vật thể. Canvas đưa vật thể về đầu băng để mô phỏng sản phẩm tiếp theo. Theo dõi <strong>CV/PV</strong> trên khối CTU và kiểm tra số đếm tăng 0 → 1 → 2 → 3.</li>
+            <li>Khi đủ lô, kiểm tra băng tải dừng và đèn DEN_DU sáng. Nhấn <strong>RESET</strong> trên Canvas để đưa C0 về 0, kiểm tra băng tải vẫn dừng rồi nhấn START để thử lô mới.</li>
+          </ol>
+          <p>Để thử tín hiệu giữ ON hoặc xung khi băng tải dừng, mở <strong>Watch / V</strong>, thêm <code>I0.2</code> và dùng Force OFF rồi Force ON. Theo dõi giá trị C0 và Q0.0. Chọn <strong>Remove Force</strong> sau phép thử để Canvas tự điều khiển lại cảm biến.</p>
+        </section>
+        <section aria-labelledby="checks">
+          <h2 id="checks">Bảng kiểm PASS/FAIL</h2>
+          <table aria-labelledby="checks"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+            <tr><th scope="row">RUN, chưa nhấn START</th><td>CV = 0, băng tải dừng, đèn đủ lô tắt.</td><td><select aria-label="Kết quả cho RUN, chưa nhấn START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Bật thử CB_SP khi băng tải dừng</th><td>CV vẫn bằng 0.</td><td><select aria-label="Kết quả cho Bật thử CB_SP khi băng tải dừng"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhấn rồi thả START</th><td>Q0.0 bật và tự giữ. Vật thể bắt đầu di chuyển.</td><td><select aria-label="Kết quả cho Nhấn rồi thả START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Vật thể đầu tiên vào cảm biến</th><td>CV tăng từ 0 lên 1.</td><td><select aria-label="Kết quả cho Vật thể đầu tiên vào cảm biến"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Giữ CB_SP ON qua nhiều vòng quét</th><td>CV giữ ở 1.</td><td><select aria-label="Kết quả cho Giữ CB_SP ON qua nhiều vòng quét"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">CB_SP về OFF, rồi có cạnh lên mới</th><td>CV giữ ở 1 khi OFF, sau đó tăng lên 2.</td><td><select aria-label="Kết quả cho CB_SP về OFF, rồi có cạnh lên mới"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Cạnh lên thứ ba</th><td>CV đạt 3/3, Q0.0 tắt, Q0.1 bật.</td><td><select aria-label="Kết quả cho Cạnh lên thứ ba"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Tạo thêm xung CB_SP sau khi đủ lô</th><td>CV vẫn bằng 3 và băng tải không chạy lại.</td><td><select aria-label="Kết quả cho Tạo thêm xung CB_SP sau khi đủ lô"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhấn rồi thả RESET trên Canvas</th><td>CV về 0, đèn đủ lô tắt, băng tải vẫn dừng.</td><td><select aria-label="Kết quả cho Nhấn rồi thả RESET trên Canvas"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhấn START để chạy lô mới</th><td>Băng tải chạy và đếm lại từ 0 khi CB_SP ban đầu OFF.</td><td><select aria-label="Kết quả cho Nhấn START để chạy lô mới"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+          </tbody></table>
+        </section>
+        <section aria-labelledby="faults">
+          <h2 id="faults">Lỗi thường gặp</h2>
+          <ul>
+            <li>CV tăng liên tục khi CB_SP giữ ON. Kiểm tra đang dùng CTU theo cạnh lên ở CU.</li>
+            <li>Đếm khi băng tải dừng. Kiểm tra tiếp điểm NO BANG_TAI nằm nối tiếp với CB_SP trước chân CU.</li>
+            <li>Sản phẩm tiếp theo đi qua mà không tăng CV. Kiểm tra CB_SP có về OFF giữa hai sản phẩm để tạo cạnh lên mới.</li>
+            <li>Đủ lô mà băng tải không dừng. Kiểm tra tiếp điểm C0 ở Mạng 1 là NC và tiếp điểm báo đủ ở Mạng 3 là NO. Kiểm tra PV khớp số sản phẩm cần trong lô.</li>
+            <li>Băng tải chạy ngay sau RESET. Kiểm tra START đã được nhả và nhánh tự giữ đã nhả khi đủ lô.</li>
+            <li>Canvas chuyển động nhưng Ladder hoặc I/O hiển thị khác. Đối chiếu Q0.0 với chuyển động băng tải, I0.2 với cảm biến và Q0.1 với đèn báo đủ.</li>
+          </ul>
+        </section>
+      </div>
+      <aside>
+        <section class="panel" aria-labelledby="io">
+          <h2 id="io">Địa chỉ S7-200</h2>
+          <table aria-labelledby="io"><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Tín hiệu</th></tr></thead><tbody>
+            <tr><th scope="row">I0.0</th><td>START · Khởi động</td></tr>
+            <tr><th scope="row">I0.1</th><td>STOP · Dừng băng tải</td></tr>
+            <tr><th scope="row">I0.2</th><td>CB_SP · Cảm biến sản phẩm</td></tr>
+            <tr><th scope="row">I0.3</th><td>RESET_DEM · Xóa số đếm</td></tr>
+            <tr><th scope="row">Q0.0</th><td>BANG_TAI · Lệnh chạy băng tải và tiếp điểm tự giữ</td></tr>
+            <tr><th scope="row">Q0.1</th><td>DEN_DU · Đèn báo đủ lô</td></tr>
+            <tr><th scope="row">C0</th><td>CTU · CV là số đếm hiện tại, PV đặt bằng 3</td></tr>
+          </tbody></table>
+        </section>
+        <section class="panel" aria-labelledby="resources">
+          <h2 id="resources">Tài liệu liên quan</h2>
+          <ul>
+            <li><a href="../../products/plcwork/">Trang PLCWork</a></li>
+            <li><a href="../../plcwork/help/">PLCWork Help Center</a></li>
+            <li><a href="../plcw01-two-level-pump/">PLCW01 · Điều khiển bơm theo hai phao mức</a></li>
+            <li><a href="../plcwork-traffic-lights/">Bài 5 · Đèn giao thông</a></li>
+          </ul>
+        </section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>Mô phỏng dùng để học Ladder. Hệ thống thật cần thiết kế và kiểm định riêng, kể cả xử lý sản phẩm sát nhau, nhiễu cảm biến, vật đứng trước cảm biến, trượt băng tải và nút dừng khẩn cấp. Các tình huống và chức năng bảo vệ này nằm ngoài mô phỏng Bài 9.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
