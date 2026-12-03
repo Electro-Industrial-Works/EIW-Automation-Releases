@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RW04 — Khởi động sao–tam giác bằng timer · EIW Automation Community</title>
+  <meta name="description" content="Thực hành RelayWork Bài 14 để theo dõi KT1 TON 3 giây, liên động KM2/KM3 và chu trình sao–tam giác.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw04-star-delta-starter-timer/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="RW04 — Khởi động sao–tam giác bằng timer">
+  <meta property="og:description" content="Thực hành RelayWork Bài 14 để theo dõi KT1 TON 3 giây, liên động KM2/KM3 và chu trình sao–tam giác.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png">
+  <meta property="og:image:alt" content="RelayWork Bài 14 ở giai đoạn sao. KT1 đang đếm, KM1 và KM2 đóng, KM3 nhả.">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW04 — Khởi động sao–tam giác bằng timer", "description": "Thực hành RelayWork Bài 14 để theo dõi KT1 TON 3 giây, liên động KM2/KM3 và chu trình sao–tam giác.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/rw04-star-delta-starter-timer/" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW04</p>
+      <h1>RW04 — Khởi động sao–tam giác bằng timer</h1>
+      <p class="answer">Trong RelayWork Bài 14, KT1 bắt đầu đếm khi contactor chính KM1 đóng. Sau 3 giây, KM2 nhả để ngắt cấu hình sao, rồi KM3 đóng để động cơ chạy tam giác. Theo dõi thời gian ngay cạnh KT1, nhãn Đóng/Nhả trên contactor và dòng trạng thái M1 ở khung Kiểm tra.</p>
+      <div class="actions"><a class="button primary" href="../../relaywork/EIW_RelayWork_2.4.html">Mở RelayWork miễn phí</a><a class="button secondary" href="../../assets/knowledge/rw04-star-delta-starter-timer/star-delta.json" download>Tải bài tập sao–tam giác (.json)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><a href="../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png"><img src="../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png" width="1470" height="1020" alt="RelayWork Bài 14 ở giai đoạn sao. KT1 đang đếm, KM1 và KM2 đóng, KM3 nhả."></a><figcaption>Bài 14 đang chạy sao. Mạch điều khiển 24 VDC ở bên trái, mạch động lực ba pha ở bên phải. Bấm ảnh để xem sơ đồ ở kích thước đầy đủ.</figcaption></figure>
+        <section aria-labelledby="purpose">
+          <h2 id="purpose">Vì sao khởi động ở chế độ sao?</h2>
+          <p>Khi đấu sao, điện áp trên mỗi cuộn dây thấp hơn so với đấu tam giác trên cùng nguồn, nên dòng và mô-men khởi động giảm. Khi động cơ đã tăng tốc đủ, đấu tam giác đưa mỗi cuộn dây về điện áp làm việc. Phương pháp này cần động cơ ba pha có sáu đầu dây đưa ra ngoài và có điện áp định mức khi đấu tam giác phù hợp với điện áp lưới.</p>
+        </section>
+        <section aria-labelledby="sequence">
+          <h2 id="sequence">Từ khi nhấn START đến khi chạy tam giác</h2>
+          <p><strong>Khởi động và tự giữ.</strong> Mạch điều khiển dùng nguồn 24 VDC. Đóng CB1 trên sơ đồ để tiếp điểm phụ thường mở (NO) của CB1 cho phép điều khiển. Nhấn START (NO) để KM1 hút. Một tiếp điểm NO của KM1 mắc song song với START để tự giữ, còn tiếp điểm NO KM1 thứ hai cấp điện cho KT1 và hai nhánh chọn cấu hình. Tiếp điểm thường đóng (NC) của STOP và OL1 nằm trên đường cấp chung.</p>
+          <p><strong>Chạy sao.</strong> Khi KT1 (TON, 3 s) bắt đầu đếm, tiếp điểm trễ NC của KT1 (11–12) còn đóng, cho phép KM2 hút qua tiếp điểm NC của KM3. Tiếp điểm trễ NO của KT1 (23–24) còn mở, nên KM3 chưa hút. Trong mạch động lực, nguồn ba pha đi qua CB1, KM1 và OL1 đến U1/V1/W1 của M1. KM2 nối chung U2/V2/W2 để tạo điểm sao.</p>
+          <p><strong>Chuyển sang tam giác.</strong> Khi KT1 đủ 3 giây, NC của KT1 mở và cắt lệnh KM2. NO của KT1 đóng để cho phép nhánh KM3. KM3 chỉ hút sau khi KM2 nhả. Trong phép thử với thiết lập trễ rơ-le mặc định, khoảng chuyển tiếp hở kéo dài khoảng 16 ms. Lúc đó KM1 vẫn đóng, KM2 và KM3 đều nhả. Ở tam giác, KM3 nối U1–W2, V1–U2 và W1–V2.</p>
+          <p><strong>Dừng và đặt lại.</strong> Nhấn STOP hoặc bấm OL1 để Trip. Mọi contactor nhả và KT1 về trạng thái chờ. Sau Trip, bấm OL1 lần nữa để Reset rồi nhấn START để bắt đầu lại từ sao.</p>
+        </section>
+        <section aria-labelledby="interlock">
+          <h2 id="interlock">Timer và liên động đảm nhiệm việc gì?</h2>
+          <p>Hai tiếp điểm trễ của KT1 quyết định thứ tự chuyển mạch. Tiếp điểm NC của KM3 trong nhánh KM2 và tiếp điểm NC của KM2 trong nhánh KM3 khóa chéo hai cuộn hút. Bài 14 còn mô phỏng khóa cơ giữa KM2 và KM3 để bổ sung cho liên động điện. Đóng đồng thời hai contactor có thể nối chập các pha qua mạch động lực.</p>
+        </section>
+        <section aria-labelledby="practice">
+          <h2 id="practice">Thực hành trong RelayWork 2.4</h2>
+          <ol>
+            <li>Tải JSON và dùng <strong>Mở…</strong> trong RelayWork 2.4. Bấm <strong>Chạy</strong>, giữ tốc độ ×1 và đóng CB1 trên sơ đồ.</li>
+            <li>Nhấn rồi thả START. Quan sát nhãn <strong>Đóng</strong> hoặc <strong>Nhả</strong> cạnh từng contactor, đường điều khiển có điện và thời gian đang đếm cạnh KT1. Trong khung <strong>Kiểm tra</strong>, dòng M1 báo chạy sao, đang chuyển hoặc chạy tam giác. Khoảng chuyển tiếp có thể diễn ra nhanh hơn mức bạn thấy trên giao diện.</li>
+            <li>Ghi mốc KT1 đạt 3/3 s và thứ tự KM2 nhả, KM3 đóng. Dùng các lần chạy riêng để thử STOP khi đang sao, STOP khi đang tam giác và Trip/Reset OL1. Sau mỗi lần dừng, xác nhận lần START kế tiếp bắt đầu từ sao.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="checklist">
+          <h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
+          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+            <tr><th scope="row">Bấm Chạy, đóng CB1</th><td>Trước START, cả ba contactor nhả và KT1 ở 0/3 s.</td><td><select aria-label="Kết quả cho Bấm Chạy, đóng CB1"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhấn START</th><td>KM1 và KM2 đóng. M1 chạy sao, KT1 đếm và KM3 nhả.</td><td><select aria-label="Kết quả cho Nhấn START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Thả START trước khi hết giờ</th><td>KM1 tự giữ và M1 tiếp tục chạy sao.</td><td><select aria-label="Kết quả cho Thả START trước khi hết giờ"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">KT1 đạt 3/3 s</th><td>NC của KT1 mở và KM2 nhả.</td><td><select aria-label="Kết quả cho KT1 đạt 3/3 s"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Sau khi KM2 nhả</th><td>KM3 đóng. M1 báo chạy tam giác, KM1 vẫn đóng.</td><td><select aria-label="Kết quả cho Sau khi KM2 nhả"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Quan sát toàn bộ chu trình</th><td>KM2 và KM3 không đóng đồng thời.</td><td><select aria-label="Kết quả cho Quan sát toàn bộ chu trình"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Thử STOP lúc chạy sao</th><td>Cả ba contactor nhả, KT1 về 0/3 s.</td><td><select aria-label="Kết quả cho Thử STOP lúc chạy sao"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">START lại, đợi tam giác rồi nhấn STOP</th><td>Chu trình bắt đầu từ sao. STOP ở tam giác vẫn cắt cả ba contactor và reset KT1.</td><td><select aria-label="Kết quả cho START lại, đợi tam giác rồi nhấn STOP"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Khởi động lại rồi bấm OL1 để Trip</th><td>Cả ba contactor nhả và KT1 về 0/3 s.</td><td><select aria-label="Kết quả cho Khởi động lại rồi bấm OL1 để Trip"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Bấm OL1 lần nữa để Reset</th><td>M1 vẫn dừng. Nhấn START mới để chạy lại từ sao.</td><td><select aria-label="Kết quả cho Bấm OL1 lần nữa để Reset"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+          </tbody></table>
+        </section>
+        <section aria-labelledby="faults">
+          <h2 id="faults">Lỗi thường gặp</h2>
+          <ul>
+            <li>KM3 đóng ngay khi nhấn START hoặc KM2 không nhả khi hết giờ. Đối chiếu NC trễ của KT1 với nhánh sao và NO trễ với nhánh tam giác.</li>
+            <li>KM2 và KM3 có thể đóng đồng thời. Kiểm tra NC khóa chéo của đúng contactor đối diện trong mỗi nhánh và kiểm tra khóa cơ.</li>
+            <li>STOP hoặc Trip chỉ ngắt một contactor, hay KT1 không về 0. Kiểm tra STOP và NC của OL1 trên đường cấp chung và tiếp điểm KM1 cấp điện cho KT1.</li>
+            <li>Mạch điều khiển đổi đúng nhưng M1 báo lỗi đấu nối. Đối chiếu sáu đầu dây và các điểm nối sao, tam giác trong sơ đồ động lực.</li>
+            <li>Đặt thời gian chuyển quá ngắn hoặc quá dài. Bài 14 dùng 3 giây. Thời gian thực tế phụ thuộc đặc tính động cơ và tải.</li>
+            <li>M1 tự chạy sau Reset. Kiểm tra START đã nhả và KM1 đã mất tự giữ khi dừng.</li>
+          </ul>
+        </section>
+      </div>
+      <aside>
+        <section class="panel" aria-labelledby="resources">
+          <h2 id="resources">Tài liệu liên quan</h2>
+          <ul>
+            <li><a href="../../products/relaywork/">Trang RelayWork</a></li>
+            <li><a href="../../relaywork/help/index.html#vi-lesson-14">Help Center · Bài 14</a></li>
+            <li><a href="../rw02-three-phase-dol/">RW02 · Khởi động trực tiếp DOL</a></li>
+            <li><a href="../rw03-three-phase-motor-reversing/">RW03 · Đảo chiều động cơ có liên động</a></li>
+          </ul>
+        </section>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>RelayWork dùng để học và mô phỏng trình tự đóng cắt. Mạch thực tế cần chọn contactor, rơ-le nhiệt, timer, bảo vệ ngắn mạch và dây dẫn phù hợp với động cơ, điện áp lưới và tải. Cần kiểm tra kỹ thuật và an toàn độc lập trước khi đấu điện.</p></section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
