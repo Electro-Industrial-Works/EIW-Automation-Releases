@@ -1,0 +1,141 @@
+{
+ "version": 2,
+ "cols": 9,
+ "nets": [
+  {
+   "comment": "Ra: (START và ở vị trí về) hoặc đang ra, dừng khi tới cuối hành trình",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "START"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "CB_SAU"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "CB_TRUOC"
+     }
+    },
+    "1,0": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "1,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "XL_RA"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "XL_RA"
+     }
+    }
+   },
+   "links": [
+    "0,2"
+   ]
+  }
+ ],
+ "symbols": {
+  "START": "I0.0",
+  "CB_TRUOC": "I0.1",
+  "CB_SAU": "I0.2",
+  "XL_RA": "Q0.0"
+ },
+ "watch": [
+  [
+   "I0.0",
+   "Bit"
+  ],
+  [
+   "I0.1",
+   "Bit"
+  ],
+  [
+   "I0.2",
+   "Bit"
+  ],
+  [
+   "Q0.0",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "lesson_canvas": "cylinder",
+ "plc": "S7-200",
+ "cpu": "CPU226"
+}

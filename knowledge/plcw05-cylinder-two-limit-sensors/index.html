@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCW05 — Chu trình xy lanh với hai cảm biến hành trình · EIW Automation Community</title>
+  <meta name="description" content="Thực hành PLCWork 2.4 Bài 7. Theo dõi xy lanh tác động đơn vươn ra, cắt tự giữ ở cảm biến cuối hành trình và thu về bằng lò xo.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="PLCW05 — Chu trình xy lanh với hai cảm biến hành trình">
+  <meta property="og:description" content="Thực hành PLCWork 2.4 Bài 7. Theo dõi xy lanh tác động đơn vươn ra, cắt tự giữ ở cảm biến cuối hành trình và thu về bằng lò xo.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png">
+  <meta property="og:image:alt" content="PLCWork 2.4 Bài 7 với một mạng Ladder và xy lanh ở vị trí gốc. CB_SAU sáng, CB_TRUOC và XL_RA tắt.">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW05 — Chu trình xy lanh với hai cảm biến hành trình", "description": "Thực hành PLCWork 2.4 Bài 7. Theo dõi xy lanh tác động đơn vươn ra, cắt tự giữ ở cảm biến cuối hành trình và thu về bằng lò xo.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcw05-cylinder-two-limit-sensors/" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4 · Bài 7</p>
+      <h1>PLCW05 — Chu trình xy lanh với hai cảm biến hành trình</h1>
+      <p class="answer">Trong PLCWork Bài 7, cảm biến sau cho phép xy lanh khởi động từ vị trí gốc. Khi cảm biến trước tác động, cuộn van mất điện và lò xo kéo xy lanh về. Bài tập giúp bạn theo dõi toàn bộ chu trình trên Ladder, bảng I/O và Animation Canvas.</p>
+      <div class="actions"><a class="button primary" href="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-cylinder-two-limit-sensors.plcw" download>Tải bài tập PLCWork (.plcw)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><a href="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png"><img src="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png" width="1920" height="1080" alt="PLCWork 2.4 Bài 7 với một mạng Ladder và xy lanh ở vị trí gốc. CB_SAU sáng, CB_TRUOC và XL_RA tắt."></a><figcaption>Bài 7 ở trạng thái sẵn sàng. CB_SAU = 1, CB_TRUOC = 0, START = 0 và XL_RA = 0. Bấm ảnh để xem Ladder và I/O ở kích thước đầy đủ.</figcaption></figure>
+        <section aria-labelledby="signals">
+          <h2 id="signals">Bảng I/O</h2>
+          <table aria-labelledby="signals">
+            <thead><tr><th scope="col">Địa chỉ</th><th scope="col">Tín hiệu</th><th scope="col">Vai trò</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">I0.0</th><td>START</td><td>Bật rồi tắt trên Canvas để phát lệnh chạy.</td></tr>
+              <tr><th scope="row">I0.1</th><td>CB_TRUOC</td><td>Lên 1 ở cuối hành trình ra. Tiếp điểm NC trong Ladder mở khi bit này lên 1.</td></tr>
+              <tr><th scope="row">I0.2</th><td>CB_SAU</td><td>Lên 1 ở vị trí gốc. Tiếp điểm NO cho phép nhánh START dẫn khi xy lanh đã thu về.</td></tr>
+              <tr><th scope="row">Q0.0</th><td>XL_RA</td><td>Bật cuộn hút van 3/2 để xy lanh vươn ra. Khi cuộn tắt, lò xo thu xy lanh về.</td></tr>
+            </tbody>
+          </table>
+          <p>Van 3/2 có một cuộn hút. Xy lanh tác động đơn dùng lò xo hồi nên bài chỉ dùng một ngõ ra <code>Q0.0</code>. Tiếp điểm NO của chính ngõ ra này tạo nhánh tự giữ trong Mạng 1. <strong>STOP</strong> trên thanh công cụ và <strong>Reset</strong> trong khung Bài học thực hành là điều khiển của bộ mô phỏng.</p>
+        </section>
+        <section aria-labelledby="sequence">
+          <h2 id="sequence">Trình tự vươn ra và thu về</h2>
+          <ol>
+            <li><strong>Chờ ở vị trí gốc.</strong> <code>I0.2 = 1</code>, <code>I0.1 = 0</code> và <code>Q0.0 = 0</code>. Nhánh trên chờ START.</li>
+            <li><strong>Bắt đầu vươn ra.</strong> START lên 1. Hai tiếp điểm NO <code>START</code> và <code>CB_SAU</code> nối tiếp, qua tiếp điểm NC <code>CB_TRUOC</code> chung, cấp lệnh cho <code>XL_RA</code>.</li>
+            <li><strong>Tự giữ trên hành trình ra.</strong> Khi trục rời vị trí gốc, <code>CB_SAU</code> về 0. Bạn có thể tắt START trong lúc trục đang vươn. Tiếp điểm NO <code>XL_RA</code> ở nhánh dưới vẫn giữ <code>Q0.0 = 1</code>.</li>
+            <li><strong>Đổi chiều ở cuối hành trình.</strong> Khi <code>CB_TRUOC</code> lên 1, tiếp điểm NC sau chỗ hợp nhánh mở, cắt cả đường START lẫn đường tự giữ. <code>Q0.0</code> về 0 và lò xo bắt đầu kéo trục về.</li>
+            <li><strong>Thu về và chờ lệnh mới.</strong> <code>CB_TRUOC</code> về 0 khi trục rời đầu ra. <code>CB_SAU</code> lên 1 khi trục về tới gốc. Với START đã tắt, <code>Q0.0</code> giữ ở 0 và bài sẵn sàng chạy lượt tiếp theo.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="practice">
+          <h2 id="practice">Thực hành trong PLCWork 2.4</h2>
+          <ol>
+            <li>Tải tệp <code>.plcw</code>, chọn <strong>Mở</strong> trong PLCWork và bấm <strong>RUN</strong>. Xác nhận <code>CB_SAU</code> sáng trên Canvas và <code>XL_RA</code> tắt.</li>
+            <li>Bấm <strong>START</strong> trên Canvas để bật rồi bấm lại để tắt khi trục đang vươn. Mở <strong>Trace</strong> bằng <kbd>Ctrl</kbd>+<kbd>T</kbd> và chọn <strong>Từ chương trình</strong> nếu cần bắt xung ngắn của <code>CB_TRUOC</code>. Đối chiếu lúc <code>Q0.0</code> tắt với lúc <code>I0.1</code> lên 1.</li>
+            <li>Ở hai lượt riêng, tắt START rồi bấm <strong>STOP</strong> trên thanh công cụ khi trục đang vươn và khi trục đang thu. Quan sát PLC về STOP, <code>Q0.0</code> tắt và Canvas về gốc. Kiểm tra START đang OFF trước khi bấm RUN lại.</li>
+            <li>Để thử khởi động lại từ đầu, chọn <strong>Reset</strong> trong khung Bài học thực hành rồi bấm RUN, hoặc mở lại tệp trong một phiên PLCWork mới.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="troubleshooting">
+          <h2 id="troubleshooting">Lỗi thường gặp khi đọc mô phỏng</h2>
+          <ul>
+            <li>START trên Canvas giữ trạng thái sau mỗi lần bấm. Hãy bấm lần hai để đưa <code>I0.0</code> về 0 và quan sát riêng một chu trình.</li>
+            <li><code>CB_SAU</code> sáng khi về gốc. <code>CB_TRUOC</code> chỉ sáng ngắn khi tới cuối hành trình ra. Dùng Trace để thấy lần chuyển của <code>I0.1</code> nếu đèn đã tắt khi bạn nhìn lại.</li>
+            <li>Nếu <code>Q0.0</code> chưa bật khi bấm START, kiểm tra PLC đang RUN, <code>CB_SAU = 1</code>, <code>CB_TRUOC = 0</code> và các tín hiệu trong Watch / V đã được bỏ Force. Cảm biến trong bài lấy trạng thái từ vị trí trên Canvas.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="checklist">
+          <h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
+          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+            <tr><th scope="row">RUN, chưa bật START</th><td>CB_SAU = 1, CB_TRUOC = 0, XL_RA = 0. Trục ở gốc.</td><td><select aria-label="Kết quả cho RUN, chưa bật START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Bật rồi tắt START</th><td>XL_RA bật. Trục vươn ra và nhánh dưới vẫn tự giữ khi START và CB_SAU về 0.</td><td><select aria-label="Kết quả cho Bật rồi tắt START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Chạm cảm biến trước</th><td>CB_TRUOC lên 1, XL_RA tắt và trục bắt đầu thu về.</td><td><select aria-label="Kết quả cho Chạm cảm biến trước"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Trục thu về gốc</th><td>CB_SAU lên 1. XL_RA vẫn tắt khi START đã tắt.</td><td><select aria-label="Kết quả cho Trục thu về gốc"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">STOP khi đang vươn</th><td>PLC về STOP, XL_RA tắt và Canvas về gốc.</td><td><select aria-label="Kết quả cho STOP khi đang vươn"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">STOP khi đang thu</th><td>PLC về STOP, XL_RA đang tắt và Canvas về gốc.</td><td><select aria-label="Kết quả cho STOP khi đang thu"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Reset khi đang vươn</th><td>PLC về STOP, START và XL_RA tắt, CB_SAU bật.</td><td><select aria-label="Kết quả cho Reset khi đang vươn"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Thử CB_TRUOC báo sớm trong Watch / V</th><td>Khi đang RUN ở gốc, Force ON I0.1 rồi Force ON I0.0. XL_RA vẫn tắt dù cả hai cảm biến báo 1. Tắt START trước khi xóa Force.</td><td><select aria-label="Kết quả cho Thử CB_TRUOC báo sớm trong Watch / V"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Mở lại tệp và chạy</th><td>Ladder, I/O và Canvas được nạp. Bật rồi tắt START để kiểm tra trục trở về gốc.</td><td><select aria-label="Kết quả cho Mở lại tệp và chạy"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+          </tbody></table>
+        </section>
+      </div>
+      <aside>
+
+        <section class="panel" aria-labelledby="resources">
+          <h2 id="resources">Tài liệu liên quan</h2>
+          <ul>
+            <li><a href="../../products/plcwork/">EIW PLCWork</a></li>
+            <li><a href="../plcw04-motor-seal-in-circuit/">PLCW04 — Mạch tự giữ động cơ bằng Ladder</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

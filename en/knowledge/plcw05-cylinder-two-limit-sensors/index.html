@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCW05 — Cylinder Sequence with Two Limit Sensors · EIW Automation Community</title>
+  <meta name="description" content="Practice PLCWork 2.4 Lesson 7. Follow a single-acting cylinder as it extends, drops the seal-in at the end limit, and returns by spring.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="PLCW05 — Cylinder Sequence with Two Limit Sensors">
+  <meta property="og:description" content="Practice PLCWork 2.4 Lesson 7. Follow a single-acting cylinder as it extends, drops the seal-in at the end limit, and returns by spring.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw05-cylinder-two-limit-sensors/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png">
+  <meta property="og:image:alt" content="PLCWork 2.4 Lesson 7 showing one ladder rung and the cylinder at home. CB_SAU is on, while CB_TRUOC and XL_RA are off.">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW05 — Cylinder Sequence with Two Limit Sensors", "description": "Practice PLCWork 2.4 Lesson 7. Follow a single-acting cylinder as it extends, drops the seal-in at the end limit, and returns by spring.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw05-cylinder-two-limit-sensors/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw05-cylinder-two-limit-sensors/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/plcw05-cylinder-two-limit-sensors/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../../en/products/plcwork/">EIW PLCWork</a> · 2.4 · Lesson 7</p>
+      <h1>PLCW05 — Cylinder Sequence with Two Limit Sensors</h1>
+      <p class="answer">In PLCWork Lesson 7, the home sensor permits extension from the retracted position. At the end of the stroke, the front sensor de-energizes the valve coil and a spring retracts the cylinder. Follow the complete sequence in Ladder, the I/O panel, and the Animation Canvas.</p>
+      <div class="actions"><a class="button primary" href="../../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-cylinder-two-limit-sensors.plcw" download>Download the PLCWork exercise (.plcw)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><a href="../../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png"><img src="../../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png" width="1920" height="1080" alt="PLCWork 2.4 Lesson 7 showing one ladder rung and the cylinder at home. CB_SAU is on, while CB_TRUOC and XL_RA are off."></a><figcaption>Lesson 7 ready to start. CB_SAU = 1, CB_TRUOC = 0, START = 0, and XL_RA = 0. Open the image to see the ladder and I/O at full size.</figcaption></figure>
+        <section aria-labelledby="signals">
+          <h2 id="signals">I/O map</h2>
+          <table aria-labelledby="signals">
+            <thead><tr><th scope="col">Address</th><th scope="col">Signal</th><th scope="col">Role</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">I0.0</th><td>START</td><td>Toggle it on and then off on the Canvas to issue a start command.</td></tr>
+              <tr><th scope="row">I0.1</th><td>CB_TRUOC</td><td>Goes to 1 at full extension. Its NC ladder contact opens when the bit goes to 1.</td></tr>
+              <tr><th scope="row">I0.2</th><td>CB_SAU</td><td>Goes to 1 at home. Its NO contact allows the START branch to conduct when the cylinder is retracted.</td></tr>
+              <tr><th scope="row">Q0.0</th><td>XL_RA</td><td>Energizes the 3/2 valve coil to extend the cylinder. The spring retracts it when the coil turns off.</td></tr>
+            </tbody>
+          </table>
+          <p>The 3/2 valve has a single solenoid. The single-acting cylinder retracts by spring, so the lesson uses one output, <code>Q0.0</code>. That output’s own NO contact forms the seal-in branch in Network 1. Toolbar <strong>STOP</strong> and <strong>Reset</strong> in the practice lesson panel are simulator controls.</p>
+        </section>
+        <section aria-labelledby="sequence">
+          <h2 id="sequence">Extension and return sequence</h2>
+          <ol>
+            <li><strong>Wait at home.</strong> <code>I0.2 = 1</code>, <code>I0.1 = 0</code>, and <code>Q0.0 = 0</code>. The upper branch waits for START.</li>
+            <li><strong>Begin extending.</strong> START goes to 1. The <code>START</code> and <code>CB_SAU</code> NO contacts are in series. The shared <code>CB_TRUOC</code> NC contact passes the command to <code>XL_RA</code>.</li>
+            <li><strong>Seal in during extension.</strong> <code>CB_SAU</code> goes to 0 as the rod leaves home. You can turn START off during extension. The lower <code>XL_RA</code> NO contact keeps <code>Q0.0</code> at 1.</li>
+            <li><strong>Change direction at full extension.</strong> When <code>CB_TRUOC</code> goes to 1, its NC contact opens after the branches join. This cuts the START and seal-in paths. <code>Q0.0</code> drops to 0 and the spring begins retracting the rod.</li>
+            <li><strong>Return home and wait.</strong> <code>CB_TRUOC</code> goes to 0 as the rod leaves the extended end. <code>CB_SAU</code> goes to 1 when the rod reaches home. With START off, <code>Q0.0</code> stays at 0 and the lesson is ready for the next run.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="practice">
+          <h2 id="practice">Run the exercise in PLCWork 2.4</h2>
+          <ol>
+            <li>Download the <code>.plcw</code> file, use <strong>Open</strong> in PLCWork, and select <strong>RUN</strong>. Check that <code>CB_SAU</code> is lit on the Canvas and <code>XL_RA</code> is off.</li>
+            <li>Click <strong>START</strong> on the Canvas to turn it on, then click again to turn it off while the rod is still extending. Open <strong>Trace</strong> with <kbd>Ctrl</kbd>+<kbd>T</kbd> and select <strong>From program</strong> (Từ chương trình in the Vietnamese UI) to capture the short <code>CB_TRUOC</code> pulse. Compare when <code>Q0.0</code> turns off with when <code>I0.1</code> goes to 1.</li>
+            <li>In separate runs, turn START off and click toolbar <strong>STOP</strong> during extension and during return. Check that the PLC enters STOP, <code>Q0.0</code> is off, and the Canvas returns home. Verify START is off before selecting RUN again.</li>
+            <li>To run from the initial state again, select <strong>Reset</strong> in the practice lesson panel and then select RUN, or reopen the exercise in a fresh PLCWork session.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="troubleshooting">
+          <h2 id="troubleshooting">Common mistakes when reading the simulation</h2>
+          <ul>
+            <li>The Canvas START button toggles on each click. Click again to return <code>I0.0</code> to 0 and observe a single cycle.</li>
+            <li><code>CB_SAU</code> lights at home. <code>CB_TRUOC</code> lights briefly at full extension. Use Trace to catch the <code>I0.1</code> transition if the light is already off when you look back.</li>
+            <li>If <code>Q0.0</code> stays off when you click START, check that the PLC is in RUN, <code>CB_SAU = 1</code>, <code>CB_TRUOC = 0</code>, and any forces in Watch / V have been removed. The Canvas position drives the sensors in this lesson.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="checklist">
+          <h2 id="checklist">PASS/FAIL checklist</h2>
+          <table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+            <tr><th scope="row">RUN with START off</th><td>CB_SAU = 1, CB_TRUOC = 0, XL_RA = 0. The rod is at home.</td><td><select aria-label="Result for RUN with START off"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Turn START on and then off</th><td>XL_RA turns on. The cylinder extends and the lower branch seals in after START and CB_SAU drop to 0.</td><td><select aria-label="Result for Turn START on and then off"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Reach the front limit</th><td>CB_TRUOC goes to 1, XL_RA turns off, and the rod begins retracting.</td><td><select aria-label="Result for Reach the front limit"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Return home</th><td>CB_SAU goes to 1. XL_RA stays off with START off.</td><td><select aria-label="Result for Return home"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">STOP during extension</th><td>The PLC enters STOP, XL_RA turns off, and the Canvas returns home.</td><td><select aria-label="Result for STOP during extension"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">STOP during return</th><td>The PLC enters STOP, XL_RA is already off, and the Canvas returns home.</td><td><select aria-label="Result for STOP during return"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Reset during extension</th><td>The PLC enters STOP, START and XL_RA are off, and CB_SAU is on.</td><td><select aria-label="Result for Reset during extension"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Test an early CB_TRUOC signal in Watch / V</th><td>While in RUN at home, force I0.1 ON, then force I0.0 ON. XL_RA stays off with both sensors at 1. Turn START off before removing the forces.</td><td><select aria-label="Result for Test an early CB_TRUOC signal in Watch / V"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Reopen and run the exercise</th><td>Ladder, I/O, and the Canvas load. Toggle START on and off and confirm the rod returns home.</td><td><select aria-label="Result for Reopen and run the exercise"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+          </tbody></table>
+        </section>
+      </div>
+      <aside>
+
+        <section class="panel" aria-labelledby="resources">
+          <h2 id="resources">Related resources</h2>
+          <ul>
+            <li><a href="../../../en/products/plcwork/">EIW PLCWork</a></li>
+            <li><a href="../plcw04-motor-seal-in-circuit/">PLCW04 — Motor Seal-in Circuit in Ladder Logic</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
