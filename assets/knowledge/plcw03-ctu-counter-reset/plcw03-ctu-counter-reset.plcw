@@ -1,0 +1,210 @@
+{
+ "version": 2,
+ "cols": 9,
+ "nets": [
+  {
+   "comment": "Băng tải tự giữ, dừng khi STOP hoặc đủ 5 sản phẩm",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "START"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "STOP"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BANG_TAI"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "BANG_TAI"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "CU = cảm biến I0.3 (cạnh lên), R = tiếp điểm RESET_DEM nối vào chân R, PV = 5",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "CAM_BIEN"
+     }
+    },
+    "0,1": {
+     "op": "CTU",
+     "p": {
+      "C": "C0",
+      "PV": "5"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RESET_DEM"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đủ 5 sản phẩm thì sáng đèn",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "DEN_DAY"
+     }
+    }
+   },
+   "links": []
+  }
+ ],
+ "symbols": {
+  "START": "I0.0",
+  "STOP": "I0.1",
+  "RESET_DEM": "I0.2",
+  "CAM_BIEN": "I0.3",
+  "BANG_TAI": "Q0.0",
+  "DEN_DAY": "Q0.1"
+ },
+ "watch": [
+  [
+   "C0",
+   "Có dấu"
+  ],
+  [
+   "I0.3",
+   "Bit"
+  ],
+  [
+   "Q0.0",
+   "Bit"
+  ],
+  [
+   "Q0.1",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "lesson_canvas": "counter",
+ "plc": "S7-200",
+ "cpu": "CPU226"
+}
