@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCW04 — Mạch tự giữ động cơ bằng Ladder · EIW Automation Community</title>
+  <meta name="description" content="Thực hành PLCWork Bài 3 để theo dõi nhánh tự giữ Q0.2, thử ON/OFF và xác minh ưu tiên dừng khi cả hai nút được nhấn.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw04-motor-seal-in-circuit/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:title" content="PLCW04 — Mạch tự giữ động cơ bằng Ladder">
+  <meta property="og:description" content="Thực hành PLCWork Bài 3 để theo dõi nhánh tự giữ Q0.2, thử ON/OFF và xác minh ưu tiên dừng khi cả hai nút được nhấn.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png">
+  <meta property="og:image:alt" content="PLCWork Bài 3 sau khi nhả ON. Nhánh dưới Q0.2 màu xanh, cuộn DONG_CO bật và động cơ đang chạy trên Animation Canvas.">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW04 — Mạch tự giữ động cơ bằng Ladder", "description": "Thực hành PLCWork Bài 3 để theo dõi nhánh tự giữ Q0.2, thử ON/OFF và xác minh ưu tiên dừng khi cả hai nút được nhấn.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <link rel="stylesheet" href="../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcw04-motor-seal-in-circuit/" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4 · Bài 3</p>
+      <h1>PLCW04 — Mạch tự giữ động cơ bằng Ladder</h1>
+      <p class="answer">Trong PLCWork Bài 3, nhấn ON làm ngõ ra DONG_CO (Q0.2) bật. Tiếp điểm NO của chính Q0.2 đóng đường song song với ON nên động cơ vẫn chạy khi thả nút. OFF cắt đường chung của cả hai nhánh và làm mất tự giữ.</p>
+      <div class="actions"><a class="button primary" href="../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-motor-seal-in-circuit.plcw" download>Tải bài tập PLCWork (.plcw)</a></div>
+    </header>
+    <div class="article-grid">
+      <div>
+        <figure><a href="../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png"><img src="../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png" width="1920" height="1080" alt="PLCWork Bài 3 sau khi nhả ON. Nhánh dưới Q0.2 màu xanh, cuộn DONG_CO bật và động cơ đang chạy trên Animation Canvas."></a><figcaption>Bài 3 sau khi nhả ON. I0.3 về 0 nhưng đường màu xanh qua tiếp điểm DONG_CO vẫn giữ Q0.2 ở 1. Bấm ảnh để xem sơ đồ đầy đủ.</figcaption></figure>
+        <section aria-labelledby="ladder">
+          <h2 id="ladder">Ba đường dẫn trong Mạng 1</h2>
+          <p>Một động cơ thường cần tiếp tục chạy sau một lần bấm START và dừng khi có lệnh STOP. Bài 3 dùng hai nút nhấn trên Animation Canvas. <strong>ON</strong> là START và <strong>OFF</strong> là STOP. Mục tiêu là lần theo đường logic trong Mạng 1 và đối chiếu với đèn Q0.2 cùng chuyển động của động cơ.</p>
+          <ol>
+            <li><strong>Chưa nhấn ON.</strong> I0.3 = 0 và Q0.2 = 0, nên cả tiếp điểm NO NUT_ON ở nhánh trên và NO DONG_CO ở nhánh dưới đều hở. Tiếp điểm NC NUT_OFF cho phép đi qua khi I0.4 = 0, nhưng hai nhánh đều hở nên cuộn Q0.2 vẫn tắt.</li>
+            <li><strong>Vừa nhấn ON.</strong> I0.3 lên 1. Đường logic đi qua <strong>NO NUT_ON → NC NUT_OFF → cuộn DONG_CO</strong>. Q0.2 bật, động cơ trên Canvas chuyển sang màu xanh và quay.</li>
+            <li><strong>Đã nhả ON.</strong> Nhánh trên hở trở lại. Tiếp điểm NO DONG_CO đọc trạng thái Q0.2 đang bật, nên đường <strong>NO DONG_CO → NC NUT_OFF → cuộn DONG_CO</strong> giữ Q0.2 ở 1 qua các vòng quét tiếp theo.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="stop">
+          <h2 id="stop">Vì sao OFF cắt được cả hai nhánh?</h2>
+          <p>Điều kiện dừng phải nối tiếp chung với cả hai nhánh. Có thể đặt tiếp điểm ở trước chỗ tách nhánh hoặc sau chỗ hợp nhánh. Bài 3 đặt NC NUT_OFF sau chỗ hợp nhánh, ngay trên đường tới cuộn DONG_CO. Khi nhấn OFF, I0.4 lên 1 và tiếp điểm NC chặn đường logic. Q0.2 về 0, khiến tiếp điểm tự giữ hở theo.</p>
+          <p>Nếu cả I0.3 và I0.4 cùng bằng 1 trong một vòng quét, Q0.2 bằng 0. Thả OFF khi ON đã nhả thì động cơ vẫn dừng. Nếu OFF về 0 trong khi ON còn ở 1, nhánh trên lại bật Q0.2. Bài 3 dùng mức của nút ON làm lệnh chạy, nên trường hợp này không cần một cạnh lên mới ở ON.</p>
+        </section>
+        <section aria-labelledby="comparison">
+          <h2 id="comparison">Đối chiếu với mạch RelayWork RW01</h2>
+          <p>Trong RW01, tiếp điểm phụ NO của rơ-le K1 mắc song song với START và đóng khi K1 hút, giữ cuộn K1 có điện. Tiếp điểm NO DONG_CO trong Ladder đảm nhiệm vai trò tương ứng bằng cách đọc bit Q0.2. Cả hai mạch đều đặt STOP trên đường chung để cắt lệnh khởi động và tự giữ.</p>
+        </section>
+        <section aria-labelledby="practice">
+          <h2 id="practice">Thực hành trong PLCWork 2.4</h2>
+          <ol>
+            <li>Tải tệp <code>.plcw</code> và dùng <strong>Mở</strong> trong PLCWork 2.4. Bấm <strong>RUN</strong> trên thanh công cụ. Kiểm tra động cơ đang đứng yên và Q0.2 bằng 0.</li>
+            <li>Trên Canvas, nhấn rồi nhả <strong>ON</strong>. Theo dõi nhánh dưới màu xanh sau khi I0.3 về 0. Nhấn rồi nhả <strong>OFF</strong>, quan sát Q0.2 tắt. Nhấn ON lần nữa để kiểm tra khởi động lại.</li>
+            <li>Để thử cả hai tín hiệu trong cùng vòng quét, bấm STOP trên thanh công cụ, rồi bấm <strong>1 vòng quét</strong> để vào STEP. Bỏ chọn chế độ <strong>Nút nhấn</strong> trong bảng I/O. Bật I0.3 và I0.4, rồi bấm 1 vòng quét một lần nữa. Thử đưa riêng I0.4 về 0 trong khi I0.3 còn ở 1 và quét tiếp. Sau phép thử, đưa cả hai đầu vào về 0 và bật lại chế độ Nút nhấn.</li>
+            <li>Khi đang tự giữ trong RUN, bấm <strong>Reset</strong> ở khung Bài học thực hành. PLC về STOP, Q0.2 về 0. Bấm RUN rồi nhấn ON để bắt đầu lượt mới.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="checklist">
+          <h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
+          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+            <tr><th scope="row">RUN, chưa nhấn ON</th><td>Q0.2 = 0, động cơ màu xám và đứng yên.</td><td><select aria-label="Kết quả cho RUN, chưa nhấn ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhấn ON</th><td>Q0.2 = 1, động cơ chuyển xanh và quay.</td><td><select aria-label="Kết quả cho Nhấn ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhả ON</th><td>I0.3 = 0, nhánh dưới giữ Q0.2 = 1.</td><td><select aria-label="Kết quả cho Nhả ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhấn OFF khi đang chạy</th><td>Q0.2 về 0 và mất tự giữ.</td><td><select aria-label="Kết quả cho Nhấn OFF khi đang chạy"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhả OFF khi ON đã nhả</th><td>Q0.2 vẫn bằng 0.</td><td><select aria-label="Kết quả cho Nhả OFF khi ON đã nhả"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Bấm ON lần nữa</th><td>Q0.2 bật và tự giữ trở lại.</td><td><select aria-label="Kết quả cho Bấm ON lần nữa"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Giữ ON rồi tác động OFF</th><td>Q0.2 tắt dù I0.3 vẫn bằng 1.</td><td><select aria-label="Kết quả cho Giữ ON rồi tác động OFF"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">I0.3 và I0.4 cùng bằng 1 trong một vòng quét</th><td>OFF ưu tiên, Q0.2 = 0.</td><td><select aria-label="Kết quả cho I0.3 và I0.4 cùng bằng 1 trong một vòng quét"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Nhả OFF trong khi vẫn giữ ON</th><td>Q0.2 bật khi I0.4 về 0.</td><td><select aria-label="Kết quả cho Nhả OFF trong khi vẫn giữ ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Bấm OFF khi đã dừng</th><td>Q0.2 vẫn bằng 0.</td><td><select aria-label="Kết quả cho Bấm OFF khi đã dừng"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+            <tr><th scope="row">Bấm Reset khi đang tự giữ</th><td>PLC về STOP và Q0.2 về 0.</td><td><select aria-label="Kết quả cho Bấm Reset khi đang tự giữ"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
+          </tbody></table>
+        </section>
+        <section aria-labelledby="faults">
+          <h2 id="faults">Lỗi thường gặp</h2>
+          <ul>
+            <li>Động cơ chỉ chạy khi giữ ON. Kiểm tra tiếp điểm tự giữ NO mắc song song với START thay vì nối tiếp.</li>
+            <li>Mạch giữ sai ngõ ra. Kiểm tra tiếp điểm tự giữ và cuộn DONG_CO cùng dùng Q0.2.</li>
+            <li>OFF hoạt động ngược. Đối chiếu I0.4 và dùng tiếp điểm NC trong Ladder để điều kiện dừng tác động khi bit lên 1.</li>
+            <li>OFF chỉ cắt một nhánh. Đặt tiếp điểm dừng trên phần nối tiếp chung của cả nhánh ON và nhánh tự giữ.</li>
+            <li>Nhả OFF nhưng động cơ vẫn dừng. Kiểm tra I0.3 đã về 0 và Q0.2 đã mất tự giữ, rồi nhấn ON để chạy lại.</li>
+          </ul>
+        </section>
+      </div>
+      <aside>
+        <section class="panel" aria-labelledby="io">
+          <h2 id="io">Địa chỉ S7-200</h2>
+          <table aria-labelledby="io"><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Tín hiệu</th></tr></thead><tbody>
+            <tr><th scope="row">I0.3</th><td>NUT_ON · Nút ON (START), tiếp điểm NO trong Ladder.</td></tr>
+            <tr><th scope="row">I0.4</th><td>NUT_OFF · Nút OFF (STOP), tiếp điểm NC trong Ladder.</td></tr>
+            <tr><th scope="row">Q0.2</th><td>DONG_CO · Cuộn ngõ ra động cơ và tiếp điểm NO tự giữ.</td></tr>
+          </tbody></table>
+        </section>
+        <section class="panel" aria-labelledby="resources">
+          <h2 id="resources">Tài liệu liên quan</h2>
+          <ul>
+            <li><a href="../../products/plcwork/">Trang PLCWork</a></li>
+            <li><a href="../../plcwork/help/">PLCWork Help Center</a></li>
+            <li><a href="../rw01-start-stop-24vdc/">RW01 · Mạch START–STOP 24 VDC</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

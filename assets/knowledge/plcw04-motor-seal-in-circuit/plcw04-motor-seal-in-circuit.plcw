@@ -1,0 +1,130 @@
+{
+ "version": 2,
+ "cols": 9,
+ "nets": [
+  {
+   "comment": "Tự giữ: (ON hoặc DONG_CO) và không OFF",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "NUT_ON"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "NUT_OFF"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "DONG_CO"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "DONG_CO"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  }
+ ],
+ "symbols": {
+  "NUT_ON": "I0.3",
+  "NUT_OFF": "I0.4",
+  "DONG_CO": "Q0.2"
+ },
+ "watch": [
+  [
+   "I0.3",
+   "Bit"
+  ],
+  [
+   "I0.4",
+   "Bit"
+  ],
+  [
+   "Q0.2",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "lesson_canvas": "selfhold",
+ "plc": "S7-200",
+ "cpu": "CPU226"
+}
