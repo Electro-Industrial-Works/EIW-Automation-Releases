@@ -1,0 +1,393 @@
+{
+  "version": 2,
+  "cols": 9,
+  "nets": [
+    {
+      "comment": "Cho phep chay",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.0"
+          }
+        },
+        "1,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.6"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "M0.6"
+          }
+        }
+      },
+      "links": [
+        "0,1"
+      ]
+    },
+    {
+      "comment": "Giu chai khi cong tac GIU_CHAI bat",
+      "cells": {
+        "0,0": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.3"
+          }
+        },
+        "1,0": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.6"
+          }
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.0"
+          }
+        }
+      },
+      "links": [
+        "0,1"
+      ]
+    },
+    {
+      "comment": "Xac nhan cam bien ON lien tuc",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.6"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,2": {
+          "op": "TON",
+          "p": {
+            "T": "T37",
+            "PT": "12"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Tiep diem T37 cho phep lenh mo van",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "T37"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.1"
+          }
+        }
+      },
+      "links": []
+    }
+  ],
+  "symbols": {
+    "START": "I0.0",
+    "CO_CHAI": "I0.1",
+    "RESET": "I0.2",
+    "GIU_CHAI": "I0.3",
+    "DANG_ROT": "M0.0",
+    "DANG_CHUYEN": "M0.1",
+    "LOI_CHUYEN": "M0.2",
+    "CHO_PHEP": "M0.6",
+    "BANG_TAI": "Q0.0",
+    "LENH_MO_VAN": "Q0.1",
+    "DEN_LOI": "Q0.2",
+    "DEN_CHUYEN": "Q0.3"
+  },
+  "watch": [],
+  "analog_io": {
+    "ai": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ],
+    "ao": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ]
+  },
+  "plc": "S7-200",
+  "cpu": "SIM",
+  "user_model": {
+    "schema_version": 1,
+    "devices": [
+      {
+        "id": "belt",
+        "type": "conveyor",
+        "x": 335.0,
+        "y": 323.0,
+        "width": 500,
+        "height": 94,
+        "rotation": 0,
+        "properties": {
+          "speed": 96.0
+        },
+        "io": {
+          "run": "Q0.0"
+        }
+      },
+      {
+        "id": "sensor",
+        "type": "photoeye",
+        "x": 443.0,
+        "y": 323.0,
+        "width": 36,
+        "height": 120,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "signal": "I0.1"
+        }
+      },
+      {
+        "id": "bottle_a",
+        "type": "product",
+        "x": 269.0,
+        "y": 323.0,
+        "width": 36,
+        "height": 54,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "bottle_b",
+        "type": "product",
+        "x": 102.0,
+        "y": 323.0,
+        "width": 36,
+        "height": 54,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "start",
+        "type": "switch",
+        "x": 206.0,
+        "y": 170.0,
+        "width": 126,
+        "height": 66,
+        "rotation": 0,
+        "properties": {
+          "momentary": true,
+          "name": "START"
+        },
+        "io": {
+          "signal": "I0.0"
+        }
+      },
+      {
+        "id": "reset",
+        "type": "switch",
+        "x": 353.0,
+        "y": 170.0,
+        "width": 126,
+        "height": 66,
+        "rotation": 0,
+        "properties": {
+          "momentary": true,
+          "name": "RESET"
+        },
+        "io": {
+          "signal": "I0.2"
+        }
+      },
+      {
+        "id": "valve",
+        "type": "lamp",
+        "x": 447.0,
+        "y": 207.0,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.1"
+        }
+      },
+      {
+        "id": "moving",
+        "type": "lamp",
+        "x": 590.0,
+        "y": 207.0,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.3"
+        }
+      },
+      {
+        "id": "alarm",
+        "type": "lamp",
+        "x": 726.0,
+        "y": 207.0,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.2"
+        }
+      },
+      {
+        "id": "hold",
+        "type": "switch",
+        "x": 797.0,
+        "y": 430.0,
+        "width": 132,
+        "height": 66,
+        "rotation": 0,
+        "properties": {
+          "momentary": false,
+          "name": "GIU CHAI"
+        },
+        "io": {
+          "signal": "I0.3"
+        }
+      }
+    ]
+  },
+  "subs": []
+}

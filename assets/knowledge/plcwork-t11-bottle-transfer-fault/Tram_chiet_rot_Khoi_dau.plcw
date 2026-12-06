@@ -1,0 +1,901 @@
+{
+  "version": 2,
+  "cols": 9,
+  "nets": [
+    {
+      "comment": "Khoi dong khi vi tri trong",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.0"
+          }
+        },
+        "0,1": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,2": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.2"
+          }
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "SET",
+          "p": {
+            "BIT": "M0.6",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Xac nhan co chai lien tuc 1,2 s",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.6"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,2": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "0,3": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,4": {
+          "op": "TON",
+          "p": {
+            "T": "T37",
+            "PT": "12"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Bat buoc ROT khi da xac nhan",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "T37"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "SET",
+          "p": {
+            "BIT": "M0.0",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Dinh luong theo thoi gian: 2,5 s",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "0,1": {
+          "op": "TON",
+          "p": {
+            "T": "T38",
+            "PT": "25"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Het gio: bat buoc CHUYEN",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "T38"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "SET",
+          "p": {
+            "BIT": "M0.1",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Het gio: tat buoc ROT",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "T38"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "RESET",
+          "p": {
+            "BIT": "M0.0",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Chi khi vi tri trong moi xoa buoc CHUYEN",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,1": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "RESET",
+          "p": {
+            "BIT": "M0.1",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Giam sat CHUYEN va cam bien con ON",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Ghi nho loi chuyen",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "T39"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "SET",
+          "p": {
+            "BIT": "M0.2",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Khoa cho phep",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.2"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "RESET",
+          "p": {
+            "BIT": "M0.6",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Thoat buoc CHUYEN khi loi",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.2"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "RESET",
+          "p": {
+            "BIT": "M0.1",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Reset khi vi tri trong",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.2"
+          }
+        },
+        "0,1": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "RESET",
+          "p": {
+            "BIT": "M0.2",
+            "N": "1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Lenh bang tai",
+      "cells": {
+        "0,0": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "1,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.6"
+          }
+        },
+        "0,2": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.0"
+          }
+        }
+      },
+      "links": [
+        "0,1"
+      ]
+    },
+    {
+      "comment": "Chi thi lenh mo van",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.6"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "0,2": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Chi thi buoc CHUYEN",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.3"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Den bao loi",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.2"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.2"
+          }
+        }
+      },
+      "links": []
+    }
+  ],
+  "symbols": {
+    "START": "I0.0",
+    "CO_CHAI": "I0.1",
+    "RESET": "I0.2",
+    "GIU_CHAI": "I0.3",
+    "DANG_ROT": "M0.0",
+    "DANG_CHUYEN": "M0.1",
+    "LOI_CHUYEN": "M0.2",
+    "CHO_PHEP": "M0.6",
+    "BANG_TAI": "Q0.0",
+    "LENH_MO_VAN": "Q0.1",
+    "DEN_LOI": "Q0.2",
+    "DEN_CHUYEN": "Q0.3"
+  },
+  "watch": [],
+  "analog_io": {
+    "ai": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ],
+    "ao": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ]
+  },
+  "plc": "S7-200",
+  "cpu": "SIM",
+  "user_model": {
+    "schema_version": 1,
+    "devices": [
+      {
+        "id": "belt",
+        "type": "conveyor",
+        "x": 335.0,
+        "y": 323.0,
+        "width": 500,
+        "height": 94,
+        "rotation": 0,
+        "properties": {
+          "speed": 96.0
+        },
+        "io": {
+          "run": "Q0.0"
+        }
+      },
+      {
+        "id": "sensor",
+        "type": "photoeye",
+        "x": 443.0,
+        "y": 323.0,
+        "width": 36,
+        "height": 120,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "signal": "I0.1"
+        }
+      },
+      {
+        "id": "bottle_a",
+        "type": "product",
+        "x": 269.0,
+        "y": 323.0,
+        "width": 36,
+        "height": 54,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "bottle_b",
+        "type": "product",
+        "x": 102.0,
+        "y": 323.0,
+        "width": 36,
+        "height": 54,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "start",
+        "type": "switch",
+        "x": 206.0,
+        "y": 170.0,
+        "width": 126,
+        "height": 66,
+        "rotation": 0,
+        "properties": {
+          "momentary": true,
+          "name": "START"
+        },
+        "io": {
+          "signal": "I0.0"
+        }
+      },
+      {
+        "id": "reset",
+        "type": "switch",
+        "x": 353.0,
+        "y": 170.0,
+        "width": 126,
+        "height": 66,
+        "rotation": 0,
+        "properties": {
+          "momentary": true,
+          "name": "RESET"
+        },
+        "io": {
+          "signal": "I0.2"
+        }
+      },
+      {
+        "id": "valve",
+        "type": "lamp",
+        "x": 447.0,
+        "y": 207.0,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.1"
+        }
+      },
+      {
+        "id": "moving",
+        "type": "lamp",
+        "x": 590.0,
+        "y": 207.0,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.3"
+        }
+      },
+      {
+        "id": "alarm",
+        "type": "lamp",
+        "x": 726.0,
+        "y": 207.0,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.2"
+        }
+      }
+    ]
+  },
+  "subs": []
+}

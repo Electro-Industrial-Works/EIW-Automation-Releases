@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Episode 09 — When is a bottle ready to fill? · EIW Automation Community</title>
+  <meta name="description" content="Use TON T37 to verify that the sensor stays on for 1.2 seconds.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t09-bottle-confirmation/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t09-bottle-confirmation/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/">
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Knowledge Hub"><a href="../">Knowledge Hub</a><a href="../../../knowledge/plcwork-t09-bottle-confirmation/" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../../en/products/plcwork/">EIW PLCWork</a> · 2.4</p>
+      <h1>Episode 09 — When is a bottle ready to fill?</h1>
+      <p class="answer">Use TON T37 to verify that the sensor stays on for 1.2 seconds.</p>
+      <div class="actions"><a class="button primary" href="../../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Khoi_dau.plcw" download="Tram_chiet_rot_Khoi_dau.plcw">Download starter (.plcw)</a><a class="button primary" href="../../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Hoan_chinh.plcw" download="Tram_chiet_rot_Hoan_chinh.plcw">Download completed project (.plcw)</a></div>
+      <p>The starter contains the Canvas and baseline networks. Open the completed file for immediate simulation. The Q0.1 lamp represents the valve command. Canvas objects stand in for bottles; the model does not measure level or volume.</p>
+    </header>
+    <section aria-labelledby="practice">
+      <h2 id="practice">Run the exercise</h2>
+      <ol>
+        <li>In Network 3, select the cell after CO_CHAI (I0.1). Insert TON T37 with PT 12. T37 uses the 100 ms time base.</li>
+        <li>Press RUN and START. Leave GIU CHAI off for a pass-through test. Enable GIU CHAI before replaying to hold the bottle at the sensor.</li>
+        <li>Try PT 5 and predict whether a passing bottle will turn on the Q0.1 indicator.</li>
+      </ol>
+    </section>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
