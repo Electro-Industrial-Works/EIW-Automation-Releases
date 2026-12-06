@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Episode 07 — One box, one push · EIW Automation Community</title>
+  <meta name="description" content="Check how normally closed contact M0.1 prevents a second push while the same box still covers the sensor.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t07-conveyor-pusher/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t07-conveyor-pusher/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t07-conveyor-pusher/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t07-conveyor-pusher/">
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
+    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/plcwork-t07-conveyor-pusher/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main"><article>
+    <header class="intro">
+      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4</p>
+      <h1>Episode 07 — One box, one push</h1>
+      <p class="answer">Check how normally closed contact M0.1 prevents a second push while the same box still covers the sensor.</p>
+      <div class="actions"><a class="button primary" href="../../../assets/knowledge/plcwork-t07-conveyor-pusher/T07_PLCWork_Mot_hop_mot_lan_day.plcw" download="T07_PLCWork_Mot_hop_mot_lan_day.plcw">Download the PLCWork exercise (.plcw)</a></div>
+      <p>In PLCWork 2.4, choose Open and select the downloaded .plcw file. The file includes completed Ladder logic and the simulation model, ready for a test run.</p>
+    </header>
+    <section aria-labelledby="practice">
+      <h2 id="practice">Run the exercise</h2>
+      <ol>
+        <li>Press RUN, open Animation Canvas and switch on CHO_PHEP (I0.0).</li>
+        <li>Watch the first box get pushed, the mechanism retract and the second box get pushed in the next cycle.</li>
+        <li>In a separate run, force I0.1 on after the first push. Once the mechanism retracts, check I0.2 = 1, M0.1 = 1 and Q0.1 = 0. Clear the force to return control to the Canvas.</li>
+      </ol>
+    </section>
+  </article></main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

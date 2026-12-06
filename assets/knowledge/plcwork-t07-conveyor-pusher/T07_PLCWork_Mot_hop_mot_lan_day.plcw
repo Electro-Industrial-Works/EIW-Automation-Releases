@@ -1,0 +1,533 @@
+{
+  "version": 2,
+  "cols": 9,
+  "nets": [
+    {
+      "comment": "Chong lap: cho phep yeu cau moi va giu den het hanh trinh",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.2"
+          }
+        },
+        "0,2": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "1,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "1,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "1,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.0"
+          }
+        },
+        "0,4": {
+          "op": "NC",
+          "p": {
+            "BIT": "I0.3"
+          }
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "M0.0"
+          }
+        }
+      },
+      "links": [
+        "0,3"
+      ]
+    },
+    {
+      "comment": "Nho hop cho den khi cam bien ve 0",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.1"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "1,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "1,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "M0.1"
+          }
+        }
+      },
+      "links": [
+        "0,2"
+      ]
+    },
+    {
+      "comment": "Bang tai khi co cau da thu",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.0"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.2"
+          }
+        },
+        "0,2": {
+          "op": "NC",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.0"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Lenh tien co cau day",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "M0.0"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Den phat hien",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.2"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Den cuoi hanh trinh",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.3"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.3"
+          }
+        }
+      },
+      "links": []
+    }
+  ],
+  "symbols": {
+    "CHO_PHEP": "I0.0",
+    "CO_HOP": "I0.1",
+    "DA_THU": "I0.2",
+    "DA_TIEN_HET": "I0.3",
+    "CHU_KY_DAY": "M0.0",
+    "DA_NHAN_HOP": "M0.1",
+    "BANG_TAI": "Q0.0",
+    "LENH_DAY": "Q0.1",
+    "DEN_PHAT_HIEN": "Q0.2",
+    "DEN_TIEN_HET": "Q0.3"
+  },
+  "watch": [],
+  "analog_io": {
+    "ai": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ],
+    "ao": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ]
+  },
+  "subs": [],
+  "plc": "S7-200",
+  "cpu": "SIM",
+  "user_model": {
+    "schema_version": 1,
+    "devices": [
+      {
+        "id": "enable",
+        "type": "switch",
+        "x": 110.0,
+        "y": 130.0,
+        "width": 70,
+        "height": 50,
+        "rotation": 0,
+        "properties": {
+          "momentary": false
+        },
+        "io": {
+          "signal": "I0.0"
+        }
+      },
+      {
+        "id": "belt",
+        "type": "conveyor",
+        "x": 350.0,
+        "y": 300.0,
+        "width": 500,
+        "height": 80,
+        "rotation": 0,
+        "properties": {
+          "speed": 80
+        },
+        "io": {
+          "run": "Q0.0"
+        }
+      },
+      {
+        "id": "rejector",
+        "type": "pusher",
+        "x": 400.0,
+        "y": 200.0,
+        "width": 70,
+        "height": 80,
+        "rotation": 90,
+        "properties": {
+          "name": "Đẩy phân loại",
+          "stroke": 140,
+          "speed": 100
+        },
+        "io": {
+          "power": "Q0.1"
+        }
+      },
+      {
+        "id": "detect",
+        "type": "proximity",
+        "x": 415.0,
+        "y": 300.0,
+        "width": 42,
+        "height": 42,
+        "rotation": 0,
+        "properties": {
+          "radius": 5
+        },
+        "io": {
+          "signal": "I0.1"
+        }
+      },
+      {
+        "id": "home",
+        "type": "limit_switch",
+        "x": 280.0,
+        "y": 130.0,
+        "width": 65,
+        "height": 50,
+        "rotation": 0,
+        "properties": {
+          "cylinder_id": "rejector",
+          "endpoint": "retracted"
+        },
+        "io": {
+          "signal": "I0.2"
+        }
+      },
+      {
+        "id": "extended",
+        "type": "limit_switch",
+        "x": 600.0,
+        "y": 130.0,
+        "width": 65,
+        "height": 50,
+        "rotation": 0,
+        "properties": {
+          "cylinder_id": "rejector",
+          "endpoint": "extended"
+        },
+        "io": {
+          "signal": "I0.3"
+        }
+      },
+      {
+        "id": "box_A",
+        "type": "product",
+        "x": 200.0,
+        "y": 300.0,
+        "width": 20,
+        "height": 20,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "box_B",
+        "type": "product",
+        "x": 140.0,
+        "y": 300.0,
+        "width": 20,
+        "height": 20,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "detected_lamp",
+        "type": "lamp",
+        "x": 700.0,
+        "y": 300.0,
+        "width": 50,
+        "height": 50,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.2"
+        }
+      },
+      {
+        "id": "extended_lamp",
+        "type": "lamp",
+        "x": 700.0,
+        "y": 400.0,
+        "width": 50,
+        "height": 50,
+        "rotation": 0,
+        "properties": {},
+        "io": {
+          "power": "Q0.3"
+        }
+      }
+    ]
+  }
+}

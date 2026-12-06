@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "cols": 9,
+  "nets": [
+    {
+      "comment": "Lenh bang nhan",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.1"
+          }
+        },
+        "0,1": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.1"
+          }
+        }
+      },
+      "links": []
+    },
+    {
+      "comment": "Bang cap chi chay khi co lenh bang nhan",
+      "cells": {
+        "0,0": {
+          "op": "NO",
+          "p": {
+            "BIT": "I0.0"
+          }
+        },
+        "0,1": {
+          "op": "NO",
+          "p": {
+            "BIT": "Q0.1"
+          }
+        },
+        "0,2": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,3": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,4": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,5": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,6": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,7": {
+          "op": "WIRE",
+          "p": {}
+        },
+        "0,8": {
+          "op": "OUT",
+          "p": {
+            "BIT": "Q0.0"
+          }
+        }
+      },
+      "links": []
+    }
+  ],
+  "symbols": {
+    "CHO_PHEP_CAP": "I0.0",
+    "CHO_PHEP_NHAN": "I0.1",
+    "LENH_BANG_CAP": "Q0.0",
+    "LENH_BANG_NHAN": "Q0.1"
+  },
+  "watch": [],
+  "analog_io": {
+    "ai": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ],
+    "ao": [
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      },
+      {
+        "signal": "0-10 V",
+        "eng_min": 0.0,
+        "eng_max": 100.0
+      }
+    ]
+  },
+  "plc": "S7-200",
+  "cpu": "SIM",
+  "user_model": {
+    "schema_version": 1,
+    "devices": [
+      {
+        "id": "feed_control",
+        "type": "switch",
+        "x": 235.0,
+        "y": 139.0,
+        "width": 112,
+        "height": 59,
+        "rotation": 0,
+        "properties": {
+          "momentary": false,
+          "name": "CAP PHOI"
+        },
+        "io": {
+          "signal": "I0.0"
+        }
+      },
+      {
+        "id": "receive_control",
+        "type": "switch",
+        "x": 637.0,
+        "y": 139.0,
+        "width": 115,
+        "height": 59,
+        "rotation": 0,
+        "properties": {
+          "momentary": false,
+          "name": "BANG NHAN"
+        },
+        "io": {
+          "signal": "I0.1"
+        }
+      },
+      {
+        "id": "feed",
+        "type": "conveyor",
+        "x": 260.0,
+        "y": 284.0,
+        "width": 320,
+        "height": 91,
+        "rotation": 0,
+        "properties": {
+          "speed": 55.0
+        },
+        "io": {
+          "run": "Q0.0"
+        }
+      },
+      {
+        "id": "receive",
+        "type": "conveyor",
+        "x": 625.0,
+        "y": 284.0,
+        "width": 420,
+        "height": 91,
+        "rotation": 0,
+        "properties": {
+          "speed": 65.0
+        },
+        "io": {
+          "run": "Q0.1"
+        }
+      },
+      {
+        "id": "box_A",
+        "type": "product",
+        "x": 277.0,
+        "y": 284.0,
+        "width": 36,
+        "height": 36,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      },
+      {
+        "id": "box_B",
+        "type": "product",
+        "x": 112.0,
+        "y": 284.0,
+        "width": 36,
+        "height": 36,
+        "rotation": 0,
+        "properties": {},
+        "io": {}
+      }
+    ]
+  },
+  "subs": []
+}
