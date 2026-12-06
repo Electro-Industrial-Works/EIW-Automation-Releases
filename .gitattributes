@@ -3,3 +3,12 @@ assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep.
 assets/knowledge/plcwork-t09-bottle-confirmation/*.plcw -text
 assets/knowledge/plcwork-t10-bottle-fill-cycle/*.plcw -text
 assets/knowledge/plcwork-t11-bottle-transfer-fault/*.plcw -text
+assets/knowledge/rw01-start-stop-24vdc/start-stop.txt -text
+assets/knowledge/plcw01-two-level-pump/T02_Bom_hai_phao_Khoi_dau.plcw -text
+assets/knowledge/plcw01-two-level-pump/plcw01-two-level-pump.plcw -text
+assets/knowledge/rw02-three-phase-dol/T03_RW02_DOL_Khoi_dau.json -text
+assets/knowledge/rw02-three-phase-dol/dol.json -text
+assets/knowledge/plcw02-conveyor-product-counter/T04_Dem_hop_CTU_Khoi_dau.plcw -text
+assets/knowledge/plcw02-conveyor-product-counter/plcw02-conveyor-product-counter.plcw -text
+assets/knowledge/plcwork-t07-conveyor-pusher/T07_PLCWork_Mot_hop_mot_lan_day_Khoi_dau.plcw -text
+assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw -text

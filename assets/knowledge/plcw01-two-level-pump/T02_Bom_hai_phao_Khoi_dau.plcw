@@ -1,0 +1,188 @@
+{
+ "version": 2,
+ "cols": 9,
+ "nets": [
+  {
+   "comment": "Bơm: (bể cạn hoặc đang bơm) và chưa đầy",
+   "cells": {
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,0": {
+     "op": "NC",
+     "p": {
+      "BIT": "I0.0"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "I0.1"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "I0.2"
+     }
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "Q0.0"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "Q0.0"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "Đèn báo đầy",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "MUC_CAO"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "DEN_DAY"
+     }
+    }
+   },
+   "links": []
+  }
+ ],
+ "symbols": {
+  "MUC_THAP": "I0.0",
+  "MUC_CAO": "I0.1",
+  "AUTO": "I0.2",
+  "BOM": "Q0.0",
+  "DEN_DAY": "Q0.1"
+ },
+ "watch": [
+  [
+   "I0.0",
+   "Bit"
+  ],
+  [
+   "I0.1",
+   "Bit"
+  ],
+  [
+   "I0.2",
+   "Bit"
+  ],
+  [
+   "Q0.0",
+   "Bit"
+  ],
+  [
+   "Q0.1",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "lesson_canvas": "tank",
+ "plc": "S7-200",
+ "cpu": "CPU226"
+}
