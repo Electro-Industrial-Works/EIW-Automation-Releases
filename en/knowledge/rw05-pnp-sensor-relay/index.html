@@ -67,7 +67,7 @@
 
         <div class="legacy-launch"><a href="../../../en/products/relaywork/">EIW RelayWork</a></div>
       </header>
-      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/pnp-sensor-relay.json" download="pnp-sensor-relay.json">Complete · Complete project</a><span class="filename">pnp-sensor-relay.json</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/RW05_Khoi_dau.json" download="RW05_Khoi_dau.json">Starter · Starter project</a><span class="filename">RW05_Khoi_dau.json</span><p>Connect B1 output Q to coil K1 as shown in the complete drawing. Keep the sensor supply intact.</p></li><li class="panel download"><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/pnp-sensor-relay.json" download="pnp-sensor-relay.json">Complete · Complete project</a><span class="filename">pnp-sensor-relay.json</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
 
       <div class="article-grid">
         <div><figure><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"><img src="../../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png" width="1470" height="1020" alt="Lesson 6 with B1 sourcing at Q, K1 energized and H1 lit."></a><figcaption>B1 is detecting an object. Q feeds K1, and H1 receives power through the K1 NO contact. Open the full-size image to see the terminals.</figcaption></figure>
@@ -101,7 +101,7 @@
             <tr><th scope="row">Interrupt L+ in a test copy while B1 detects</th><td>B1 indicates a missing supply, K1 releases and H1 goes out.</td><td><select aria-label="Result for Interrupt L+ in a test copy while B1 detects"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Activate B1 and click Reset</th><td>B1 returns to no detection. K1 and H1 are off.</td><td><select aria-label="Result for Activate B1 and click Reset"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
           </tbody></table></div>
-        </section>  </div>
+        </section>  <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Extension exercise</h2><p>Compare the sensor output with a target present and absent.</p><h3>Requirements</h3><ul><li>Record Q, K1 and the indicator load in both simulated states.</li></ul><h3>Conditions</h3><ul><li>Keep the supplied sensor configuration. Change detection using the simulated control.</li></ul><h3>Self-check criteria</h3><ol><li>When Q issues the command, K1 energizes and the load follows the contact in the drawing. Removing the Q command drops K1.</li></ol></section></div>
         <aside class="lesson-aside"><section class="panel" aria-labelledby="connections"><h2 id="connections">Devices and terminals</h2>
           <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="connections"><table aria-labelledby="connections"><thead><tr><th scope="col">Device</th><th scope="col">Lesson 6 connection</th></tr></thead><tbody>
             <tr><th scope="row">B1</th><td>L+ → +24 VDC, M → 0 V, Q → K1 A1.</td></tr>

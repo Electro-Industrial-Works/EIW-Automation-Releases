@@ -67,7 +67,7 @@
 
         <div class="legacy-launch"><a href="../../../en/products/plcwork/">EIW PLCWork</a></div>
       </header>
-      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-ctu-counter-reset.plcw" download="plcw03-ctu-counter-reset.plcw">Complete · Complete project</a><span class="filename">plcw03-ctu-counter-reset.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcw03-ctu-counter-reset/PLCW03_Khoi_dau.plcw" download="PLCW03_Khoi_dau.plcw">Starter · Starter project</a><span class="filename">PLCW03_Khoi_dau.plcw</span><p>Add the CTU network with the sensor and RESET input, then compare the complete project.</p></li><li class="panel download"><a href="../../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-ctu-counter-reset.plcw" download="plcw03-ctu-counter-reset.plcw">Complete · Complete project</a><span class="filename">plcw03-ctu-counter-reset.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
 
       <div class="article-grid">
         <div><figure><a href="../../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png"><img src="../../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png" width="1920" height="1080" alt="PLCWork Lesson 8 showing CTU C0 at 5/5 in Network 2 and the DEN_DAY lamp lit in the Animation Canvas."></a><figcaption>Lesson 8 at the end of a batch. C0 reaches 5/5, Q0.0 turns off and Q0.1 turns on. Open the full-size image to see the CU and R inputs.</figcaption></figure>
@@ -109,7 +109,7 @@
             <li>Using RESET to subtract one product. R clears the entire count and the done bit.</li>
             <li>Expecting C0 to count a signal that is already ON when RESET is released. Bring I0.3 OFF and then ON for a new rising edge.</li>
           </ul>
-        </section>  </div>
+        </section>  <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Extension exercise</h2><p>Reset the counter before reaching the batch target and resume counting.</p><h3>Requirements</h3><ul><li>Record CV after two rising edges, while pressing RESET, and after the next rising edge.</li></ul><h3>Conditions</h3><ul><li>Stay below PV = 5. Release the sensor before resetting and release RESET before the new pulse.</li></ul><h3>Self-check criteria</h3><ol><li>CV is 2, then 0, then 1. The batch-complete lamp stays off at all three checkpoints.</li></ol></section></div>
         <aside class="lesson-aside"><section class="panel" aria-labelledby="io">
           <h2 id="io">S7-200 addresses</h2>
           <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="io"><table aria-labelledby="io"><thead><tr><th scope="col">Address</th><th scope="col">Signal</th></tr></thead><tbody>

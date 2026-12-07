@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t10-bottle-fill-cycle/">
   <meta property="og:site_name" content="EIW Automation Community">
   <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use a fill timer and step bits to issue one timed fill command per bottle.","headline":"Episode 10 — One fill per bottle · EIW Automation Community","inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t10-bottle-fill-cycle/"}</script>
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t10-bottle-fill-cycle/T10-plcwork-canvas.png">
+  <meta property="og:image:alt" content="Canvas during bottle transfer. Q0.3 is on and valve command Q0.1 is off.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use a fill timer and step bits to issue one timed fill command per bottle.","headline":"Episode 10 — One fill per bottle · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t10-bottle-fill-cycle/T10-plcwork-canvas.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t10-bottle-fill-cycle/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
   <style>
     .breadcrumb {margin-block:.8rem}
@@ -69,14 +71,15 @@
       <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/Tram_chiet_rot_Khoi_dau.plcw" download="T10_Tram_chiet_rot_Khoi_dau.plcw">Starter · Starter project</a><span class="filename">T10_Tram_chiet_rot_Khoi_dau.plcw</span><p>Open in the lesson software to complete the exercise.</p></li><li class="panel download"><a href="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/Tram_chiet_rot_Hoan_chinh.plcw" download="T10_Tram_chiet_rot_Hoan_chinh.plcw">Complete · Complete project</a><span class="filename">T10_Tram_chiet_rot_Hoan_chinh.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
 
       <div class="article-grid">
-        <div><section aria-labelledby="practice">
+        <div><figure><img src="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/T10-plcwork-canvas.png" alt="Canvas during bottle transfer. Q0.3 is on and valve command Q0.1 is off." loading="lazy" decoding="async"><figcaption>Canvas during bottle transfer. Q0.3 is on and valve command Q0.1 is off.</figcaption></figure>
+<section aria-labelledby="practice">
       <h2 id="practice">Run the exercise</h2>
       <ol>
         <li>In Network 4, add TON T38 with PT 25 after DANG_ROT (M0.0) for a 2.5-second preset.</li>
         <li>In Network 7, add NC CO_CHAI (I0.1) after DANG_CHUYEN (M0.1), upstream of Reset M0.1.</li>
         <li>Press RUN, then START with the station clear. Watch two consecutive bottles. Q0.1 goes off after each fill and Q0.3 indicates transfer.</li>
       </ol>
-    </section>  </div>
+    </section> <section class="technical-table" aria-labelledby="io"><h2 id="io">I/O table</h2><div class="table-scroll" tabindex="0" role="region" aria-labelledby="io"><table><caption class="sr-only">I/O table</caption><thead><tr><th scope="col">Address</th><th scope="col">Type</th><th scope="col">Signal</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">I0.0</th><td>Input</td><td>START</td><td>Start pushbutton</td></tr><tr><th scope="row">I0.1</th><td>Input</td><td>CO_CHAI</td><td>Photoelectric bottle sensor</td></tr><tr><th scope="row">Q0.0</th><td>Output</td><td>BANG_TAI</td><td>Conveyor run command</td></tr><tr><th scope="row">Q0.1</th><td>Output</td><td>LENH_MO_VAN</td><td>Simulated valve-open command</td></tr><tr><th scope="row">Q0.3</th><td>Output</td><td>DEN_CHUYEN</td><td>Transfer step indicator</td></tr></tbody></table></div></section> <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Extension exercise</h2><p>Count valve-command starts across two consecutive bottles.</p><h3>Requirements</h3><ul><li>Log each rising edge of Q0.1 and the state of M0.1 while the sensor remains on after filling.</li></ul><h3>Conditions</h3><ul><li>Keep T38 at PT 25 and run two bottles in one simulation.</li></ul><h3>Self-check criteria</h3><ol><li>There are two Q0.1 rising edges for two bottles. A bottle still over the sensor during transfer does not start the valve again.</li></ol></section></div>
         <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../plcwork-t09-bottle-confirmation/" rel="prev">Previous lesson · Episode 09 — When is a bottle ready to fill?</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/" rel="next">Next lesson · Episode 11 — Detect and recover from a bottle transfer fault</a></li><li><a href="../plcw01-two-level-pump/">PLCW01 — Two-level pump control using low and high level sensors</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
       </div>
     </article>

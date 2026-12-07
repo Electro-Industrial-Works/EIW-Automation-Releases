@@ -1,0 +1,210 @@
+{
+ "version": 2,
+ "cols": 9,
+ "nets": [
+  {
+   "comment": "Timer 5 s (hết xanh)",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BAT"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "T39"
+     }
+    },
+    "0,2": {
+     "op": "TON",
+     "p": {
+      "T": "T37",
+      "PT": "50"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Timer 7 s (hết vàng)",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BAT"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "T39"
+     }
+    },
+    "0,2": {
+     "op": "TON",
+     "p": {
+      "T": "T38",
+      "PT": "70"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Timer 12 s (hết chu kỳ)",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BAT"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "T39"
+     }
+    },
+    "0,2": {
+     "op": "TON",
+     "p": {
+      "T": "T39",
+      "PT": "120"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đèn xanh: 0 - 5 s",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "BAT"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "T37"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,8": {
+     "op": "OUT",
+     "p": {
+      "BIT": "DEN_XANH"
+     }
+    }
+   },
+   "links": []
+  }
+ ],
+ "symbols": {
+  "BAT": "I0.0",
+  "DEN_XANH": "Q0.0",
+  "DEN_VANG": "Q0.1",
+  "DEN_DO": "Q0.2"
+ },
+ "watch": [
+  [
+   "T37",
+   "Có dấu"
+  ],
+  [
+   "T38",
+   "Có dấu"
+  ],
+  [
+   "T39",
+   "Có dấu"
+  ],
+  [
+   "Q0.0",
+   "Bit"
+  ],
+  [
+   "Q0.1",
+   "Bit"
+  ],
+  [
+   "Q0.2",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "lesson_canvas": "traffic",
+ "plc": "S7-200",
+ "cpu": "SIM"
+}

@@ -67,7 +67,7 @@
 
         <div class="legacy-launch"><a href="../../products/plcwork/">EIW PLCWork</a></div>
       </header>
-      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-cylinder-two-limit-sensors.plcw" download="plcw05-cylinder-two-limit-sensors.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">plcw05-cylinder-two-limit-sensors.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/PLCW05_Khoi_dau.plcw" download="PLCW05_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">PLCW05_Khoi_dau.plcw</span><p>Bổ sung nhánh tự giữ lệnh XL_RA. Giữ công tắc cuối hành trình ở nhánh ngắt.</p></li><li class="panel download"><a href="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-cylinder-two-limit-sensors.plcw" download="plcw05-cylinder-two-limit-sensors.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">plcw05-cylinder-two-limit-sensors.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
 
       <div class="article-grid">
         <div><figure><a href="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png"><img src="../../assets/knowledge/plcw05-cylinder-two-limit-sensors/plcw05-lesson-7.png" width="1920" height="1080" alt="PLCWork 2.4 Bài 7 với một mạng Ladder và xy lanh ở vị trí gốc. CB_SAU sáng, CB_TRUOC và XL_RA tắt."></a><figcaption>Bài 7 ở trạng thái sẵn sàng. CB_SAU = 1, CB_TRUOC = 0, START = 0 và XL_RA = 0. Bấm ảnh để xem Ladder và I/O ở kích thước đầy đủ.</figcaption></figure>
@@ -124,7 +124,7 @@
             <tr><th scope="row">Thử CB_TRUOC báo sớm trong Watch / V</th><td>Khi đang RUN ở gốc, Force ON I0.1 rồi Force ON I0.0. XL_RA vẫn tắt dù cả hai cảm biến báo 1. Tắt START trước khi xóa Force.</td><td><select aria-label="Kết quả cho Thử CB_TRUOC báo sớm trong Watch / V"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Mở lại tệp và chạy</th><td>Ladder, I/O và Canvas được nạp. Bật rồi tắt START để kiểm tra trục trở về gốc.</td><td><select aria-label="Kết quả cho Mở lại tệp và chạy"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
           </tbody></table></div>
-        </section>  </div>
+        </section>  <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Bài tập mở rộng</h2><p>Lập bảng quan sát hai công tắc hành trình trong một chu trình.</p><h3>Yêu cầu</h3><ul><li>Ghi công tắc báo đã thu, công tắc báo đã vươn và lệnh van ở mốc đầu, khi vươn hết và khi về nhà.</li></ul><h3>Điều kiện thực hiện</h3><ul><li>Chạy một chu trình của mẫu hai công tắc hành trình. Để Animation Canvas tự thay đổi các đầu vào.</li></ul><h3>Tiêu chí tự kiểm tra</h3><ol><li>Ở hai đầu hành trình, đúng công tắc của vị trí đó tác động. Khi vươn hết, mạch cắt lệnh van và xy lanh trở về.</li></ol></section></div>
         <aside class="lesson-aside"><section class="panel" aria-labelledby="resources">
           <h2 id="resources">Tài liệu liên quan</h2>
           <ul>

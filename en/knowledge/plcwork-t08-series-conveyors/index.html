@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t08-series-conveyors/">
   <meta property="og:site_name" content="EIW Automation Community">
   <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Test a normally open Q0.1 interlock that stops the feed conveyor when the receiving conveyor loses its run command.","headline":"Episode 08 — Two conveyors in series · EIW Automation Community","inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t08-series-conveyors/"}</script>
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t08-series-conveyors/T08-plcwork-canvas.png">
+  <meta property="og:image:alt" content="PLCWork 2.4 Canvas with both conveyors running in series.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Test a normally open Q0.1 interlock that stops the feed conveyor when the receiving conveyor loses its run command.","headline":"Episode 08 — Two conveyors in series · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t08-series-conveyors/T08-plcwork-canvas.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t08-series-conveyors/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
   <style>
     .breadcrumb {margin-block:.8rem}
@@ -69,14 +71,15 @@
       <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw">Starter · Starter project</a><span class="filename">T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw</span><p>Open in the lesson software to complete the exercise.</p></li><li class="panel download"><a href="../../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep.plcw">Complete · Complete project</a><span class="filename">T08_PLCWork_Hai_bang_tai_noi_tiep.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
 
       <div class="article-grid">
-        <div><section aria-labelledby="practice">
+        <div><figure><img src="../../../assets/knowledge/plcwork-t08-series-conveyors/T08-plcwork-canvas.png" alt="PLCWork 2.4 Canvas with both conveyors running in series." loading="lazy" decoding="async"><figcaption>PLCWork 2.4 Canvas with both conveyors running in series.</figcaption></figure>
+<section aria-labelledby="practice">
       <h2 id="practice">Run the exercise</h2>
       <ol>
         <li>Press RUN and open Animation Canvas. Switch on BANG NHAN (I0.1), then CAP PHOI (I0.0). Watch the first box pass the transfer point.</li>
         <li>Switch off BANG NHAN while keeping CAP PHOI on, before the second box reaches the transfer point. Check that both conveyors stop and the box stays upstream.</li>
         <li>Switch BANG NHAN back on and watch both conveyors resume. Q0.1 is the run command bit in this exercise and does not measure belt speed.</li>
       </ol>
-    </section>  </div>
+    </section> <section class="technical-table" aria-labelledby="io"><h2 id="io">I/O table</h2><div class="table-scroll" tabindex="0" role="region" aria-labelledby="io"><table><caption class="sr-only">I/O table</caption><thead><tr><th scope="col">Address</th><th scope="col">Type</th><th scope="col">Signal</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">I0.0</th><td>Input</td><td>CHO_PHEP_CAP</td><td>Feed permission switch</td></tr><tr><th scope="row">I0.1</th><td>Input</td><td>CHO_PHEP_NHAN</td><td>Receiver permission switch</td></tr><tr><th scope="row">Q0.0</th><td>Output</td><td>LENH_BANG_CAP</td><td>Feed conveyor run command</td></tr><tr><th scope="row">Q0.1</th><td>Output</td><td>LENH_BANG_NHAN</td><td>Receiving conveyor run command</td></tr></tbody></table></div></section> <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Extension exercise</h2><p>Remove receiver permission while feed permission stays on.</p><h3>Requirements</h3><ul><li>Record I0.0, I0.1, Q0.0 and Q0.1 before, during and after removing receiver permission.</li></ul><h3>Conditions</h3><ul><li>Use the two-conveyor simulation. Keep the feed request on, then switch receiver permission off and back on.</li></ul><h3>Self-check criteria</h3><ol><li>The four bits are 1/1/1/1, 1/0/0/0 and 1/1/1/1. The model resumes when receiver permission returns.</li></ol></section></div>
         <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../plcwork-t07-conveyor-pusher/" rel="prev">Previous lesson · Episode 07 — One box, one push</a></li><li><a href="../plcwork-t09-bottle-confirmation/" rel="next">Next lesson · Episode 09 — When is a bottle ready to fill?</a></li><li><a href="../plcw02-conveyor-product-counter/">PLCW02 — Counting products on a conveyor using a sensor</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
       </div>
     </article>

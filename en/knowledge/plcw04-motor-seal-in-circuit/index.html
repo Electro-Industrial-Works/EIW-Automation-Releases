@@ -67,7 +67,7 @@
 
         <div class="legacy-launch"><a href="../../../en/products/plcwork/">EIW PLCWork</a></div>
       </header>
-      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-motor-seal-in-circuit.plcw" download="plcw04-motor-seal-in-circuit.plcw">Complete · Complete project</a><span class="filename">plcw04-motor-seal-in-circuit.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/PLCW04_Khoi_dau.plcw" download="PLCW04_Khoi_dau.plcw">Starter · Starter project</a><span class="filename">PLCW04_Khoi_dau.plcw</span><p>Add the motor holding contact in parallel with ON. Keep OFF in the stop path.</p></li><li class="panel download"><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-motor-seal-in-circuit.plcw" download="plcw04-motor-seal-in-circuit.plcw">Complete · Complete project</a><span class="filename">plcw04-motor-seal-in-circuit.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
 
       <div class="article-grid">
         <div><figure><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png"><img src="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png" width="1920" height="1080" alt="PLCWork Lesson 3 after ON is released. The lower Q0.2 branch is green, DONG_CO is on, and the motor is running in the Animation Canvas."></a><figcaption>Lesson 3 after ON is released. I0.3 returns to 0, while the green path through the DONG_CO contact keeps Q0.2 at 1. Open the image for the full-size diagram.</figcaption></figure>
@@ -123,7 +123,7 @@
             <li>OFF interrupts only one branch. Put the stop contact in series with the path shared by ON and the holding contact.</li>
             <li>The motor stays off when you release OFF. With I0.3 released and the seal-in cleared, press ON to start again.</li>
           </ul>
-        </section>  </div>
+        </section>  <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Extension exercise</h2><p>Compare releasing START with pressing STOP after the seal-in is established.</p><h3>Requirements</h3><ul><li>Check the run coil and holding contact at START, release, and STOP.</li></ul><h3>Conditions</h3><ul><li>Use PLCWork simulation. Release START before pressing STOP and observe again after releasing STOP.</li></ul><h3>Self-check criteria</h3><ol><li>Releasing START leaves the sealed-in coil on. STOP drops the coil. Releasing STOP with START released does not restart it.</li></ol></section></div>
         <aside class="lesson-aside"><section class="panel" aria-labelledby="io">
           <h2 id="io">S7-200 addresses</h2>
           <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="io"><table aria-labelledby="io"><thead><tr><th scope="col">Address</th><th scope="col">Signal</th></tr></thead><tbody>

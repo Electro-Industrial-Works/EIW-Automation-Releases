@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t11-bottle-transfer-fault/">
   <meta property="og:site_name" content="EIW Automation Community">
   <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Giám sát thời gian giải phóng cảm biến ở bước chuyển; giữ lỗi và kiểm tra trình tự RESET rồi START.","headline":"Tập 11 — Phát hiện và phục hồi lỗi chuyển chai · EIW Automation Community","inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t11-bottle-transfer-fault/"}</script>
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t11-bottle-transfer-fault/T11-plcwork-canvas.png">
+  <meta property="og:image:alt" content="Lượt thử Force riêng. Đèn lỗi Q0.2 bật trong khi lệnh băng và lệnh van đã tắt.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Giám sát thời gian giải phóng cảm biến ở bước chuyển; giữ lỗi và kiểm tra trình tự RESET rồi START.","headline":"Tập 11 — Phát hiện và phục hồi lỗi chuyển chai · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t11-bottle-transfer-fault/T11-plcwork-canvas.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t11-bottle-transfer-fault/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
   <style>
     .breadcrumb {margin-block:.8rem}
@@ -69,14 +71,15 @@
       <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcwork-t11-bottle-transfer-fault/Tram_chiet_rot_Khoi_dau.plcw" download="T11_Tram_chiet_rot_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">T11_Tram_chiet_rot_Khoi_dau.plcw</span><p>Mở bằng phần mềm của bài để tự hoàn thiện.</p></li><li class="panel download"><a href="../../assets/knowledge/plcwork-t11-bottle-transfer-fault/Tram_chiet_rot_Hoan_chinh.plcw" download="T11_Tram_chiet_rot_Hoan_chinh.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">T11_Tram_chiet_rot_Hoan_chinh.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
 
       <div class="article-grid">
-        <div><section aria-labelledby="practice">
+        <div><figure><img src="../../assets/knowledge/plcwork-t11-bottle-transfer-fault/T11-plcwork-canvas.png" alt="Lượt thử Force riêng. Đèn lỗi Q0.2 bật trong khi lệnh băng và lệnh van đã tắt." loading="lazy" decoding="async"><figcaption>Lượt thử Force riêng. Đèn lỗi Q0.2 bật trong khi lệnh băng và lệnh van đã tắt.</figcaption></figure>
+<section aria-labelledby="practice">
       <h2 id="practice">Chạy thử bài thực hành</h2>
       <ol>
         <li>Ở Mạng 8, chọn ô sau DANG_CHUYEN (M0.1) và CO_CHAI (I0.1). Dùng TON T39 với PT 15, tương ứng 1,5 giây.</li>
         <li>Chạy lượt thường trước. Trong phép thử riêng, giữ Force I0.1 = 1 từ lúc đang rót, sau đó quan sát lỗi chỉ xuất hiện khi đang chuyển quá ngưỡng.</li>
         <li>Thử RESET khi I0.1 vẫn ON. Bỏ Force, kiểm tra vị trí trống, nhấn RESET rồi nhấn START. Kiểm tra băng tải chạy lại và lệnh van vẫn tắt cho đến khi nhận chai mới.</li>
       </ol>
-    </section>  </div>
+    </section> <section class="technical-table" aria-labelledby="io"><h2 id="io">Bảng I/O</h2><div class="table-scroll" tabindex="0" role="region" aria-labelledby="io"><table><caption class="sr-only">Bảng I/O</caption><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Loại</th><th scope="col">Tín hiệu</th><th scope="col">Vai trò</th></tr></thead><tbody><tr><th scope="row">I0.0</th><td>Đầu vào</td><td>START</td><td>Nút cho phép bắt đầu chạy</td></tr><tr><th scope="row">I0.1</th><td>Đầu vào</td><td>CO_CHAI</td><td>Cảm biến quang báo có chai</td></tr><tr><th scope="row">I0.2</th><td>Đầu vào</td><td>RESET</td><td>Yêu cầu xóa lỗi khi vị trí trống</td></tr><tr><th scope="row">Q0.0</th><td>Đầu ra</td><td>BANG_TAI</td><td>Lệnh chạy băng tải</td></tr><tr><th scope="row">Q0.1</th><td>Đầu ra</td><td>LENH_MO_VAN</td><td>Lệnh mở van mô phỏng</td></tr><tr><th scope="row">Q0.2</th><td>Đầu ra</td><td>DEN_LOI</td><td>Đèn báo lỗi chuyển chai</td></tr><tr><th scope="row">Q0.3</th><td>Đầu ra</td><td>DEN_CHUYEN</td><td>Đèn báo bước chuyển chai</td></tr></tbody></table></div></section> <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Bài tập mở rộng</h2><p>So sánh RESET khi cảm biến còn ON với RESET sau khi vị trí trống.</p><h3>Yêu cầu</h3><ul><li>Ghi M0.2, Q0.2, lệnh băng và lệnh van ở từng mốc, rồi thử START.</li></ul><h3>Điều kiện thực hiện</h3><ul><li>Thực hiện trong mô phỏng. Dùng lượt Force riêng để tạo tín hiệu giữ, sau đó bỏ Force và xác nhận vị trí trống.</li></ul><h3>Tiêu chí tự kiểm tra</h3><ol><li>RESET lúc còn tín hiệu không xóa lỗi. RESET khi vị trí trống xóa lỗi, nhưng băng chỉ chạy lại sau START và van vẫn chờ chai mới.</li></ol></section></div>
         <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcwork-t10-bottle-fill-cycle/" rel="prev">Bài trước · Tập 10 — Một chai, một lần rót</a></li><li><a href="../plcwork-t09-bottle-confirmation/">Tập 09 — Chai đến dưới vòi, khi nào được rót?</a></li><li><a href="../">Xem toàn bộ thư viện</a></li></ul></section></aside>
       </div>
     </article>

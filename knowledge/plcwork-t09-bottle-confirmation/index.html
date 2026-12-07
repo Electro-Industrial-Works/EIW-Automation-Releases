@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/">
   <meta property="og:site_name" content="EIW Automation Community">
   <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Dùng TON T37 để xác nhận tín hiệu cảm biến ON liên tục 1,2 giây.","headline":"Tập 09 — Chai đến dưới vòi, khi nào được rót? · EIW Automation Community","inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/"}</script>
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t09-bottle-confirmation/T09-plcwork-canvas.png">
+  <meta property="og:image:alt" content="Ladder và Canvas trong lượt giữ chai. T37 đã đủ, Q0.1 báo lệnh mở van.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Dùng TON T37 để xác nhận tín hiệu cảm biến ON liên tục 1,2 giây.","headline":"Tập 09 — Chai đến dưới vòi, khi nào được rót? · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t09-bottle-confirmation/T09-plcwork-canvas.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
   <style>
     .breadcrumb {margin-block:.8rem}
@@ -69,14 +71,15 @@
       <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Khoi_dau.plcw" download="T09_Tram_chiet_rot_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">T09_Tram_chiet_rot_Khoi_dau.plcw</span><p>Mở bằng phần mềm của bài để tự hoàn thiện.</p></li><li class="panel download"><a href="../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Hoan_chinh.plcw" download="T09_Tram_chiet_rot_Hoan_chinh.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">T09_Tram_chiet_rot_Hoan_chinh.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
 
       <div class="article-grid">
-        <div><section aria-labelledby="practice">
+        <div><figure><img src="../../assets/knowledge/plcwork-t09-bottle-confirmation/T09-plcwork-canvas.png" alt="Ladder và Canvas trong lượt giữ chai. T37 đã đủ, Q0.1 báo lệnh mở van." loading="lazy" decoding="async"><figcaption>Ladder và Canvas trong lượt giữ chai. T37 đã đủ, Q0.1 báo lệnh mở van.</figcaption></figure>
+<section aria-labelledby="practice">
       <h2 id="practice">Chạy thử bài thực hành</h2>
       <ol>
         <li>Ở Mạng 3, chọn ô sau CO_CHAI (I0.1). Đặt TON T37, PT 12. T37 dùng đơn vị 100 ms.</li>
         <li>Bấm RUN và START. Tắt GIU CHAI để xem hai chai lướt qua. Bật GIU CHAI trước lượt chạy lại để dừng chai ở cảm biến.</li>
         <li>Thử PT 5 rồi dự đoán chai lướt qua có làm sáng chỉ thị Q0.1 không.</li>
       </ol>
-    </section>  </div>
+    </section> <section class="technical-table" aria-labelledby="io"><h2 id="io">Bảng I/O</h2><div class="table-scroll" tabindex="0" role="region" aria-labelledby="io"><table><caption class="sr-only">Bảng I/O</caption><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Loại</th><th scope="col">Tín hiệu</th><th scope="col">Vai trò</th></tr></thead><tbody><tr><th scope="row">I0.0</th><td>Đầu vào</td><td>START</td><td>Nút cho phép bắt đầu chạy</td></tr><tr><th scope="row">I0.1</th><td>Đầu vào</td><td>CO_CHAI</td><td>Cảm biến quang báo có chai</td></tr><tr><th scope="row">I0.3</th><td>Đầu vào</td><td>GIU_CHAI</td><td>Công tắc giữ chai tại vị trí xác nhận</td></tr><tr><th scope="row">Q0.0</th><td>Đầu ra</td><td>BANG_TAI</td><td>Lệnh chạy băng tải</td></tr><tr><th scope="row">Q0.1</th><td>Đầu ra</td><td>LENH_MO_VAN</td><td>Lệnh mở van mô phỏng</td></tr></tbody></table></div></section> <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Bài tập mở rộng</h2><p>So sánh chai lướt qua với chai được giữ dưới vòi.</p><h3>Yêu cầu</h3><ul><li>Ghi I0.1, trạng thái T37 và Q0.1 trong hai lượt.</li></ul><h3>Điều kiện thực hiện</h3><ul><li>Dùng bản hoàn chỉnh. Giữ nguyên PT 12, tương ứng 1,2 giây. Chạy một lượt không giữ chai và một lượt có giữ chai.</li></ul><h3>Tiêu chí tự kiểm tra</h3><ol><li>Xung ngắn kết thúc trước khi T37 đủ và Q0.1 không bật. Khi I0.1 giữ ON đủ lâu, T37 đủ và lệnh van bật.</li></ol></section></div>
         <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcwork-t08-series-conveyors/" rel="prev">Bài trước · Tập 08 — Hai băng tải nối tiếp</a></li><li><a href="../plcwork-t10-bottle-fill-cycle/" rel="next">Bài tiếp theo · Tập 10 — Một chai, một lần rót</a></li><li><a href="../plcw01-two-level-pump/">PLCW01 — Điều khiển bơm theo hai phao mức</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Tập 11 — Phát hiện và phục hồi lỗi chuyển chai</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
       </div>
     </article>

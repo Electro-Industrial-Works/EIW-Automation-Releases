@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t08-series-conveyors/">
   <meta property="og:site_name" content="EIW Automation Community">
   <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Kiểm tra liên động bằng tiếp điểm thường mở Q0.1 để băng cấp dừng khi mất lệnh chạy băng nhận.","headline":"Tập 08 — Hai băng tải nối tiếp · EIW Automation Community","inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t08-series-conveyors/"}</script>
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t08-series-conveyors/T08-plcwork-canvas.png">
+  <meta property="og:image:alt" content="Canvas PLCWork 2.4 khi hai băng tải nối tiếp cùng chạy.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Kiểm tra liên động bằng tiếp điểm thường mở Q0.1 để băng cấp dừng khi mất lệnh chạy băng nhận.","headline":"Tập 08 — Hai băng tải nối tiếp · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcwork-t08-series-conveyors/T08-plcwork-canvas.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t08-series-conveyors/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
   <style>
     .breadcrumb {margin-block:.8rem}
@@ -69,14 +71,15 @@
       <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw</span><p>Mở bằng phần mềm của bài để tự hoàn thiện.</p></li><li class="panel download"><a href="../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">T08_PLCWork_Hai_bang_tai_noi_tiep.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
 
       <div class="article-grid">
-        <div><section aria-labelledby="practice">
+        <div><figure><img src="../../assets/knowledge/plcwork-t08-series-conveyors/T08-plcwork-canvas.png" alt="Canvas PLCWork 2.4 khi hai băng tải nối tiếp cùng chạy." loading="lazy" decoding="async"><figcaption>Canvas PLCWork 2.4 khi hai băng tải nối tiếp cùng chạy.</figcaption></figure>
+<section aria-labelledby="practice">
       <h2 id="practice">Chạy thử bài thực hành</h2>
       <ol>
         <li>Bấm RUN và mở Animation Canvas. Bật BANG NHAN (I0.1), sau đó bật CAP PHOI (I0.0). Quan sát hộp đầu qua điểm chuyển.</li>
         <li>Trước khi hộp thứ hai tới điểm chuyển, tắt BANG NHAN và giữ CAP PHOI bật. Kiểm tra hai băng dừng và hộp thứ hai đứng trước điểm chuyển.</li>
         <li>Bật lại BANG NHAN để xem hai băng chạy tiếp. Q0.1 trong bài là bit lệnh chạy, không đo tốc độ băng.</li>
       </ol>
-    </section>  </div>
+    </section> <section class="technical-table" aria-labelledby="io"><h2 id="io">Bảng I/O</h2><div class="table-scroll" tabindex="0" role="region" aria-labelledby="io"><table><caption class="sr-only">Bảng I/O</caption><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Loại</th><th scope="col">Tín hiệu</th><th scope="col">Vai trò</th></tr></thead><tbody><tr><th scope="row">I0.0</th><td>Đầu vào</td><td>CHO_PHEP_CAP</td><td>Công tắc cho phép cấp phôi</td></tr><tr><th scope="row">I0.1</th><td>Đầu vào</td><td>CHO_PHEP_NHAN</td><td>Công tắc cho phép nhận phôi</td></tr><tr><th scope="row">Q0.0</th><td>Đầu ra</td><td>LENH_BANG_CAP</td><td>Lệnh chạy băng cấp</td></tr><tr><th scope="row">Q0.1</th><td>Đầu ra</td><td>LENH_BANG_NHAN</td><td>Lệnh chạy băng nhận</td></tr></tbody></table></div></section> <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Bài tập mở rộng</h2><p>Mất lệnh băng nhận trong lúc nguồn cấp vẫn ON.</p><h3>Yêu cầu</h3><ul><li>Ghi I0.0, I0.1, Q0.0 và Q0.1 trước, trong và sau khi ngắt băng nhận.</li></ul><h3>Điều kiện thực hiện</h3><ul><li>Dùng mô phỏng hai băng. Giữ yêu cầu cấp phôi, tắt rồi bật lại công tắc cho phép nhận.</li></ul><h3>Tiêu chí tự kiểm tra</h3><ol><li>Bốn bit lần lượt là 1/1/1/1, 1/0/0/0 rồi 1/1/1/1. Mô hình tự đi tiếp khi khôi phục nhận.</li></ol></section></div>
         <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcwork-t07-conveyor-pusher/" rel="prev">Bài trước · Tập 07 — Một hộp, một lần đẩy</a></li><li><a href="../plcwork-t09-bottle-confirmation/" rel="next">Bài tiếp theo · Tập 09 — Chai đến dưới vòi, khi nào được rót?</a></li><li><a href="../plcw02-conveyor-product-counter/">PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
       </div>
     </article>
