@@ -10,37 +10,73 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw03-three-phase-motor-reversing/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw03-three-phase-motor-reversing/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW03 — Đảo chiều động cơ ba pha có liên động">
+  <meta property="og:title" content="RW03 — Đảo chiều động cơ ba pha có liên động · EIW Automation Community">
   <meta property="og:description" content="Thực hành Bài 13 RelayWork để quan sát tiếp điểm NC khóa chéo, tự giữ KM1 và KM2, STOP và Trip/Reset OL1.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw03-three-phase-motor-reversing/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png">
   <meta property="og:image:alt" content="Sơ đồ Bài 13 RelayWork với mạch điều khiển 24 VDC bên trái và mạch động lực ba pha bên phải.">
-  <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW03 — Đảo chiều động cơ ba pha có liên động", "description": "Thực hành Bài 13 RelayWork để quan sát tiếp điểm NC khóa chéo, tự giữ KM1 và KM2, STOP và Trip/Reset OL1.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw03-three-phase-motor-reversing/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw03-three-phase-motor-reversing/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Thực hành Bài 13 RelayWork để quan sát tiếp điểm NC khóa chéo, tự giữ KM1 và KM2, STOP và Trip/Reset OL1.","headline":"RW03 — Đảo chiều động cơ ba pha có liên động · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw03-three-phase-motor-reversing/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/rw03-three-phase-motor-reversing/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/rw03-three-phase-motor-reversing/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW03</p>
-      <h1>RW03 — Đảo chiều động cơ ba pha có liên động</h1>
-      <p class="answer">Đổi chỗ hai pha làm đổi thứ tự pha và đảo chiều quay của động cơ ba pha. Nếu KM1 và KM2 đóng cùng lúc, hai đường đấu pha khác nhau có thể gây chập pha và làm hỏng thiết bị. Trong Bài 13, tiếp điểm thường đóng (NC) của mỗi contactor cắt đường cấp cho cuộn hút của contactor đối diện khi contactor đó đang đóng.</p>
-      <div class="actions"><a class="button primary" href="../../relaywork/EIW_RelayWork_2.4.html">Mở RelayWork miễn phí</a><a class="button secondary" href="../../assets/knowledge/rw03-three-phase-motor-reversing/reversing.json" download>Tải bài tập đảo chiều (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png"><img src="../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png" width="1920" height="1080" alt="Sơ đồ Bài 13 RelayWork với mạch điều khiển 24 VDC bên trái và mạch động lực ba pha bên phải."></a><figcaption>Bài 13 trong Help Center RelayWork. Sơ đồ thể hiện nhánh KM1 chạy thuận và nhánh KM2 chạy nghịch.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW03</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW03</strong></p>
+        <h1>RW03 — Đảo chiều động cơ ba pha có liên động</h1>
+        <p class="answer">Đổi chỗ hai pha làm đổi thứ tự pha và đảo chiều quay của động cơ ba pha. Nếu KM1 và KM2 đóng cùng lúc, hai đường đấu pha khác nhau có thể gây chập pha và làm hỏng thiết bị. Trong Bài 13, tiếp điểm thường đóng (NC) của mỗi contactor cắt đường cấp cho cuộn hút của contactor đối diện khi contactor đó đang đóng.</p>
+        <ul class="facts"><li>RelayWork</li><li>Nâng cao</li><li>Động cơ</li><li>Tự giữ và liên động</li></ul>
+
+        <div class="legacy-launch"><a href="../../products/relaywork/">EIW RelayWork</a>
+<a class="button primary" href="../../relaywork/EIW_RelayWork_2.4.html">Mở RelayWork miễn phí</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/rw03-three-phase-motor-reversing/reversing.json" download="reversing.json">Complete · Bản hoàn chỉnh</a><span class="filename">reversing.json</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png"><img src="../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png" width="1920" height="1080" alt="Sơ đồ Bài 13 RelayWork với mạch điều khiển 24 VDC bên trái và mạch động lực ba pha bên phải."></a><figcaption>Bài 13 trong Help Center RelayWork. Sơ đồ thể hiện nhánh KM1 chạy thuận và nhánh KM2 chạy nghịch.</figcaption></figure>
         <section aria-labelledby="principle"><h2 id="principle">Mạch điều khiển và mạch động lực</h2><p><strong>Mạch điều khiển 24 VDC.</strong> STOP thường đóng và tiếp điểm NC 95–96 của rơ-le nhiệt OL1 nằm trên đường cấp chung cho hai nhánh. Hai nút thường mở (NO) START thuận và START nghịch lần lượt ra lệnh cho KM1 và KM2. Tiếp điểm NO 13–14 của mỗi contactor mắc song song với nút START của nhánh tương ứng để tự giữ sau khi thả nút. STOP hoặc OL1 tác động sẽ ngắt đường cấp chung và làm mất tự giữ.</p><p><strong>Mạch động lực.</strong> CB1 đóng hoặc mở nguồn ba pha. Khi KM1 đóng, M1 nhận thứ tự L1–L2–L3 tại U–V–W qua OL1. Khi KM2 đóng, M1 nhận L1–L3–L2.</p></section>
         <section aria-labelledby="interlock"><h2 id="interlock">Tiếp điểm NC khóa chéo hoạt động thế nào?</h2><p>Khi KM1 đóng, tiếp điểm NC 21–22 của KM1 trong nhánh KM2 mở ra. Nhấn START nghịch lúc này vẫn không cấp được điện cho cuộn KM2. Khi KM2 đóng, tiếp điểm NC 21–22 của KM2 chặn cuộn KM1 theo cách tương tự. Đây là liên động điện. Bài 13 còn mô phỏng liên động cơ khí giữa hai contactor để ngăn hai bộ tiếp điểm chính đóng cùng lúc. Hai cơ chế bổ sung cho nhau. Hãy nhấn STOP và xác nhận M1 đã dừng trong mô phỏng trước khi chọn chiều còn lại.</p></section>
         <section aria-labelledby="practice"><h2 id="practice">Thực hành với RelayWork Bài 13</h2><ol><li>Tải JSON. Trong RelayWork 2.4, chọn <strong>Mở…</strong> và mở tệp vừa tải.</li><li>Bấm <strong>Chạy</strong>. Kiểm tra trạng thái ban đầu, rồi đóng CB1 trên sơ đồ để cấp nguồn cho mạch động lực.</li><li>Làm từng dòng trong bảng và tự ghi PASS/FAIL. Quan sát cả KM1 và KM2 trong mỗi bước để xác nhận chỉ một contactor có thể đóng. Khi đang chạy nghịch, bấm OL1 để gây Trip rồi bấm OL1 lần nữa để Reset.</li></ol></section>
         <section aria-labelledby="checklist"><h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần quan sát</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần quan sát</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
           <tr><th scope="row">Ban đầu, rồi đóng CB1</th><td>Cả hai contactor nhả và M1 dừng.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Nhấn START thuận</th><td>Chỉ KM1 đóng. M1 chạy thuận.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Thả START thuận</th><td>KM1 tiếp tục tự giữ.</td><td>□ PASS<br>□ FAIL</td></tr>
@@ -52,20 +88,18 @@
           <tr><th scope="row">Trip OL1</th><td>KM2 nhả và M1 dừng.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Reset OL1</th><td>M1 vẫn dừng. Cần nhấn START mới để chạy lại.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Chạy lại, rồi bấm Đặt lại trên thanh công cụ</th><td>Cả hai contactor nhả, CB1 mở và M1 dừng. Đóng lại CB1 rồi nhấn START để chạy.</td><td>□ PASS<br>□ FAIL</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
-        <section aria-labelledby="faults"><h2 id="faults">Lỗi thường gặp</h2><ul><li>Thiếu NC khóa chéo, dùng nhầm NO hoặc gán NC cho contactor của chính nhánh đó. Hãy đối chiếu tiếp điểm NC với contactor ở nhánh đối diện.</li><li>Hai nhánh tự giữ có thể cùng duy trì lệnh chạy. Nếu nhấn lệnh ngược chiều và contactor đối diện vẫn đóng, bấm STOP và kiểm tra liên động điện trong mô phỏng.</li><li>Mạch điều khiển đổi contactor đúng nhưng M1 vẫn quay cùng chiều. Kiểm tra thứ tự pha tại U–V–W trên cả hai đường động lực.</li><li>Chỉ dùng khóa cơ mà bỏ liên động điện. Khóa cơ chặn đóng đồng thời về cơ khí, còn NC khóa chéo cắt đường cấp cho cuộn hút đối diện.</li><li>Sau STOP hoặc Trip vẫn còn lệnh giữ. Kiểm tra STOP và NC của OL1 có cắt được cả hai nhánh tự giữ.</li></ul></section>
-      </div>
-      <aside aria-label="Tài liệu liên quan">
-        <section class="panel" aria-labelledby="resources"><h2 id="resources">Tài liệu liên quan</h2><ul>
+        <section aria-labelledby="faults"><h2 id="faults">Lỗi thường gặp</h2><ul><li>Thiếu NC khóa chéo, dùng nhầm NO hoặc gán NC cho contactor của chính nhánh đó. Hãy đối chiếu tiếp điểm NC với contactor ở nhánh đối diện.</li><li>Hai nhánh tự giữ có thể cùng duy trì lệnh chạy. Nếu nhấn lệnh ngược chiều và contactor đối diện vẫn đóng, bấm STOP và kiểm tra liên động điện trong mô phỏng.</li><li>Mạch điều khiển đổi contactor đúng nhưng M1 vẫn quay cùng chiều. Kiểm tra thứ tự pha tại U–V–W trên cả hai đường động lực.</li><li>Chỉ dùng khóa cơ mà bỏ liên động điện. Khóa cơ chặn đóng đồng thời về cơ khí, còn NC khóa chéo cắt đường cấp cho cuộn hút đối diện.</li><li>Sau STOP hoặc Trip vẫn còn lệnh giữ. Kiểm tra STOP và NC của OL1 có cắt được cả hai nhánh tự giữ.</li></ul></section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="resources"><h2 id="resources">Tài liệu liên quan</h2><ul>
           <li><a href="../rw02-three-phase-dol/">RW02 · Khởi động trực tiếp động cơ ba pha (DOL)</a></li>
           <li><a href="../../relaywork/help/index.html#vi-lesson-13">Help Center · Bài 13</a></li>
           <li><a href="../../products/relaywork/">Giới thiệu RelayWork</a></li>
         </ul></section>
-        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>RelayWork không mô phỏng quán tính động cơ trong bài này. Mô phỏng không thay thế thiết kế, kiểm định và kiểm tra an toàn điện trên hệ thống thực tế.</p></section>
-      </aside>
-    </div>
-  </article></main>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>RelayWork không mô phỏng quán tính động cơ trong bài này. Mô phỏng không thay thế thiết kế, kiểm định và kiểm tra an toàn điện trên hệ thống thực tế.</p></section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../rw02-three-phase-dol/" rel="prev">Bài trước · RW02 — Khởi động trực tiếp động cơ ba pha (DOL)</a></li><li><a href="../rw04-star-delta-starter-timer/" rel="next">Bài tiếp theo · RW04 — Khởi động sao–tam giác bằng timer</a></li><li><a href="../rw01-start-stop-24vdc/">RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI</a></li><li><a href="../plcw04-motor-seal-in-circuit/">PLCW04 — Mạch tự giữ động cơ bằng Ladder</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

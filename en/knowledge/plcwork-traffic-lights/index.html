@@ -10,45 +10,78 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-traffic-lights/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-traffic-lights/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="Simulate traffic lights with Ladder in PLCWork">
+  <meta property="og:title" content="Simulate traffic lights with Ladder in PLCWork · EIW Automation Community">
   <meta property="og:description" content="Practise PLCWork Lesson 5 with three TON timers and check the cycle in Ladder, Watch and the Animation Canvas.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-traffic-lights/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/plcwork-2.4-traffic-light.jpg">
   <meta property="og:image:alt" content="Lesson 5 Ladder and Animation Canvas in PLCWork with the green light on">
-  <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Simulate traffic lights with Ladder in PLCWork", "description": "Practise PLCWork Lesson 5 with three TON timers and check the cycle in Ladder, Watch and the Animation Canvas.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-traffic-lights/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-traffic-lights/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/plcwork-2.4-traffic-light.jpg", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Practise PLCWork Lesson 5 with three TON timers and check the cycle in Ladder, Watch and the Animation Canvas.","headline":"Simulate traffic lights with Ladder in PLCWork · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/plcwork-2.4-traffic-light.jpg"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-traffic-lights/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Lesson navigation"><a href="../">Practice guides</a><a href="../../../knowledge/plcwork-traffic-lights/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/plcwork-traffic-lights/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plcwork/">EIW PLCWork</a> · 2.4.0 · Lesson 5</p>
-      <h1>Simulate traffic lights with Ladder in PLCWork</h1>
-      <p class="answer">Load Lesson 5 in PLCWork, click RUN and turn on I0.0. The light changes from green to yellow at 5 seconds, to red at 7 seconds, then restarts the cycle at 12 seconds.</p>
-      <div class="actions"><a class="button primary" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe">Download Windows x64 Setup</a><a class="button secondary" href="../../../assets/knowledge/plcwork-traffic-lights/worksheet.txt" download>Download VI/EN worksheet</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><img src="../../../assets/plcwork-2.4-traffic-light.jpg" width="1502" height="858" alt="Lesson 5 Ladder and Animation Canvas in PLCWork with the green light on"><figcaption>Actual Lesson 5 screenshot published on the EIW website.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">Bài 5</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>Bài 5</strong></p>
+        <h1>Simulate traffic lights with Ladder in PLCWork</h1>
+        <p class="answer">Load Lesson 5 in PLCWork, click RUN and turn on I0.0. The light changes from green to yellow at 5 seconds, to red at 7 seconds, then restarts the cycle at 12 seconds.</p>
+        <ul class="facts"><li>PLCWork</li><li>Foundation</li><li>PLC Ladder</li><li>Timers</li></ul>
+
+        <div class="legacy-launch"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plcwork/">EIW PLCWork</a>
+<a class="button primary" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe">Download Windows x64 Setup</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcwork-traffic-lights/worksheet.txt" download="worksheet.txt">Worksheet · Traffic-light observation sheet</a><span class="filename">worksheet.txt</span><p>Record the light sequence during the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><img src="../../../assets/plcwork-2.4-traffic-light.jpg" width="1502" height="858" alt="Lesson 5 Ladder and Animation Canvas in PLCWork with the green light on"><figcaption>Actual Lesson 5 screenshot published on the EIW website.</figcaption></figure>
         <section aria-labelledby="problem"><h2 id="problem">Practical problem</h2><p>Simulate a set of three-colour traffic lights. When I0.0 is on, show green for 5 seconds, yellow for 2 seconds and red for 5 seconds, then repeat. When the switch is off, all three lamps should be off.</p></section>
         <section aria-labelledby="principle"><h2 id="principle">How it works</h2><p>Three TON timers run in parallel. T37 marks the end of the green phase and T38 marks the end of the yellow phase. At 12 seconds, the normally closed T39 contact interrupts the enable path for all three timers to restart the cycle. Outputs Q0.0, Q0.1 and Q0.2 drive the green, yellow and red lamps respectively.</p></section>
         <section aria-labelledby="steps"><h2 id="steps">Run the simulation</h2><ol><li>Load <strong>Lesson 5 – Traffic lights</strong> from the practice lessons.</li><li>Click <strong>RUN</strong>, turn on <code>I0.0</code> and monitor <code>T37</code>, <code>T38</code> and <code>T39</code> in Ladder or Watch.</li><li>Compare the Canvas lamps with the times below. Turn off <code>I0.0</code> and check that the lamps go out and the timers reset to zero.</li></ol></section>
-        <section aria-labelledby="results"><h2 id="results">Test results</h2><table aria-labelledby="results"><thead><tr><th scope="col">Time</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row">5 seconds</th><td>T37 finishes. The light changes from green to yellow.</td></tr><tr><th scope="row">7 seconds</th><td>T38 finishes. The light changes from yellow to red.</td></tr><tr><th scope="row">12 seconds</th><td>T39 interrupts the path to all three timers. The cycle repeats.</td></tr></tbody></table><p>Local simulator testing with the S7-200 CPU 221 profile compiled Lesson 5, passed 13 I/O assertions and confirmed that T37, T38 and T39 reset after I0.0 was turned off. The Canvas screenshot shows the green phase while in RUN.</p></section>
-
-      </div>
-      <aside aria-label="Documentation and resources">
-        <section class="panel" aria-labelledby="requirements"><h2 id="requirements">Before you start</h2><p>PLCWork 2.4.0 on Windows 11 x64. Lesson 5 is built into the app. Use the downloadable worksheet to record your results.</p></section>
+        <section aria-labelledby="results"><h2 id="results">Test results</h2><div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="results"><table aria-labelledby="results"><thead><tr><th scope="col">Time</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row">5 seconds</th><td>T37 finishes. The light changes from green to yellow.</td></tr><tr><th scope="row">7 seconds</th><td>T38 finishes. The light changes from yellow to red.</td></tr><tr><th scope="row">12 seconds</th><td>T39 interrupts the path to all three timers. The cycle repeats.</td></tr></tbody></table></div><p>Local simulator testing with the S7-200 CPU 221 profile compiled Lesson 5, passed 13 I/O assertions and confirmed that T37, T38 and T39 reset after I0.0 was turned off. The Canvas screenshot shows the green phase while in RUN.</p></section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="requirements"><h2 id="requirements">Before you start</h2><p>PLCWork 2.4.0 on Windows 11 x64. Lesson 5 is built into the app. Use the downloadable worksheet to record your results.</p></section>
         <section class="panel" aria-labelledby="resources"><h2 id="resources">Documentation and resources</h2><ul><li><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/plcwork/help/">PLCWork Help Center</a></li><li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/INSTALL.en.md">Installation guide in English</a></li><li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0">Release notes</a></li><li><a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A">Official EIW YouTube channel</a></li></ul></section>
-        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>Physical PLC hardware has not been tested. Perform independent engineering and safety checks before applying a design to real equipment.</p></section>
-      </aside>
-    </div>
-  </article></main>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>Physical PLC hardware has not been tested. Perform independent engineering and safety checks before applying a design to real equipment.</p></section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../plcw01-two-level-pump/" rel="next">Next lesson · PLCW01 — Two-level pump control using low and high level sensors</a></li><li><a href="../rw06-ton-vs-tof-timers/">RW06 — TON vs TOF Timers: On-delay and Off-delay</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

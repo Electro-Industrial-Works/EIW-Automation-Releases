@@ -10,62 +10,95 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw01-two-level-pump/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="PLCW01 — Điều khiển bơm theo hai phao mức">
+  <meta property="og:title" content="PLCW01 — Điều khiển bơm theo hai phao mức · EIW Automation Community">
   <meta property="og:description" content="Thực hành PLCWork Bài 6 để hiểu nhánh tự giữ của bơm và quan sát hai phao mức trong Ladder và Animation Canvas.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg">
   <meta property="og:image:alt" content="PLCWork Bài 6 ở mức nước 70%, nhánh tự giữ BOM có điện và bơm đang chạy trên Animation Canvas.">
-  <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW01 — Điều khiển bơm theo hai phao mức", "description": "Thực hành PLCWork Bài 6 để hiểu nhánh tự giữ của bơm và quan sát hai phao mức trong Ladder và Animation Canvas.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Thực hành PLCWork Bài 6 để hiểu nhánh tự giữ của bơm và quan sát hai phao mức trong Ladder và Animation Canvas.","headline":"PLCW01 — Điều khiển bơm theo hai phao mức · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw01-two-level-pump/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcw01-two-level-pump/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/plcw01-two-level-pump/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4 · Bài 6</p>
-      <h1>PLCW01 — Điều khiển bơm theo hai phao mức</h1>
-      <p class="answer">Bơm vẫn chạy sau khi nước qua phao thấp vì tiếp điểm tự giữ BOM (Q0.0) đã đóng. Khi nước chạm phao cao, tiếp điểm thường đóng của phao cao mở, cắt cả nhánh khởi động lẫn nhánh tự giữ và dừng bơm.</p>
-      <div class="actions"><a class="button secondary" href="../../assets/knowledge/plcw01-two-level-pump/T02_Bom_hai_phao_Khoi_dau.plcw" download="T02_Bom_hai_phao_Khoi_dau.plcw">Bản khởi đầu để tự dựng (.plcw)</a><a class="button secondary" href="../../assets/knowledge/plcw01-two-level-pump/plcw01-two-level-pump.plcw" download="T02_Bom_hai_phao_Hoan_chinh.plcw">Bản hoàn chỉnh để chạy thử (.plcw)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><img src="../../assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg" width="1502" height="858" alt="PLCWork Bài 6 ở mức nước 70%, nhánh tự giữ BOM có điện và bơm đang chạy trên Animation Canvas."><figcaption>PLCWork Bài 6 ở mức nước 70%, nhánh tự giữ BOM có điện và bơm đang chạy trên Animation Canvas.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">PLCW01</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>PLCW01</strong></p>
+        <h1>PLCW01 — Điều khiển bơm theo hai phao mức</h1>
+        <p class="answer">Bơm vẫn chạy sau khi nước qua phao thấp vì tiếp điểm tự giữ BOM (Q0.0) đã đóng. Khi nước chạm phao cao, tiếp điểm thường đóng của phao cao mở, cắt cả nhánh khởi động lẫn nhánh tự giữ và dừng bơm.</p>
+        <ul class="facts"><li>PLCWork</li><li>Trung cấp</li><li>Phiên bản đã kiểm thử 2.4</li><li>Bơm và chiết rót</li><li>Tự giữ và liên động</li><li>Cảm biến</li></ul>
+
+        <div class="legacy-launch"><a href="../../products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcw01-two-level-pump/T02_Bom_hai_phao_Khoi_dau.plcw" download="T02_Bom_hai_phao_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">T02_Bom_hai_phao_Khoi_dau.plcw</span><p>Mở bằng phần mềm của bài để tự hoàn thiện.</p></li><li class="panel download"><a href="../../assets/knowledge/plcw01-two-level-pump/plcw01-two-level-pump.plcw" download="T02_Bom_hai_phao_Hoan_chinh.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">T02_Bom_hai_phao_Hoan_chinh.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><img src="../../assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg" width="1502" height="858" alt="PLCWork Bài 6 ở mức nước 70%, nhánh tự giữ BOM có điện và bơm đang chạy trên Animation Canvas."><figcaption>PLCWork Bài 6 ở mức nước 70%, nhánh tự giữ BOM có điện và bơm đang chạy trên Animation Canvas.</figcaption></figure>
         <section aria-labelledby="purpose"><h2 id="purpose">Mục đích</h2><p>Bơm cấp nước vào bồn khi bồn xuống dưới mức thấp và ngừng cấp khi nước chạm mức cao. Khoảng cách giữa hai phao tạo hai ngưỡng đóng và ngắt riêng, giúp bơm tránh bật tắt liên tục khi nước dao động quanh một mức.</p></section>
         <section aria-labelledby="ladder"><h2 id="ladder">Vì sao bơm tiếp tục chạy?</h2><p>Ở Mạng 1, tiếp điểm thường đóng (NC) MUC_THAP song song với tiếp điểm thường mở (NO) BOM. Khi bồn cạn, nhánh MUC_THAP cấp lệnh chạy. Sau khi Q0.0 bật, tiếp điểm BOM dùng chính trạng thái Q0.0 để giữ lệnh. Tiếp điểm NC MUC_CAO và tiếp điểm NO AUTO mắc nối tiếp sau điểm hợp nhánh, nên phao cao tác động hoặc AUTO tắt đều cắt lệnh bơm. Mạng 2 bật đèn đầy theo MUC_CAO.</p></section>
         <section aria-labelledby="steps"><h2 id="steps">Thực hành trong PLCWork</h2><ol><li>Mở tệp tải về trong PLCWork 2.4 hoặc chọn Bài 6 – Bơm nước trong Bài học thực hành rồi bấm Nạp bài học. Bảng bên dưới dùng địa chỉ Siemens S7-200 (STEP 7-Micro/WIN).</li><li>Giữ AUTO bật và VAN XẢ đóng. Bấm RUN. Theo dõi Mạng 1, đèn I/O và màu của bơm trên Animation Canvas. Khi nước qua phao thấp, tìm đường màu xanh đi qua tiếp điểm BOM.</li><li>Đợi đèn đầy sáng rồi mở VAN XẢ trên Canvas. Quan sát bơm vẫn tắt khi nước vừa xuống dưới phao cao. Khi nước xuống dưới phao thấp và bơm chạy lại, đóng van để bồn đầy lần nữa. Canvas tự cập nhật hai đầu vào phao theo mực nước.</li></ol></section>
-        <section aria-labelledby="sequence"><h2 id="sequence">Trình tự mô phỏng</h2><table><thead><tr><th scope="col">Trạng thái</th><th scope="col">I0.0</th><th scope="col">I0.1</th><th scope="col">Q0.0</th><th scope="col">Q0.1</th></tr></thead><tbody>
+        <section aria-labelledby="sequence"><h2 id="sequence">Trình tự mô phỏng</h2><div class="table-scroll" role="region" tabindex="0" aria-labelledby="sequence"><table><thead><tr><th scope="col">Trạng thái</th><th scope="col">I0.0</th><th scope="col">I0.1</th><th scope="col">Q0.0</th><th scope="col">Q0.1</th></tr></thead><tbody>
 <tr><th scope="row">Dưới phao thấp, trước RUN</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><th scope="row">Bấm RUN khi AUTO bật</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
 <tr><th scope="row">Nước dâng qua phao thấp</th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
 <tr><th scope="row">Nước chạm phao cao</th><td>1</td><td>1</td><td>0</td><td>1</td></tr>
 <tr><th scope="row">Xả nước xuống dưới phao cao</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><th scope="row">Xả xuống dưới phao thấp</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
-</tbody></table></section>
-        <section aria-labelledby="mistakes"><h2 id="mistakes">Lỗi thường gặp</h2><ul><li><strong>Đảo nhầm hai phao.</strong> Đối chiếu I0.0 với phao dưới và I0.1 với phao trên.</li><li><strong>Bơm dừng ngay khi nước qua phao thấp.</strong> Kiểm tra tiếp điểm NO BOM mắc song song với NC MUC_THAP.</li><li><strong>Bơm mất trạng thái giữa hai mức.</strong> Kiểm tra tiếp điểm tự giữ và cuộn bơm đều dùng Q0.0. Ở cùng một mức giữa hai phao, bơm có thể chạy khi nước đang dâng hoặc dừng khi đang xả sau khi đầy.</li><li><strong>Hai phao báo trạng thái bất hợp lý.</strong> Nếu phao cao báo 1 thì phao thấp cũng phải báo 1. Kiểm tra mực nước trên Canvas và tránh gạt tay hai đầu vào phao.</li><li><strong>Reset hoặc STOP cho kết quả khác mong đợi.</strong> RUN và STOP điều khiển trình mô phỏng. Reset ở khung Bài học thực hành thuộc giao diện PLCWork. Trong Ladder của Bài 6, tắt AUTO để cắt lệnh bơm và kiểm tra I0.2 về 0. Bài dùng AUTO, hai phao và nhánh tự giữ.</li></ul></section>
-      </div>
-      <aside>
-        <section class="panel" aria-labelledby="io"><h2 id="io">Địa chỉ I/O</h2><table><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Thiết bị và vai trò</th></tr></thead><tbody>
+</tbody></table></div></section>
+        <section aria-labelledby="mistakes"><h2 id="mistakes">Lỗi thường gặp</h2><ul><li><strong>Đảo nhầm hai phao.</strong> Đối chiếu I0.0 với phao dưới và I0.1 với phao trên.</li><li><strong>Bơm dừng ngay khi nước qua phao thấp.</strong> Kiểm tra tiếp điểm NO BOM mắc song song với NC MUC_THAP.</li><li><strong>Bơm mất trạng thái giữa hai mức.</strong> Kiểm tra tiếp điểm tự giữ và cuộn bơm đều dùng Q0.0. Ở cùng một mức giữa hai phao, bơm có thể chạy khi nước đang dâng hoặc dừng khi đang xả sau khi đầy.</li><li><strong>Hai phao báo trạng thái bất hợp lý.</strong> Nếu phao cao báo 1 thì phao thấp cũng phải báo 1. Kiểm tra mực nước trên Canvas và tránh gạt tay hai đầu vào phao.</li><li><strong>Reset hoặc STOP cho kết quả khác mong đợi.</strong> RUN và STOP điều khiển trình mô phỏng. Reset ở khung Bài học thực hành thuộc giao diện PLCWork. Trong Ladder của Bài 6, tắt AUTO để cắt lệnh bơm và kiểm tra I0.2 về 0. Bài dùng AUTO, hai phao và nhánh tự giữ.</li></ul></section>  <section class="" aria-labelledby="lesson-exercise"><h2 id="lesson-exercise">Bài tập mở rộng</h2><p>So sánh hai lần dừng bơm: phao cao tác động và người dùng tắt AUTO.</p><h3>Yêu cầu</h3><ul><li>Ghi trạng thái I0.1, I0.2, Q0.0 và Q0.1 ở mỗi lần dừng.</li><li>Chỉ ra tiếp điểm nào đã ngắt nhánh tự giữ.</li></ul><h3>Điều kiện thực hiện</h3><ul><li>Dùng Canvas PLCWork với van xả đóng ở lượt bơm đầy.</li><li>Ở lượt thử AUTO, tắt AUTO khi bơm đang chạy và nước chưa chạm phao cao. Không gạt tay đầu vào phao.</li></ul><h3>Tiêu chí tự kiểm tra</h3><ol><li>Ở cả hai lượt, Q0.0 về OFF.</li><li>Khi dừng do đầy, I0.1 và Q0.1 bật. Khi dừng do tắt AUTO trước mức đầy, I0.2 tắt và đèn đầy chưa bật.</li></ol></section></div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="io"><h2 id="io">Địa chỉ I/O</h2><div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="io"><table><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Thiết bị và vai trò</th></tr></thead><tbody>
 <tr><th scope="row">I0.0</th><td>Phao thấp MUC_THAP, bằng 1 khi nước chạm mức thấp.</td></tr>
 <tr><th scope="row">I0.1</th><td>Phao cao MUC_CAO, bằng 1 khi nước chạm mức cao.</td></tr>
 <tr><th scope="row">I0.2</th><td>Công tắc AUTO, bằng 1 để cho phép chạy tự động.</td></tr>
 <tr><th scope="row">Q0.0</th><td>Bơm BOM và tiếp điểm tự giữ của bơm.</td></tr>
 <tr><th scope="row">Q0.1</th><td>Đèn báo đầy DEN_DAY, bật theo phao cao.</td></tr>
-</tbody></table><p>VAN XẢ thao tác trực tiếp trên Canvas và không có địa chỉ I/O PLC.</p></section>
+</tbody></table></div><p>VAN XẢ thao tác trực tiếp trên Canvas và không có địa chỉ I/O PLC.</p></section>
         <section class="panel" aria-labelledby="resources"><h2 id="resources">Tài liệu liên quan</h2><ul>
           <li><a href="../../products/plcwork/">Trang PLCWork</a></li>
           <li><a href="../../plcwork/help/">PLCWork Help Center</a></li>
           <li><a href="../plcwork-traffic-lights/">Bài 5 · Đèn giao thông</a></li>
         </ul></section>
-        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>Mô phỏng không thay thế thiết kế bảo vệ bơm, chống chạy khô, chống tràn và kiểm tra an toàn thực tế. Chống chạy khô là phần mở rộng ngoài phạm vi Bài 6.</p></section>
-      </aside>
-    </div>
-  </article></main>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Giới hạn mô phỏng</h2><p>Mô phỏng không thay thế thiết kế bảo vệ bơm, chống chạy khô, chống tràn và kiểm tra an toàn thực tế. Chống chạy khô là phần mở rộng ngoài phạm vi Bài 6.</p></section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcwork-traffic-lights/" rel="prev">Bài trước · Mô phỏng đèn giao thông bằng Ladder trong PLCWork</a></li><li><a href="../plcw02-conveyor-product-counter/" rel="next">Bài tiếp theo · PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến</a></li><li><a href="../plcwork-t09-bottle-confirmation/">Tập 09 — Chai đến dưới vòi, khi nào được rót?</a></li><li><a href="../rw02-three-phase-dol/">RW02 — Khởi động trực tiếp động cơ ba pha (DOL)</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

@@ -10,32 +10,68 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw04-star-delta-starter-timer/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw04-star-delta-starter-timer/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW04 — Star–delta motor starting using a timer">
+  <meta property="og:title" content="RW04 — Star–delta motor starting using a timer · EIW Automation Community">
   <meta property="og:description" content="Use RelayWork Lesson 14 to observe the 3-second KT1 on-delay, the KM2/KM3 interlock and the star–delta sequence.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw04-star-delta-starter-timer/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png">
   <meta property="og:image:alt" content="RelayWork Lesson 14 in star mode. KT1 is timing, KM1 and KM2 are closed, and KM3 is open.">
-  <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW04 — Star–delta motor starting using a timer", "description": "Use RelayWork Lesson 14 to observe the 3-second KT1 on-delay, the KM2/KM3 interlock and the star–delta sequence.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw04-star-delta-starter-timer/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw04-star-delta-starter-timer/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use RelayWork Lesson 14 to observe the 3-second KT1 on-delay, the KM2/KM3 interlock and the star–delta sequence.","headline":"RW04 — Star–delta motor starting using a timer · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw04-star-delta-starter-timer/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Practical guides"><a href="../">Practical guides</a><a href="../../../knowledge/rw04-star-delta-starter-timer/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/rw04-star-delta-starter-timer/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../../en/products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW04</p>
-      <h1>RW04 — Star–delta motor starting using a timer</h1>
-      <p class="answer">In RelayWork Lesson 14, KT1 starts timing when the main contactor KM1 closes. After three seconds, KM2 opens to disconnect star, then KM3 closes to run the motor in delta. Watch the elapsed time next to KT1, the Closed/Released labels on the contactors and the M1 status in the Checks panel.</p>
-      <div class="actions"><a class="button primary" href="../../../relaywork/EIW_RelayWork_2.4.html">Open RelayWork for free</a><a class="button secondary" href="../../../assets/knowledge/rw04-star-delta-starter-timer/star-delta.json" download>Download the star–delta exercise (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png"><img src="../../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png" width="1470" height="1020" alt="RelayWork Lesson 14 in star mode. KT1 is timing, KM1 and KM2 are closed, and KM3 is open."></a><figcaption>Lesson 14 running in star. The 24 VDC control circuit is on the left and the three-phase power circuit is on the right. Open the image to view the full-size schematic.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW04</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW04</strong></p>
+        <h1>RW04 — Star–delta motor starting using a timer</h1>
+        <p class="answer">In RelayWork Lesson 14, KT1 starts timing when the main contactor KM1 closes. After three seconds, KM2 opens to disconnect star, then KM3 closes to run the motor in delta. Watch the elapsed time next to KT1, the Closed/Released labels on the contactors and the M1 status in the Checks panel.</p>
+        <ul class="facts"><li>RelayWork</li><li>Advanced</li><li>Motors</li><li>Timers</li><li>Seal-in and interlocking</li></ul>
+
+        <div class="legacy-launch"><a href="../../../en/products/relaywork/">EIW RelayWork</a>
+<a class="button primary" href="../../../relaywork/EIW_RelayWork_2.4.html">Open RelayWork for free</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/rw04-star-delta-starter-timer/star-delta.json" download="star-delta.json">Complete · Complete project</a><span class="filename">star-delta.json</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png"><img src="../../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png" width="1470" height="1020" alt="RelayWork Lesson 14 in star mode. KT1 is timing, KM1 and KM2 are closed, and KM3 is open."></a><figcaption>Lesson 14 running in star. The 24 VDC control circuit is on the left and the three-phase power circuit is on the right. Open the image to view the full-size schematic.</figcaption></figure>
         <section aria-labelledby="purpose">
           <h2 id="purpose">Why start in star?</h2>
           <p>On the same supply, a star connection applies a lower voltage to each winding than delta, reducing starting current and torque. Once the motor has accelerated enough, delta applies the operating voltage to each winding. This method requires a three-phase motor with six accessible winding terminals and a delta voltage rating that matches the line voltage.</p>
@@ -61,7 +97,7 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">PASS/FAIL checklist</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
             <tr><th scope="row">Click Run and close CB1</th><td>Before START, all three contactors are open and KT1 is at 0/3 s.</td><td><select aria-label="Result for Click Run and close CB1"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Press START</th><td>KM1 and KM2 close. M1 runs in star, KT1 counts and KM3 stays open.</td><td><select aria-label="Result for Press START"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Release START before timeout</th><td>KM1 seals in and M1 keeps running in star.</td><td><select aria-label="Result for Release START before timeout"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
@@ -72,7 +108,7 @@
             <tr><th scope="row">Press START, wait for delta and press STOP</th><td>The cycle begins in star. STOP in delta also opens all three contactors and resets KT1.</td><td><select aria-label="Result for Press START, wait for delta and press STOP"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Start again and click OL1 to trip it</th><td>All three contactors release and KT1 returns to 0/3 s.</td><td><select aria-label="Result for Start again and click OL1 to trip it"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Click OL1 again to reset it</th><td>M1 stays stopped. Press START again to run from star.</td><td><select aria-label="Result for Click OL1 again to reset it"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section aria-labelledby="faults">
           <h2 id="faults">Common faults</h2>
@@ -84,10 +120,8 @@
             <li>The transfer time is too short or too long. Lesson 14 uses three seconds. Actual timing depends on the motor and load.</li>
             <li>M1 restarts after Reset. Check that START has been released and that KM1 dropped out on stop.</li>
           </ul>
-        </section>
-      </div>
-      <aside>
-        <section class="panel" aria-labelledby="resources">
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="resources">
           <h2 id="resources">Related resources</h2>
           <ul>
             <li><a href="../../../en/products/relaywork/">RelayWork overview</a></li>
@@ -96,10 +130,10 @@
             <li><a href="../rw03-three-phase-motor-reversing/">RW03 · Motor reversing with interlocking</a></li>
           </ul>
         </section>
-        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>RelayWork shows the switching sequence for practice. Real equipment requires contactors, an overload relay, a timer, short-circuit protection and conductors selected for the motor, supply and load. Have the design and electrical safety independently checked before wiring real equipment.</p></section>
-      </aside>
-    </div>
-  </article></main>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>RelayWork shows the switching sequence for practice. Real equipment requires contactors, an overload relay, a timer, short-circuit protection and conductors selected for the motor, supply and load. Have the design and electrical safety independently checked before wiring real equipment.</p></section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../rw03-three-phase-motor-reversing/" rel="prev">Previous lesson · RW03 — Three-phase motor reversing control with interlocking</a></li><li><a href="../rw05-pnp-sensor-relay/" rel="next">Next lesson · RW05 — PNP Sensor Controlling a Relay</a></li><li><a href="../rw02-three-phase-dol/">RW02 — Direct-on-line starting of a three-phase motor (DOL)</a></li><li><a href="../rw06-ton-vs-tof-timers/">RW06 — TON vs TOF Timers: On-delay and Off-delay</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

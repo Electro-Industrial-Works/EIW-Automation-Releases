@@ -9,31 +9,78 @@
   <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t08-series-conveyors/">
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t08-series-conveyors/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t08-series-conveyors/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Episode 08 — Two conveyors in series · EIW Automation Community">
+  <meta property="og:description" content="Test a normally open Q0.1 interlock that stops the feed conveyor when the receiving conveyor loses its run command.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t08-series-conveyors/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Test a normally open Q0.1 interlock that stops the feed conveyor when the receiving conveyor loses its run command.","headline":"Episode 08 — Two conveyors in series · EIW Automation Community","inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t08-series-conveyors/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/plcwork-t08-series-conveyors/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/plcwork-t08-series-conveyors/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4</p>
-      <h1>Episode 08 — Two conveyors in series</h1>
-      <p class="answer">Test a normally open Q0.1 interlock that stops the feed conveyor when the receiving conveyor loses its run command.</p>
-      <div class="actions"><a class="button secondary" href="../../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw">Starter file to build the exercise (.plcw)</a><a class="button secondary" href="../../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep.plcw">Completed file to run the exercise (.plcw)</a></div>
-      <p>In PLCWork 2.4, choose Open and select the downloaded .plcw file. The completed file includes Ladder and the model ready to run. With the starter file, add normally open contact Q0.1 in series with I0.0 in Network 2 before pressing RUN.</p>
-    </header>
-    <section aria-labelledby="practice">
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">T08</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>T08</strong></p>
+        <h1>Episode 08 — Two conveyors in series</h1>
+        <p class="answer">Test a normally open Q0.1 interlock that stops the feed conveyor when the receiving conveyor loses its run command.</p>
+        <ul class="facts"><li>PLCWork</li><li>Intermediate</li><li>Tested version 2.4</li><li>Conveyors</li><li>Seal-in and interlocking</li></ul>
+
+        <div class="legacy-launch"><p>In PLCWork 2.4, choose Open and select the downloaded .plcw file. The completed file includes Ladder and the model ready to run. With the starter file, add normally open contact Q0.1 in series with I0.0 in Network 2 before pressing RUN.</p>
+<a href="../../products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw">Starter · Starter project</a><span class="filename">T08_PLCWork_Hai_bang_tai_noi_tiep_Khoi_dau.plcw</span><p>Open in the lesson software to complete the exercise.</p></li><li class="panel download"><a href="../../../assets/knowledge/plcwork-t08-series-conveyors/T08_PLCWork_Hai_bang_tai_noi_tiep.plcw" download="T08_PLCWork_Hai_bang_tai_noi_tiep.plcw">Complete · Complete project</a><span class="filename">T08_PLCWork_Hai_bang_tai_noi_tiep.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><section aria-labelledby="practice">
       <h2 id="practice">Run the exercise</h2>
       <ol>
         <li>Press RUN and open Animation Canvas. Switch on BANG NHAN (I0.1), then CAP PHOI (I0.0). Watch the first box pass the transfer point.</li>
         <li>Switch off BANG NHAN while keeping CAP PHOI on, before the second box reaches the transfer point. Check that both conveyors stop and the box stays upstream.</li>
         <li>Switch BANG NHAN back on and watch both conveyors resume. Q0.1 is the run command bit in this exercise and does not measure belt speed.</li>
       </ol>
-    </section>
-  </article></main>
+    </section>  </div>
+        <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../plcwork-t07-conveyor-pusher/" rel="prev">Previous lesson · Episode 07 — One box, one push</a></li><li><a href="../plcwork-t09-bottle-confirmation/" rel="next">Next lesson · Episode 09 — When is a bottle ready to fill?</a></li><li><a href="../plcw02-conveyor-product-counter/">PLCW02 — Counting products on a conveyor using a sensor</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

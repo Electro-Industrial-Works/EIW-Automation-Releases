@@ -10,32 +10,67 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw03-ctu-counter-reset/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw03-ctu-counter-reset/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="PLCW03 — Bộ đếm CTU và chân RESET trong Ladder">
+  <meta property="og:title" content="PLCW03 — Bộ đếm CTU và chân RESET trong Ladder · EIW Automation Community">
   <meta property="og:description" content="Thực hành PLCWork Bài 8 để hiểu cạnh lên ở chân CU, ngưỡng PV = 5, bit hoàn thành của C0 và chân RESET.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw03-ctu-counter-reset/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png">
   <meta property="og:image:alt" content="PLCWork Bài 8 ở Mạng 2, CTU C0 đạt 5/5 và đèn DEN_DAY sáng trên Animation Canvas.">
-  <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW03 — Bộ đếm CTU và chân RESET trong Ladder", "description": "Thực hành PLCWork Bài 8 để hiểu cạnh lên ở chân CU, ngưỡng PV = 5, bit hoàn thành của C0 và chân RESET.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw03-ctu-counter-reset/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw03-ctu-counter-reset/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Thực hành PLCWork Bài 8 để hiểu cạnh lên ở chân CU, ngưỡng PV = 5, bit hoàn thành của C0 và chân RESET.","headline":"PLCW03 — Bộ đếm CTU và chân RESET trong Ladder · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw03-ctu-counter-reset/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcw03-ctu-counter-reset/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/plcw03-ctu-counter-reset/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4 · Bài 8</p>
-      <h1>PLCW03 — Bộ đếm CTU và chân RESET trong Ladder</h1>
-      <p class="answer">Trong PLCWork Bài 8, CTU C0 đếm mỗi lần tín hiệu ở chân CU chuyển từ OFF sang ON. Giữ cảm biến ON qua nhiều vòng quét chỉ tạo một lần đếm. Khi số đếm đạt 5, bit hoàn thành bật, băng tải dừng và đèn báo đủ lô sáng. Chân R xóa số đếm về 0 để chuẩn bị lô mới.</p>
-      <div class="actions"><a class="button primary" href="../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-ctu-counter-reset.plcw" download>Tải bài tập PLCWork (.plcw)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png"><img src="../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png" width="1920" height="1080" alt="PLCWork Bài 8 ở Mạng 2, CTU C0 đạt 5/5 và đèn DEN_DAY sáng trên Animation Canvas."></a><figcaption>Bài 8 ở cuối lô. C0 đạt 5/5, Q0.0 tắt và Q0.1 bật. Bấm ảnh để xem rõ chân CU và R.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">PLCW03</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>PLCW03</strong></p>
+        <h1>PLCW03 — Bộ đếm CTU và chân RESET trong Ladder</h1>
+        <p class="answer">Trong PLCWork Bài 8, CTU C0 đếm mỗi lần tín hiệu ở chân CU chuyển từ OFF sang ON. Giữ cảm biến ON qua nhiều vòng quét chỉ tạo một lần đếm. Khi số đếm đạt 5, bit hoàn thành bật, băng tải dừng và đèn báo đủ lô sáng. Chân R xóa số đếm về 0 để chuẩn bị lô mới.</p>
+        <ul class="facts"><li>PLCWork</li><li>Nâng cao</li><li>Bộ đếm</li><li>PLC Ladder</li></ul>
+
+        <div class="legacy-launch"><a href="../../products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-ctu-counter-reset.plcw" download="plcw03-ctu-counter-reset.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">plcw03-ctu-counter-reset.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png"><img src="../../assets/knowledge/plcw03-ctu-counter-reset/plcw03-lesson-8.png" width="1920" height="1080" alt="PLCWork Bài 8 ở Mạng 2, CTU C0 đạt 5/5 và đèn DEN_DAY sáng trên Animation Canvas."></a><figcaption>Bài 8 ở cuối lô. C0 đạt 5/5, Q0.0 tắt và Q0.1 bật. Bấm ảnh để xem rõ chân CU và R.</figcaption></figure>
         <section aria-labelledby="ladder">
           <h2 id="ladder">Đọc ba mạng Ladder</h2>
           <p>Một dây chuyền đóng gói cần biết đã có bao nhiêu sản phẩm và khi nào đủ một lô. Trong bài này, mỗi vật thể đi qua cảm biến trên Animation Canvas tạo một tín hiệu cho CTU. Hãy theo dõi số đếm hiện tại <strong>CV</strong>, giá trị đặt trước <strong>PV = 5</strong> và bit hoàn thành <strong>Q của C0</strong> để thấy ba giá trị này thay đổi thế nào.</p>
@@ -54,7 +89,7 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
             <tr><th scope="row">Cho I0.3 chuyển từ OFF sang ON</th><td>CV tăng đúng một lần.</td><td><select aria-label="Kết quả cho Cho I0.3 chuyển từ OFF sang ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Giữ I0.3 ON qua nhiều vòng quét</th><td>CV giữ nguyên.</td><td><select aria-label="Kết quả cho Giữ I0.3 ON qua nhiều vòng quét"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Đưa I0.3 về OFF rồi bật lại</th><td>CV tăng thêm một ở lần bật tiếp theo.</td><td><select aria-label="Kết quả cho Đưa I0.3 về OFF rồi bật lại"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
@@ -64,7 +99,7 @@
             <tr><th scope="row">Bật rồi giữ RESET, tạo cạnh I0.3</th><td>CV về 0, C0 và Q0.1 tắt. Xung mới trong lúc giữ RESET bị bỏ qua.</td><td><select aria-label="Kết quả cho Bật rồi giữ RESET, tạo cạnh I0.3"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Nhả RESET khi I0.3 vẫn ON</th><td>CV giữ ở 0.</td><td><select aria-label="Kết quả cho Nhả RESET khi I0.3 vẫn ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Tạo cạnh OFF → ON mới sau RESET</th><td>CV tăng lên 1. Bấm START để chạy lại băng tải sau khi đủ lô.</td><td><select aria-label="Kết quả cho Tạo cạnh OFF → ON mới sau RESET"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section aria-labelledby="faults">
           <h2 id="faults">Lỗi thường gặp</h2>
@@ -74,12 +109,10 @@
             <li>Nhấn RESET để bớt một sản phẩm. Chân R đưa cả số đếm về 0 và xóa bit hoàn thành.</li>
             <li>Thả RESET rồi chờ C0 tự đếm tín hiệu đang ON. Đưa I0.3 về OFF và tạo một cạnh lên mới.</li>
           </ul>
-        </section>
-      </div>
-      <aside>
-        <section class="panel" aria-labelledby="io">
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="io">
           <h2 id="io">Địa chỉ S7-200</h2>
-          <table aria-labelledby="io"><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Tín hiệu</th></tr></thead><tbody>
+          <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="io"><table aria-labelledby="io"><thead><tr><th scope="col">Địa chỉ</th><th scope="col">Tín hiệu</th></tr></thead><tbody>
             <tr><th scope="row">I0.0</th><td>START · Nút chạy băng tải</td></tr>
             <tr><th scope="row">I0.1</th><td>STOP · Nút dừng băng tải</td></tr>
             <tr><th scope="row">I0.2</th><td>RESET_DEM · Nút xóa bộ đếm, cấp tín hiệu cho R</td></tr>
@@ -87,7 +120,7 @@
             <tr><th scope="row">Q0.0</th><td>BANG_TAI · Động cơ băng tải và tiếp điểm tự giữ</td></tr>
             <tr><th scope="row">Q0.1</th><td>DEN_DAY · Đèn báo đủ lô</td></tr>
             <tr><th scope="row">C0</th><td>CTU · PV = 5, CV là số đếm hiện tại</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section class="panel" aria-labelledby="resources">
           <h2 id="resources">Tài liệu liên quan</h2>
@@ -97,10 +130,10 @@
             <li><a href="../plcw02-conveyor-product-counter/">PLCW02 · Đếm sản phẩm trên băng tải</a></li>
             <li><a href="../plcw01-two-level-pump/">PLCW01 · Điều khiển bơm theo hai phao mức</a></li>
           </ul>
-        </section>
-      </aside>
-    </div>
-  </article></main>
+        </section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcw02-conveyor-product-counter/" rel="prev">Bài trước · PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến</a></li><li><a href="../plcw04-motor-seal-in-circuit/" rel="next">Bài tiếp theo · PLCW04 — Mạch tự giữ động cơ bằng Ladder</a></li><li><a href="../plcwork-t07-conveyor-pusher/">Tập 07 — Một hộp, một lần đẩy</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

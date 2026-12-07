@@ -10,41 +10,76 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw06-ton-vs-tof-timers/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw06-ton-vs-tof-timers/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW06 — TON vs TOF Timers: On-delay and Off-delay">
+  <meta property="og:title" content="RW06 — TON vs TOF Timers: On-delay and Off-delay · EIW Automation Community">
   <meta property="og:description" content="Compare the 3-second TON in RelayWork Lesson 7 with the 3-second TOF in Lesson 8 using the two original exercises.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw06-ton-vs-tof-timers/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png">
   <meta property="og:image:alt" content="TON T1 timing in Lesson 7, with the timing indicator on and the completion load off.">
-  <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW06 — TON vs TOF Timers: On-delay and Off-delay", "description": "Compare the 3-second TON in RelayWork Lesson 7 with the 3-second TOF in Lesson 8 using the two original exercises.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw06-ton-vs-tof-timers/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw06-ton-vs-tof-timers/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Compare the 3-second TON in RelayWork Lesson 7 with the 3-second TOF in Lesson 8 using the two original exercises.","headline":"RW06 — TON vs TOF Timers: On-delay and Off-delay · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw06-ton-vs-tof-timers/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/rw06-ton-vs-tof-timers/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/rw06-ton-vs-tof-timers/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../../en/products/relaywork/">EIW RelayWork</a> · 2.4 · Lessons 7 and 8</p>
-      <h1>RW06 — TON vs TOF Timers: On-delay and Off-delay</h1>
-      <p class="answer">In RelayWork Lesson 7, TON waits three seconds after you hold GO before energizing the completion load. In Lesson 8, TOF lights H1 as soon as you switch S1 on and starts the three-second delay to switch it off when you turn S1 off. Watch which input change starts each timer.</p>
-      <div class="actions"><a class="button primary" href="../../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-07-ton.json" download>Download Lesson 7 · TON (.json)</a><a class="button secondary" href="../../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-08-tof.json" download>Download Lesson 8 · TOF (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png"><img src="../../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png" width="1470" height="1020" alt="TON T1 timing in Lesson 7, with the timing indicator on and the completion load off."></a><figcaption>Lesson 7. Hold GO to run the TON timer. The timing indicator is energized and the completion load remains off.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW06</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW06</strong></p>
+        <h1>RW06 — TON vs TOF Timers: On-delay and Off-delay</h1>
+        <p class="answer">In RelayWork Lesson 7, TON waits three seconds after you hold GO before energizing the completion load. In Lesson 8, TOF lights H1 as soon as you switch S1 on and starts the three-second delay to switch it off when you turn S1 off. Watch which input change starts each timer.</p>
+        <ul class="facts"><li>RelayWork</li><li>Foundation</li><li>Timers</li><li>Seal-in and interlocking</li></ul>
+
+        <div class="legacy-launch"><a href="../../../en/products/relaywork/">EIW RelayWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-07-ton.json" download="lesson-07-ton.json">Complete · Complete project</a><span class="filename">lesson-07-ton.json</span><p>Open in the lesson software to compare and run the simulation.</p></li><li class="panel download"><a href="../../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-08-tof.json" download="lesson-08-tof.json">Complete · Complete project</a><span class="filename">lesson-08-tof.json</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png"><img src="../../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png" width="1470" height="1020" alt="TON T1 timing in Lesson 7, with the timing indicator on and the completion load off."></a><figcaption>Lesson 7. Hold GO to run the TON timer. The timing indicator is energized and the completion load remains off.</figcaption></figure>
         <figure><a href="../../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-tof.png"><img src="../../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-tof.png" width="1470" height="1020" alt="TOF T1 timing after S1 turns off, with H1 still lit."></a><figcaption>Lesson 8. S1 is open and the timer input is at 0 V. H1 stays lit during the off-delay.</figcaption></figure>
         <section aria-labelledby="compare">
           <h2 id="compare">Compare the input transitions</h2>
-          <table aria-labelledby="compare"><thead><tr><th scope="col">Point in time</th><th scope="col">TON · Lesson 7</th><th scope="col">TOF · Lesson 8</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="compare"><table aria-labelledby="compare"><thead><tr><th scope="col">Point in time</th><th scope="col">TON · Lesson 7</th><th scope="col">TOF · Lesson 8</th></tr></thead><tbody>
             <tr><th scope="row">Initial state</th><td>Idle indicator on, completion load off.</td><td>H1 off.</td></tr>
             <tr><th scope="row">Input turns ON</th><td>Times for three seconds. The completion load then turns on.</td><td>H1 turns on immediately.</td></tr>
             <tr><th scope="row">Input turns OFF</th><td>The completion load turns off and elapsed time clears.</td><td>Times for three seconds while H1 stays on.</td></tr>
             <tr><th scope="row">Input changes during timing</th><td>Releasing GO early cancels the on-delay.</td><td>Switching S1 back on cancels the off-delay. The next switch-off starts a fresh three seconds.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section aria-labelledby="ton">
           <h2 id="ton">Lesson 7 · Hold GO to run TON</h2>
@@ -67,7 +102,7 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">PASS/FAIL checklist</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
             <tr><th scope="row">TON · start with GO off</th><td>Only the idle indicator is on.</td><td><select aria-label="Result for TON · start with GO off"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">TON · hold GO for less than 3 s</th><td>Timing indicator on, completion load off.</td><td><select aria-label="Result for TON · hold GO for less than 3 s"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">TON · hold GO for 3 s</th><td>The completion load turns on.</td><td><select aria-label="Result for TON · hold GO for 3 s"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
@@ -76,12 +111,9 @@
             <tr><th scope="row">TOF · leave S1 off for 3 s</th><td>H1 goes out.</td><td><select aria-label="Result for TOF · leave S1 off for 3 s"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">TOF · switch S1 back on during timing</th><td>H1 stays on. The next switch-off begins a full three-second delay.</td><td><select aria-label="Result for TOF · switch S1 back on during timing"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Click Reset in each lesson</th><td>TON returns to idle and the TOF lamp is off.</td><td><select aria-label="Result for Click Reset in each lesson"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
-        </section>
-      </div>
-      <aside>
-
-        <section class="panel" aria-labelledby="resources">
+          </tbody></table></div>
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="resources">
           <h2 id="resources">Related resources</h2>
           <ul>
             <li><a href="../../../en/products/relaywork/">EIW RelayWork</a></li>
@@ -89,10 +121,10 @@
             <li><a href="../../../relaywork/help/index.html#en-lesson-08">Help Center · Lesson 8 TOF</a></li>
             <li><a href="../rw04-star-delta-starter-timer/">RW04 · Star–delta motor starting using a timer</a></li>
           </ul>
-        </section>
-      </aside>
-    </div>
-  </article></main>
+        </section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../rw05-pnp-sensor-relay/" rel="prev">Previous lesson · RW05 — PNP Sensor Controlling a Relay</a></li><li><a href="../plcwork-traffic-lights/">Simulate traffic lights with Ladder in PLCWork</a></li><li><a href="../plcwork-t09-bottle-confirmation/">Episode 09 — When is a bottle ready to fill?</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

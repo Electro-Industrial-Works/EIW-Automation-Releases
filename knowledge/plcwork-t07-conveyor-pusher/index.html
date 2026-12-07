@@ -9,31 +9,78 @@
   <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t07-conveyor-pusher/">
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t07-conveyor-pusher/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t07-conveyor-pusher/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tập 07 — Một hộp, một lần đẩy · EIW Automation Community">
+  <meta property="og:description" content="Kiểm tra tiếp điểm thường đóng M0.1 ngăn cơ cấu đẩy lặp khi cùng một hộp vẫn che cảm biến.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t07-conveyor-pusher/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Kiểm tra tiếp điểm thường đóng M0.1 ngăn cơ cấu đẩy lặp khi cùng một hộp vẫn che cảm biến.","headline":"Tập 07 — Một hộp, một lần đẩy · EIW Automation Community","inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t07-conveyor-pusher/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcwork-t07-conveyor-pusher/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/plcwork-t07-conveyor-pusher/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4</p>
-      <h1>Tập 07 — Một hộp, một lần đẩy</h1>
-      <p class="answer">Kiểm tra tiếp điểm thường đóng M0.1 ngăn cơ cấu đẩy lặp khi cùng một hộp vẫn che cảm biến.</p>
-      <div class="actions"><a class="button secondary" href="../../assets/knowledge/plcwork-t07-conveyor-pusher/T07_PLCWork_Mot_hop_mot_lan_day_Khoi_dau.plcw" download="T07_PLCWork_Mot_hop_mot_lan_day_Khoi_dau.plcw">Bản khởi đầu để tự dựng (.plcw)</a><a class="button secondary" href="../../assets/knowledge/plcwork-t07-conveyor-pusher/T07_PLCWork_Mot_hop_mot_lan_day.plcw" download="T07_PLCWork_Mot_hop_mot_lan_day.plcw">Bản hoàn chỉnh để chạy thử (.plcw)</a></div>
-      <p>Trong PLCWork 2.4, chọn Mở và chọn tệp .plcw vừa tải. Bản hoàn chỉnh có sẵn Ladder và mô hình để chạy thử. Với bản khởi đầu, hãy đặt tiếp điểm thường đóng M0.1 sau DA_THU I0.2 trên Mạng 1 trước khi bấm RUN.</p>
-    </header>
-    <section aria-labelledby="practice">
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">T07</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>T07</strong></p>
+        <h1>Tập 07 — Một hộp, một lần đẩy</h1>
+        <p class="answer">Kiểm tra tiếp điểm thường đóng M0.1 ngăn cơ cấu đẩy lặp khi cùng một hộp vẫn che cảm biến.</p>
+        <ul class="facts"><li>PLCWork</li><li>Trung cấp</li><li>Phiên bản đã kiểm thử 2.4</li><li>Băng tải</li><li>Tự giữ và liên động</li></ul>
+
+        <div class="legacy-launch"><p>Trong PLCWork 2.4, chọn Mở và chọn tệp .plcw vừa tải. Bản hoàn chỉnh có sẵn Ladder và mô hình để chạy thử. Với bản khởi đầu, hãy đặt tiếp điểm thường đóng M0.1 sau DA_THU I0.2 trên Mạng 1 trước khi bấm RUN.</p>
+<a href="../../products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcwork-t07-conveyor-pusher/T07_PLCWork_Mot_hop_mot_lan_day_Khoi_dau.plcw" download="T07_PLCWork_Mot_hop_mot_lan_day_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">T07_PLCWork_Mot_hop_mot_lan_day_Khoi_dau.plcw</span><p>Mở bằng phần mềm của bài để tự hoàn thiện.</p></li><li class="panel download"><a href="../../assets/knowledge/plcwork-t07-conveyor-pusher/T07_PLCWork_Mot_hop_mot_lan_day.plcw" download="T07_PLCWork_Mot_hop_mot_lan_day.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">T07_PLCWork_Mot_hop_mot_lan_day.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><section aria-labelledby="practice">
       <h2 id="practice">Chạy thử bài thực hành</h2>
       <ol>
         <li>Bấm RUN, mở Animation Canvas và bật CHO_PHEP (I0.0).</li>
         <li>Quan sát hộp thứ nhất được đẩy, cơ cấu thu về và hộp thứ hai được đẩy ở chu kỳ tiếp theo.</li>
         <li>Trong một lượt riêng, giữ Force I0.1 sau lần đẩy đầu. Khi cơ cấu đã thu, kiểm tra I0.2 = 1, M0.1 = 1 và Q0.1 = 0. Sau đó bỏ Force để trả tín hiệu về Canvas.</li>
       </ol>
-    </section>
-  </article></main>
+    </section>  </div>
+        <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcw05-cylinder-two-limit-sensors/" rel="prev">Bài trước · PLCW05 — Chu trình xy lanh với hai cảm biến hành trình</a></li><li><a href="../plcwork-t08-series-conveyors/" rel="next">Bài tiếp theo · Tập 08 — Hai băng tải nối tiếp</a></li><li><a href="../plcw02-conveyor-product-counter/">PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

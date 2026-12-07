@@ -10,32 +10,67 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw04-motor-seal-in-circuit/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcw04-motor-seal-in-circuit/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="PLCW04 — Motor Seal-in Circuit in Ladder Logic">
+  <meta property="og:title" content="PLCW04 — Motor Seal-in Circuit in Ladder Logic · EIW Automation Community">
   <meta property="og:description" content="Use PLCWork Lesson 3 to follow the Q0.2 seal-in branch, test ON and OFF, and verify stop priority when both inputs are active.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw04-motor-seal-in-circuit/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png">
   <meta property="og:image:alt" content="PLCWork Lesson 3 after ON is released. The lower Q0.2 branch is green, DONG_CO is on, and the motor is running in the Animation Canvas.">
-  <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCW04 — Motor Seal-in Circuit in Ladder Logic", "description": "Use PLCWork Lesson 3 to follow the Q0.2 seal-in branch, test ON and OFF, and verify stop priority when both inputs are active.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw04-motor-seal-in-circuit/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw04-motor-seal-in-circuit/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use PLCWork Lesson 3 to follow the Q0.2 seal-in branch, test ON and OFF, and verify stop priority when both inputs are active.","headline":"PLCW04 — Motor Seal-in Circuit in Ladder Logic · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcw04-motor-seal-in-circuit/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/plcw04-motor-seal-in-circuit/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/plcw04-motor-seal-in-circuit/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../../en/products/plcwork/">EIW PLCWork</a> · 2.4 · Lesson 3</p>
-      <h1>PLCW04 — Motor Seal-in Circuit in Ladder Logic</h1>
-      <p class="answer">In PLCWork Lesson 3, pressing ON energizes the motor output DONG_CO (Q0.2). The NO contact that reads Q0.2 provides a parallel path around ON, so the motor keeps running after you release the button. OFF interrupts the common path and breaks the seal-in.</p>
-      <div class="actions"><a class="button primary" href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-motor-seal-in-circuit.plcw" download>Download the PLCWork project (.plcw)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png"><img src="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png" width="1920" height="1080" alt="PLCWork Lesson 3 after ON is released. The lower Q0.2 branch is green, DONG_CO is on, and the motor is running in the Animation Canvas."></a><figcaption>Lesson 3 after ON is released. I0.3 returns to 0, while the green path through the DONG_CO contact keeps Q0.2 at 1. Open the image for the full-size diagram.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">PLCW04</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>PLCW04</strong></p>
+        <h1>PLCW04 — Motor Seal-in Circuit in Ladder Logic</h1>
+        <p class="answer">In PLCWork Lesson 3, pressing ON energizes the motor output DONG_CO (Q0.2). The NO contact that reads Q0.2 provides a parallel path around ON, so the motor keeps running after you release the button. OFF interrupts the common path and breaks the seal-in.</p>
+        <ul class="facts"><li>PLCWork</li><li>Foundation</li><li>Motors</li><li>Seal-in and interlocking</li><li>PLC Ladder</li></ul>
+
+        <div class="legacy-launch"><a href="../../../en/products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-motor-seal-in-circuit.plcw" download="plcw04-motor-seal-in-circuit.plcw">Complete · Complete project</a><span class="filename">plcw04-motor-seal-in-circuit.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png"><img src="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png" width="1920" height="1080" alt="PLCWork Lesson 3 after ON is released. The lower Q0.2 branch is green, DONG_CO is on, and the motor is running in the Animation Canvas."></a><figcaption>Lesson 3 after ON is released. I0.3 returns to 0, while the green path through the DONG_CO contact keeps Q0.2 at 1. Open the image for the full-size diagram.</figcaption></figure>
         <section aria-labelledby="ladder">
           <h2 id="ladder">Three paths through Network 1</h2>
           <p>A motor often needs to keep running after a momentary START command and stop when the operator presses STOP. Lesson 3 calls these two buttons <strong>ON</strong> and <strong>OFF</strong> in the Animation Canvas. Follow the path through Network 1 and compare it with the Q0.2 indicator and the animated motor.</p>
@@ -65,7 +100,7 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">PASS/FAIL checklist</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
             <tr><th scope="row">Click RUN before pressing ON</th><td>Q0.2 = 0 and the motor is gray and stationary.</td><td><select aria-label="Result for Click RUN before pressing ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Press ON</th><td>Q0.2 = 1 and the motor turns green and rotates.</td><td><select aria-label="Result for Press ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Release ON</th><td>I0.3 = 0. The lower branch holds Q0.2 at 1.</td><td><select aria-label="Result for Release ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
@@ -77,7 +112,7 @@
             <tr><th scope="row">Release OFF while holding ON</th><td>Q0.2 turns on when I0.4 returns to 0.</td><td><select aria-label="Result for Release OFF while holding ON"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Press OFF while already stopped</th><td>Q0.2 stays at 0.</td><td><select aria-label="Result for Press OFF while already stopped"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Click Reset while sealed in</th><td>The PLC returns to STOP and Q0.2 goes to 0.</td><td><select aria-label="Result for Click Reset while sealed in"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section aria-labelledby="faults">
           <h2 id="faults">Common faults</h2>
@@ -88,16 +123,14 @@
             <li>OFF interrupts only one branch. Put the stop contact in series with the path shared by ON and the holding contact.</li>
             <li>The motor stays off when you release OFF. With I0.3 released and the seal-in cleared, press ON to start again.</li>
           </ul>
-        </section>
-      </div>
-      <aside>
-        <section class="panel" aria-labelledby="io">
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="io">
           <h2 id="io">S7-200 addresses</h2>
-          <table aria-labelledby="io"><thead><tr><th scope="col">Address</th><th scope="col">Signal</th></tr></thead><tbody>
+          <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="io"><table aria-labelledby="io"><thead><tr><th scope="col">Address</th><th scope="col">Signal</th></tr></thead><tbody>
             <tr><th scope="row">I0.3</th><td>NUT_ON · ON (START) button, NO instruction in Ladder.</td></tr>
             <tr><th scope="row">I0.4</th><td>NUT_OFF · OFF (STOP) button, NC instruction in Ladder.</td></tr>
             <tr><th scope="row">Q0.2</th><td>DONG_CO · Motor output coil and NO holding contact.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section class="panel" aria-labelledby="resources">
           <h2 id="resources">Related resources</h2>
@@ -106,10 +139,10 @@
             <li><a href="../../../en/plcwork/help/">PLCWork Help Center</a></li>
             <li><a href="../rw01-start-stop-24vdc/">RW01 · 24 VDC START–STOP circuit</a></li>
           </ul>
-        </section>
-      </aside>
-    </div>
-  </article></main>
+        </section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../plcw03-ctu-counter-reset/" rel="prev">Previous lesson · PLCW03 — CTU Counter and RESET Input in Ladder Logic</a></li><li><a href="../plcw05-cylinder-two-limit-sensors/" rel="next">Next lesson · PLCW05 — Cylinder Sequence with Two Limit Sensors</a></li><li><a href="../rw01-start-stop-24vdc/">RW01 — Design and simulate a 24 VDC START–STOP circuit with AI</a></li><li><a href="../rw02-three-phase-dol/">RW02 — Direct-on-line starting of a three-phase motor (DOL)</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

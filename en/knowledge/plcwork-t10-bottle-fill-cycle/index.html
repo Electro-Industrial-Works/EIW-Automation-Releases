@@ -9,31 +9,78 @@
   <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t10-bottle-fill-cycle/">
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t10-bottle-fill-cycle/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t10-bottle-fill-cycle/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Episode 10 — One fill per bottle · EIW Automation Community">
+  <meta property="og:description" content="Use a fill timer and step bits to issue one timed fill command per bottle.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t10-bottle-fill-cycle/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use a fill timer and step bits to issue one timed fill command per bottle.","headline":"Episode 10 — One fill per bottle · EIW Automation Community","inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t10-bottle-fill-cycle/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Knowledge Hub"><a href="../">Knowledge Hub</a><a href="../../../knowledge/plcwork-t10-bottle-fill-cycle/" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/plcwork-t10-bottle-fill-cycle/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../../en/products/plcwork/">EIW PLCWork</a> · 2.4</p>
-      <h1>Episode 10 — One fill per bottle</h1>
-      <p class="answer">Use a fill timer and step bits to issue one timed fill command per bottle.</p>
-      <div class="actions"><a class="button secondary" href="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/Tram_chiet_rot_Khoi_dau.plcw" download="T10_Tram_chiet_rot_Khoi_dau.plcw">Starter file to build the exercise (.plcw)</a><a class="button secondary" href="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/Tram_chiet_rot_Hoan_chinh.plcw" download="T10_Tram_chiet_rot_Hoan_chinh.plcw">Completed file to run the exercise (.plcw)</a></div>
-      <p>The starter contains the Canvas and baseline networks. Open the completed file for immediate simulation. The Q0.1 lamp represents the valve command. Canvas objects stand in for bottles; the model does not measure level or volume.</p>
-    </header>
-    <section aria-labelledby="practice">
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">T10</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>T10</strong></p>
+        <h1>Episode 10 — One fill per bottle</h1>
+        <p class="answer">Use a fill timer and step bits to issue one timed fill command per bottle.</p>
+        <ul class="facts"><li>PLCWork</li><li>Intermediate</li><li>Tested version 2.4</li><li>Pumps and filling</li><li>Timers</li><li>Seal-in and interlocking</li></ul>
+
+        <div class="legacy-launch"><p>The starter contains the Canvas and baseline networks. Open the completed file for immediate simulation. The Q0.1 lamp represents the valve command. Canvas objects stand in for bottles; the model does not measure level or volume.</p>
+<a href="../../../en/products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/Tram_chiet_rot_Khoi_dau.plcw" download="T10_Tram_chiet_rot_Khoi_dau.plcw">Starter · Starter project</a><span class="filename">T10_Tram_chiet_rot_Khoi_dau.plcw</span><p>Open in the lesson software to complete the exercise.</p></li><li class="panel download"><a href="../../../assets/knowledge/plcwork-t10-bottle-fill-cycle/Tram_chiet_rot_Hoan_chinh.plcw" download="T10_Tram_chiet_rot_Hoan_chinh.plcw">Complete · Complete project</a><span class="filename">T10_Tram_chiet_rot_Hoan_chinh.plcw</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><section aria-labelledby="practice">
       <h2 id="practice">Run the exercise</h2>
       <ol>
         <li>In Network 4, add TON T38 with PT 25 after DANG_ROT (M0.0) for a 2.5-second preset.</li>
         <li>In Network 7, add NC CO_CHAI (I0.1) after DANG_CHUYEN (M0.1), upstream of Reset M0.1.</li>
         <li>Press RUN, then START with the station clear. Watch two consecutive bottles. Q0.1 goes off after each fill and Q0.3 indicates transfer.</li>
       </ol>
-    </section>
-  </article></main>
+    </section>  </div>
+        <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../plcwork-t09-bottle-confirmation/" rel="prev">Previous lesson · Episode 09 — When is a bottle ready to fill?</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/" rel="next">Next lesson · Episode 11 — Detect and recover from a bottle transfer fault</a></li><li><a href="../plcw01-two-level-pump/">PLCW01 — Two-level pump control using low and high level sensors</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

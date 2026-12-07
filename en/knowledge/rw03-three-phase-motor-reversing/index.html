@@ -10,37 +10,73 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw03-three-phase-motor-reversing/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw03-three-phase-motor-reversing/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW03 — Three-phase motor reversing control with interlocking">
+  <meta property="og:title" content="RW03 — Three-phase motor reversing control with interlocking · EIW Automation Community">
   <meta property="og:description" content="Use RelayWork Lesson 13 to observe cross-wired NC interlocks, KM1 and KM2 seal-in contacts, STOP and OL1 trip/reset.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw03-three-phase-motor-reversing/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png">
   <meta property="og:image:alt" content="RelayWork Lesson 13 schematic with the 24 VDC control circuit on the left and the three-phase power circuit on the right.">
-  <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW03 — Three-phase motor reversing control with interlocking", "description": "Use RelayWork Lesson 13 to observe cross-wired NC interlocks, KM1 and KM2 seal-in contacts, STOP and OL1 trip/reset.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw03-three-phase-motor-reversing/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw03-three-phase-motor-reversing/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use RelayWork Lesson 13 to observe cross-wired NC interlocks, KM1 and KM2 seal-in contacts, STOP and OL1 trip/reset.","headline":"RW03 — Three-phase motor reversing control with interlocking · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw03-three-phase-motor-reversing/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Practical guides"><a href="../">Practical guides</a><a href="../../../knowledge/rw03-three-phase-motor-reversing/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/rw03-three-phase-motor-reversing/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../../en/products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW03</p>
-      <h1>RW03 — Three-phase motor reversing control with interlocking</h1>
-      <p class="answer">Swapping two phases changes the phase sequence and reverses a three-phase motor. If KM1 and KM2 close together, their different phase connections can cause a phase-to-phase short circuit and damage equipment. In Lesson 13, each contactor opens its normally closed (NC) contact in the other contactor’s coil circuit when it closes.</p>
-      <div class="actions"><a class="button primary" href="../../../relaywork/EIW_RelayWork_2.4.html">Open RelayWork for free</a><a class="button secondary" href="../../../assets/knowledge/rw03-three-phase-motor-reversing/reversing.json" download>Download the reversing exercise (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png"><img src="../../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png" width="1920" height="1080" alt="RelayWork Lesson 13 schematic with the 24 VDC control circuit on the left and the three-phase power circuit on the right."></a><figcaption>Lesson 13 from the RelayWork Help Center. The Vietnamese diagram labels KM1 as forward (thuận) and KM2 as reverse (nghịch).</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW03</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW03</strong></p>
+        <h1>RW03 — Three-phase motor reversing control with interlocking</h1>
+        <p class="answer">Swapping two phases changes the phase sequence and reverses a three-phase motor. If KM1 and KM2 close together, their different phase connections can cause a phase-to-phase short circuit and damage equipment. In Lesson 13, each contactor opens its normally closed (NC) contact in the other contactor’s coil circuit when it closes.</p>
+        <ul class="facts"><li>RelayWork</li><li>Advanced</li><li>Motors</li><li>Seal-in and interlocking</li></ul>
+
+        <div class="legacy-launch"><a href="../../../en/products/relaywork/">EIW RelayWork</a>
+<a class="button primary" href="../../../relaywork/EIW_RelayWork_2.4.html">Open RelayWork for free</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/rw03-three-phase-motor-reversing/reversing.json" download="reversing.json">Complete · Complete project</a><span class="filename">reversing.json</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png"><img src="../../../assets/knowledge/rw03-three-phase-motor-reversing/relaywork-rw03-reversing.png" width="1920" height="1080" alt="RelayWork Lesson 13 schematic with the 24 VDC control circuit on the left and the three-phase power circuit on the right."></a><figcaption>Lesson 13 from the RelayWork Help Center. The Vietnamese diagram labels KM1 as forward (thuận) and KM2 as reverse (nghịch).</figcaption></figure>
         <section aria-labelledby="principle"><h2 id="principle">Control and power circuits</h2><p><strong>24 VDC control circuit.</strong> The normally closed STOP button and OL1 overload contact (95–96) feed both branches. The normally open (NO) START FORWARD and START REVERSE buttons command KM1 and KM2 respectively. Each contactor has a NO seal-in contact (13–14) in parallel with its START button. That contact keeps the coil energized when you release START. Pressing STOP or tripping OL1 cuts the common feed and releases the active contactor.</p><p><strong>Power circuit.</strong> CB1 switches the three-phase supply. With KM1 closed, M1 receives L1–L2–L3 at U–V–W through OL1. With KM2 closed, it receives L1–L3–L2.</p></section>
         <section aria-labelledby="interlock"><h2 id="interlock">How do the cross-wired NC contacts work?</h2><p>When KM1 closes, its NC contact (21–22) in the KM2 branch opens. Pressing START REVERSE then leaves the KM2 coil without power. When KM2 closes, its NC contact (21–22) blocks the KM1 coil in the same way. This is the electrical interlock. Lesson 13 also models a mechanical interlock that keeps both sets of main contacts from closing together. The two interlocks complement each other. Press STOP and confirm M1 has stopped in the simulation before selecting the other direction.</p></section>
         <section aria-labelledby="practice"><h2 id="practice">Practice with RelayWork Lesson 13</h2><ol><li>Download the JSON exercise. In RelayWork 2.4, choose <strong>Open…</strong> and open the file.</li><li>Click <strong>Run</strong>. Check the initial state, then close CB1 on the schematic to supply the power circuit.</li><li>Work through the checklist and record PASS/FAIL for each row. Watch both contactors at each step to verify that only one can be closed at a time. While running in reverse, click OL1 to trip it, then click OL1 again to reset it.</li></ol></section>
         <section aria-labelledby="checklist"><h2 id="checklist">PASS/FAIL checklist</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
           <tr><th scope="row">Initial state, then close CB1</th><td>Both contactors are open and M1 is stopped.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Press START FORWARD</th><td>Only KM1 closes. M1 runs forward.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Release START FORWARD</th><td>KM1 stays energized through its seal-in contact.</td><td>□ PASS<br>□ FAIL</td></tr>
@@ -52,20 +88,18 @@
           <tr><th scope="row">Trip OL1</th><td>KM2 opens and M1 stops.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Reset OL1</th><td>M1 stays stopped until you press START again.</td><td>□ PASS<br>□ FAIL</td></tr>
           <tr><th scope="row">Start again, then click Reset on the toolbar</th><td>Both contactors open, CB1 opens and M1 stops. Close CB1 and press START to run again.</td><td>□ PASS<br>□ FAIL</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
-        <section aria-labelledby="faults"><h2 id="faults">Common faults</h2><ul><li>A cross-interlock contact is missing, is NO, or is linked to the contactor in its own branch. Check that each NC contact belongs to the opposite contactor.</li><li>Both seal-in branches can hold a run command. If an opposite-direction command closes the other contactor, press STOP and inspect the electrical interlock in the simulator.</li><li>The control circuit changes contactors but M1 keeps the same direction. Check the phase sequence at U–V–W for both power paths.</li><li>The circuit relies on the mechanical interlock alone. The mechanical interlock blocks simultaneous closure, while the cross-wired NC contacts interrupt the opposite coil circuit.</li><li>A run command stays latched after STOP or Trip. Check that STOP and the OL1 NC contact interrupt both seal-in branches.</li></ul></section>
-      </div>
-      <aside aria-label="Related resources">
-        <section class="panel" aria-labelledby="resources"><h2 id="resources">Related resources</h2><ul>
+        <section aria-labelledby="faults"><h2 id="faults">Common faults</h2><ul><li>A cross-interlock contact is missing, is NO, or is linked to the contactor in its own branch. Check that each NC contact belongs to the opposite contactor.</li><li>Both seal-in branches can hold a run command. If an opposite-direction command closes the other contactor, press STOP and inspect the electrical interlock in the simulator.</li><li>The control circuit changes contactors but M1 keeps the same direction. Check the phase sequence at U–V–W for both power paths.</li><li>The circuit relies on the mechanical interlock alone. The mechanical interlock blocks simultaneous closure, while the cross-wired NC contacts interrupt the opposite coil circuit.</li><li>A run command stays latched after STOP or Trip. Check that STOP and the OL1 NC contact interrupt both seal-in branches.</li></ul></section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="resources"><h2 id="resources">Related resources</h2><ul>
           <li><a href="../rw02-three-phase-dol/">RW02 · Direct-on-line starting of a three-phase motor (DOL)</a></li>
           <li><a href="../../../relaywork/help/index.html#en-lesson-13">Help Center · Lesson 13</a></li>
           <li><a href="../../../en/products/relaywork/">About RelayWork</a></li>
         </ul></section>
-        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>RelayWork does not model motor inertia in this lesson. Use the simulator for practice. Real equipment requires proper design, inspection and electrical safety checks.</p></section>
-      </aside>
-    </div>
-  </article></main>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Simulation limits</h2><p>RelayWork does not model motor inertia in this lesson. Use the simulator for practice. Real equipment requires proper design, inspection and electrical safety checks.</p></section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../rw02-three-phase-dol/" rel="prev">Previous lesson · RW02 — Direct-on-line starting of a three-phase motor (DOL)</a></li><li><a href="../rw04-star-delta-starter-timer/" rel="next">Next lesson · RW04 — Star–delta motor starting using a timer</a></li><li><a href="../rw01-start-stop-24vdc/">RW01 — Design and simulate a 24 VDC START–STOP circuit with AI</a></li><li><a href="../plcw04-motor-seal-in-circuit/">PLCW04 — Motor Seal-in Circuit in Ladder Logic</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

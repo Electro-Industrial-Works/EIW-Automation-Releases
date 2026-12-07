@@ -10,32 +10,67 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw05-pnp-sensor-relay/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw05-pnp-sensor-relay/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW05 — PNP Sensor Controlling a Relay">
+  <meta property="og:title" content="RW05 — PNP Sensor Controlling a Relay · EIW Automation Community">
   <meta property="og:description" content="Use RelayWork Lesson 6 to identify L+, M and Q and watch PNP sensor B1 drive relay K1 and lamp H1.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw05-pnp-sensor-relay/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png">
   <meta property="og:image:alt" content="Lesson 6 with B1 sourcing at Q, K1 energized and H1 lit.">
-  <meta property="og:locale" content="en_US">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW05 — PNP Sensor Controlling a Relay", "description": "Use RelayWork Lesson 6 to identify L+, M and Q and watch PNP sensor B1 drive relay K1 and lamp H1.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw05-pnp-sensor-relay/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw05-pnp-sensor-relay/", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Use RelayWork Lesson 6 to identify L+, M and Q and watch PNP sensor B1 drive relay K1 and lamp H1.","headline":"RW05 — PNP Sensor Controlling a Relay · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"],"inLanguage":"en","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw05-pnp-sensor-relay/"}</script>
   <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../../en/"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Practice guides"><a href="../">Practice guides</a><a href="../../../knowledge/rw05-pnp-sensor-relay/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+    <a class="brand" href="../../"><img src="../../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Lesson navigation"><a href="../">Knowledge Hub</a> <a href="../../../knowledge/rw05-pnp-sensor-relay/" lang="vi" hreflang="vi" class="language-link">Tiếng Việt</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../../en/products/relaywork/">EIW RelayWork</a> · 2.4 · Lesson 6</p>
-      <h1>RW05 — PNP Sensor Controlling a Relay</h1>
-      <p class="answer">In RelayWork Lesson 6, when B1 detects an object, its PNP output Q supplies positive voltage to the K1 coil. K1 closes its normally open contact 13–14 to feed lamp H1 from the supply. When the object leaves, Q switches off, K1 releases and H1 goes out.</p>
-      <div class="actions"><a class="button primary" href="../../../assets/knowledge/rw05-pnp-sensor-relay/pnp-sensor-relay.json" download>Download the PNP exercise (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"><img src="../../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png" width="1470" height="1020" alt="Lesson 6 with B1 sourcing at Q, K1 energized and H1 lit."></a><figcaption>B1 is detecting an object. Q feeds K1, and H1 receives power through the K1 NO contact. Open the full-size image to see the terminals.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW05</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW05</strong></p>
+        <h1>RW05 — PNP Sensor Controlling a Relay</h1>
+        <p class="answer">In RelayWork Lesson 6, when B1 detects an object, its PNP output Q supplies positive voltage to the K1 coil. K1 closes its normally open contact 13–14 to feed lamp H1 from the supply. When the object leaves, Q switches off, K1 releases and H1 goes out.</p>
+        <ul class="facts"><li>RelayWork</li><li>Intermediate</li><li>Sensors</li><li>Seal-in and interlocking</li></ul>
+
+        <div class="legacy-launch"><a href="../../../en/products/relaywork/">EIW RelayWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Download practice files</h2><ul class="download-grid"><li class="panel download"><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/pnp-sensor-relay.json" download="pnp-sensor-relay.json">Complete · Complete project</a><span class="filename">pnp-sensor-relay.json</span><p>Open in the lesson software to compare and run the simulation.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"><img src="../../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png" width="1470" height="1020" alt="Lesson 6 with B1 sourcing at Q, K1 energized and H1 lit."></a><figcaption>B1 is detecting an object. Q feeds K1, and H1 receives power through the K1 NO contact. Open the full-size image to see the terminals.</figcaption></figure>
         <section aria-labelledby="principle">
           <h2 id="principle">Sensor power and the Q signal</h2>
           <p>The goal is to identify the two power terminals and the signal terminal, then follow how the sensor switches a load through a relay. B1 is a normally open (NO) PNP proximity sensor. L+ takes +24 VDC and M connects to 0 V. Q supplies positive voltage when B1 is powered correctly and detects an object. H1 takes +24 VDC through the K1 contact, so you can follow the coil circuit and the load circuit separately.</p>
@@ -59,23 +94,21 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">PASS/FAIL checklist</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Action</th><th scope="col">Expected observation</th><th scope="col">Your result</th></tr></thead><tbody>
             <tr><th scope="row">Click Run</th><td>Q is off, K1 is released and H1 is off.</td><td><select aria-label="Result for Click Run"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Click B1 to detect an object</th><td>Q sources voltage. K1 energizes, its NO contact closes and H1 lights.</td><td><select aria-label="Result for Click B1 to detect an object"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Click B1 again to clear the object</th><td>K1 releases, its NO contact opens and H1 goes out.</td><td><select aria-label="Result for Click B1 again to clear the object"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Interrupt L+ in a test copy while B1 detects</th><td>B1 indicates a missing supply, K1 releases and H1 goes out.</td><td><select aria-label="Result for Interrupt L+ in a test copy while B1 detects"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Activate B1 and click Reset</th><td>B1 returns to no detection. K1 and H1 are off.</td><td><select aria-label="Result for Activate B1 and click Reset"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
-        </section>
-      </div>
-      <aside>
-        <section class="panel" aria-labelledby="connections"><h2 id="connections">Devices and terminals</h2>
-          <table aria-labelledby="connections"><thead><tr><th scope="col">Device</th><th scope="col">Lesson 6 connection</th></tr></thead><tbody>
+          </tbody></table></div>
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="connections"><h2 id="connections">Devices and terminals</h2>
+          <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="connections"><table aria-labelledby="connections"><thead><tr><th scope="col">Device</th><th scope="col">Lesson 6 connection</th></tr></thead><tbody>
             <tr><th scope="row">B1</th><td>L+ → +24 VDC, M → 0 V, Q → K1 A1.</td></tr>
             <tr><th scope="row">K1 coil</th><td>A1 takes Q, A2 returns to 0 V.</td></tr>
             <tr><th scope="row">K1 NO</th><td>13 takes +24 VDC, 14 feeds H1 X1.</td></tr>
             <tr><th scope="row">H1 lamp</th><td>X1 takes power through K1, X2 returns to 0 V.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section class="panel" aria-labelledby="resources">
           <h2 id="resources">Related resources</h2>
@@ -84,10 +117,10 @@
             <li><a href="../../../relaywork/help/index.html#en-lesson-06">Help Center · Lesson 6</a></li>
             <li><a href="../rw01-start-stop-24vdc/">RW01 · 24 VDC START–STOP circuit</a></li>
           </ul>
-        </section>
-      </aside>
-    </div>
-  </article></main>
+        </section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Continue learning</h2><ul><li><a href="../rw04-star-delta-starter-timer/" rel="prev">Previous lesson · RW04 — Star–delta motor starting using a timer</a></li><li><a href="../rw06-ton-vs-tof-timers/" rel="next">Next lesson · RW06 — TON vs TOF Timers: On-delay and Off-delay</a></li><li><a href="../plcw05-cylinder-two-limit-sensors/">PLCW05 — Cylinder Sequence with Two Limit Sensors</a></li><li><a href="../plcw02-conveyor-product-counter/">PLCW02 — Counting products on a conveyor using a sensor</a></li><li><a href="../">Browse the library</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">See the latest lesson</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

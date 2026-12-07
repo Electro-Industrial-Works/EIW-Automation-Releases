@@ -10,41 +10,76 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw06-ton-vs-tof-timers/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw06-ton-vs-tof-timers/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW06 — Phân biệt timer TON và TOF">
+  <meta property="og:title" content="RW06 — Phân biệt timer TON và TOF · EIW Automation Community">
   <meta property="og:description" content="So sánh TON trễ bật ở Bài 7 và TOF trễ tắt ở Bài 8. Cả hai timer RelayWork đặt 3 giây và có tệp thực hành riêng.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw06-ton-vs-tof-timers/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png">
   <meta property="og:image:alt" content="TON T1 đang đếm trong Bài 7, tải báo đang đếm bật, tải báo đã tác động tắt.">
-  <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW06 — Phân biệt timer TON và TOF", "description": "So sánh TON trễ bật ở Bài 7 và TOF trễ tắt ở Bài 8. Cả hai timer RelayWork đặt 3 giây và có tệp thực hành riêng.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw06-ton-vs-tof-timers/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw06-ton-vs-tof-timers/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"So sánh TON trễ bật ở Bài 7 và TOF trễ tắt ở Bài 8. Cả hai timer RelayWork đặt 3 giây và có tệp thực hành riêng.","headline":"RW06 — Phân biệt timer TON và TOF · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw06-ton-vs-tof-timers/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/rw06-ton-vs-tof-timers/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/rw06-ton-vs-tof-timers/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/relaywork/">EIW RelayWork</a> · 2.4 · Bài 7 và 8</p>
-      <h1>RW06 — Phân biệt timer TON và TOF</h1>
-      <p class="answer">Trong RelayWork, TON ở Bài 7 đợi đủ 3 giây sau khi giữ GO rồi mới bật tải báo hoàn thành. TOF ở Bài 8 bật đèn H1 khi bật S1 và chỉ bắt đầu đếm 3 giây để tắt đèn sau khi tắt S1. Hãy nhìn cạnh nào của tín hiệu làm timer bắt đầu đếm.</p>
-      <div class="actions"><a class="button primary" href="../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-07-ton.json" download>Tải Bài 7 · TON (.json)</a><a class="button secondary" href="../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-08-tof.json" download>Tải Bài 8 · TOF (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png"><img src="../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png" width="1470" height="1020" alt="TON T1 đang đếm trong Bài 7, tải báo đang đếm bật, tải báo đã tác động tắt."></a><figcaption>Bài 7. Giữ GO để TON đếm. Tải báo đang đếm có điện, còn tải báo hoàn thành vẫn tắt.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW06</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW06</strong></p>
+        <h1>RW06 — Phân biệt timer TON và TOF</h1>
+        <p class="answer">Trong RelayWork, TON ở Bài 7 đợi đủ 3 giây sau khi giữ GO rồi mới bật tải báo hoàn thành. TOF ở Bài 8 bật đèn H1 khi bật S1 và chỉ bắt đầu đếm 3 giây để tắt đèn sau khi tắt S1. Hãy nhìn cạnh nào của tín hiệu làm timer bắt đầu đếm.</p>
+        <ul class="facts"><li>RelayWork</li><li>Cơ bản</li><li>Bộ định thời</li><li>Tự giữ và liên động</li></ul>
+
+        <div class="legacy-launch"><a href="../../products/relaywork/">EIW RelayWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-07-ton.json" download="lesson-07-ton.json">Complete · Bản hoàn chỉnh</a><span class="filename">lesson-07-ton.json</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li><li class="panel download"><a href="../../assets/knowledge/rw06-ton-vs-tof-timers/lesson-08-tof.json" download="lesson-08-tof.json">Complete · Bản hoàn chỉnh</a><span class="filename">lesson-08-tof.json</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png"><img src="../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-ton.png" width="1470" height="1020" alt="TON T1 đang đếm trong Bài 7, tải báo đang đếm bật, tải báo đã tác động tắt."></a><figcaption>Bài 7. Giữ GO để TON đếm. Tải báo đang đếm có điện, còn tải báo hoàn thành vẫn tắt.</figcaption></figure>
         <figure><a href="../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-tof.png"><img src="../../assets/knowledge/rw06-ton-vs-tof-timers/relaywork-rw06-tof.png" width="1470" height="1020" alt="TOF T1 đang đếm sau khi S1 tắt, H1 vẫn sáng."></a><figcaption>Bài 8. S1 đã mở và điện áp ở đầu vào timer về 0 V. H1 còn sáng trong khoảng trễ tắt.</figcaption></figure>
         <section aria-labelledby="compare">
           <h2 id="compare">So sánh theo thời điểm đầu vào thay đổi</h2>
-          <table aria-labelledby="compare"><thead><tr><th scope="col">Thời điểm</th><th scope="col">TON · Bài 7</th><th scope="col">TOF · Bài 8</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="compare"><table aria-labelledby="compare"><thead><tr><th scope="col">Thời điểm</th><th scope="col">TON · Bài 7</th><th scope="col">TOF · Bài 8</th></tr></thead><tbody>
             <tr><th scope="row">Ban đầu</th><td>Tải báo nghỉ bật, tải hoàn thành tắt.</td><td>H1 tắt.</td></tr>
             <tr><th scope="row">Đầu vào ON</th><td>Đếm 3 giây. Tải hoàn thành bật khi đủ giờ.</td><td>H1 sáng ngay.</td></tr>
             <tr><th scope="row">Đầu vào OFF</th><td>Tải hoàn thành tắt và số đếm về 0.</td><td>Đếm 3 giây. H1 vẫn sáng trong lúc đếm.</td></tr>
             <tr><th scope="row">Đổi ý giữa lúc đếm</th><td>Nhả GO sớm sẽ hủy trễ bật.</td><td>Bật lại S1 sẽ hủy lần trễ tắt. Lần tắt sau bắt đầu đủ 3 giây mới.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section aria-labelledby="ton">
           <h2 id="ton">Bài 7 · Giữ GO để chạy TON</h2>
@@ -67,7 +102,7 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
             <tr><th scope="row">TON · bắt đầu với GO OFF</th><td>Chỉ tải chỉ báo nghỉ bật.</td><td><select aria-label="Kết quả cho TON · bắt đầu với GO OFF"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">TON · giữ GO dưới 3 giây</th><td>Tải báo đang đếm bật, tải hoàn thành tắt.</td><td><select aria-label="Kết quả cho TON · giữ GO dưới 3 giây"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">TON · giữ GO đủ 3 giây</th><td>Tải hoàn thành bật.</td><td><select aria-label="Kết quả cho TON · giữ GO đủ 3 giây"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
@@ -76,12 +111,9 @@
             <tr><th scope="row">TOF · giữ S1 OFF đủ 3 giây</th><td>H1 tắt.</td><td><select aria-label="Kết quả cho TOF · giữ S1 OFF đủ 3 giây"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">TOF · bật lại S1 trong lúc trễ</th><td>H1 tiếp tục sáng. Lần tắt tiếp theo đếm lại đủ 3 giây.</td><td><select aria-label="Kết quả cho TOF · bật lại S1 trong lúc trễ"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Bấm Đặt lại trong mỗi bài</th><td>TON trở về báo nghỉ, H1 của TOF tắt.</td><td><select aria-label="Kết quả cho Bấm Đặt lại trong mỗi bài"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
-        </section>
-      </div>
-      <aside>
-
-        <section class="panel" aria-labelledby="resources">
+          </tbody></table></div>
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="resources">
           <h2 id="resources">Tài liệu liên quan</h2>
           <ul>
             <li><a href="../../products/relaywork/">EIW RelayWork</a></li>
@@ -89,10 +121,10 @@
             <li><a href="../../relaywork/help/index.html#vi-lesson-08">Help Center · Bài 8 TOF</a></li>
             <li><a href="../rw04-star-delta-starter-timer/">RW04 · Khởi động sao–tam giác bằng timer</a></li>
           </ul>
-        </section>
-      </aside>
-    </div>
-  </article></main>
+        </section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../rw05-pnp-sensor-relay/" rel="prev">Bài trước · RW05 — Cảm biến PNP điều khiển relay</a></li><li><a href="../plcwork-traffic-lights/">Mô phỏng đèn giao thông bằng Ladder trong PLCWork</a></li><li><a href="../plcwork-t09-bottle-confirmation/">Tập 09 — Chai đến dưới vòi, khi nào được rót?</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

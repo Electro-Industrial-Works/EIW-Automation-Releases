@@ -10,32 +10,67 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw05-pnp-sensor-relay/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw05-pnp-sensor-relay/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW05 — Cảm biến PNP điều khiển relay">
+  <meta property="og:title" content="RW05 — Cảm biến PNP điều khiển relay · EIW Automation Community">
   <meta property="og:description" content="Thử Bài 6 của RelayWork để phân biệt L+, M và Q, theo dõi cảm biến PNP B1 điều khiển relay K1 và đèn H1.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw05-pnp-sensor-relay/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png">
   <meta property="og:image:alt" content="Sơ đồ Bài 6 với B1 đang cấp dương ở Q, cuộn K1 hút và H1 sáng.">
-  <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW05 — Cảm biến PNP điều khiển relay", "description": "Thử Bài 6 của RelayWork để phân biệt L+, M và Q, theo dõi cảm biến PNP B1 điều khiển relay K1 và đèn H1.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw05-pnp-sensor-relay/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw05-pnp-sensor-relay/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Thử Bài 6 của RelayWork để phân biệt L+, M và Q, theo dõi cảm biến PNP B1 điều khiển relay K1 và đèn H1.","headline":"RW05 — Cảm biến PNP điều khiển relay · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw05-pnp-sensor-relay/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Hướng dẫn thực hành"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/rw05-pnp-sensor-relay/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/rw05-pnp-sensor-relay/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/relaywork/">EIW RelayWork</a> · 2.4 · Bài 6</p>
-      <h1>RW05 — Cảm biến PNP điều khiển relay</h1>
-      <p class="answer">Trong RelayWork Bài 6, khi B1 phát hiện vật, ngõ ra PNP Q cấp điện áp dương cho cuộn K1. K1 hút và đóng tiếp điểm thường mở 13–14 để cấp nguồn riêng cho đèn H1. Khi vật rời vùng phát hiện, Q ngắt, K1 nhả và H1 tắt.</p>
-      <div class="actions"><a class="button primary" href="../../assets/knowledge/rw05-pnp-sensor-relay/pnp-sensor-relay.json" download>Tải bài tập PNP (.json)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><a href="../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"><img src="../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png" width="1470" height="1020" alt="Sơ đồ Bài 6 với B1 đang cấp dương ở Q, cuộn K1 hút và H1 sáng."></a><figcaption>B1 đang phát hiện vật. Q cấp dương cho K1, còn H1 nhận điện qua tiếp điểm NO của K1. Bấm ảnh để xem rõ chân nối.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW05</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW05</strong></p>
+        <h1>RW05 — Cảm biến PNP điều khiển relay</h1>
+        <p class="answer">Trong RelayWork Bài 6, khi B1 phát hiện vật, ngõ ra PNP Q cấp điện áp dương cho cuộn K1. K1 hút và đóng tiếp điểm thường mở 13–14 để cấp nguồn riêng cho đèn H1. Khi vật rời vùng phát hiện, Q ngắt, K1 nhả và H1 tắt.</p>
+        <ul class="facts"><li>RelayWork</li><li>Trung cấp</li><li>Cảm biến</li><li>Tự giữ và liên động</li></ul>
+
+        <div class="legacy-launch"><a href="../../products/relaywork/">EIW RelayWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/rw05-pnp-sensor-relay/pnp-sensor-relay.json" download="pnp-sensor-relay.json">Complete · Bản hoàn chỉnh</a><span class="filename">pnp-sensor-relay.json</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><figure><a href="../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png"><img src="../../assets/knowledge/rw05-pnp-sensor-relay/relaywork-rw05-pnp.png" width="1470" height="1020" alt="Sơ đồ Bài 6 với B1 đang cấp dương ở Q, cuộn K1 hút và H1 sáng."></a><figcaption>B1 đang phát hiện vật. Q cấp dương cho K1, còn H1 nhận điện qua tiếp điểm NO của K1. Bấm ảnh để xem rõ chân nối.</figcaption></figure>
         <section aria-labelledby="principle">
           <h2 id="principle">Nguồn cảm biến và tín hiệu Q</h2>
           <p>Mục tiêu là tìm đúng hai chân cấp nguồn và một chân tín hiệu, rồi theo dõi cách ngõ ra cảm biến điều khiển một tải qua relay. B1 là cảm biến tiệm cận PNP ở chế độ thường mở (NO). L+ nhận +24 VDC, M nối 0 V. Q chỉ cấp dương khi có nguồn đúng và B1 phát hiện vật. H1 lấy +24 VDC qua tiếp điểm K1, nhờ vậy có thể quan sát riêng nhánh cuộn hút và nhánh tải.</p>
@@ -59,23 +94,21 @@
         </section>
         <section aria-labelledby="checklist">
           <h2 id="checklist">Bảng kiểm PASS/FAIL</h2>
-          <table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" tabindex="0" aria-labelledby="checklist"><table aria-labelledby="checklist"><thead><tr><th scope="col">Thao tác</th><th scope="col">Kết quả cần thấy</th><th scope="col">Ghi kết quả</th></tr></thead><tbody>
             <tr><th scope="row">Vừa bấm Chạy</th><td>Q ngắt, K1 nhả, H1 tắt.</td><td><select aria-label="Kết quả cho Vừa bấm Chạy"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Bấm B1 để phát hiện vật</th><td>Q cấp dương. K1 hút, NO K1 đóng và H1 sáng.</td><td><select aria-label="Kết quả cho Bấm B1 để phát hiện vật"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Bấm B1 để bỏ vật</th><td>K1 nhả, NO K1 mở và H1 tắt.</td><td><select aria-label="Kết quả cho Bấm B1 để bỏ vật"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Ngắt L+ trong bản thử riêng khi B1 phát hiện</th><td>B1 báo thiếu nguồn, K1 nhả, H1 tắt.</td><td><select aria-label="Kết quả cho Ngắt L+ trong bản thử riêng khi B1 phát hiện"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
             <tr><th scope="row">Bật B1 rồi bấm Đặt lại</th><td>B1 trở về trạng thái chưa phát hiện, K1 và H1 tắt.</td><td><select aria-label="Kết quả cho Bật B1 rồi bấm Đặt lại"><option value="">—</option><option>PASS</option><option>FAIL</option></select></td></tr>
-          </tbody></table>
-        </section>
-      </div>
-      <aside>
-        <section class="panel" aria-labelledby="connections"><h2 id="connections">Thiết bị và chân nối</h2>
-          <table aria-labelledby="connections"><thead><tr><th scope="col">Thiết bị</th><th scope="col">Kết nối trong Bài 6</th></tr></thead><tbody>
+          </tbody></table></div>
+        </section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="connections"><h2 id="connections">Thiết bị và chân nối</h2>
+          <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="connections"><table aria-labelledby="connections"><thead><tr><th scope="col">Thiết bị</th><th scope="col">Kết nối trong Bài 6</th></tr></thead><tbody>
             <tr><th scope="row">B1</th><td>L+ → +24 VDC, M → 0 V, Q → A1 của K1.</td></tr>
             <tr><th scope="row">Cuộn K1</th><td>A1 nhận Q, A2 về 0 V.</td></tr>
             <tr><th scope="row">NO K1</th><td>13 nhận +24 VDC, 14 nối X1 của H1.</td></tr>
             <tr><th scope="row">Đèn H1</th><td>X1 nhận điện qua K1, X2 về 0 V.</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </section>
         <section class="panel" aria-labelledby="resources">
           <h2 id="resources">Tài liệu liên quan</h2>
@@ -84,10 +117,10 @@
             <li><a href="../../relaywork/help/index.html#vi-lesson-06">Help Center · Bài 6</a></li>
             <li><a href="../rw01-start-stop-24vdc/">RW01 · Mạch START–STOP 24 VDC</a></li>
           </ul>
-        </section>
-      </aside>
-    </div>
-  </article></main>
+        </section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../rw04-star-delta-starter-timer/" rel="prev">Bài trước · RW04 — Khởi động sao–tam giác bằng timer</a></li><li><a href="../rw06-ton-vs-tof-timers/" rel="next">Bài tiếp theo · RW06 — Phân biệt timer TON và TOF</a></li><li><a href="../plcw05-cylinder-two-limit-sensors/">PLCW05 — Chu trình xy lanh với hai cảm biến hành trình</a></li><li><a href="../plcw02-conveyor-product-counter/">PLCW02 — Đếm sản phẩm trên băng tải bằng cảm biến</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

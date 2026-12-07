@@ -10,45 +10,79 @@
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/rw01-start-stop-24vdc/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI">
+  <meta property="og:title" content="RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI · EIW Automation Community">
   <meta property="og:description" content="Dùng AI tạo văn bản mạch START–STOP 24 VDC, nhập vào RelayWork và kiểm tra START, tự giữ K1, STOP và đèn H1.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp">
   <meta property="og:image:alt" content="Sơ đồ START–STOP 24 VDC trong RelayWork 2.4 lúc bắt đầu mô phỏng. H1 đang tắt.">
-  <meta property="og:locale" content="vi_VN">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI", "description": "Dùng AI tạo văn bản mạch START–STOP 24 VDC, nhập vào RelayWork và kiểm tra START, tự giữ K1, STOP và đèn H1.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/", "mainEntityOfPage": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp", "publisher": {"@type": "Organization", "name": "EIW Automation Community"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Dùng AI tạo văn bản mạch START–STOP 24 VDC, nhập vào RelayWork và kiểm tra START, tự giữ K1, STOP và đèn H1.","headline":"RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI · EIW Automation Community","image":["https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp"],"inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/rw01-start-stop-24vdc/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Điều hướng bài hướng dẫn"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/rw01-start-stop-24vdc/" lang="en" hreflang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/rw01-start-stop-24vdc/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/relaywork/">EIW RelayWork</a> · 2.4.0 · RW01</p>
-      <h1>RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI</h1>
-      <p class="answer">Tạo prompt từ RelayWork, gửi AI rồi nhập toàn bộ văn bản mạch trả về. Trong mô phỏng, nhấn START để bật H1, thả START để kiểm tra tự giữ và nhấn STOP để tắt H1.</p>
-      <div class="actions"><a class="button primary" href="../../relaywork/EIW_RelayWork_2.4.html">Mở RelayWork miễn phí</a><a class="button secondary" href="../../assets/knowledge/rw01-start-stop-24vdc/start-stop.txt" download="T01_RW01_START_STOP_Hoan_chinh.txt">Bản hoàn chỉnh để chạy thử (.txt)</a></div>
-    </header>
-    <div class="article-grid">
-      <div>
-        <figure><img src="../../assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp" width="1440" height="810" alt="Sơ đồ START–STOP 24 VDC trong RelayWork 2.4 lúc bắt đầu mô phỏng. H1 đang tắt."><figcaption>Khung hình thật từ RW01. Nhánh R1 điều khiển K1, nhánh R2 điều khiển H1. H1 đang tắt ở trạng thái ban đầu.</figcaption></figure>
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#relaywork">RelayWork</a></li><li><span aria-current="page">RW01</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>RW01</strong></p>
+        <h1>RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI</h1>
+        <p class="answer">Tạo prompt từ RelayWork, gửi AI rồi nhập toàn bộ văn bản mạch trả về. Trong mô phỏng, nhấn START để bật H1, thả START để kiểm tra tự giữ và nhấn STOP để tắt H1.</p>
+        <ul class="facts"><li>RelayWork</li><li>Cơ bản</li><li>Phiên bản đã kiểm thử 2.4</li><li>Tự giữ và liên động</li><li>Thiết kế với AI</li></ul>
+
+        <div class="legacy-launch"><a href="../../products/relaywork/">EIW RelayWork</a>
+<a class="button primary" href="../../relaywork/EIW_RelayWork_2.4.html">Mở RelayWork miễn phí</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/rw01-start-stop-24vdc/start-stop.txt" download="T01_RW01_START_STOP_Hoan_chinh.txt">Complete · Bản hoàn chỉnh</a><span class="filename">T01_RW01_START_STOP_Hoan_chinh.txt</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+      <section class="" aria-labelledby="video"><h2 id="video">Video hướng dẫn</h2><a href="https://www.youtube.com/watch?v=Up6dif3PeMo">Xem video trên YouTube</a></section>
+      <div class="article-grid">
+        <div><figure><img src="../../assets/knowledge/rw01-start-stop-24vdc/relaywork-rw01-simulation.webp" width="1440" height="810" alt="Sơ đồ START–STOP 24 VDC trong RelayWork 2.4 lúc bắt đầu mô phỏng. H1 đang tắt."><figcaption>Khung hình thật từ RW01. Nhánh R1 điều khiển K1, nhánh R2 điều khiển H1. H1 đang tắt ở trạng thái ban đầu.</figcaption></figure>
         <section aria-labelledby="problem"><h2 id="problem">Bài toán thực tế</h2><p>Mô phỏng một mạch điều khiển 24 VDC có nút START thường mở, STOP thường đóng, relay K1 và đèn báo chạy H1. Yêu cầu là bấm START một lần thì H1 sáng và giữ sáng cho đến khi bấm STOP.</p></section>
         <section aria-labelledby="principle"><h2 id="principle">Nguyên lý tự giữ</h2><p>Trong nhánh R1, tiếp điểm thường mở thứ nhất của K1 mắc song song với START. Khi K1 hút, tiếp điểm này đóng và duy trì cuộn K1 sau khi thả START. STOP mở mạch điều khiển khi nhấn, làm K1 nhả. Trong nhánh R2, tiếp điểm thường mở thứ hai của K1 đóng hoặc ngắt nguồn cấp cho H1.</p></section>
         <section aria-labelledby="steps"><h2 id="steps">Thực hành trong RelayWork</h2><ol><li>Lưu bản vẽ đang mở. Trong <strong>Văn bản mạch</strong>, mở <strong>Thiết kế với AI</strong> và mô tả yêu cầu START, tự giữ khi thả START, STOP và đèn báo.</li><li>Bấm <strong>Tạo Prompt</strong>, sao chép prompt rồi gửi cho công cụ AI bên ngoài. Sao chép toàn bộ khối văn bản mạch AI trả về. Bạn cũng có thể mở tệp bài tập đã kiểm thử để lấy đúng dữ liệu của RW01.</li><li>Dán dữ liệu vào <strong>Văn bản mạch</strong>. Văn bản hợp lệ có thể tự dựng lại trang hiện hành. Nếu đã mở tệp văn bản hoặc còn thấy sơ đồ cũ, chọn <strong>Vẽ lại bản vẽ từ văn bản</strong>. Rà lại hai nhánh và thông báo kiểm tra trước khi bấm <strong>Chạy</strong>.</li><li>Thử theo thứ tự trong bảng bên dưới. Kiểm tra H1 còn sáng sau khi thả START và vẫn tắt sau khi thả STOP.</li></ol></section>
-        <section aria-labelledby="results"><h2 id="results">Kết quả kiểm thử RW01</h2><table aria-labelledby="results"><thead><tr><th scope="col">Thao tác</th><th scope="col">H1 quan sát được</th></tr></thead><tbody><tr><th scope="row">Bắt đầu mô phỏng</th><td>Tắt</td></tr><tr><th scope="row">Nhấn START</th><td>Sáng</td></tr><tr><th scope="row">Thả START</th><td>Vẫn sáng</td></tr><tr><th scope="row">Nhấn STOP</th><td>Tắt</td></tr><tr><th scope="row">Thả STOP</th><td>Vẫn tắt</td></tr><tr><th scope="row">Nhấn START lại</th><td>Sáng và giữ sáng sau khi thả</td></tr></tbody></table><p>Hồ sơ RW01 ghi PASS cho cả sáu trạng thái. RelayWork nhập hai nhánh, dựng 24 linh kiện và 19 dây. K1 dùng 2/2 tiếp điểm NO và không có cảnh báo khi nhập. Thiết kế AI đầu tiên đạt tiêu chí, nên ca sửa lỗi rồi nhập lại không được chạy.</p></section>
-        <section aria-labelledby="faq"><h2 id="faq">Câu hỏi thường gặp</h2><details><summary>Vì sao H1 vẫn sáng khi thả START?</summary><p>K1 đã đóng tiếp điểm tự giữ song song với START, nên cuộn K1 vẫn được cấp điện. Tiếp điểm K1 thứ hai tiếp tục cấp điện cho H1.</p></details><details><summary>Vì sao bài dùng STOP thường đóng?</summary><p>Khi chưa nhấn, STOP thường đóng cho phép mạch điều khiển hoạt động. Nhấn STOP làm tiếp điểm mở và ngắt đường cấp cuộn K1 trong mô phỏng.</p></details><details><summary>Hai tiếp điểm NO của K1 làm gì?</summary><p>Một tiếp điểm duy trì trạng thái K1 trong nhánh R1. Tiếp điểm còn lại đóng ngắt đèn báo H1 trong nhánh R2.</p></details><details><summary>Nếu nhập được từ AI nhưng H1 tắt khi thả START thì sao?</summary><p>Đó là tình huống giả định. Kiểm tra nhánh tự giữ, rồi mô tả thao tác, kết quả thực tế và kết quả mong muốn cho AI. Yêu cầu trả lại toàn bộ văn bản mạch đúng định dạng và chạy lại cả chuỗi thử.</p></details></section>
-      </div>
-      <aside aria-label="Tài liệu và tải xuống">
-        <section class="panel" aria-labelledby="requirements"><h2 id="requirements">Trước khi bắt đầu</h2><p>RelayWork 2.4.0 chạy trong Chrome hoặc Edge. Bài tập là văn bản DSL để nhập qua mục Văn bản mạch. Chỉ cần công cụ AI bên ngoài nếu tự tạo thiết kế mới.</p></section>
+        <section aria-labelledby="results"><h2 id="results">Kết quả kiểm thử RW01</h2><div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="results"><table aria-labelledby="results"><thead><tr><th scope="col">Thao tác</th><th scope="col">H1 quan sát được</th></tr></thead><tbody><tr><th scope="row">Bắt đầu mô phỏng</th><td>Tắt</td></tr><tr><th scope="row">Nhấn START</th><td>Sáng</td></tr><tr><th scope="row">Thả START</th><td>Vẫn sáng</td></tr><tr><th scope="row">Nhấn STOP</th><td>Tắt</td></tr><tr><th scope="row">Thả STOP</th><td>Vẫn tắt</td></tr><tr><th scope="row">Nhấn START lại</th><td>Sáng và giữ sáng sau khi thả</td></tr></tbody></table></div><p>Hồ sơ RW01 ghi PASS cho cả sáu trạng thái. RelayWork nhập hai nhánh, dựng 24 linh kiện và 19 dây. K1 dùng 2/2 tiếp điểm NO và không có cảnh báo khi nhập. Thiết kế AI đầu tiên đạt tiêu chí, nên ca sửa lỗi rồi nhập lại không được chạy.</p></section>
+        <section aria-labelledby="faq"><h2 id="faq">Câu hỏi thường gặp</h2><details><summary>Vì sao H1 vẫn sáng khi thả START?</summary><p>K1 đã đóng tiếp điểm tự giữ song song với START, nên cuộn K1 vẫn được cấp điện. Tiếp điểm K1 thứ hai tiếp tục cấp điện cho H1.</p></details><details><summary>Vì sao bài dùng STOP thường đóng?</summary><p>Khi chưa nhấn, STOP thường đóng cho phép mạch điều khiển hoạt động. Nhấn STOP làm tiếp điểm mở và ngắt đường cấp cuộn K1 trong mô phỏng.</p></details><details><summary>Hai tiếp điểm NO của K1 làm gì?</summary><p>Một tiếp điểm duy trì trạng thái K1 trong nhánh R1. Tiếp điểm còn lại đóng ngắt đèn báo H1 trong nhánh R2.</p></details><details><summary>Nếu nhập được từ AI nhưng H1 tắt khi thả START thì sao?</summary><p>Đó là tình huống giả định. Kiểm tra nhánh tự giữ, rồi mô tả thao tác, kết quả thực tế và kết quả mong muốn cho AI. Yêu cầu trả lại toàn bộ văn bản mạch đúng định dạng và chạy lại cả chuỗi thử.</p></details></section>  </div>
+        <aside class="lesson-aside"><section class="panel" aria-labelledby="requirements"><h2 id="requirements">Trước khi bắt đầu</h2><p>RelayWork 2.4.0 chạy trong Chrome hoặc Edge. Bài tập là văn bản DSL để nhập qua mục Văn bản mạch. Chỉ cần công cụ AI bên ngoài nếu tự tạo thiết kế mới.</p></section>
         <section class="panel" aria-labelledby="resources"><h2 id="resources">Tài liệu và tải xuống</h2><ul><li><a href="../../relaywork/help/index.html#vi-manual--ai-design">Help Center · Thiết kế với AI</a></li><li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0">Bản RelayWork ngoại tuyến và PDF VI/EN</a></li></ul></section>
-        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Phạm vi mô phỏng</h2><p>Kết quả chỉ áp dụng cho bài mô phỏng này. Hệ thống điện thực tế cần kiểm tra kỹ thuật và an toàn độc lập.</p></section>
-      </aside>
-    </div>
-  </article></main>
+        <section class="panel safety" aria-labelledby="limits"><h2 id="limits">Phạm vi mô phỏng</h2><p>Kết quả chỉ áp dụng cho bài mô phỏng này. Hệ thống điện thực tế cần kiểm tra kỹ thuật và an toàn độc lập.</p></section> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../rw02-three-phase-dol/" rel="next">Bài tiếp theo · RW02 — Khởi động trực tiếp động cơ ba pha (DOL)</a></li><li><a href="../plcw04-motor-seal-in-circuit/">PLCW04 — Mạch tự giữ động cơ bằng Ladder</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>

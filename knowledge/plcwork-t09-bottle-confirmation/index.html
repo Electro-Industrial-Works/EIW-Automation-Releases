@@ -9,31 +9,78 @@
   <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/">
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/plcwork-t09-bottle-confirmation/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tập 09 — Chai đến dưới vòi, khi nào được rót? · EIW Automation Community">
+  <meta property="og:description" content="Dùng TON T37 để xác nhận tín hiệu cảm biến ON liên tục 1,2 giây.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/">
+  <meta property="og:site_name" content="EIW Automation Community">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","description":"Dùng TON T37 để xác nhận tín hiệu cảm biến ON liên tục 1,2 giây.","headline":"Tập 09 — Chai đến dưới vòi, khi nào được rót? · EIW Automation Community","inLanguage":"vi","mainEntityOfPage":"https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/plcwork-t09-bottle-confirmation/"}</script>
   <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <style>
+    .breadcrumb {margin-block:.8rem}
+    .breadcrumb ol,.facts {display:flex;gap:.3rem .75rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before {content:"/";color:var(--muted);margin-inline-end:.75rem}
+    .identity strong {font-weight:700}
+    .facts {color:#d9eaee;font-size:.95rem}
+    .facts li {padding:0 .65rem;border:1px solid #7ea6aa;border-radius:.35rem}
+    .dates {color:#d9eaee;font-size:.9rem;margin-bottom:0}
+    .fixture-note {background:var(--light);border-left:4px solid var(--teal);padding:.65rem .85rem}
+    .practice {margin-block:1.4rem 1rem}
+    .download-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+    .download {margin:0;min-width:0;border:1px solid var(--line)}
+    .download a {display:inline-flex;align-items:center;min-height:2rem;font-weight:700}
+    .filename {display:block;color:var(--muted);font-size:.89rem;overflow-wrap:anywhere}
+    .technical-table,.table-scroll {min-width:0}
+    .table-scroll {overflow:auto;max-width:100%;max-height:32rem;border:1px solid var(--line);border-radius:.4rem}
+    .table-scroll table {min-width:37rem}
+    .table-scroll.compact-table table {min-width:0;overflow-wrap:anywhere}
+    .table-scroll thead {position:sticky;top:0}
+    .table-scroll:focus-visible,summary:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .lesson-aside figure {margin-block:0 1rem}
+    .article-grid figure {margin-bottom:1rem}
+    .legacy-launch a:not(.primary) {color:#b9f0e6}
+    .legacy-launch {margin-top:.8rem}
+    .intro .legacy-launch p {margin:.7rem 0 0}
+    .article-grid>div,.lesson-aside {min-width:0}
+    .brand,.language-link,summary {min-height:2rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header"><div class="shell header-row">
-    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation<br>Community</a>
-    <nav aria-label="Knowledge Hub"><a href="../">Hướng dẫn thực hành</a><a href="../../en/knowledge/plcwork-t09-bottle-confirmation/" hreflang="en" lang="en">English</a></nav>
+    <a class="brand" href="../../"><img src="../../assets/eiw-community-logo.png" width="40" height="40" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng bài học"><a href="../">Knowledge Hub</a> <a href="../../en/knowledge/plcwork-t09-bottle-confirmation/" lang="en" hreflang="en" class="language-link">English</a></nav>
   </div></header>
-  <main class="shell" id="main"><article>
-    <header class="intro">
-      <p class="identity"><a href="../../products/plcwork/">EIW PLCWork</a> · 2.4</p>
-      <h1>Tập 09 — Chai đến dưới vòi, khi nào được rót?</h1>
-      <p class="answer">Dùng TON T37 để xác nhận tín hiệu cảm biến ON liên tục 1,2 giây.</p>
-      <div class="actions"><a class="button secondary" href="../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Khoi_dau.plcw" download="T09_Tram_chiet_rot_Khoi_dau.plcw">Bản khởi đầu để tự dựng (.plcw)</a><a class="button secondary" href="../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Hoan_chinh.plcw" download="T09_Tram_chiet_rot_Hoan_chinh.plcw">Bản hoàn chỉnh để chạy thử (.plcw)</a></div>
-      <p>Bản khởi đầu đã có Canvas và các mạng nền. Bản hoàn chỉnh mở được ngay để chạy thử. Đèn Q0.1 biểu thị lệnh mở van. Mô hình dùng vật thể đại diện cho chai và không đo mức hay thể tích.</p>
-    </header>
-    <section aria-labelledby="practice">
+  <main class="shell" id="main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Đường dẫn bài học"><ol><li><a href="../../">EIW Automation Community</a></li><li><a href="../">Knowledge Hub</a></li><li><a href="../#plcwork">PLCWork</a></li><li><span aria-current="page">T09</span></li></ol></nav>
+
+    <article>
+      <header class="intro">
+        <p class="identity"><strong>T09</strong></p>
+        <h1>Tập 09 — Chai đến dưới vòi, khi nào được rót?</h1>
+        <p class="answer">Dùng TON T37 để xác nhận tín hiệu cảm biến ON liên tục 1,2 giây.</p>
+        <ul class="facts"><li>PLCWork</li><li>Trung cấp</li><li>Phiên bản đã kiểm thử 2.4</li><li>Bơm và chiết rót</li><li>Cảm biến</li><li>Bộ định thời</li></ul>
+
+        <div class="legacy-launch"><p>Bản khởi đầu đã có Canvas và các mạng nền. Bản hoàn chỉnh mở được ngay để chạy thử. Đèn Q0.1 biểu thị lệnh mở van. Mô hình dùng vật thể đại diện cho chai và không đo mức hay thể tích.</p>
+<a href="../../products/plcwork/">EIW PLCWork</a></div>
+      </header>
+      <section class="practice" aria-labelledby="lesson-files"><h2 id="lesson-files">Tải tệp thực hành</h2><ul class="download-grid"><li class="panel download"><a href="../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Khoi_dau.plcw" download="T09_Tram_chiet_rot_Khoi_dau.plcw">Starter · Bản khởi đầu</a><span class="filename">T09_Tram_chiet_rot_Khoi_dau.plcw</span><p>Mở bằng phần mềm của bài để tự hoàn thiện.</p></li><li class="panel download"><a href="../../assets/knowledge/plcwork-t09-bottle-confirmation/Tram_chiet_rot_Hoan_chinh.plcw" download="T09_Tram_chiet_rot_Hoan_chinh.plcw">Complete · Bản hoàn chỉnh</a><span class="filename">T09_Tram_chiet_rot_Hoan_chinh.plcw</span><p>Mở bằng phần mềm của bài để đối chiếu và chạy mô phỏng.</p></li></ul></section>
+
+      <div class="article-grid">
+        <div><section aria-labelledby="practice">
       <h2 id="practice">Chạy thử bài thực hành</h2>
       <ol>
         <li>Ở Mạng 3, chọn ô sau CO_CHAI (I0.1). Đặt TON T37, PT 12. T37 dùng đơn vị 100 ms.</li>
         <li>Bấm RUN và START. Tắt GIU CHAI để xem hai chai lướt qua. Bật GIU CHAI trước lượt chạy lại để dừng chai ở cảm biến.</li>
         <li>Thử PT 5 rồi dự đoán chai lướt qua có làm sáng chỉ thị Q0.1 không.</li>
       </ol>
-    </section>
-  </article></main>
+    </section>  </div>
+        <aside class="lesson-aside"> <section class="panel" aria-labelledby="lesson-onward"><h2 id="lesson-onward">Đọc tiếp</h2><ul><li><a href="../plcwork-t08-series-conveyors/" rel="prev">Bài trước · Tập 08 — Hai băng tải nối tiếp</a></li><li><a href="../plcwork-t10-bottle-fill-cycle/" rel="next">Bài tiếp theo · Tập 10 — Một chai, một lần rót</a></li><li><a href="../plcw01-two-level-pump/">PLCW01 — Điều khiển bơm theo hai phao mức</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Tập 11 — Phát hiện và phục hồi lỗi chuyển chai</a></li><li><a href="../">Xem toàn bộ thư viện</a></li><li><a href="../plcwork-t11-bottle-transfer-fault/">Xem bài mới nhất</a></li></ul></section></aside>
+      </div>
+    </article>
+  </main>
   <footer><div class="shell">EIW Automation Community</div></footer>
 </body>
 </html>
