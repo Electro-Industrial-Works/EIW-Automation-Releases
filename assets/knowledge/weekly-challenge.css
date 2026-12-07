@@ -1,0 +1,24 @@
+/* Weekly Challenge uses the Knowledge Hub type, colours and article layout. */
+.wc-hero { border-top: .27rem solid #59c9b6; }
+.wc-hero .actions { margin-top: 1rem; }
+.wc-breadcrumb {
+  align-items: center;
+  margin-block: 1rem 0;
+  font-size: .95rem;
+}
+.wc-breadcrumb [aria-current] { padding-left: .75rem; border-left: 1px solid var(--line); color: var(--muted); }
+.wc-breadcrumb + article .wc-hero { margin-top: .75rem; }
+.wc-collection { margin-top: 1.65rem; }
+.wc-collection > h2 { margin-bottom: .65rem; }
+.wc-cards { padding: 0 0 2.3rem; margin: 0; list-style: none; }
+.wc-cards .wc-card { padding: 1.15rem; border: 1px solid var(--line); background: #f8fbfb; }
+.wc-card .wc-meta { margin: 0; color: #425b70; font-size: .9rem; font-weight: 650; }
+.wc-card h3 { margin-top: .45rem; font-size: 1.2rem; line-height: 1.25; }
+.wc-card p:last-child { margin-bottom: 0; }
+.wc-detail section { min-width: 0; }
+.wc-detail > div > section + section { margin-top: 1.7rem; }
+.wc-detail li + li { margin-top: .4rem; }
+.wc-detail ul, .wc-detail ol { padding-left: 1.45rem; }
+.wc-detail .wc-aside { padding: 1rem; }
+.wc-detail .wc-aside h2 { font-size: 1.15rem; }
+.home-library-entry .home-weekly-challenge { grid-column: 1 / -1; }
