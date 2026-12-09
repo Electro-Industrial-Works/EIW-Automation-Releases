@@ -20,11 +20,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="./favicon.ico">
   <link rel="stylesheet" href="./site.css">
-  <script src="./site.js" defer></script>
+  <script src="./site.js?v=kh10" defer></script>
 <link rel="stylesheet" href="./assets/knowledge/library.css">
 <link rel="stylesheet" href="./assets/knowledge/weekly-challenge.css">
 </head>
-<body class="home">
+<body class="home" data-counter-page="home">
 <a class="skip" href="#main"><span data-copy="vi">Đến nội dung</span><span data-copy="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -66,7 +66,7 @@
       </figure>
         <p class="product-features"><span data-copy="vi">85 thiết bị · 20 bài thực hành · Thiết kế với AI</span><span data-copy="en" lang="en">85 devices · 20 practice lessons · AI-assisted design</span></p>
         <div class="actions">
-          <a class="button primary" id="launch-app" href="./relaywork/EIW_RelayWork_2.4.html"><span data-copy="vi">Mở trực tuyến</span><span data-copy="en" lang="en">Open online</span></a>
+          <a class="button primary" id="launch-app" data-counter-click="relaywork_open_click" href="./relaywork/EIW_RelayWork_2.4.html"><span data-copy="vi">Mở trực tuyến</span><span data-copy="en" lang="en">Open online</span></a>
           <a class="button outline" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0"><span data-copy="vi">Tải bản offline</span><span data-copy="en" lang="en">Download offline edition</span></a>
         </div>
         <div class="product-links">
@@ -87,14 +87,14 @@
         </figure>
         <p class="product-features"><span data-copy="vi">10 bài thực hành · Thiết kế với AI · PWL v1</span><span data-copy="en" lang="en">10 practice lessons · AI-assisted design · PWL v1</span></p>
         <div class="actions">
-          <a class="button primary" id="plcwork-download" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe"><span data-copy="vi">Tải bộ cài Windows x64</span><span data-copy="en" lang="en">Download Windows x64 Setup</span></a>
+          <a class="button primary" id="plcwork-download" data-counter-click="plcwork_download_click" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe"><span data-copy="vi">Tải bộ cài Windows x64</span><span data-copy="en" lang="en">Download Windows x64 Setup</span></a>
         </div>
         <div class="product-links">
           <a href="./products/plcwork/" data-en-href="./en/products/plcwork/">PLCWork · <span data-copy="vi">Giới thiệu</span><span data-copy="en" lang="en">Overview</span></a>
           <a href="#plcwork-guides"><span data-copy="vi">Hướng dẫn cài đặt</span><span data-copy="en" lang="en">Installation guides</span></a>
           <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0">GitHub Release</a>
         </div>
-        <p id="plcwork-downloads" hidden><span data-copy="vi">Lượt tải bộ cài trên GitHub</span><span data-copy="en" lang="en">Setup downloads on GitHub</span> <span data-download-count></span></p>
+        <p id="plcwork-downloads" hidden><span data-copy="vi">Lượt tải bộ cài trên GitHub (lũy kế)</span><span data-copy="en" lang="en">GitHub installer downloads (lifetime)</span> <span data-download-count></span></p>
       </article>
     </div>
   </div>
@@ -135,32 +135,5 @@
   </div></section>
 </main>
 <footer><div class="wrap footer-inner"><span>© 2026 James Dang – EIW</span><a href="./privacy.html" data-en-href="./privacy.html?lang=en"><span data-copy="vi">Quyền riêng tư</span><span data-copy="en" lang="en">Privacy</span></a></div></footer>
-<script>
-  (() => {
-    const counterOrigin = 'https://eiw-simple-counters.tkgm99999.workers.dev';
-    if (window.top !== window || location.origin !== 'https://electro-industrial-works.github.io') return;
-    if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(counterOrigin)) return;
-
-    const count = (path) => {
-      void fetch(counterOrigin + path, {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        keepalive: true,
-        redirect: 'error',
-      }).catch(() => {});
-    };
-
-    count('/website-visit');
-    const launch = document.getElementById('launch-app');
-    launch.addEventListener('click', (event) => {
-      if (event.isTrusted && event.button === 0) count('/relaywork-open');
-    });
-    launch.addEventListener('auxclick', (event) => {
-      if (event.isTrusted && event.button === 1) count('/relaywork-open');
-    });
-  })();
-</script>
 </body>
 </html>

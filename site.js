@@ -1,5 +1,6 @@
 (() => {
   const toggles = [...document.querySelectorAll('[data-language]')];
+  if (!toggles.length) return;
   const swap = (attribute, property) => {
     for (const element of document.querySelectorAll(`[data-en-${attribute}]`)) {
       const original = element.getAttribute(attribute);
@@ -34,6 +35,65 @@
     });
   }
   setLanguage(staticEnglish || new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'vi');
+})();
+
+(() => {
+  const page = document.body.dataset.counterPage;
+  if (!page || window.top !== window || location.origin !== 'https://electro-industrial-works.github.io') return;
+
+  const endpoint = 'https://eiw-simple-counters.tkgm99999.workers.dev/kh-10/event';
+  const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  // Keep this bounded list in sync with the Worker. These are public campaign labels.
+  const allowedGroups = [
+    'hoilaptrinhplc', 'dieukhien', '365evn', 'plc_electrical_electronics',
+    'plcprogramming2017', 'industrial_automation', 'codesys_plc',
+  ];
+  const storageKey = 'eiw-campaign-group';
+  const params = new URLSearchParams(location.search);
+  const normalize = value => value && value.length <= 32 ? value.trim().toLowerCase() : '';
+  const [source, medium, campaign, content] = utmKeys.map(key => normalize(params.get(key)));
+  let group = '';
+  if (source === 'facebook' && medium === 'group' && campaign === 'eiw_launch' && allowedGroups.includes(content)) {
+    group = content;
+  }
+  try {
+    const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+    const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    if (!utmKeys.some(key => params.has(key)) && (fromSite || reload)) {
+      const previous = sessionStorage.getItem(storageKey);
+      if (allowedGroups.includes(previous)) group = previous;
+    }
+    if (group) sessionStorage.setItem(storageKey, group);
+    else sessionStorage.removeItem(storageKey);
+  } catch {
+    // Storage is optional. A valid tagged URL still works when storage is blocked.
+  }
+
+  const attribution = group ? {
+    utm_source: 'facebook', utm_medium: 'group', utm_campaign: 'eiw_launch', utm_content: group,
+  } : {};
+
+  function count(metric) {
+    void fetch(endpoint, {
+      method: 'POST',
+      body: JSON.stringify({ metric, page, ...attribution }),
+      mode: 'cors',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+      redirect: 'error',
+    }).catch(() => {});
+  }
+
+  function countClick(event) {
+    if (!event.isTrusted || event.button !== (event.type === 'click' ? 0 : 1)) return;
+    const metric = event.target.closest?.('a[data-counter-click]')?.dataset.counterClick;
+    if (metric) count(metric);
+  }
+
+  document.addEventListener('click', countClick, { capture: true, passive: true });
+  document.addEventListener('auxclick', countClick, { capture: true, passive: true });
+  count('landing_page_view');
 })();
 
 (() => {
