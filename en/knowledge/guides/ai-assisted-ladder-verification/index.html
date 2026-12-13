@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design and verify Ladder logic with AI | EIW Automation Community</title>
+  <meta name="description" content="Specify the I/O, draft Ladder with an external AI service, then verify the seal-in circuit in PLCWork.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/ai-assisted-ladder-verification/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/ai-assisted-ladder-verification/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Design and verify Ladder logic with AI">
+  <meta property="og:description" content="Specify the I/O, draft Ladder with an external AI service, then verify the seal-in circuit in PLCWork.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/ai-assisted-ladder-verification/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png">
+  <meta property="og:image:alt" content="Motor seal-in circuit in the PLCWork workspace">
+  <link rel="stylesheet" href="../../../../assets/knowledge/article.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Design and verify Ladder logic with AI", "description": "Specify the I/O, draft Ladder with an external AI service, then verify the seal-in circuit in PLCWork.", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/ai-assisted-ladder-verification/"}, "publisher": {"@type": "Organization", "name": "EIW Automation Community", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Navigation">
+      <a href="../../">Knowledge Hub</a>
+      <a href="../../../../knowledge/guides/ai-assisted-ladder-verification/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <article>
+      <header class="intro">
+        <p class="identity"><a href="../../../products/plcwork/">EIW PLCWork</a></p>
+        <h1>Design and verify Ladder logic with AI</h1>
+        <p class="answer">Specify the I/O, draft Ladder with an external AI service, then verify the seal-in circuit in PLCWork.</p>
+        <div class="actions"><a class="button primary" href="#practice">Open the practice lessons</a></div>
+      </header>
+      <div class="article-grid">
+        <div>
+          <figure><img src="../../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png" alt="Motor seal-in circuit in the PLCWork workspace"><figcaption>Motor seal-in circuit in the PLCWork workspace</figcaption></figure>
+          <section><h2>Write test conditions before prompting</h2><p>Use the PLCW04 I/O table to specify START, STOP and the motor output. State that the motor begins off. Define stop priority when both buttons are active. Ask the AI to state its assumptions about input polarity, addresses and contact states.</p></section>
+          <section><h2>Review the result in PLCWork</h2><p>Use the AI-assisted workflow in PLCWork to prepare a prompt and send it to an external AI service. Import or apply the result in a format supported by your version. Check the I/O map and seal-in branch, and read diagnostics before running the project. Keep a separate draft so you can revert a change.</p></section>
+          <section><h2>Run four checks</h2><p>Verify that the output starts off, turns on when START is pressed, stays on when START is released and turns off when STOP is pressed. Try both inputs together to check the declared stop priority. For a mismatch, record the inputs, expected and actual output, and affected rung before asking the AI for a focused change.</p></section>
+        </div>
+        <aside><section class="panel" aria-labelledby="practice">
+          <h2 id="practice">Lessons and practice files</h2>
+          <ul>
+<li><a href="../../plcw04-motor-seal-in-circuit/#lesson-files">PLCW04 — Motor Seal-in Circuit in Ladder Logic</a></li>
+<li><a href="../../plcw01-two-level-pump/#lesson-files">PLCW01 — Two-level pump control using low and high level sensors</a></li>
+          </ul>
+        </section></aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

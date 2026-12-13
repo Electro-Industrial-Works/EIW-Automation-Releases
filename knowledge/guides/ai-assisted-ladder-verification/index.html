@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiết kế và kiểm chứng Ladder với AI | EIW Automation Community</title>
+  <meta name="description" content="Đặc tả I/O, dùng AI bên ngoài để soạn Ladder rồi kiểm chứng mạch tự giữ trong PLCWork qua bốn ca thử.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/ai-assisted-ladder-verification/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Thiết kế và kiểm chứng Ladder với AI">
+  <meta property="og:description" content="Đặc tả I/O, dùng AI bên ngoài để soạn Ladder rồi kiểm chứng mạch tự giữ trong PLCWork qua bốn ca thử.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png">
+  <meta property="og:image:alt" content="Mạch tự giữ động cơ trên giao diện PLCWork">
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Thiết kế và kiểm chứng Ladder với AI", "description": "Đặc tả I/O, dùng AI bên ngoài để soạn Ladder rồi kiểm chứng mạch tự giữ trong PLCWork qua bốn ca thử.", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/"}, "publisher": {"@type": "Organization", "name": "EIW Automation Community", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng">
+      <a href="../../">Knowledge Hub</a>
+      <a href="../../../en/knowledge/guides/ai-assisted-ladder-verification/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <article>
+      <header class="intro">
+        <p class="identity"><a href="../../../products/plcwork/">EIW PLCWork</a></p>
+        <h1>Thiết kế và kiểm chứng Ladder với AI</h1>
+        <p class="answer">Đặc tả I/O, dùng AI bên ngoài để soạn Ladder rồi kiểm chứng mạch tự giữ trong PLCWork qua bốn ca thử.</p>
+        <div class="actions"><a class="button primary" href="#practice">Mở bài thực hành</a></div>
+      </header>
+      <div class="article-grid">
+        <div>
+          <figure><img src="../../../assets/knowledge/plcw04-motor-seal-in-circuit/plcw04-lesson-3.png" alt="Mạch tự giữ động cơ trên giao diện PLCWork"><figcaption>Mạch tự giữ động cơ trên giao diện PLCWork</figcaption></figure>
+          <section><h2>Viết điều kiện kiểm thử trước khi gửi prompt</h2><p>Mô tả START, STOP và ngõ ra động cơ bằng bảng I/O của PLCW04. Ghi trạng thái ban đầu là động cơ tắt. Nêu thứ tự ưu tiên dừng khi START và STOP cùng tác động. Yêu cầu AI trình bày giả định về mức logic, địa chỉ và trạng thái tiếp điểm.</p></section>
+          <section><h2>Đọc và kiểm kết quả trong PLCWork</h2><p>Dùng luồng hỗ trợ AI của PLCWork để tạo prompt rồi chuyển sang công cụ AI bên ngoài. Nhập hoặc áp dụng kết quả theo định dạng của phiên bản đang dùng. Đối chiếu địa chỉ I/O, kiểm tra nhánh tự giữ và đọc thông báo kiểm tra trước khi chạy. Lưu bản dự thảo riêng để dễ quay lại khi cần.</p></section>
+          <section><h2>Chạy bốn ca thử</h2><p>Kiểm đầu ra tắt lúc đầu, bật khi nhấn START, giữ khi nhả START và tắt khi nhấn STOP. Thử thêm START và STOP cùng lúc theo yêu cầu ưu tiên đã đặt. Khi kết quả lệch, ghi lại đầu vào, đầu ra mong đợi, đầu ra thực tế và mạng Ladder liên quan trước khi yêu cầu AI sửa một phần.</p></section>
+        </div>
+        <aside><section class="panel" aria-labelledby="practice">
+          <h2 id="practice">Bài học và tệp thực hành</h2>
+          <ul>
+<li><a href="../../plcw04-motor-seal-in-circuit/#lesson-files">PLCW04 — Mạch tự giữ động cơ bằng Ladder</a></li>
+<li><a href="../../plcw01-two-level-pump/#lesson-files">PLCW01 — Điều khiển bơm theo hai phao mức</a></li>
+          </ul>
+        </section></aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

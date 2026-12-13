@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học PLC không cần PLC vật lý | EIW Automation Community</title>
+  <meta name="description" content="Thực hành chu kỳ quét, bảng I/O và tự giữ bằng bài điều khiển bơm hai phao trong EIW PLCWork.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/learn-plc-without-hardware/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Học PLC không cần PLC vật lý">
+  <meta property="og:description" content="Thực hành chu kỳ quét, bảng I/O và tự giữ bằng bài điều khiển bơm hai phao trong EIW PLCWork.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg">
+  <meta property="og:image:alt" content="Mô hình bơm hai phao và màn hình Ladder trong PLCWork">
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Học PLC không cần PLC vật lý", "description": "Thực hành chu kỳ quét, bảng I/O và tự giữ bằng bài điều khiển bơm hai phao trong EIW PLCWork.", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/"}, "publisher": {"@type": "Organization", "name": "EIW Automation Community", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng">
+      <a href="../../">Knowledge Hub</a>
+      <a href="../../../en/knowledge/guides/learn-plc-without-hardware/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <article>
+      <header class="intro">
+        <p class="identity"><a href="../../../products/plcwork/">EIW PLCWork</a></p>
+        <h1>Học PLC không cần PLC vật lý</h1>
+        <p class="answer">Thực hành chu kỳ quét, bảng I/O và tự giữ bằng bài điều khiển bơm hai phao trong EIW PLCWork.</p>
+        <div class="actions"><a class="button primary" href="#practice">Mở bài thực hành</a></div>
+      </header>
+      <div class="article-grid">
+        <div>
+          <figure><img src="../../../assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg" alt="Mô hình bơm hai phao và màn hình Ladder trong PLCWork"><figcaption>Mô hình bơm hai phao và màn hình Ladder trong PLCWork</figcaption></figure>
+          <section><h2>Bắt đầu bằng bảng trạng thái</h2><p>Một chu kỳ PLC đọc đầu vào, thực hiện chương trình rồi cập nhật đầu ra. Trong bài PLCW01, hai phao quyết định trạng thái mức nước và bơm có ngõ ra riêng. Trước khi chạy, viết ra bốn cột gồm chế độ AUTO, phao thấp, phao cao và trạng thái bơm mong đợi.</p></section>
+          <section><h2>Mô phỏng bơm hai phao</h2><p>Mở Starter của PLCW01 trong PLCWork 2.4 và bật AUTO khi nước dưới mức thấp. Bơm phải khởi động. Tăng mức qua phao thấp nhưng giữ phao cao chưa tác động. Bơm phải tiếp tục do nhánh tự giữ. Tác động phao cao để kiểm tra bơm dừng. Chạy thêm ca tắt AUTO khi đang bơm.</p></section>
+          <section><h2>Tìm nguyên nhân khi kết quả sai</h2><p>Nếu bơm tắt ngay lúc nước vượt phao thấp, kiểm tra nhánh tự giữ. Nếu bơm vẫn chạy khi phao cao tác động, kiểm tra tiếp điểm dừng và địa chỉ phao. Ghi trạng thái từng đầu vào trước khi đổi Ladder, rồi chạy lại toàn bộ chuỗi. So sánh với Complete sau khi đã ghi nhận kết quả của mình.</p></section>
+        </div>
+        <aside><section class="panel" aria-labelledby="practice">
+          <h2 id="practice">Bài học và tệp thực hành</h2>
+          <ul>
+<li><a href="../../plcw01-two-level-pump/#lesson-files">PLCW01 — Điều khiển bơm theo hai phao mức</a></li>
+<li><a href="../../plcw03-ctu-counter-reset/#lesson-files">PLCW03 — Bộ đếm CTU và chân RESET trong Ladder</a></li>
+          </ul>
+        </section></aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

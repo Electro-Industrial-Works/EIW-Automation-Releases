@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn PLC programming without physical hardware | EIW Automation Community</title>
+  <meta name="description" content="Practise the PLC scan cycle, I/O and seal-in logic with EIW PLCWork’s two-float pump exercise.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/learn-plc-without-hardware/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/learn-plc-without-hardware/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Learn PLC programming without physical hardware">
+  <meta property="og:description" content="Practise the PLC scan cycle, I/O and seal-in logic with EIW PLCWork’s two-float pump exercise.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/learn-plc-without-hardware/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg">
+  <meta property="og:image:alt" content="Two-float pump model and Ladder workspace in PLCWork">
+  <link rel="stylesheet" href="../../../../assets/knowledge/article.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Learn PLC programming without physical hardware", "description": "Practise the PLC scan cycle, I/O and seal-in logic with EIW PLCWork’s two-float pump exercise.", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/learn-plc-without-hardware/"}, "publisher": {"@type": "Organization", "name": "EIW Automation Community", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Navigation">
+      <a href="../../">Knowledge Hub</a>
+      <a href="../../../../knowledge/guides/learn-plc-without-hardware/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <article>
+      <header class="intro">
+        <p class="identity"><a href="../../../products/plcwork/">EIW PLCWork</a></p>
+        <h1>Learn PLC programming without physical hardware</h1>
+        <p class="answer">Practise the PLC scan cycle, I/O and seal-in logic with EIW PLCWork’s two-float pump exercise.</p>
+        <div class="actions"><a class="button primary" href="#practice">Open the practice lessons</a></div>
+      </header>
+      <div class="article-grid">
+        <div>
+          <figure><img src="../../../../assets/knowledge/plcw01-two-level-pump/plcw01-lesson-6.jpg" alt="Two-float pump model and Ladder workspace in PLCWork"><figcaption>Two-float pump model and Ladder workspace in PLCWork</figcaption></figure>
+          <section><h2>Start with a state table</h2><p>A PLC scan reads inputs, runs the program and updates outputs. In PLCW01, two floats represent water level and the pump has its own output. Before running the program, make a table with four columns for AUTO, low float, high float and the expected pump state.</p></section>
+          <section><h2>Simulate the two-float pump</h2><p>Open the PLCW01 starter in PLCWork 2.4 and enable AUTO while the water is below the lower float. The pump should start. Raise the level past the lower float while keeping the upper float inactive. The holding branch should keep the pump running. Activate the upper float to stop the pump. Also test turning AUTO off while the pump is running.</p></section>
+          <section><h2>Trace an unexpected result</h2><p>If the pump stops as soon as the water passes the lower float, check the holding branch. If it stays on at the upper float, check the stop contact and float address. Record the inputs before changing the ladder, then repeat the full sequence. Compare with the complete file after recording your own results.</p></section>
+        </div>
+        <aside><section class="panel" aria-labelledby="practice">
+          <h2 id="practice">Lessons and practice files</h2>
+          <ul>
+<li><a href="../../plcw01-two-level-pump/#lesson-files">PLCW01 — Two-level pump control using low and high level sensors</a></li>
+<li><a href="../../plcw03-ctu-counter-reset/#lesson-files">PLCW03 — CTU Counter and RESET Input in Ladder Logic</a></li>
+          </ul>
+        </section></aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

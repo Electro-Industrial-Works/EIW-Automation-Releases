@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mô phỏng DOL, đảo chiều và sao–tam giác | EIW Automation Community</title>
+  <meta name="description" content="So sánh ba cách điều khiển động cơ bằng mô hình RelayWork, với tiêu chí quan sát contactor và liên động.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/dol-reversing-star-delta/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mô phỏng DOL, đảo chiều và sao–tam giác">
+  <meta property="og:description" content="So sánh ba cách điều khiển động cơ bằng mô hình RelayWork, với tiêu chí quan sát contactor và liên động.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png">
+  <meta property="og:image:alt" content="Mô hình khởi động sao–tam giác trong RelayWork">
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mô phỏng DOL, đảo chiều và sao–tam giác", "description": "So sánh ba cách điều khiển động cơ bằng mô hình RelayWork, với tiêu chí quan sát contactor và liên động.", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/"}, "publisher": {"@type": "Organization", "name": "EIW Automation Community", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng">
+      <a href="../../">Knowledge Hub</a>
+      <a href="../../../en/knowledge/guides/dol-reversing-star-delta/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <article>
+      <header class="intro">
+        <p class="identity"><a href="../../../products/relaywork/">EIW RelayWork</a></p>
+        <h1>Mô phỏng DOL, đảo chiều và sao–tam giác</h1>
+        <p class="answer">So sánh ba cách điều khiển động cơ bằng mô hình RelayWork, với tiêu chí quan sát contactor và liên động.</p>
+        <div class="actions"><a class="button primary" href="#practice">Mở bài thực hành</a></div>
+      </header>
+      <div class="article-grid">
+        <div>
+          <figure><img src="../../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png" alt="Mô hình khởi động sao–tam giác trong RelayWork"><figcaption>Mô hình khởi động sao–tam giác trong RelayWork</figcaption></figure>
+          <section><h2>DOL · RW02</h2><p>Dùng bộ Starter và Complete của bài DOL để quan sát contactor chính. Lập bảng trạng thái cho START, duy trì sau khi nhả START, STOP và ngắt bảo vệ. Mỗi thay đổi cần có trạng thái mong đợi ở cuộn contactor trước khi bạn thao tác.</p></section>
+          <section><h2>Đảo chiều · RW03</h2><p>Chạy thuận, sau đó yêu cầu chiều nghịch trong khi chiều thuận còn hoạt động. Kiểm tra liên động giữa hai contactor. Dừng rồi yêu cầu chiều còn lại. Trạng thái cần theo dõi là mỗi thời điểm chỉ có một chiều hoạt động và mô hình động cơ đổi hướng khi đổi chiều hợp lệ.</p></section>
+          <section><h2>Sao–tam giác · RW04</h2><p>Theo dõi contactor chính, sao và tam giác qua giai đoạn khởi động rồi chuyển chế độ. Dùng trình tự đã có trong Complete để kiểm tiếp điểm timer và cơ chế ngắt trước khi đóng. Kiểm tra sao và tam giác không cùng bật. Giữ phần thực hành trên mô hình và dùng bảng quan sát làm bằng chứng.</p></section>
+        </div>
+        <aside><section class="panel" aria-labelledby="practice">
+          <h2 id="practice">Bài học và tệp thực hành</h2>
+          <ul>
+<li><a href="../../rw02-three-phase-dol/#lesson-files">RW02 — Khởi động trực tiếp động cơ ba pha (DOL)</a></li>
+<li><a href="../../rw03-three-phase-motor-reversing/#lesson-files">RW03 — Đảo chiều động cơ ba pha có liên động</a></li>
+<li><a href="../../rw04-star-delta-starter-timer/#lesson-files">RW04 — Khởi động sao–tam giác bằng timer</a></li>
+          </ul>
+        </section></aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

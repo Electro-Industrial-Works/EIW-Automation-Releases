@@ -138,4 +138,40 @@
   <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/</loc>
   </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/learn-plc-without-hardware/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/learn-plc-without-hardware/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/free-plc-simulator/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/free-plc-simulator/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/ai-assisted-ladder-verification/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/ai-assisted-ladder-verification/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/free-control-circuit-simulator/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/free-control-circuit-simulator/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/dol-reversing-star-delta/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/free-plc-practice-files/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/free-plc-practice-files/</loc>
+  </url>
 </urlset>

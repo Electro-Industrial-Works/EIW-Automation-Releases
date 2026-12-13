@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulate DOL, reversing and star–delta motor starters | EIW Automation Community</title>
+  <meta name="description" content="Compare three RelayWork motor starter exercises with checks for contactor states, timing and interlocks.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/dol-reversing-star-delta/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/dol-reversing-star-delta/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/dol-reversing-star-delta/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Simulate DOL, reversing and star–delta motor starters">
+  <meta property="og:description" content="Compare three RelayWork motor starter exercises with checks for contactor states, timing and interlocks.">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/dol-reversing-star-delta/">
+  <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png">
+  <meta property="og:image:alt" content="Star–delta starter model in RelayWork">
+  <link rel="stylesheet" href="../../../../assets/knowledge/article.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Simulate DOL, reversing and star–delta motor starters", "description": "Compare three RelayWork motor starter exercises with checks for contactor states, timing and interlocks.", "inLanguage": "en", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/dol-reversing-star-delta/"}, "publisher": {"@type": "Organization", "name": "EIW Automation Community", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../../"><img src="../../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Navigation">
+      <a href="../../">Knowledge Hub</a>
+      <a href="../../../../knowledge/guides/dol-reversing-star-delta/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <article>
+      <header class="intro">
+        <p class="identity"><a href="../../../products/relaywork/">EIW RelayWork</a></p>
+        <h1>Simulate DOL, reversing and star–delta motor starters</h1>
+        <p class="answer">Compare three RelayWork motor starter exercises with checks for contactor states, timing and interlocks.</p>
+        <div class="actions"><a class="button primary" href="#practice">Open the practice lessons</a></div>
+      </header>
+      <div class="article-grid">
+        <div>
+          <figure><img src="../../../../assets/knowledge/rw04-star-delta-starter-timer/relaywork-rw04-star-delta.png" alt="Star–delta starter model in RelayWork"><figcaption>Star–delta starter model in RelayWork</figcaption></figure>
+          <section><h2>DOL · RW02</h2><p>Use the DOL starter and complete files to observe the main contactor. Make a state table for START, holding after release, STOP and an overload trip. Write down the expected coil state before each input change.</p></section>
+          <section><h2>Reversing · RW03</h2><p>Run forward and request reverse while forward is still active. Check the interlock between the two contactors. Stop and then request the other direction. Observe that only one direction is active at a time and that the motor model reverses after a valid direction change.</p></section>
+          <section><h2>Star–delta · RW04</h2><p>Track the main, star and delta contactors during startup and changeover. Use the verified complete project to examine timer contacts and break-before-make behaviour. Check that star and delta never energize together. Record observations from the simulation in your state table.</p></section>
+        </div>
+        <aside><section class="panel" aria-labelledby="practice">
+          <h2 id="practice">Lessons and practice files</h2>
+          <ul>
+<li><a href="../../rw02-three-phase-dol/#lesson-files">RW02 — Direct-on-line starting of a three-phase motor (DOL)</a></li>
+<li><a href="../../rw03-three-phase-motor-reversing/#lesson-files">RW03 — Three-phase motor reversing control with interlocking</a></li>
+<li><a href="../../rw04-star-delta-starter-timer/#lesson-files">RW04 — Star–delta motor starting using a timer</a></li>
+          </ul>
+        </section></aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
