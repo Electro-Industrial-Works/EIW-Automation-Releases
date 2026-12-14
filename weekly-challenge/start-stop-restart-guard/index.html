@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WC-01 · Start–Stop có khóa khởi động lại · EIW Automation Community</title>
+  <meta name="description" content="Bổ sung công tắc cửa và đèn báo chưa sẵn sàng cho mạch Start–Stop 24 VDC.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/">
+  <meta property="og:title" content="WC-01 · Start–Stop có khóa khởi động lại · EIW Automation Community">
+  <meta property="og:description" content="Bổ sung công tắc cửa và đèn báo chưa sẵn sàng cho mạch Start–Stop 24 VDC.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/">
+  <link rel="stylesheet" href="../../assets/knowledge/article.css">
+  <link rel="stylesheet" href="../../assets/knowledge/weekly-challenge.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../"><img src="../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Điều hướng thử thách"><a href="../../knowledge/">Thư viện bài học</a><a href="../../en/weekly-challenge/start-stop-restart-guard/" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+
+    <nav class="wc-breadcrumb" aria-label="Điều hướng thử thách"><a href="../">Xem tất cả thử thách</a><span aria-current="page">WC-01</span></nav>
+    <article>
+      <header class="intro wc-hero">
+        <p class="identity">WC-01 · RelayWork · Trung cấp</p>
+        <h1>Start–Stop có khóa khởi động lại</h1>
+        <p class="answer">Bổ sung công tắc cửa và đèn báo chưa sẵn sàng cho mạch Start–Stop 24 VDC.</p>
+        <div class="actions"><a class="button primary" data-starter href="../../assets/knowledge/rw01-start-stop-24vdc/RW01_Khoi_dau.txt" download="RW01_Khoi_dau.txt">Tải file khởi đầu miễn phí</a></div>
+      </header>
+      <div class="article-grid wc-detail">
+        <div>
+          <section aria-labelledby="requirements">
+            <h2 id="requirements">Yêu cầu kỹ thuật</h2>
+          <ul>
+            <li>K1 tự giữ sau khi nhấn START hợp lệ; H1 chỉ sáng khi K1 chạy.</li>
+            <li>STOP hoặc mở cửa phải nhả K1 ngay. Đèn H2 báo cửa mở hoặc mạch còn chờ nhả START sau khi bị ngắt.</li>
+            <li>Nếu giữ START trong lúc đóng lại cửa hoặc nhả STOP, K1 phải giữ trạng thái tắt. Chỉ một lần nhấn START mới sau khi đã nhả nút mới được phép chạy.</li>
+          </ul>
+          </section>
+          <section aria-labelledby="conditions">
+            <h2 id="conditions">Điều kiện thực hiện</h2>
+          <ul>
+            <li>Dùng bản khởi đầu RW01 trong RelayWork 2.4 và lưu thành một mạch riêng.</li>
+            <li>Mô phỏng nguồn điều khiển 24 VDC. Cửa đóng là điều kiện cho phép chạy; bắt đầu với K1 tắt và START đã nhả.</li>
+          </ul>
+          </section>
+          <section aria-labelledby="checks">
+            <h2 id="checks">Tiêu chí tự kiểm</h2>
+          <ol>
+            <li>Cửa đóng → nhấn rồi nhả START: K1 và H1 duy trì, H2 tắt.</li>
+            <li>Đang chạy → mở cửa: K1 và H1 tắt ngay, H2 sáng.</li>
+            <li>Giữ START rồi đóng cửa: K1 vẫn tắt; nhả START rồi nhấn lại: K1 chạy.</li>
+            <li>Giữ START, nhấn rồi nhả STOP: K1 vẫn tắt cho đến một lần nhả và nhấn START mới.</li>
+          </ol>
+          </section>
+        </div>
+        <aside>
+          <section class="panel wc-aside" aria-labelledby="lesson">
+            <h2 id="lesson">Bài học liên quan</h2>
+            <p><a href="../../knowledge/rw01-start-stop-24vdc/">RW01 · RW01 — Thiết kế và mô phỏng mạch START–STOP 24 VDC bằng AI</a></p>
+            <p>Đưa tệp văn bản vào RelayWork. Thêm tiếp điểm tự giữ K1 song song với START, rồi kiểm bằng mô phỏng.</p>
+          </section>
+          <section class="panel wc-aside" aria-labelledby="solution">
+            <h2 id="solution">Lời giải và file hoàn chỉnh</h2>
+            <p>Lời giải công bố lúc <time datetime="2026-12-20T20:00:00+07:00">20:00 · 20/12/2026 (UTC+7)</time>.</p>
+          </section>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>
