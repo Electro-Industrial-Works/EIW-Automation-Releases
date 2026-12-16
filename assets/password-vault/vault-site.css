@@ -1,0 +1,18 @@
+/* EIW Tools and Password Vault only */
+.tools-section{padding-block:2rem 1rem}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tools-card{border:1px solid var(--line);border-radius:.7rem;padding:1.25rem;background:#fff}
+.tools-links{display:flex;gap:1rem;flex-wrap:wrap;padding:0;margin:1rem 0 0;list-style:none}
+.tools-vault-link{display:flex;align-items:center;gap:.8rem;margin-top:.85rem;text-decoration:none}
+.tools-vault-link img{flex:none;object-fit:contain}
+.tools-vault-link:hover strong{text-decoration:underline}
+.vault-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,24rem);gap:3rem;align-items:center;padding-block:3.2rem}
+.vault-logo{display:block;margin-bottom:1.25rem;object-fit:contain}
+.vault-shot{max-width:24rem;margin:0;overflow:hidden;border:1px solid #719198;border-radius:1rem;background:#0b3341}
+.vault-shot img{width:100%;height:auto;display:block}
+.vault-shot figcaption{padding:.7rem 1rem;color:#d6e8ec;font-size:.88rem}
+.vault-product .actions [aria-disabled=true]{pointer-events:none;opacity:.77}
+.vault-preview-notice{color:#c6dade;margin:.8rem 0 0;font-size:.9rem}
+.vault-reading{max-width:54rem;display:grid;gap:1.6rem;padding-block:2.5rem}
+.vault-reading ul,.vault-reading ol{padding-inline-start:1.4rem}.vault-reading li+li{margin-top:.4rem}
+@media(max-width:675px){.tools-grid,.vault-hero-grid{grid-template-columns:1fr}.vault-hero-grid{gap:1.45rem;padding-block:2rem}.vault-reading{padding-block:2rem}}

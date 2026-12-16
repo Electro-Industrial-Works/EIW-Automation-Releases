@@ -186,4 +186,6 @@
   <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plclink/</loc>
   </url>
+  <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/password-vault/</loc></url>
+  <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/password-vault/</loc></url>
 </urlset>
