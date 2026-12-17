@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khuếch đại BJT E chung – Phân cực cố định</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    :root { color-scheme: dark; --blue:#38bdf8; --lime:#4ade80; --amber:#fbbf24; --red:#f87171; --muted:#a4b5cb; --line:#303c50; --panel:#0d1117; }
+    body { margin:0; padding:14px 18px; background:#0f1117; color:#e2e8f0; line-height:1.4; font-size:14px; }
+    h1 { color:var(--blue); text-align:center; margin:0 0 13px; font-size:clamp(18px,2vw,23px); letter-spacing:.5px; }
+    h2 { color:var(--blue); font-size:17px; margin:0; }
+    h3 { color:#81c784; font-size:16px; margin:0 0 8px; }
+    sub { font-size:.76em; }
+    .main-layout, .guide { max-width:1440px; margin:auto; }
+    .main-layout { display:grid; grid-template-columns:360px minmax(0,1fr); gap:15px; }
+    .left-panel, .right-panel { display:flex; flex-direction:column; gap:14px; min-width:0; }
+    .card { background:#1a202c; border:1px solid #2d3748; border-radius:12px; padding:13px 15px; box-shadow:0 4px 6px #0003; }
+    .heading { display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; margin-bottom:10px; }
+    .heading small, .caption { color:var(--muted); font-size:12.5px; }
+    .schematic-container, canvas, .scope { background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+    svg { display:block; height:250px; }
+    svg text { font-family:Consolas, monospace; }
+    .svg-clickable { cursor:pointer; }
+    .svg-clickable:hover text { fill:#e9d5ff; }
+    .svg-clickable:focus-visible { outline:2px solid #c4b5fd; }
+    button { cursor:pointer; font-weight:600; background:#0f172a; border:1px solid #475569; color:#d0deef; font-size:13px; border-radius:6px; padding:5px 10px; }
+    button:hover { background:#273549; color:#fff; }
+    button:focus-visible, input:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+    .preset-group { display:grid; grid-template-columns:1.25fr 1fr .9fr; gap:6px; margin-bottom:9px; }
+    .preset-btn { font-size:12px; padding:5px 3px; border-color:currentColor; }
+    .active-mode, .ok { color:var(--lime); }
+    .sat-mode, .warn { color:var(--amber); }
+    .cutoff-mode, .bad { color:var(--red); }
+    .preset-btn.selected { background:#1c3941; box-shadow:inset 0 0 0 1px currentColor; }
+    .switch-row { display:flex; justify-content:space-between; align-items:center; background:#101724; border-radius:7px; padding:6px 10px; margin-bottom:6px; font-size:13.5px; }
+    #load-state { color:#c4b5fd; font-weight:600; }
+    .toggle-switch { position:relative; width:42px; height:22px; }
+    .toggle-switch input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; width:100%; height:100%; z-index:1; }
+    .slider-round { position:absolute; inset:0; background:#475569; border-radius:22px; }
+    .slider-round:before { position:absolute; content:""; width:16px; height:16px; left:3px; top:3px; background:white; border-radius:50%; transition:transform .16s; }
+    input:checked + .slider-round { background:#8b5cf6; }
+    input:checked + .slider-round:before { transform:translateX(20px); }
+    input:focus-visible + .slider-round { outline:2px solid white; outline-offset:2px; }
+    .control-group { display:grid; align-items:center; grid-template-columns:74px minmax(60px,1fr) 82px; column-gap:6px; min-height:29px; font-size:13.5px; }
+    .control-group input[type="range"] { width:100%; margin:0; cursor:pointer; accent-color:var(--blue); }
+    .param-val {
+      display:flex; align-items:center; justify-content:flex-end; gap:4px; padding:1px 6px;
+      border:1px solid #34445d; border-radius:5px; background:#101724;
+      color:var(--blue); cursor:text; font-weight:600; font-variant-numeric:tabular-nums;
+    }
+    .param-val input {
+      flex:1; width:0; min-width:0; height:20px; margin:0; padding:0; background:transparent;
+      border:0; outline:none; font:inherit; color:inherit; text-align:right; font-variant-numeric:tabular-nums;
+    }
+    .param-val span { font-size:12px; color:#adbed6; }
+    .param-val:hover, .param-val:focus-within { border-color:var(--blue); }
+    .param-val:focus-within { box-shadow:0 0 0 1px var(--blue); }
+    .param-val.invalid { border-color:var(--red); box-shadow:0 0 0 1px var(--red); }
+    #edit-help { font-size:12px; margin:6px 0 0; line-height:1.35; min-height:1.35em; color:#b4c6df; }
+    #edit-help.bad { color:#ffadb3; }
+    .hold { display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#d7e6fb; font-size:13px; font-weight:600; }
+    .hold input { margin:0; width:15px; height:15px; accent-color:var(--blue); }
+    .hold:has(:checked) { color:#7dd3fc; }
+    .hold:has(:disabled) { color:var(--muted); cursor:default; }
+    .scope-card #scale-note.overflow { color:#ff9aa4; font-weight:600; }
+    .scope.overflow { border-color:#ef7d87; }
+    .scope .exceed small { color:#ff9aa4; font-weight:600; }
+    .scope .channel.exceed { background:#442531; }
+    .schematic-container svg text { font-family:'Segoe UI',Tahoma,sans-serif; font-weight:600; font-size:16px; }
+    .schematic-container svg .pins text { font-size:17px; font-weight:700; }
+    .schematic-container svg text[fill="#94a3b8"] { fill:#c1cfe3; }
+    .right-panel h2 { color:#91d595; }
+    .dc-main { display:grid; grid-template-columns:minmax(0,1fr) 248px; gap:14px; align-items:stretch; }
+    .plot { min-width:0; }
+    canvas { display:block; width:100%; height:220px; }
+    .dc-main .caption { margin:7px 0 0; text-align:center; }
+    .readout { padding:9px 12px; background:#111723; border-radius:8px; border-left:3px solid var(--blue); }
+    .reading { display:flex; align-items:baseline; justify-content:space-between; gap:5px; padding:3px 0; font-size:14px; font-variant-numeric:tabular-nums; }
+    .reading + .reading { border-top:1px dashed #2d384b; }
+    .reading span { color:#bfcce0; }
+    .reading.em b { color:#7dd3fc; }
+    .status { font-weight:600; font-size:13px; }
+    .scope-card { flex:1; }
+    .scope { display:grid; grid-template-columns:155px minmax(0,1fr); align-items:stretch; }
+    #scopeCanvas { border:0; border-radius:0 8px 8px 0; height:236px; }
+    .channels { display:grid; grid-template-rows:1fr 1fr; border-right:1px solid var(--line); }
+    .channel { display:flex; flex-direction:column; justify-content:center; padding:8px 6px 8px 14px; gap:4px; font-variant-numeric:tabular-nums; }
+    .channel small { color:#abbaCE; font-size:12px; }
+    .channel strong { font-size:15px; }
+    .channel:first-child { color:var(--amber); border-bottom:1px solid var(--line); }
+    .channel:last-child { color:var(--lime); }
+    .channel b { color:#e2e8f0; font-size:13px; }
+    .measure { display:flex; justify-content:space-between; align-items:center; gap:6px 14px; flex-wrap:wrap; margin:9px 0 0; }
+    .measure strong { color:#c4b5fd; font-size:15px; }
+    .measure span { font-size:13px; color:#d3deee; }
+    .scope-card p { margin:6px 0 0; }
+    .scope-card .heading { justify-content:flex-start; }
+    #ac-status { margin-left:auto; }
+    #pause { font-size:12px; min-width:72px; }
+    .guide { margin-top:14px; }
+    summary { color:var(--blue); cursor:pointer; font-weight:600; font-size:16px; }
+    .guide-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:13px; }
+    .formula-box { background:#111723; padding:14px; border:1px solid var(--line); border-radius:8px; color:#cbd5e1; line-height:1.55; }
+    .formula-box p { margin:8px 0; }
+    .formula-box code { color:#fcd376; font-family:Consolas,monospace; font-size:14px; overflow-wrap:anywhere; }
+    .live { color:#7dd3fc; }
+    @media (min-width:1001px) and (max-height:780px) {
+      body { padding-top:9px; }
+      h1 { font-size:21px; margin-bottom:10px; }
+      #scopeCanvas { height:218px; }
+    }
+    @media (min-width:1001px) and (max-height:710px) {
+      body { padding-top:6px; }
+      h1 { font-size:19px; margin-bottom:7px; }
+      .card { padding:8px 12px; }
+      .left-panel, .right-panel { gap:9px; }
+      svg { height:213px; }
+      .readout { padding:4px 10px; }
+      .reading { padding:1px 0; }
+      .heading { margin-bottom:6px; }
+      .preset-group, .switch-row { margin-bottom:4px; }
+      .control-group { min-height:26px; }
+      .param-val input { height:18px; }
+      #edit-help { margin-top:3px; }
+      #loadLineCanvas { height:184px; }
+      #scopeCanvas { height:188px; }
+      .measure, .scope-card p { margin-top:4px; }
+    }
+    @media (max-width:1160px) {
+      .main-layout { grid-template-columns:330px minmax(0,1fr); }
+      .dc-main { grid-template-columns:minmax(0,1fr) 180px; gap:9px; }
+      .scope { grid-template-columns:136px minmax(0,1fr); }
+    }
+    @media (max-width:1000px) {
+      .main-layout, .guide-grid { grid-template-columns:minmax(0,1fr); }
+      .left-panel { display:grid; grid-template-columns:1fr 1fr; }
+      svg { height:302px; }
+      .dc-main { grid-template-columns:minmax(0,1fr) 218px; }
+    }
+    @media (max-width:700px) {
+      body { padding:10px; }
+      .left-panel, .dc-main { grid-template-columns:minmax(0,1fr); }
+      .card { padding:10px; }
+      svg { height:250px; }
+      .readout { display:grid; grid-template-columns:1fr 1fr; column-gap:12px; padding:6px; }
+      .reading { font-size:12px; }
+      .scope { grid-template-columns:117px minmax(0,1fr); }
+      .channel { padding-left:7px; }
+      .channel b { font-size:11px; }
+      .channel small { font-size:11px; }
+      #ac-status { margin-left:0; }
+    }
+
+    /* Cùng nhận diện và lựa chọn ngôn ngữ với bài EIW phân cực cố định. */
+    .lab-header { max-width:1440px; margin:0 auto 12px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; }
+    .lab-header h1 { margin:0; }
+    .brand { display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:600; white-space:nowrap; }
+    .logo { background:#1d5fd6; color:white; font-size:16px; font-weight:800; letter-spacing:1px; border-radius:8px; padding:6px 10px; }
+    .lang { display:inline-flex; justify-self:end; }
+    .lang button { padding:6px 11px; border-radius:0; }
+    .lang button:first-child { border-radius:7px 0 0 7px; }
+    .lang button:last-child { border-radius:0 7px 7px 0; }
+    .lang button[aria-pressed=true] { background:#1d5fd6; border-color:#3979ed; color:#fff; }
+    .lang button:focus-visible { position:relative; z-index:1; }
+    .load-plot { position:relative; }
+    .q-tag {
+      position:absolute; display:grid; width:max-content; grid-template-columns:auto auto auto;
+      align-items:center; gap:0 9px; padding:5px 10px; pointer-events:none; line-height:17px;
+      border:1px solid #a85971; border-radius:7px; background:#211d2b; color:#f1f5f9;
+      font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap;
+    }
+    .q-tag strong { grid-row:span 2; color:#ff91a6; font-size:18px; }
+    .q-tag span { color:#ddc9d7; font-size:12px; }
+    .q-tag sub { vertical-align:baseline; position:relative; bottom:-.2em; }
+    .q-tag b { text-align:right; font-weight:650; }
+    .reading, .channel b { font-variant-numeric:tabular-nums; }
+    @media (max-width:1120px) {
+      .brand-name { display:none; }
+      .lab-header h1 { font-size:clamp(16px,1.9vw,21px); }
+      .lang button { padding:5px 8px; }
+    }
+    @media (max-width:850px) {
+      .lab-header { grid-template-columns:1fr auto; gap:9px; }
+      .lab-header h1 { grid-column:1/-1; grid-row:2; font-size:17px; }
+      .brand-name { display:block; }
+    }
+    @media (max-width:1140px) {
+      .scope-card .heading { gap:6px 9px; }
+      .scope-card h2 { font-size:16px; }
+      #ac-status { max-width:100%; }
+    }
+    @media (min-width:1001px) and (max-width:1230px) {
+    }
+    @media (max-width:420px) {
+      .brand-name { display:none; }
+      .q-tag { font-size:12px; column-gap:6px; padding:4px 7px; }
+    }
+    @media (min-width:1001px) and (max-height:710px) {
+      .lab-header { margin-bottom:6px; }
+      .logo, .lang button { padding:4px 9px; }
+    }
+
+    /* Thực hành nằm ngoài lưới mô phỏng. */
+    #jump-practice { color:#8bdcff; border-color:#355977; padding:3px 8px; font-size:12px; margin-left:3px; }
+    #jump-practice::after { content:' ↓'; }
+    #practice summary:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+    #practice summary small { margin-left:10px; color:#b2c4db; font-weight:400; font-size:13px; }
+    .practice-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:13px 0; }
+    .practice-nav button { display:flex; align-items:center; text-align:left; padding:7px 9px; gap:9px; border-color:#354358; }
+    .practice-nav b { flex:none; font-size:12px; line-height:22px; width:22px; text-align:center; color:#b4c6de; background:#28374f; border-radius:50%; }
+    .practice-nav [aria-pressed=true] { background:#12314a; border-color:var(--blue); color:#e5f6ff; }
+    .practice-nav [aria-pressed=true] b { background:var(--blue); color:#082036; }
+    .practice-body { display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:18px; line-height:1.45; }
+    .practice-body > div { display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
+    .practice-body > div + div { padding-left:18px; border-left:1px solid var(--line); }
+    .practice-body h3 { font-size:14px; margin-bottom:4px; color:var(--muted); }
+    .practice-body p, #practice-answer p { margin:0; }
+    .practice-body ol { padding-left:21px; margin:0; }
+    .practice-body li + li { margin-top:3px; }
+    .practice-body li::marker { color:var(--blue); font-weight:600; }
+    .practice-body button { margin-top:10px; }
+    #practice-load { background:#1d5fd6; color:white; border-color:#4183eb; }
+    #practice-load:hover { background:#246de7; }
+    #practice-explain { color:#94e8ae; border-color:#418360; }
+    #practice-live { display:flex; gap:5px 18px; flex-wrap:wrap; align-items:baseline; background:#101723; border-radius:7px; padding:8px 12px; margin-top:13px; font-variant-numeric:tabular-nums; font-size:13px; }
+    #practice-live b { color:var(--blue); }
+    #practice-notice { margin-left:auto; color:#b2c4db; font-size:12.5px; }
+    #practice-values { display:contents; }
+    #practice-values span { overflow-wrap:anywhere; }
+    #practice-answer { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+    #practice-answer:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:12px 24px; align-items:center; }
+    #practice-answer h3 { font-size:14px; color:var(--lime); margin:0 0 5px; }
+    #practice-answer p { line-height:1.55; color:#d8e6fa; }
+    #practice-answer p + p { margin-top:6px; color:#ffd681; }
+    #practice-answer table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+    #practice-answer th, #practice-answer td { padding:6px 8px; text-align:right; border-bottom:1px solid var(--line); }
+    #practice-answer thead { background:var(--panel); color:#bbd9f1; }
+    #practice-answer th:first-child { text-align:left; color:#94dbff; }
+    #practice-answer tr:last-child td, #practice-answer tbody tr:last-child th { border-bottom:none; }
+    @media (max-width:1000px) {
+      .practice-nav { grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); }
+      .practice-body { grid-template-columns:1fr 1fr; gap:14px; }
+      .practice-body > div:last-child { grid-column:1/-1; padding-left:0; border-left:0; }
+      #practice-answer:not([hidden]) { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .practice-body { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .practice-body > div + div { padding:10px 0 0; border:none; border-top:1px solid var(--line); }
+      .practice-nav { grid-template-columns:1fr 1fr; }
+      .practice-nav button { gap:6px; padding:5px 6px; font-size:12px; }
+      .practice-nav button:last-child { grid-column:1/-1; }
+      #practice-answer table { table-layout:fixed; font-size:12px; }
+      #practice-answer th, #practice-answer td { padding:5px 2px; overflow-wrap:anywhere; }
+    }
+    @media (max-width:520px) { #jump-practice { display:none; } }
+    #schem .resistor { fill:#133248; stroke:#38bdf8; stroke-width:1.9; }
+    #schem [data-part] { cursor:pointer; }
+    #schem [data-part]:hover text, #schem [data-part]:focus-visible text { fill:white; text-decoration:underline; }
+    #schem #on-diagram text { font-size:13.7px; font-weight:500; }
+    #schem #s-ic, #schem #s-vc { font-size:13px; }
+    #schem #s-c1,#schem #s-c2,#schem #s-rs { font-size:13px; }
+    #schem .pins text { font-size:15px; }
+    #schem text { font-variant-numeric:tabular-nums; }
+    .control-group { grid-template-columns:54px minmax(60px,1fr) 101px; min-height:26px; }
+    .control-group:has(input:disabled) { opacity:.58; }
+    .extra { margin-top:5px; font-size:13px; }
+    .extra summary { font-size:13px; }
+    .extra[open] summary { margin-bottom:6px; }
+    #edit-help { margin-top:4px; }
+    #load-state { color:#bda4ff; }
+    .switch-row { padding:4px 9px; }
+    .scope-card .measure { margin-top:6px; }
+    .scope-card #scale-note { min-height:18px; }
+    .scope-card #ac-explain.warn { color:#fbd384; }
+    .scope-card #scope-opts { margin-top:5px; }
+    .scope-card .channel b { font-variant-numeric:tabular-nums; }
+    .options { display:flex; flex-wrap:wrap; gap:10px 15px; align-items:center; padding:9px; background:#101724; border-radius:6px; }
+    select { font-size:13px; color:#d6e3f6; background:#121e32; border:1px solid #435571; border-radius:5px; padding:4px; max-width:100%; }
+    .options label { display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    #speed { width:95px; accent-color:var(--blue); }
+    #ac-extra { display:flex; flex-wrap:wrap; gap:4px 15px; color:#bdcde5; font-variant-numeric:tabular-nums; }
+    .legend { display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:center; align-items:center; }
+    .legend .hold { font-weight:400; font-size:12px; color:#fac960; }
+    .legend span:first-child { color:var(--blue); }
+    .legend .orbit { color:#6ee7a6; }
+    #log-wrap { overflow-x:auto; }
+    #log-wrap table { border-collapse:collapse; white-space:nowrap; width:100%; font-size:13px; }
+    #log-wrap td, #log-wrap th { text-align:right; padding:6px 9px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+    #log-wrap th { color:var(--blue); }
+    #bode { height:172px; background:var(--panel); }
+    .formula-box { min-width:0; }
+    #numerics { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:6px 20px; margin-top:14px; }
+    #numerics .reading { border-bottom:1px solid var(--line); border-top:none; font-size:13px; }
+    #guide ul { padding-left:18px; }
+    #guide li+li { margin-top:5px; }
+    .guide .options { margin:12px 0; }
+    #model-label { color:#99d9fa; }
+    @media (min-width:1001px) and (max-height:780px) {
+      #scopeCanvas { height:196px; }
+      .control-group { min-height:25px; }
+      .card { padding:10px 13px; }
+    }
+    @media (min-width:1001px) and (max-height:710px) {
+      #scopeCanvas { height:165px; }
+      .control-group { min-height:23px; }
+      .card { padding:7px 10px; }
+    }
+    @media (max-width:700px) {
+      .channel strong { font-size:13px; }
+      .scope { grid-template-columns:109px minmax(0,1fr); }
+      .options { padding:7px; }
+      .legend { gap:3px 8px; }
+      .channel small { font-size:11px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="lab-header">
+  <div class="brand"><span class="logo">EIW</span><span class="brand-name">Electronics Lab</span><button type="button" id="jump-practice" aria-controls="practice" data-en="Practice">Thực hành</button></div>
+  <h1 data-en="Common-emitter BJT amplifier – Fixed bias">Khuếch đại BJT E chung – Phân cực cố định</h1>
+  <div class="lang" role="group" aria-label="Ngôn ngữ" data-label-en="Language">
+    <button type="button" lang="vi" data-lang="vi" aria-pressed="true">Tiếng Việt</button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<div class="main-layout">
+  <!-- CỘT TRÁI: SƠ ĐỒ MẠCH + THÔNG SỐ -->
+  <div class="left-panel">
+    <!-- Sơ đồ nguyên lý -->
+    <div class="card">
+      <div class="heading"><h2 data-en="Circuit diagram">Sơ đồ nguyên lý</h2>
+        <label class="hold"><input id="show-dc" type="checkbox" checked><span data-en="DC values">Số đo DC</span></label>
+      </div>
+      <div class="schematic-container">
+        <svg id="schem" width="100%" viewBox="0 0 386 288" role="group" aria-label="BJT NPN phân cực cố định, E nối mass" data-label-en="Fixed-bias NPN with grounded emitter">
+          <g fill="none" stroke="#8fa6bc" stroke-width="2">
+            <path stroke="#f87171" d="M117 28H282"/>
+            <path d="M154 28V53M154 93V157M244 28V53M244 93V137M244 177V257
+              M21 203V157H43M83 157H112M120 157H224M244 112H291M299 112H356V166
+              M21 241V257H356V222"/>
+            <path d="M226 257H262M232 264H256M238 271H250"/>
+          </g>
+          <g fill="#95abc2">
+            <circle cx="154" cy="157" r="3.4"/><circle cx="244" cy="257" r="3.4"/>
+            <circle cx="244" cy="112" r="3.4"/><circle cx="154" cy="28" r="3.4" fill="#f87171"/>
+            <circle cx="244" cy="28" r="3.4" fill="#f87171"/><circle cx="356" cy="112" r="3.6" fill="#4ade80"/>
+          </g>
+          <g fill="#38bdf8" text-anchor="middle">
+            <g data-part="vcc" fill="#ff8484"><text x="199" y="19" id="s-vcc"/></g>
+            <g data-part="rb"><rect class="resistor" x="146" y="53" width="16" height="40"/><text x="133" y="69" text-anchor="end">RB</text><text x="133" y="88" text-anchor="end" id="s-rb"/></g>
+            <g data-part="rc"><rect class="resistor" x="236" y="53" width="16" height="40"/><text x="265" y="64" text-anchor="start">RC</text><text x="265" y="83" text-anchor="start" id="s-rc"/></g>
+            <g data-part="rs"><rect class="resistor" x="43" y="149" width="40" height="16"/><text x="62" y="140">Rs</text><text x="62" y="185" id="s-rs"/></g>
+            <g data-part="c1" fill="#fbbf24"><path d="M112 145V169M120 145V169" stroke="#fbbf24" stroke-width="2.6"/><text x="116" y="142">C1</text><text x="122" y="185" id="s-c1"/></g>
+            <g data-part="c2" fill="#4ade80"><path d="M291 100V124M299 100V124" stroke="#4ade80" stroke-width="2.6"/><text x="295" y="99">C2</text><text x="300" y="141" id="s-c2"/></g>
+            <g data-part="rl" id="s-load"><rect class="resistor" x="348" y="166" width="16" height="56"/><text text-anchor="end" x="338" y="190">RL</text><text text-anchor="end" x="338" y="209" id="s-rl"/></g>
+            <g id="s-open"><circle cx="356" cy="166" r="4"/><circle cx="356" cy="222" r="4"/><text x="359" y="200" text-anchor="end" data-en="Open">Hở tải</text></g>
+            <g data-part="beta">
+              <circle cx="231" cy="157" r="24" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+              <path d="M224 142V172M224 150L244 137M224 164L244 177" fill="none" stroke="#f1f5f9" stroke-width="2.4"/>
+              <path d="M244 177L232 175L237 167Z" fill="#f1f5f9"/>
+              <text x="267" y="163" text-anchor="start" fill="#fbbf24" id="s-beta"/>
+            </g>
+            <g data-part="vs" fill="#fbbf24">
+              <circle cx="21" cy="222" r="19" fill="none" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M8 222q6-17 13 0t13 0" stroke="#fbbf24" stroke-width="2" fill="none"/>
+              <text x="48" text-anchor="start" y="217" id="s-vs"/>
+            </g>
+            <g data-part="f" fill="#fbbf24"><text x="48" text-anchor="start" y="237" id="s-f"/></g>
+          </g>
+          <g class="pins" fill="#edf3ff">
+            <text x="191" y="151">B</text><text x="226" y="125">C</text><text x="225" y="195">E</text>
+            <text fill="#fbbf24" x="89" y="152">vi</text><text x="334" y="103" fill="#4ade80">Vout</text>
+            <text x="267" y="277" fill="#cbd5e1">GND</text>
+          </g>
+          <g id="on-diagram" fill="#b9cce1">
+            <text x="139" y="106" text-anchor="end" id="s-ib"/><text x="139" y="122" text-anchor="end" id="s-vb"/>
+            <text x="233" y="47" text-anchor="end" id="s-ic"/><text x="232" y="105" text-anchor="end" id="s-vc"/>
+            <text x="233" y="218" text-anchor="end" id="s-ie"/><text x="233" y="237" text-anchor="end">VE 0 V</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="heading"><h2 data-en="Circuit controls">Điều chỉnh thông số</h2><button id="reset" type="button" data-en="Reset">Đặt lại</button></div>
+      <div class="preset-group">
+        <button class="preset-btn active-mode selected" id="btn-active" onclick="applyPreset('active')" data-en="Active bias">Khuếch đại chuẩn</button>
+        <button class="preset-btn sat-mode" id="btn-sat" onclick="applyPreset('sat')" data-en="Saturation">Vùng bão hòa</button>
+        <button class="preset-btn cutoff-mode" id="btn-cutoff" onclick="applyPreset('cutoff')" data-en="Cutoff">Vùng ngắt</button>
+      </div>
+
+      <div class="switch-row">
+        <strong><span data-en="Load RL">Tải RL</span> · <span id="load-state"></span></strong>
+        <label class="toggle-switch"><input type="checkbox" id="load" aria-label="Nối tải RL" data-label-en="Connect RL" checked><span class="slider-round"></span></label>
+      </div>
+        <div class="control-group">
+          <label for="vcc">VCC</label>
+          <input type="range" id="vcc" min="0.5" max="30" step="0.01" value="12">
+          <label class="param-val"><input id="val-vcc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>V</span></label>
+        </div>
+        <div class="control-group">
+          <label for="rb">RB</label>
+          <input type="range" id="rb" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-rb" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>kΩ</span></label>
+        </div>
+        <div class="control-group">
+          <label for="rc">RC</label>
+          <input type="range" id="rc" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-rc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>kΩ</span></label>
+        </div>
+        <div class="control-group">
+          <label for="rl">RL</label>
+          <input type="range" id="rl" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-rl" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>kΩ</span></label>
+        </div>
+        <div class="control-group">
+          <label for="beta">β</label>
+          <input type="range" id="beta" min="20" max="400" step="1" value="100">
+          <label class="param-val"><input id="val-beta" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span></span></label>
+        </div>
+        <div class="control-group">
+          <label for="vs"><span data-en="vs (pk)">vs (đỉnh)</span></label>
+          <input type="range" id="vs" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-vs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>mV</span></label>
+        </div>
+        <div class="control-group">
+          <label for="f">f</label>
+          <input type="range" id="f" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>Hz</span></label>
+        </div>
+      <details class="extra" id="more"><summary data-en="Source, capacitors and VBE">Nội trở nguồn, tụ ghép và VBE</summary>
+        <div class="control-group">
+          <label for="rs">Rs</label>
+          <input type="range" id="rs" min="0" max="10000" step="1" value="600">
+          <label class="param-val"><input id="val-rs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>Ω</span></label>
+        </div>
+        <div class="control-group">
+          <label for="c1">C1</label>
+          <input type="range" id="c1" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-c1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>µF</span></label>
+        </div>
+        <div class="control-group">
+          <label for="c2">C2</label>
+          <input type="range" id="c2" min="0" max="10000" step="1">
+          <label class="param-val"><input id="val-c2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>µF</span></label>
+        </div>
+        <div class="control-group">
+          <label for="vbe">VBE</label>
+          <input type="range" id="vbe" min="0.55" max="0.8" step="0.001" value="0.7">
+          <label class="param-val"><input id="val-vbe" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edit-help"><span>V</span></label>
+        </div>
+      </details>
+      <p id="edit-help" role="status"></p>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="card">
+      <div class="heading">
+        <h2 data-en="1. DC load line and Q point">1. Đường tải DC và điểm Q</h2>
+        <span id="dc-status" class="status" role="status"></span>
+      </div>
+      <div class="dc-main">
+        <div class="plot">
+          <div class="load-plot">
+            <canvas id="loadLineCanvas" role="img" aria-label="Đường tải một chiều"></canvas>
+            <div id="q-label" class="q-tag" aria-hidden="true">
+              <strong>Q</strong>
+              <span>V<sub>CEQ</sub></span><b id="q-voltage"></b>
+              <span>I<sub>CQ</sub></span><b id="q-current"></b>
+            </div>
+          </div>
+          <div class="legend caption"><span>DC · VCE = VCC − IC·RC</span><label class="hold"><input id="ac-line" type="checkbox" checked><span data-en="Midband AC">AC dải giữa</span></label><span class="orbit" data-en="Signal path">Quỹ đạo</span></div>
+        </div>
+        <div id="readout" class="readout" aria-label="Kết quả DC" data-label-en="DC measurements">
+          <div class="reading"><span>V<sub>B</sub></span><b id="dc-vb"></b></div>
+          <div class="reading"><span>V<sub>E</sub></span><b id="dc-ve"></b></div>
+          <div class="reading"><span>V<sub>C</sub></span><b id="dc-vc"></b></div>
+          <div class="reading em"><span>V<sub>CE</sub></span><b id="dc-vce"></b></div>
+          <div class="reading"><span>I<sub>B</sub></span><b id="dc-ib"></b></div>
+          <div class="reading em"><span>I<sub>C</sub></span><b id="dc-ic"></b></div>
+          <div class="reading"><span>I<sub>E</sub></span><b id="dc-ie"></b></div>
+          <div class="reading"><span>P<sub>Q</sub></span><b id="dc-pq"></b></div>
+        </div>
+      </div>
+    </div>
+    <div class="card scope-card">
+      <div class="heading">
+        <h2 data-en="2. AC oscilloscope">2. Máy hiện sóng AC</h2>
+        <span id="ac-status" class="status" role="status"></span>
+        <label class="hold"><input id="hold-vout" type="checkbox" aria-describedby="scale-note"><span data-en="Hold Vout scale">Giữ thang Vout</span></label>
+        <button id="pause" type="button">Tạm dừng</button>
+      </div>
+      <div class="scope" id="scope-box">
+        <div class="channels">
+          <div class="channel"><strong id="ch1"></strong><b id="in-pp"></b><small id="in-scale"></small></div>
+          <div class="channel"><strong id="ch2"></strong><b id="out-pp"></b><small id="out-scale"></small></div>
+        </div>
+        <canvas id="scopeCanvas" role="img" aria-label="Tín hiệu vào và ra trên hai thang đo riêng"></canvas>
+      </div>
+      <div class="measure"><strong id="gain"></strong><span id="limits"></span></div>
+      <p id="ac-extra" class="caption"></p>
+      <p class="caption" id="ac-explain"></p>
+      <p class="caption" id="scale-note" role="status"></p>
+      <details class="extra" id="scope-opts">
+        <summary><span data-en="Channels, scales and model">Kênh đo, thang và mô hình</span> · <span id="model-label"></span></summary>
+        <div class="options">
+          <label>CH1<select id="input-source">
+            <option value="vi" data-en="vi before C1">vi trước C1</option>
+            <option value="source" data-en="Source vs">Nguồn vs</option>
+            <option value="vb" data-en="AC at B">AC tại B</option>
+          </select></label>
+          <label>CH2<select id="output-source"><option value="out" data-en="Vout after C2">Vout sau C2</option><option value="vc" data-en="vC with DC">vC có DC</option></select></label>
+          <label>CH1<select id="div1"></select></label><label>CH2<select id="div2"></select></label>
+          <label class="hold"><input type="checkbox" id="overlay"><span data-en="Overlay channels">Chồng hai kênh</span></label>
+          <label><span data-en="Display">Hiển thị</span><select id="mode"><option value="roll" data-en="Running wave">Sóng chạy</option><option value="sweep" data-en="Sweeping beam">Tia quét</option></select></label>
+          <label><span data-en="Animation speed">Tốc độ chạy</span><input id="speed" type="range" min="0.1" max="3" step="0.1" value="0.8"></label>
+          <label><span data-en="AC model">Mô hình AC</span><select id="model">
+            <option value="linear" data-en="Linear with limits">Tuyến tính có giới hạn</option>
+            <option value="exp" data-en="Exponential approximation">Hàm mũ gần đúng</option>
+          </select></label>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+<details class="guide card" id="practice">
+  <summary id="practice-summary"><span data-en="Practice">Thực hành</span><small data-en="5 experiments">5 thí nghiệm</small></summary>
+  <div class="practice-nav" role="group" aria-label="Chọn thí nghiệm" data-label-en="Choose an experiment">
+    <button type="button" aria-pressed="true" aria-controls="practice-body"><b>1</b><span data-en="RB and the Q point">RB và điểm Q</span></button>
+    <button type="button" aria-pressed="false" aria-controls="practice-body"><b>2</b><span data-en="Effect of β">Ảnh hưởng của β</span></button>
+    <button type="button" aria-pressed="false" aria-controls="practice-body"><b>3</b><span data-en="Inversion and RL">Đảo pha và tải RL</span></button>
+    <button type="button" aria-pressed="false" aria-controls="practice-body"><b>4</b><span data-en="Clipping">Cắt đỉnh</span></button>
+    <button type="button" aria-pressed="false" aria-controls="practice-body"><b>5</b><span data-en="Coupling and frequency">Tụ ghép và tần số</span></button>
+  </div>
+  <div id="practice-body" class="practice-body">
+    <div>
+      <h3 data-en="Goal">Mục tiêu</h3>
+      <p id="practice-goal"></p>
+      <button type="button" id="practice-load" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+    </div>
+    <div>
+      <h3 data-en="Steps">Thao tác</h3>
+      <ol id="practice-steps"></ol>
+    </div>
+    <div>
+      <h3 data-en="Question">Câu hỏi</h3>
+      <p id="practice-question"></p>
+      <button type="button" id="practice-explain" aria-controls="practice-answer" aria-expanded="false"></button>
+    </div>
+  </div>
+  <div id="practice-live"><b data-en="Current readings">Số đo hiện tại</b><div id="practice-values"></div><span id="practice-notice" role="status"></span></div>
+  <div id="practice-answer" hidden>
+    <div>
+      <h3 data-en="Reference results for the steps above">Kết quả tham chiếu theo các bước trên</h3>
+      <div id="practice-reason"></div>
+    </div>
+    <table id="practice-table" aria-label="Giá trị theo mô hình" data-label-en="Model predictions"></table>
+  </div>
+</details>
+
+<details class="guide card" id="guide">
+  <summary data-en="User guide, equations and model limits">Hướng dẫn, công thức và giới hạn mô hình</summary>
+  <div class="guide-grid">
+    <section class="formula-box">
+      <h3 data-en="Fixed bias · DC">Phân cực cố định · DC</h3>
+      <p data-en="Select a component to edit its value. Press Enter to apply or Esc to cancel. The DC switch hides readings on the diagram only. vs is the peak source amplitude.">Bấm linh kiện để sửa giá trị. Dùng Enter để áp dụng hoặc Esc để hủy. Bỏ chọn Số đo DC chỉ ẩn số trên sơ đồ. vs là biên độ đỉnh của nguồn.</p>
+      <p data-en="Wide ranges use logarithmic sliders. Edit the number for precision. VCC extends down to 0.5 V so you can test cutoff. The experiment setup restores the specified values only when you press Load starting setup.">Các dải rộng dùng thanh trượt logarit. Nhập số để chỉnh chính xác. VCC giảm được đến 0,5 V để khảo sát ngắt. Chọn bài không đổi thông số. Bấm Nạp cấu hình đầu bài để bắt đầu từ các giá trị tham chiếu.</p>
+      <p data-en="The emitter is grounded. C1 and C2 block DC, so the source and RL do not set Q. VB equals the smaller of VCC and the selected conducting VBE.">Emitter nối mass. C1 và C2 cách ly DC, nên nguồn tín hiệu và RL không quyết định Q. VB bằng giá trị nhỏ hơn giữa VCC và VBE dẫn đã chọn.</p>
+      <p><code>IB = max(0, (VCC − VBE)/RB)<br>IC,sat = (VCC − VCE,sat)/RC</code></p>
+      <p data-en="At VCC ≤ VBE the transistor is off and IB = IC = IE = 0. Otherwise test β·IB. If it reaches IC,sat, use IC,sat and VCE = 0.2 V. In the active region use IC = β·IB.">Khi VCC ≤ VBE, transistor ngắt và IB = IC = IE = 0. Nếu dẫn, so sánh β·IB với IC,sat. Khi đạt hoặc vượt mức này, lấy IC = IC,sat và VCE = 0,2 V. Trong vùng tích cực, IC = β·IB.</p>
+      <p><code>IE = IB + IC &nbsp;·&nbsp; VC = VCE = VCC − IC·RC<br>PQ = VCE·IC + VB·IB</code></p>
+      <p class="live" id="dc-work"></p>
+      <p data-en="Q is the bias point before excitation. The intercepts of the DC line follow from the external circuit. The dashed line through Q uses RC ∥ RL at midband. The green trace follows the simulated instantaneous current and voltage.">Q là điểm phân cực khi chưa kích thích. Giao điểm của đường tải DC do mạch ngoài quyết định. Đường đứt qua Q dùng RC ∥ RL ở dải giữa. Nét xanh lá biểu diễn dòng và áp tức thời của mô phỏng.</p>
+    </section>
+    <section class="formula-box">
+      <h3 data-en="Midband gain and coupling">Độ lợi dải giữa và tụ ghép</h3>
+      <p><code>VT = 26 mV &nbsp;·&nbsp; gm = ICQ/VT &nbsp;·&nbsp; rπ = β/gm<br>Zi = RB ∥ rπ &nbsp;·&nbsp; Zo ≈ RC<br>Av = −gm·(RC ∥ RL) &nbsp;·&nbsp; Avs = Av·Zi/(Rs + Zi)<br>|Ai| = |Av|·Zi/RL &nbsp;·&nbsp; Ap = |Av|·|Ai|</code></p>
+      <p data-en="vi is measured after Rs and before C1. At midband Av refers to vi and Avs refers to vs. With RL open the high-impedance probe senses the AC component of vC. Ai and Ap require a load.">vi đo sau Rs và trước C1. Ở dải giữa, Av tính theo vi, Avs theo vs. Khi ngắt RL, đầu đo trở kháng cao lấy thành phần AC của vC. Ai và Ap chỉ có ý nghĩa khi nối tải.</p>
+      <p><code>f₁ = 1/[2π(Rs + Zi)C1]<br>f₂ = 1/[2π(RC + RL)C2]<br>H(f) = Avs · jf/(f₁+jf) · jf/(f₂+jf)</code></p>
+      <p data-en="Each corner belongs to one capacitor. The second factor is unity without RL. The curve gives |Vout/vs| for a small signal. The dot marks f and the dashed line denotes 0.707 of midband gain.">Mỗi tần số góc ứng với một tụ. Bỏ thừa số thứ hai khi hở RL. Đồ thị cho |Vout/vs| với tín hiệu nhỏ. Chấm đánh dấu f và đường đứt ở mức 0,707 lần độ lợi dải giữa.</p>
+      <canvas id="bode" aria-label="Đáp tuyến biên độ tín hiệu nhỏ" data-label-en="Small-signal magnitude response" role="img"></canvas>
+    </section>
+  </div>
+  <div id="numerics"></div>
+  <div class="guide-grid">
+    <section class="formula-box">
+      <h3 data-en="Reading the oscilloscope">Cách đọc máy hiện sóng</h3>
+      <p data-en="CH1 can show vs, vi or the AC component at B. CH2 can show Vout after C2 or vC including DC. Overlay uses independent scales. Hold freezes the CH2 scale. A red frame indicates display overflow. Pause and speed affect animation only.">CH1 chọn vs, vi hoặc phần AC tại B. CH2 chọn Vout sau C2 hoặc vC gồm DC. Khi chồng kênh, hai thang vẫn riêng. Giữ thang cố định kênh 2. Khung đỏ báo vượt thang. Tạm dừng và tốc độ chỉ tác động cách trình chiếu.</p>
+      <p data-en="The measured ratio uses Vpp(out)/Vpp(vi). Phase is the absolute difference between their fundamentals. THD uses harmonics 2–10 of Vout. These readings always use vi and Vout, regardless of which channels you display.">Tỷ số đo là Vpp(ra)/Vpp(vi). Độ lệch pha là trị tuyệt đối của chênh pha hai thành phần cơ bản. THD tính từ hài 2–10 của Vout. Các phép đo này luôn dùng vi và Vout dù bạn đang xem kênh nào.</p>
+      <p data-en="At midband the positive collector swing is limited by ICQ·(RC ∥ RL) and the negative swing by VCEQ − 0.2 V in magnitude. At low frequencies C2 changes the load. The green path can depart from the dashed line.">Ở dải giữa, biên trên tại C bằng ICQ·(RC ∥ RL), độ lớn biên dưới bằng VCEQ − 0,2 V. Ở tần số thấp, C2 làm thay đổi tải nên quỹ đạo có thể lệch khỏi đường đứt.</p>
+    </section>
+    <section class="formula-box">
+      <h3 data-en="What this model predicts">Phạm vi dự báo</h3>
+      <p data-en="The linear model requests ICQ + gm·ΔvB. The exponential option requests ICQ·exp(ΔvB/VT) and solves input capacitor charge with the matching base current. Both limit iC to nonnegative values and vC to at least 0.2 V using the instantaneous load current.">Mô hình tuyến tính tính dòng yêu cầu ICQ + gm·ΔvB. Tùy chọn hàm mũ dùng ICQ·exp(ΔvB/VT) và giải điện tích tụ vào với dòng base tương ứng. Cả hai giới hạn iC không âm và vC ít nhất 0,2 V, có xét dòng tải tức thời.</p>
+      <p data-en="In exponential mode, the near-cutoff notice appears when the requested collector current falls below 10% of ICQ. It indicates compression, not an exact cutoff voltage.">Ở chế độ hàm mũ, cảnh báo nén phía ngắt xuất hiện khi dòng collector yêu cầu xuống dưới 10% ICQ. Đây là quy ước quan sát, không phải điện áp ngắt chính xác.</p>
+      <p data-en="These are educational approximations. A real BJT may distort before a limit. The model omits Early effect, self-heating, charge storage and high-frequency roll-off. Periodic samples describe steady state. With Q outside the active region only the source is shown for nonzero drive.">Đây là mô hình giáo dục gần đúng. BJT thật có thể méo trước khi chạm biên. Bỏ qua hiệu ứng Early, tự nung nóng, tích trữ điện tích và suy giảm ở tần số cao. Các mẫu mô tả trạng thái xác lập tuần hoàn. Khi Q ngoài vùng tích cực và có kích thích, chỉ vẽ nguồn.</p>
+    </section>
+  </div>
+</details>
+<details class="guide card" id="log">
+  <summary data-en="Measurement log and CSV">Bảng số liệu và CSV</summary>
+  <div class="options">
+    <button id="record" data-en="Record current data">Ghi số liệu hiện tại</button>
+    <button id="csv" data-en="Download CSV">Tải CSV</button>
+    <button id="clear" data-en="Clear table">Xóa bảng</button>
+    <span class="caption" data-en="Stored in this tab until reload. Reset keeps the table.">Chỉ giữ trong thẻ này đến khi tải lại. Đặt lại không xóa bảng.</span>
+  </div>
+  <div id="log-wrap"></div>
+</details>
+<script>
+  'use strict';
+  // Emitter nối mass. Tính nội bộ bằng V, A, Ω, F và Hz.
+  const VT = 0.026, VSAT = 0.2, N = 2048, TAU = 2*Math.PI;
+  const defaults = Object.freeze({vcc:12,rb:560,rc:2.7,rl:10,beta:100,vbe:0.7,vs:5,f:1000,rs:600,c1:10,c2:10,load:true,nonlinear:false});
+  const sin = Float64Array.from({length:N},(_,i)=>Math.sin(TAU*i/N));
+  function calculateBJT(p) {
+    const Vcc=p.vcc, RB=p.rb*1000, RC=p.rc*1000, RL=p.load?p.rl*1000:Infinity;
+    const IB=Math.max(0,(Vcc-p.vbe)/RB), cap=(Vcc-VSAT)/RC;
+    const trial=p.beta*IB;
+    const region=IB===0?'cutoff':trial>=cap-32*Number.EPSILON*Math.max(cap,trial)?'sat':'active';
+    const IC=region==='sat'?cap:trial, IE=IC+IB;
+    const VC=region==='sat'?VSAT:Vcc-IC*RC, VB=IB?p.vbe:Vcc;
+    return {Vcc,RB,RC,RL,IB,IC,IE,VB,VC,VE:0,VCE:VC,Pq:VC*IC+VB*IB,cap,trial,region,Vaxis:Vcc,Iaxis:Vcc/RC};
+  }
+
+  function smallSignal(p,q) {
+    if (q.region!=='active') return null;
+    const {IC,IB,RC,RB,RL}=q;
+    const gm=IC/VT, rpi=VT/IB, zi=1/(1/RB+1/rpi), rL=1/(1/RC+1/RL);
+    const Av=-gm*rL, Avs=Av*zi/(zi+p.rs);
+    const f1=1e6/(TAU*(zi+p.rs)*p.c1), f2=p.load?1e6/(TAU*(RC+RL)*p.c2):0;
+    const a1=Math.atan(f1/p.f), a2=Math.atan(f2/p.f);
+    const vbPk=p.vs/1000*zi/(zi+p.rs)*Math.cos(a1);
+    const gainF=Math.abs(Avs)*Math.cos(a1)*Math.cos(a2);
+    const Ai=p.load?Math.abs(Av)*zi/RL:null;
+    return {gm,rpi,zi,rL,Av,Avs,Ai,Ap:p.load?Math.abs(Av)*Ai:null,f1,f2,a1,a2,vbPk,gainF,
+      upper:IC*rL, lower:VSAT-q.VC};
+  }
+
+  function channel(samples) {
+    if (!samples) return null;
+    let lo = Infinity, hi = -Infinity;
+    for (const value of samples) {
+      lo = Math.min(lo,value);
+      hi = Math.max(hi,value);
+    }
+    const peak = Math.max(Math.abs(lo),Math.abs(hi));
+    // Mỗi phía có hai ô dọc. Dành lề cho nét vẽ và đỉnh sóng.
+    const voltsPerDiv = peak ? niceStep(peak/1.78) : 0.001;
+    return {samples, lo, hi, vpp:hi-lo, voltsPerDiv};
+  }
+
+  function niceStep(minimum) {
+    const decade = 10 ** Math.floor(Math.log10(minimum));
+    return [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
+      .find(n => n*decade >= minimum*(1-1e-12))*decade;
+  }
+
+  function loadAxes(q) {
+    const dx = niceStep(q.Vaxis*1.04/6), dy = niceStep(q.Iaxis*1000*1.04/5);
+    return {dx,dy,xMax:6*dx,yMax:5*dy}; // V và mA
+  }
+
+
+  function harmonic(samples,n) {
+    let x=0,y=0;
+    for (let i=0;i<N;i++) {
+      x+=samples[i]*sin[(i*n+N/4)%N];
+      y+=samples[i]*sin[i*n%N];
+    }
+    return {peak:2*Math.hypot(x,y)/N,phase:Math.atan2(y,x)};
+  }
+
+  // Điều kiện tuần hoàn của điện tích tụ. Tổng dòng một kỳ giảm khi tăng áp ban đầu.
+  function periodic(lo,hi,cycle) {
+    for(let k=0;k<38;k++){
+      const mid=(lo+hi)/2;
+      if(cycle(mid,false)>0)lo=mid;else hi=mid;
+    }
+    cycle((lo+hi)/2,true);
+  }
+
+  function driveBase(p,q,ac,src,vi,vb,request) {
+    if(!p.nonlinear) {
+      for(let i=0;i<N;i++){
+        vb[i]=ac.vbPk*Math.sin(TAU*i/N+ac.a1);
+        vi[i]=src[i]-p.rs*vb[i]/ac.zi;
+        request[i]=Math.max(0,q.IC+ac.gm*vb[i]);
+      }
+      return;
+    }
+    // z = điện áp C1 trừ giá trị tĩnh. Euler lùi tại từng bước.
+    const h=1e6/(p.c1*p.f*N), r=p.rs+h, m=1+r/q.RB, scale=r*q.IB;
+    function cycle(z,save) {
+      let net=0;
+      for(let i=0;i<N;i++){
+        const d=src[i]-z;
+        let b=d>0?Math.min(d/m,VT*Math.log1p(d/scale)):d/(m+scale/VT);
+        for(let j=0;j<18;j++){
+          const exp=Math.exp(b/VT);
+          const delta=(b*m+scale*(exp-1)-d)/(m+scale*exp/VT);
+          b-=delta;
+          if(Math.abs(delta)<1e-14) break;
+        }
+        const current=b/q.RB+q.IB*Math.expm1(b/VT);
+        net+=current;
+        z+=h*current;
+        if(save){
+          vb[i]=b;
+          vi[i]=src[i]-p.rs*current;
+          request[i]=q.IC*Math.exp(b/VT);
+        }
+      }
+      return net;
+    }
+    periodic(-p.vs/1000,p.vs/1000,cycle);
+  }
+
+  // C2 nối giữa collector và RL. Bão hòa giới hạn vC, không kẹp trực tiếp Vout.
+  function loadedCycle(p,q,request,vc,out,ic) {
+    const h=1e6/(p.f*N*p.c2), a=h/(q.RC+q.RL+h), b=h/(q.RL+h);
+    const w=q.RL/(q.RC+q.RL);
+    let saturated=false;
+    function cycle(u,save) {
+      let net=0;
+      for(let i=0;i<N;i++) {
+        const free=q.Vcc-q.RC*request[i];
+        let du=(free-u)*a, v=u+du+w*(free-u-du);
+        if(v<VSAT) {
+          v=VSAT;
+          du=(VSAT-u)*b;
+          if(save)saturated=true;
+        }
+        u+=du;
+        net+=du;
+        if(save) {
+          vc[i]=v;
+          out[i]=v-u;
+          ic[i]=v===VSAT?(q.Vcc-v)/q.RC-out[i]/q.RL:request[i];
+        }
+      }
+      return net;
+    }
+    periodic(VSAT,q.Vcc,cycle);
+    return saturated;
+  }
+
+  function simulate(p,q=calculateBJT(p)) {
+    const ac=smallSignal(p,q), src=sin.map(x=>x*p.vs/1000);
+    const data=()=>new Float64Array(N);
+    const vi=data(),vb=data(),ic=data(),vc=data(),out=data(),request=data();
+    let top='none',bottom='none';
+    const source=channel(src);
+    if(!ac && p.vs>0) return {source,ac,top,bottom,vi:null,vb:null,vc:null,out:null,ic:null,ratio:null,phase:null,thd:null};
+    if(!p.vs){vc.fill(q.VC);ic.fill(q.IC);}
+    else {
+      driveBase(p,q,ac,src,vi,vb,request);
+      const {a2,a1,Av,vbPk}=ac;
+      // Trở kháng nhìn từ collector tại f với C2 nối tiếp RL.
+      const zc=p.load?q.RC*Math.hypot(q.RL,1e6/(TAU*p.f*p.c2))/Math.hypot(q.RC+q.RL,1e6/(TAU*p.f*p.c2)):q.RC;
+      const hit=(x,lim)=>x>lim+1e-12?'clip':Math.abs(x-lim)<=1e-12?'touch':'none';
+      if(!p.nonlinear){
+        top=hit(vbPk,VT);
+        bottom=hit(ac.gm*vbPk*zc,q.VC-VSAT);
+      } else if(Math.min(...request)<0.1*q.IC) top='soft';
+      if(!p.nonlinear && top!=='clip' && bottom!=='clip') {
+        // Nghiệm điều hòa chính xác khi chưa chạm giới hạn dòng hay áp.
+        for(let i=0;i<N;i++) {
+          out[i]=Av*vbPk*Math.cos(a2)*Math.sin(TAU*i/N+a1+a2);
+          ic[i]=request[i];
+          vc[i]=q.Vcc-q.RC*(ic[i]+out[i]/q.RL);
+        }
+      } else if(!p.load) {
+        // Hở RL, đầu đo lý tưởng chỉ loại thành phần trung bình.
+        let avg=0,clipped=false;
+        for(let i=0;i<N;i++){
+          const v=q.Vcc-q.RC*request[i];
+          vc[i]=Math.max(VSAT,v);
+          ic[i]=v<VSAT?q.cap:request[i];
+          if(v<VSAT)clipped=true;
+          avg+=vc[i]/N;
+        }
+        for(let i=0;i<N;i++)out[i]=vc[i]-avg;
+        bottom=clipped?'clip':'none';
+      } else {
+        const saturated=loadedCycle(p,q,request,vc,out,ic);
+        bottom=saturated?'clip':'none';
+      }
+    }
+    const input=channel(vi),output=channel(out);
+    let ratio=null,phase=null,thd=null;
+    if(p.vs) {
+      const h1=harmonic(vi,1),h2=harmonic(out,1);
+      if(input.vpp>1e-14)ratio=output.vpp/input.vpp;
+      if(h1.peak>1e-14 && h2.peak>1e-14) {
+        phase=Math.abs(((h2.phase-h1.phase)*180/Math.PI+540)%360-180);
+        let energy=0;
+        for(let k=2;k<=10;k++)energy+=harmonic(out,k).peak**2;
+        thd=100*Math.sqrt(energy)/h2.peak;
+      }
+    }
+    return {source,vi:input,vb:channel(vb),out:output,vc:channel(vc),ic,ratio,phase,thd,ac,top,bottom};
+  }
+
+
+  const el=id=>document.getElementById(id);
+  let lang='vi', state={...defaults}, q, signals;
+  let paused=false,phase=0,lastFrame=null,heldVoutDiv=null;
+  const t=(vi,en)=>lang==='en'?en:vi;
+  const definitions=[["vcc","VCC","V",0.5,30,0.01,12],["rb","RB","kΩ",20,3000,0.01,560,true],["rc","RC","kΩ",0.2,20,0.001,2.7,true],["rl","RL","kΩ",0.1,1000,0.001,10,true],["beta","β","",20,400,1,100],["vs","vs","mV",0,200,0.01,5,true],["f","f","Hz",10,100000,1,1000,true],["rs","Rs","Ω",0,10000,1,600],["c1","C1","µF",0.01,1000,0.001,10,true],["c2","C2","µF",0.01,1000,0.001,10,true],["vbe","VBE","V",0.55,0.8,0.001,0.7]];
+  const fields={};
+  for(const [id,name,unit,min,max,step,initial,log] of definitions){
+    fields[id]={name,unit,min:String(min),max:String(max),step:String(step),log};
+  }
+  const inputs=Object.keys(fields),holdBox=el('hold-vout'),logs=[];
+  const modes={active:{},sat:{rb:200},cutoff:{vcc:0.5}};
+  function fmt(value, digits = 3) {
+    const s = value.toFixed(digits);
+    return (Number(s) === 0 ? '0' : s.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1'))
+      .replace('.', t(',', '.')).replace('-', '−');
+  }
+
+  function volts(x) {
+    if (x === 0) return '0 V';
+    const a = Math.abs(x);
+    if (a >= 1) return fmt(x,3)+' V';
+    if (a >= .001) return fmt(x*1000,3)+' mV';
+    if (a >= 1e-6) return fmt(x*1e6,3)+' µV';
+    return fmt(x*1e9,3)+' nV';
+  }
+
+  function pretty(x, unit) {
+    const digits = x ? Math.max(3, Math.min(10, 2-Math.floor(Math.log10(Math.abs(x))))) : 3;
+    return fmt(x,digits)+' '+unit;
+  }
+  function setText(id, text) { el(id).textContent = text; }
+
+
+  const measure=(value,unit='')=> value==null?'—':pretty(value,unit).trim();
+  const short=x=>fmt(Number(x.toPrecision(4)),6);
+  function boundsText(id) {
+    const d=fields[id];
+    return d.name+' · '+fmt(+d.min)+'–'+fmt(+d.max)+' '+d.unit+t(' · bước ',' · step ')+fmt(+d.step);
+  }
+
+  function showEditHelp(id, error = '') {
+    const help = el('edit-help');
+    help.className = error ? 'bad' : '';
+    if (error) {
+      help.textContent = error+' '+boundsText(id);
+    } else {
+      help.textContent = id ? boundsText(id)+t(' · Esc để hủy',' · Esc to cancel')
+        : t('Bấm vào số để nhập. Nhấn Enter hoặc rời ô.','Click a value to edit. Press Enter or leave the field.');
+    }
+  }
+
+  function parseEntry(raw, slider) {
+    const text = raw.trim().replace(',', '.');
+    if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)) {
+      return {error:t('Nhập một số hợp lệ.', 'Enter a valid number.')};
+    }
+    const value = Number(text), lo = +slider.min, hi = +slider.max;
+    if (!Number.isFinite(value) || value < lo || value > hi) {
+      return {error:t('Ngoài khoảng cho phép.', 'Out of range.')};
+    }
+    // So sánh bằng số nguyên để 2,3 và 2.3 cùng khớp bước thập phân. Không tự làm tròn.
+    const places = x => (x.split('.')[1] || '').replace(/0+$/, '').length;
+    const precision = Math.max(places(slider.min),places(slider.step));
+    const factor = 10 ** precision;
+    const n = Math.round(value*factor);
+    if (places(text) > precision || (n-Math.round(lo*factor)) % Math.round(+slider.step*factor) !== 0) {
+      return {error:t('Không đúng bước.', 'Value is off step.')};
+    }
+    return {value:n/factor};
+  }
+
+
+  // Ánh xạ log cho dải rộng. Ô số dùng bước vật lý của từng linh kiện.
+  function position(id,v) {
+    const d=fields[id],m=+d.min,h=+d.max,s=+d.step;
+    return d.log? Math.round(10000*Math.log((v+s)/(m+s))/Math.log((h+s)/(m+s))) : v;
+  }
+  function fromSlider(id) {
+    const d=fields[id],m=+d.min,h=+d.max,s=+d.step,x=el(id).valueAsNumber;
+    if(!d.log)return x;
+    const raw=(m+s)*Math.pow((h+s)/(m+s),x/10000)-s;
+    return Number((m+s*Math.round((raw-m)/s)).toFixed(5));
+  }
+  function applyValue(id,value) {
+    state[id]=value;
+    showEditHelp();
+    updateUI();
+  }
+  inputs.forEach(id => {
+    const slider = el(id), field = el('val-'+id);
+    slider.value=position(id,state[id]);
+    if(fields[id].log)slider.addEventListener('keydown',event=>{
+      const amount={ArrowUp:1,ArrowRight:1,ArrowLeft:-1,ArrowDown:-1}[event.key];
+      if(!amount)return;
+      event.preventDefault();
+      const d=fields[id];
+      applyValue(id,Number(Math.min(+d.max,Math.max(+d.min,state[id]+amount*d.step)).toFixed(5)));
+    });
+    slider.addEventListener('input', () => applyValue(id,fromSlider(id)));
+    function markInvalid(invalid) {
+      field.setAttribute('aria-invalid',String(invalid));
+      field.parentElement.classList.toggle('invalid',invalid);
+    }
+    field.addEventListener('focus', () => {
+      showEditHelp(id);
+      field.select();
+    });
+    field.addEventListener('input', () => {
+      markInvalid(false);
+      showEditHelp(id);
+    });
+    field.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        field.value = fmt(state[id]);
+        field.blur();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const {error} = parseEntry(field.value,fields[id]);
+        if (error) {
+          markInvalid(true);
+          showEditHelp(id,error);
+          field.select();
+        } else field.blur();
+      }
+    });
+    field.addEventListener('blur', () => {
+      const result = parseEntry(field.value,fields[id]);
+      markInvalid(false);
+      if (result.error) {
+        field.value = fmt(state[id]);
+        showEditHelp(id,result.error+t(' Đã giữ số cũ.', ' Previous value kept.'));
+        return;
+      }
+      applyValue(id,result.value);
+    });
+  });
+
+
+  function syncControls(){
+    for(const id of inputs) {
+      const d=fields[id],slider=el(id),box=el('val-'+id),off=id==='rl'&&!state.load;
+      slider.value=position(id,state[id]);
+      if(document.activeElement!==box)box.value=fmt(state[id]);
+      box.disabled=slider.disabled=off;
+      box.title=boundsText(id);
+      box.setAttribute('aria-label',t('Nhập ','Edit ')+d.name+' '+d.unit);
+      slider.setAttribute('aria-valuetext',fmt(state[id])+' '+d.unit);
+    }
+    el('load').checked=state.load;
+    setText('load-state',state.load?t('Đã nối','Connected'):t('Hở tải','Open'));
+    for(const [name,diff] of Object.entries(modes)){
+      const p={...defaults,...diff};
+      el('btn-'+name).classList.toggle('selected',Object.keys(p).every(k=>state[k]===p[k]));
+    }
+  }
+  function renderSchematic() {
+    for(const id of ['rb','rc','rl','rs','c1','c2','f']){
+      const v=state[id];
+      const label=id==='f'&&v>=1000?short(v/1000)+' kHz':id==='rs'&&v>=1000?short(v/1000)+' kΩ':short(v)+' '+fields[id].unit;
+      setText('s-'+id,label);
+    }
+    setText('s-vcc','VCC  +'+fmt(state.vcc)+' V');
+    setText('s-beta','β = '+state.beta);
+    setText('s-vs','vs  '+short(state.vs)+' mV');
+    el('s-load').style.display=state.load?'':'none';
+    el('s-open').style.display=state.load?'none':'';
+    el('on-diagram').style.display=el('show-dc').checked?'':'none';
+    setText('s-ib','IB '+short(q.IB*1e6)+' µA');
+    setText('s-vb','VB '+short(q.VB)+' V');
+    setText('s-ic','IC '+short(q.IC*1000)+' mA');
+    setText('s-vc','VC '+short(q.VC)+' V');
+    setText('s-ie','IE '+short(q.IE*1000)+' mA');
+    for(const [key,width] of Object.entries({ic:75,vc:67,rl:83,rs:52,c1:62,c2:78,ie:90,vs:92,f:92})) {
+      const label=el('s-'+key);
+      label.removeAttribute('textLength');
+      if(label.getComputedTextLength()>width){
+        label.setAttribute('textLength',width);
+        label.setAttribute('lengthAdjust','spacingAndGlyphs');
+      }
+    }
+    for(const node of document.querySelectorAll('[data-part]')) {
+      const id=node.dataset.part;
+      node.setAttribute('aria-label',t('Sửa ','Edit ')+fields[id].name+' '+fmt(state[id])+' '+fields[id].unit);
+    }
+  }
+
+  for(const node of document.querySelectorAll('[data-part]')) {
+    node.setAttribute('role','button');
+    node.setAttribute('tabindex','0');
+    const edit=()=>{
+      const id=node.dataset.part;
+      if(el('more').contains(el(id)))el('more').open=true;
+      el('val-'+id).focus();
+      el('val-'+id).select();
+    };
+    node.addEventListener('click',edit);
+    node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edit();}});
+  }
+  el('show-dc').onchange=renderSchematic;
+  el('ac-line').onchange=()=>drawLoadLine(q);
+  el('load').onchange=()=>{state.load=el('load').checked;updateUI();};
+  el('model').onchange=()=>{state.nonlinear=el('model').value==='exp';updateUI();};
+  function applyPreset(name) { restoreCircuit({...defaults,...modes[name]}); }
+  function restoreCircuit(p) {
+    state={...p};
+    heldVoutDiv=null;
+    paused=false;phase=0;lastFrame=null;
+    el('show-dc').checked=el('ac-line').checked=true;
+    el('input-source').value='vi';
+    el('output-source').value='out';
+    el('div1').value=el('div2').value='0';
+    el('speed').value='0.8';
+    el('mode').value='roll';
+    el('overlay').checked=false;
+    el('model').value=state.nonlinear?'exp':'linear';
+    showEditHelp();
+    updatePauseLabel();
+    updateUI();
+  }
+  el('reset').onclick=()=>restoreCircuit(defaults);
+  el('pause').onclick=()=>{paused=!paused;lastFrame=null;updatePauseLabel();};
+  function updatePauseLabel(){setText('pause',paused?t('Tiếp tục','Resume'):t('Tạm dừng','Pause'));}
+  function fillScales() {
+    for(const id of ['div1','div2']) {
+      const select=el(id),current=select.value||'0';
+      select.replaceChildren(new Option(t('Tự động','Auto'),'0'));
+      for(let i=-6;i<2;i++)for(const step of [1,2,5]){
+        const x=Number((step*10**i).toPrecision(2));
+        select.add(new Option(volts(x)+t('/ô','/div'),String(x)));
+      }
+      select.value=current;
+    }
+  }
+  function setLanguage(next,remember=false) {
+    lang=next==='en'?'en':'vi';
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-en]').forEach(node=>{
+      if(node.dataset.vi===undefined)node.dataset.vi=node.textContent;
+      node.textContent=t(node.dataset.vi,node.dataset.en);
+    });
+    document.title=document.querySelector('h1').textContent;
+    document.querySelectorAll('[data-label-en]').forEach(node=>{
+      if(!node.dataset.labelVi)node.dataset.labelVi=node.getAttribute('aria-label');
+      node.setAttribute('aria-label',t(node.dataset.labelVi,node.dataset.labelEn));
+    });
+    document.querySelectorAll('[data-lang]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.lang===lang)));
+    if(remember)try{localStorage.setItem('eiw-lang',lang);}catch{}
+    fillScales();showEditHelp();updatePauseLabel();renderPractice(!el('practice-answer').hidden);
+    drawLog();updateUI();
+  }
+  document.querySelectorAll('[data-lang]').forEach(node=>node.onclick=()=>setLanguage(node.dataset.lang,true));
+
+
+  const regionName=r=>({active:t('Tích cực','Active'),sat:t('Bão hòa','Saturation'),cutoff:t('Ngắt','Cutoff')})[r];
+  function describe(s){
+    if(!s.ac)return t('Ngoài vùng tích cực','Outside active region');
+    if(!s.source.vpp)return t('Không kích thích','Zero drive');
+    const list=[];
+    if(s.top==='soft')list.push(t('Nén phía ngắt','Near cutoff'));
+    if(s.top==='clip')list.push(t('Cắt trên','Upper clipping'));
+    if(s.top==='touch')list.push(t('Chạm biên trên','At upper limit'));
+    if(s.bottom==='clip')list.push(t('Cắt dưới','Lower clipping'));
+    if(s.bottom==='touch')list.push(t('Chạm biên dưới','At lower limit'));
+    return list.join(' · ')||t('Chưa chạm biên','Within limits');
+  }
+  function updateUI(){
+    q=calculateBJT(state);
+    signals=simulate(state,q);
+    syncControls();renderSchematic();
+    const a=signals.ac;
+    setText('dc-status','DC · '+regionName(q.region));
+    el('dc-status').className='status '+(a?'ok':q.region==='sat'?'warn':'bad');
+    for(const id of ['VB','VE','VC','VCE','IB','IC','IE','Pq']){
+      const k=id.toLowerCase();
+      setText('dc-'+k,id==='IB'?measure(q.IB*1e6,'µA'):id[0]==='I'?measure(q[id]*1e3,'mA'):id==='Pq'?measure(q.Pq*1000,'mW'):measure(q[id],'V'));
+    }
+    const x=el('dc-vce').textContent,y=el('dc-ic').textContent;
+    setText('q-voltage',x);setText('q-current',y);
+    el('loadLineCanvas').setAttribute('aria-label','Q · VCEQ = '+x+', ICQ = '+y);
+    el('ac-line').disabled=!a;
+    el('ac-line').nextElementSibling.textContent=!state.load&&a?t('AC trùng DC','AC coincides with DC'):t('AC dải giữa','Midband AC');
+    document.querySelector('.orbit').hidden=!a||!state.vs;
+    setText('ac-status','AC · '+describe(signals));
+    const clipping=signals.top!=='none'||signals.bottom!=='none';
+    const outside=!a&&state.vs>0,large=a&&Math.max(signals.vb.hi,-signals.vb.lo)>0.0026;
+    el('ac-status').className='status '+(!a||clipping?'warn':'ok');
+    setText('gain',a?'Av = '+fmt(a.Av,2)+' V/V   ·   Avs = '+fmt(a.Avs,2)+' V/V':t('Av không áp dụng','Av not applicable'));
+    setText('limits',a?t('Biên tại C, dải giữa  ','Midband limits at C  ')+volts(a.lower)+t(' đến +',' to +')+volts(a.upper):'VCEQ = '+x);
+    setText('model-label',state.nonlinear?t('Hàm mũ','Exponential'):t('Tuyến tính có giới hạn','Linear with limits'));
+    const extra=['Vpp(out)/Vpp(vi)  '+measure(signals.ratio),t('Lệch pha ','Phase ')+(signals.phase===null?'—':fmt(signals.phase,2)+'°'),
+      'THD '+(signals.thd===null?'—':fmt(signals.thd,3)+'%'),t('Dải giữa','Midband')+' · Av = Vout/vi · Avs = Vout/vs'];
+    putTextList(el('ac-extra'),'span',extra);
+    const msg=outside?t('Q ngoài vùng tích cực. Chỉ vẽ nguồn vs, không dự đoán Vout.','Q is outside the active region. Only vs is shown. Vout is unavailable.'):
+      !state.vs?t('Nguồn bằng 0. Vout sau C2 bằng 0 trong mọi vùng.','Zero drive. Vout after C2 is zero in all regions.'):
+      clipping?t('Dự báo gần đúng. Phía trên ứng với ngắt, phía dưới ứng với bão hòa. BJT thật có thể méo sớm hơn.','Approximate limits. The upper side corresponds to cutoff and the lower to saturation. Real distortion may start earlier.'):
+      large?t('Biên độ tại B vượt 2,6 mV. Có thể có méo trước khi chạm giới hạn.','AC swing at B exceeds 2.6 mV. Distortion can precede clipping.'):
+      t('Bấm linh kiện trên sơ đồ để sửa. Đổi RL và theo dõi độ lợi cùng điểm Q.','Click a component to edit. Change RL and compare the gain and the Q point.');
+    setText('ac-explain',msg);
+    el('ac-explain').className='caption'+(clipping||outside?' warn':'');
+    setText('dc-work','IB = '+measure(q.IB*1e6,'µA')+' · β·IB = '+measure(q.trial*1000,'mA')+' · IC,sat = '+measure(q.cap*1000,'mA')+
+      ' · IC = '+y+' · VRC = '+measure(q.IC*q.RC,'V')+' · VCE = '+x+' · '+regionName(q.region));
+    const nums=[['rπ',a?a.rpi/1e3:null,'kΩ'],['gm',a?a.gm*1000:null,'mS'],['Zi',a?a.zi/1e3:null,'kΩ'],['Zo',a?state.rc:null,'kΩ'],
+      ['|Ai|',a?.Ai],['Ap',a?.Ap],['f₁',a?.f1,'Hz'],['f₂',state.load?a?.f2:null,'Hz'],['|H(f)|',a?.gainF,'V/V'],['Vpp(vi)',signals.vi?.vpp,'V'],['Vpp(out)',signals.out?.vpp,'V']];
+    el('numerics').replaceChildren(...nums.map(([k,v,u])=>{
+      const node=document.createElement('div');node.className='reading';
+      const name=document.createElement('span'),value=document.createElement('b');
+      name.textContent=k;value.textContent=measure(v,u);node.append(name,value);return node;
+    }));
+    refreshScope();drawLoadLine(q);drawBode();showPracticeReadings();
+  }
+
+  function scopeInfo(){
+    const ik=signals.vi?el('input-source').value:'source',ok=el('output-source').value;
+    const input=signals[ik],output=signals[ok];
+    const first=+el('div1').value||input.voltsPerDiv;
+    const second=heldVoutDiv??(+el('div2').value||output?.voltsPerDiv);
+    return {ik,ok,input,output,first,second,overlap:el('overlay').checked};
+  }
+  function refreshScope(){
+    const {ik,ok,input,output,first,second}=scopeInfo();
+    const held=heldVoutDiv!==null;
+    holdBox.checked=held;holdBox.disabled=!held&&!output;
+    el('div2').disabled=held;
+    const labels={vi:t('vi · trước C1','vi · before C1'),vb:t('AC tại B','AC at B'),source:t('vs · nguồn','vs · source'),out:t('Vout · sau C2','Vout · after C2'),vc:t('vC · có DC','vC · with DC')};
+    holdBox.nextElementSibling.textContent=ok==='vc'?t('Giữ thang vC','Hold vC scale'):t('Giữ thang Vout','Hold Vout scale');
+    setText('ch1',labels[ik]);setText('ch2',labels[ok]);
+    const over=[];
+    for(const [index,id,data,scale] of [[1,'in',input,first],[2,'out',output,second]]){
+      setText(id+'-pp',data?'Vpp '+volts(data.vpp):'Vpp —');
+      setText(id+'-scale',data?volts(scale)+t('/ô','/div'):'—');
+      const hit=data&&(data.hi>2*scale||data.lo< -2*scale);
+      el(id+'-scale').parentElement.classList.toggle('exceed',!!hit);
+      if(hit)over.push('CH'+index+' (±'+volts(2*scale)+')');
+    }
+    const time=1/(4*state.f);
+    const interval=(time>=.001?short(time*1000)+' ms':short(time*1e6)+' µs')+t('/ô','/div');
+    const note=el('scale-note');
+    note.classList.toggle('overflow',!!over.length);
+    el('scope-box').classList.toggle('overflow',!!over.length);
+    note.textContent=over.length?over.join(' · ')+t(' vượt khung. Bỏ giữ hoặc chọn thang tự động. Vpp vẫn tính đủ chu kỳ.',' exceeds the display. Release hold or select automatic scaling. Vpp still uses the full cycle.'):
+      (held?t('Đang giữ CH2 · ','CH2 held · '):'')+interval+t(' · 4 ô mỗi chu kỳ · Vpp là độ chênh đỉnh–đỉnh.',' · 4 divisions per cycle · Vpp is peak-to-peak voltage.');
+    el('scopeCanvas').setAttribute('aria-label',labels[ik]+' '+el('in-pp').textContent+' · '+labels[ok]+' '+el('out-pp').textContent+' · '+note.textContent);
+    drawScope();
+  }
+  holdBox.onchange=()=>{
+    const second=scopeInfo().second;
+    heldVoutDiv=holdBox.checked?second:null;
+    if(!holdBox.checked)el('div2').value='0';
+    refreshScope();
+  };
+  for(const id of ['input-source','output-source','overlay','div1','div2','mode'])el(id).onchange=refreshScope;
+
+
+  function surface(id) {
+    const canvas = el(id), ctx = canvas.getContext('2d');
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const d = window.devicePixelRatio || 1;
+    const width = Math.round(w*d), height = Math.round(h*d);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    ctx.setTransform(d,0,0,d,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.font = '12px "Segoe UI", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    return {ctx,w,h};
+  }
+
+  function line(ctx,x1,y1,x2,y2,color,width=1) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+  }
+
+  function drawLoadLine(q) {
+    const {ctx,w,h} = surface('loadLineCanvas');
+    if (!w || !h) return;
+    const {dx,dy,xMax,yMax} = loadAxes(signals.ac ? {
+      Vaxis:Math.max(q.Vaxis,signals.vc.hi), Iaxis:Math.max(q.Iaxis,...signals.ic)
+    } : q);
+    const tag = el('q-label');
+    const tagW = tag.offsetWidth, tagH = tag.offsetHeight;
+    const left=49, right=w-23, top=tagH+7, bottom=h-37;
+    const x = v => left+(right-left)*v/xMax;
+    const y = mA => bottom-(bottom-top)*mA/yMax;
+    ctx.fillStyle = '#bdc9d9';
+    ctx.textAlign = 'center';
+    for (let i=0; i<=6; i++) {
+      const vx = x(i*dx);
+      line(ctx,vx,top,vx,bottom,i ? '#233044' : '#697e99');
+      if (w>=340 || i%2===0) ctx.fillText(fmt(i*dx),vx,bottom+14);
+    }
+    ctx.textAlign = 'right';
+    for (let i=0; i<=5; i++) {
+      const iy = y(i*dy);
+      line(ctx,left,iy,right,iy,i ? '#233044' : '#697e99');
+      ctx.fillText(fmt(i*dy,4),left-7,iy);
+    }
+    ctx.fillStyle = '#d7e3f4';
+    ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.fillText('VCE (V)',right,h-9);
+    ctx.textAlign = 'left';
+    ctx.fillText('IC (mA)',12,14);
+    const qx = x(q.VCE), qy = y(q.IC*1000);
+    ctx.setLineDash([4,4]);
+    line(ctx,qx,qy,qx,bottom,'#d37677');
+    line(ctx,left,qy,qx,qy,'#d37677');
+    ctx.setLineDash([]);
+    line(ctx,left,y(q.Iaxis*1000),x(q.Vaxis),bottom,'#38bdf8',2.5);
+    if(signals.ac && el('ac-line').checked && state.load){
+      const r=signals.ac.rL;
+      const upperX=q.VCE+q.IC*r;
+      const start=Math.max(0,upperX-yMax*r/1000);
+      ctx.setLineDash([6,5]);
+      line(ctx,x(start),y((upperX-start)*1000/r),x(upperX),bottom,'#fbbf24',1.7);
+      ctx.setLineDash([]);
+    }
+    if(signals.ac && state.vs){
+      ctx.save();ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+      ctx.beginPath();ctx.strokeStyle='#4ade80';ctx.lineWidth=3;
+      for(let i=0;i<=N;i++){
+        const j=i%N;
+        ctx.lineTo(x(signals.vc.samples[j]),y(1000*signals.ic[j]));
+      }
+      ctx.stroke();ctx.restore();
+    }
+    // Đặt nhãn phía trên đường tải. Khi thiếu chỗ bên phải, lùi nhãn
+    // sang trái và nâng theo độ dốc để cả hai số vẫn nằm trong khung.
+    const tx = Math.min(qx+12, w-tagW-8);
+    const slope = (bottom-y(q.Iaxis*1000))/(x(q.Vaxis)-left);
+    const ty = Math.max(3, qy-8-tagH - Math.max(0,qx-tx)*slope);
+    tag.style.left = (tx+1)+'px';
+    tag.style.top = (ty+1)+'px';
+    const anchor = Math.max(tx+6, Math.min(qx, tx+tagW-6));
+    line(ctx,qx,qy,anchor,ty+tagH,'#e67c93',1.4);
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath();
+    ctx.arc(qx,qy,5.5,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  function drawScope(){
+    const {ctx,w,h}=surface('scopeCanvas');
+    if(!w||!h||!signals)return;
+    const {input,output,first,second,overlap}=scopeInfo();
+    const left=36,right=w-11,span=right-left,grid=overlap?4:8,div=h/grid;
+    for(let i=0;i<=8;i++){
+      const x=left+span*i/8;
+      line(ctx,x,0,x,h,'#233044');
+    }
+    for(let i=0;i<=grid;i++)line(ctx,left,div*i,right,div*i,i===4?'#42506a':'#233044');
+    const sweep=el('mode').value==='sweep';
+    function lane(data,scale,mid,col){
+      ctx.fillStyle='#bccde2';
+      if(!data){
+        ctx.textAlign='center';
+        ctx.fillText(t('Ngoài phạm vi','Out of range'),left+span/2,overlap?24:mid);return;
+      }
+      ctx.textAlign='left';ctx.fillText('0 V',6,mid);
+      line(ctx,left,mid,right,mid,'#617892',1.2);
+      ctx.save();
+      ctx.beginPath();ctx.rect(left,mid-2*div,span,4*div);ctx.clip();
+      ctx.beginPath();ctx.lineWidth=2.1;ctx.strokeStyle=col;
+      for(let i=0;i<=2*N;i++){
+        const j=(i+(sweep?0:phase))%N;
+        ctx.lineTo(left+i*span/(2*N),mid-data.samples[j]*div/scale);
+      }
+      ctx.stroke();ctx.restore();
+      ctx.fillStyle='#ff909e';
+      if(data.hi>2*scale)ctx.fillText('▲',11,mid-2*div+11);
+      if(data.lo< -2*scale)ctx.fillText('▼',11,mid+2*div-10);
+    }
+    lane(input,first,overlap?h/2:h/4,'#fbbf24');
+    lane(output,second,overlap?h/2:3*h/4,'#4ade80');
+    if(sweep){
+      const pos=left+span*phase/(2*N);
+      ctx.fillStyle='#090f1977';ctx.fillRect(pos,0,right-pos,h);
+      line(ctx,pos,0,pos,h,'#bacada',1.5);
+    }
+  }
+  function animateScope(now){
+    if(!paused&&state.vs&&(lastFrame===null||now-lastFrame>=30)){
+      phase=(phase+Math.max(1,Math.round(15*Number(el('speed').value))))%(2*N);
+      drawScope();lastFrame=now;
+    }
+    requestAnimationFrame(animateScope);
+  }
+  function drawBode(){
+    if(!el('guide').open)return;
+    const {ctx,w,h}=surface('bode'),a=signals.ac;
+    ctx.fillStyle='#b6c9dc';ctx.textAlign='center';
+    if(!a){ctx.fillText(t('Ngoài vùng tích cực','Outside active region'),w/2,h/2);return;}
+    const l=58,r=w-19,b=h-25,top=15;
+    const X=f=>l+(r-l)*Math.log10(f/10)/4;
+    const Y=g=>b-(b-top)*g/Math.abs(a.Avs);
+    for(const [j,f] of [10,100,1000,10000,100000].entries()){
+      line(ctx,X(f),top,X(f),b,'#29394b');
+      ctx.fillText(j>=2?f/1000+'k':f,X(f),b+12);
+    }
+    ctx.textAlign='left';ctx.fillText('Hz',8,b+12);
+    for(const k of [0,Math.SQRT1_2,1]){
+      ctx.setLineDash(k&&k<1?[5,4]:[]);
+      const v=Math.abs(a.Avs)*k;
+      line(ctx,l,Y(v),r,Y(v),k&&k<1?'#d2a13e':'#334155');
+      ctx.setLineDash([]);ctx.fillText(short(v),4,Y(v));
+    }
+    ctx.beginPath();ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;
+    for(let j=0;j<=240;j++){
+      const f=10**(1+j/60);
+      const val=Math.abs(a.Avs)/(Math.hypot(1,a.f1/f)*Math.hypot(1,a.f2/f));
+      ctx.lineTo(X(f),Y(val));
+    }
+    ctx.stroke();ctx.fillStyle='#fb7185';ctx.beginPath();
+    ctx.arc(X(state.f),Y(a.gainF),4.5,0,TAU);ctx.fill();
+  }
+
+
+  const practice=el('practice'),choices=[...practice.querySelectorAll('.practice-nav button')];
+  let experiment=0;
+  const starts=[{},{},{vs:3},{vs:5},{c1:0.47,f:100,vs:3}];
+  function startConfig(index){return {...defaults,...starts[index]};}
+  function lessonText(){
+    const [goal,steps,question]=[
+      [t('Xác định vai trò của RB trong việc đặt điểm Q.','Find how RB sets the bias point.'),
+        [t('Nạp đầu bài. Ghi IB, IC và VCE khi RB = 560 kΩ.','Load the setup. Record IB, IC and VCE for RB = 560 kΩ.'),
+         t('Thử RB = 390 rồi 1000 kΩ. Đối chiếu tọa độ Q.','Try RB = 390 and then 1000 kΩ. Compare the coordinates of Q.')],
+        t('Vì sao giảm RB làm Q dịch lên và sang trái?','Why does reducing RB move Q up and left?')],
+      [t('Khảo sát độ nhạy của phân cực cố định với β.','Explore how fixed bias responds to changes in β.'),
+        [t('Nạp đầu bài, ghi IB khi β = 100.','Load the setup and record IB at β = 100.'),
+         t('Chỉ thay β lần lượt bằng 50, 150 và 220. Theo dõi vùng DC.','Change only β to 50, 150 and 220. Watch the DC region.')],
+        t('Khi nào IC ngừng tăng theo β? IB có đổi không?','When does IC stop following β? Does IB change?')],
+      [t('So sánh độ lợi và pha khi thay đổi tải.','Compare gain and phase as the load changes.'),
+        [t('Nạp đầu bài. Chọn Giữ thang Vout, xem Av và Vpp với RL = 10 kΩ.','Load the setup. Hold the Vout scale. Read Av and Vpp at RL = 10 kΩ.'),
+         t('Đổi RL thành 2,7 kΩ rồi ngắt tải. So sánh Q. Bỏ giữ để xem đủ sóng.','Set RL to 2.7 kΩ, then disconnect it. Compare Q. Release hold to see the entire trace.')],
+        t('Khi RL = RC, |Av| bằng bao nhiêu phần so với hở tải? Vì sao Q vẫn giữ nguyên?','What fraction of the open-load gain remains when RL = RC? Why is Q unchanged?')],
+      [t('Phân biệt giới hạn do ngắt và do bão hòa.','Distinguish cutoff and saturation limits.'),
+        [t('Nạp đầu bài. Tăng vs từ 5 lên 50 rồi 90 mV đỉnh.','Load the setup. Raise vs from 5 to 50 and then 90 mV peak.'),
+         t('Thử RB = 330 kΩ và vs = 20 mV. Chọn CH2 là vC có DC để xem đáy sóng.','Try RB = 330 kΩ and vs = 20 mV. Select vC with DC on CH2 to inspect the minimum.')],
+        t('Phía nào chạm giới hạn trước? Giảm RB có làm thay đổi thứ tự không?','Which side clips first? Can reducing RB change the order?')],
+      [t('Quan sát suy giảm ở tần số thấp do tụ ghép.','Observe low-frequency attenuation from the coupling capacitors.'),
+        [t('Nạp đầu bài với C1 = 0,47 µF. So sánh Vpp ở 100, 1000 và 10000 Hz.','Load the setup with C1 = 0.47 µF. Compare Vpp at 100, 1000 and 10000 Hz.'),
+         t('Về 100 Hz. Bấm C1, nhập 47 µF. Xem đồ thị trong mục công thức.','Return to 100 Hz. Click C1 and enter 47 µF. See the graph in the equations section.')],
+        t('Tại sao tăng C1 làm tăng Vout ở 100 Hz trong khi Q không đổi?','Why does a larger C1 raise Vout at 100 Hz while Q stays fixed?')]
+    ][experiment];
+    return {goal,steps,question};
+  }
+  function referenceResults(){
+    const cases=[
+      [{},{rb:390},{rb:1000}],
+      [{},{beta:50},{beta:150},{beta:220}],
+      [{},{rl:2.7},{load:false}],
+      [{},{vs:50},{vs:90},{rb:330,vs:20}],
+      [{},{f:1000},{f:10000},{c1:47}]
+    ][experiment];
+    const heads=[
+      ['RB (kΩ)','IB (µA)','IC (mA)','VCE (V)'],
+      ['β','IB (µA)','IC (mA)','VCE (V)','DC'],
+      ['RL (kΩ)','Av (V/V)','Vpp (V)','VCE (V)'],
+      ['RB (kΩ)','vs (mV)','AC','Vpp (V)'],
+      ['C1 (µF)','f (Hz)','|Vout/vs|','Vpp (V)']
+    ][experiment];
+    const rows=cases.map(diff=>{
+      const p={...startConfig(experiment),...diff},d=calculateBJT(p),s=simulate(p,d);
+      const values=[fmt(d.IB*1e6),fmt(d.IC*1000),fmt(d.VCE)];
+      if(experiment===0)return [p.rb,...values];
+      if(experiment===1)return [p.beta,...values,regionName(d.region)];
+      const pp=fmt(s.out.vpp);
+      if(experiment===2)return [p.load?fmt(p.rl):t('Hở','Open'),fmt(s.ac.Av,2),pp,fmt(d.VCE)];
+      if(experiment===3)return [p.rb,p.vs,describe(s),pp];
+      return [fmt(p.c1),p.f,fmt(s.ac.gainF,2),pp];
+    });
+    const text=[
+      t('RB nhỏ hơn làm IB tăng. Trong vùng tích cực, IC tăng theo IB, nên sụt áp trên RC tăng và VCE giảm. Đường tải DC vẫn do VCC và RC quyết định.',
+        'A smaller RB raises IB. In the active region IC rises with IB, increasing the drop across RC and lowering VCE. VCC and RC still set the DC line.'),
+      t('IB chỉ do VCC, VBE và RB đặt. Ở β = 220, dòng yêu cầu vượt khả năng cấp của nhánh RC. Transistor bão hòa và VCE còn 0,2 V.',
+        'VCC, VBE and RB set IB. At β = 220 the requested collector current exceeds what RC can supply. The transistor saturates at 0.2 V.'),
+      t('Khi RL = RC, điện trở song song bằng RC/2 nên độ lớn Av dải giữa giảm còn một nửa so với hở tải. Dấu âm chỉ đảo pha. C2 cách ly RL về DC.',
+        'When RL = RC their parallel resistance is RC/2, halving the midband gain magnitude relative to an open load. The minus sign indicates inversion. C2 blocks DC.'),
+      t('Ở RB = 560 kΩ, phía trên bị giới hạn trước do iC giảm về 0. Tại 90 mV, cả hai phía đều bị cắt. Với RB = 330 kΩ, Q gần bão hòa hơn và phía dưới chạm 0,2 V ngay ở 20 mV.',
+        'At RB = 560 kΩ the upper side clips first as iC reaches zero. At 90 mV both sides clip. At 330 kΩ the bias is closer to saturation and the lower side reaches 0.2 V at 20 mV.'),
+      t('Tăng C1 làm giảm tần số góc f₁. Ở 100 Hz điện áp tại B tăng, nên Vout tăng. Với DC, C1 vẫn hở mạch. Ở tần số cao mô hình bỏ qua điện dung ký sinh.',
+        'A larger C1 lowers the first corner frequency. At 100 Hz more signal reaches the base, raising Vout. C1 still blocks DC. High-frequency parasitics are omitted.')
+    ][experiment];
+    const note=experiment===3?t('Bảng dùng mô hình tuyến tính có giới hạn. BJT thật có thể méo sớm hơn.','The table uses linear gain with limits. Real distortion can begin earlier.'):null;
+    return {heads,rows,text,note};
+  }
+  function showPracticeReadings(){
+    if(!practice.open||!q)return;
+    setText('practice-notice',t('Chuyển bài giữ nguyên mạch.','Switching experiments keeps the circuit unchanged.'));
+    const coords=['IC '+measure(q.IC*1e3,'mA'),'VCE '+measure(q.VCE,'V')];
+    const ib='IB '+measure(q.IB*1e6,'µA'),rb='RB '+fmt(state.rb)+' kΩ';
+    const pp='Vout Vpp '+(signals.out?volts(signals.out.vpp):'—');
+    const ac=signals.ac;
+    const items=[
+      [rb,ib,...coords],
+      ['β '+state.beta,ib,...coords,regionName(q.region)],
+      ['RL '+(state.load?fmt(state.rl)+' kΩ':t('hở','open')),ac?'Av '+fmt(ac.Av,2)+' V/V':'Av —',pp,...coords],
+      [rb,'vs '+fmt(state.vs)+' mV',describe(signals),pp,el('model-label').textContent],
+      ['C1 '+fmt(state.c1)+' µF',state.f+' Hz','|H(f)| '+measure(ac?.gainF),pp]
+    ][experiment];
+    putTextList(el('practice-values'),'span',items);
+  }
+  function putTextList(parent, tag, items) {
+    parent.replaceChildren(...items.map(text => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    }));
+  }
+
+
+  function showExplanation(visible) {
+    const button = el('practice-explain');
+    button.setAttribute('aria-expanded',String(visible));
+    button.textContent = visible ? t('Ẩn giải thích','Hide explanation') : t('Xem giải thích','Show explanation');
+    el('practice-answer').hidden = !visible;
+    const table = el('practice-table');
+    table.replaceChildren();
+    const reason = el('practice-reason');
+    reason.replaceChildren();
+    if (!visible) return;
+    const {heads,rows,text,note} = referenceResults();
+    putTextList(reason,'p',note ? [text,note] : [text]);
+    const header = table.createTHead().insertRow();
+    putTextList(header,'th',heads);
+    for (const cell of header.cells) cell.scope = 'col';
+    const body = table.createTBody();
+    for (const values of rows) {
+      const row = body.insertRow();
+      const key = document.createElement('th');
+      key.scope = 'row';
+      key.textContent = values[0];
+      row.append(key);
+      for (const value of values.slice(1)) row.insertCell().textContent = value;
+    }
+  }
+
+  function renderPractice(keepAnswer) {
+    const lesson = lessonText();
+    choices.forEach((button,i) => button.setAttribute('aria-pressed',String(experiment === i)));
+    setText('practice-goal',lesson.goal);
+    putTextList(el('practice-steps'),'li',lesson.steps);
+    setText('practice-question',lesson.question);
+    showExplanation(keepAnswer);
+    showPracticeReadings();
+  }
+
+  choices.forEach((button,index) => button.addEventListener('click',() => {
+    if (index === experiment) return;
+    experiment = index;
+    renderPractice(false);
+  }));
+  el('practice-explain').addEventListener('click',() => {
+    const answer = el('practice-answer');
+    showExplanation(answer.hidden);
+    if (!answer.hidden) answer.scrollIntoView({block:'nearest'});
+  });
+  el('practice-load').addEventListener('click',() => {
+    restoreCircuit(startConfig(experiment));
+    showExplanation(false);
+    setText('practice-notice',t('Đã nạp cấu hình bài ','Loaded setup for experiment ')+(experiment+1)+'.');
+  });
+  practice.addEventListener('toggle',showPracticeReadings);
+  el('jump-practice').addEventListener('click',() => {
+    practice.open = true;
+    showPracticeReadings();
+    el('practice-summary').focus({preventScroll:true});
+    practice.scrollIntoView({block:'nearest'});
+  });
+
+
+  function headers(){
+    return ['VCC (V)','RB (kΩ)','RC (kΩ)','RL (kΩ)','β','VBE (V)','vs (mV)','f (Hz)','Rs (Ω)','C1 (µF)','C2 (µF)',t('Mô hình','Model'),'DC','IB (µA)','IC (mA)','IE (mA)','VCE (V)','Av (V/V)','Avs (V/V)','Vipp (V)','Voutpp (V)','Voutpp/Vipp',t('Pha (°)','Phase (°)'),'THD (%)'];
+  }
+  function recordValues(){
+    const a=signals.ac,p=state;
+    return [p.vcc,p.rb,p.rc,p.load?p.rl:'open',p.beta,p.vbe,p.vs,p.f,p.rs,p.c1,p.c2,p.nonlinear?'exp':'linear',q.region,q.IB*1e6,q.IC*1000,q.IE*1000,q.VCE,a?.Av,a?.Avs,signals.vi?.vpp,signals.out?.vpp,signals.ratio,signals.phase,signals.thd];
+  }
+  function logValue(v,csv=false){
+    if(v==null)return csv?'':'—';
+    if(typeof v==='number')return csv?String(Number(v.toPrecision(10))):short(v);
+    if(v==='open')return t('Hở','Open');
+    if(v==='exp')return t('Hàm mũ','Exponential');
+    if(v==='linear')return t('Tuyến tính','Linear');
+    return regionName(v);
+  }
+  function drawLog(){
+    const wrap=el('log-wrap');
+    el('csv').disabled=el('clear').disabled=!logs.length;
+    if(!logs.length){wrap.textContent=t('Chưa có số liệu.','No data yet.');return;}
+    const table=document.createElement('table'),head=table.createTHead(),body=table.createTBody();
+    putTextList(head.insertRow(),'th',headers());
+    for(const values of logs)putTextList(body.insertRow(),'td',values.map(x=>logValue(x)));
+    wrap.replaceChildren(table);
+  }
+  el('record').onclick=()=>{logs.push(recordValues());drawLog();};
+  el('clear').onclick=()=>{logs.length=0;drawLog();};
+  function csvText(){
+    return '\ufeff'+[headers(),...logs.map(v=>v.map(x=>logValue(x,true)))].map(row=>
+      row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  }
+  el('csv').onclick=()=>{
+    if(!logs.length)return;
+    const url=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;link.download='EIW_fixed_bias.csv';document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+
+  try{lang=localStorage.getItem('eiw-lang')||'vi';}catch{}
+  setLanguage(lang);
+  el('guide').addEventListener('toggle',drawBode);
+  new ResizeObserver(()=>drawLoadLine(q)).observe(el('loadLineCanvas'));
+  new ResizeObserver(drawScope).observe(el('scopeCanvas'));
+  new ResizeObserver(drawBode).observe(el('bode'));
+  requestAnimationFrame(animateScope);
+</script>
+</body>
+</html>

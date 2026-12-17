@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Thực hành khuếch đại BJT | EIW Electronics Lab — Community Beta</title>
+<meta name="description" content="Khám phá 7 mạch khuếch đại BJT trong EIW Electronics Lab. Thay đổi linh kiện, theo dõi dao động ký và tải từng bài HTML để thực hành ngoại tuyến.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/">
+<link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/">
+<link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/">
+<link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thực hành khuếch đại BJT | EIW Electronics Lab — Community Beta">
+<meta property="og:description" content="Khám phá 7 mạch khuếch đại BJT trong EIW Electronics Lab. Thay đổi linh kiện, theo dõi dao động ký và tải từng bài HTML để thực hành ngoại tuyến.">
+<meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/">
+<meta property="og:site_name" content="EIW Automation Community">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0f1117;--panel:#181f2b;--line:#2c394d;--sky:#38c6ff;--muted:#acbfd5;--fg:#f2f7ff;--green:#46e89c}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.shell{width:min(1152px,92%);margin:auto}
+header,.brand,.switch,.series,.key,.brand b,.number{display:flex;align-items:center}
+header{min-height:84px;border-bottom:1px solid var(--line);justify-content:space-between;gap:16px}
+.brand{font-weight:650;gap:12px;font-size:18px;letter-spacing:-.3px}
+.brand b{font-size:18px;letter-spacing:.3px;background:#205dda;color:white;justify-content:center;border-radius:9px;width:58px;height:37px;font-weight:900}
+.switch{border:1px solid #475b77;border-radius:8px;background:#121a27;overflow:hidden}
+
+
+
+:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+main{display:grid;grid-template-columns:minmax(0, .83fr) minmax(0,1.33fr);gap:clamp(32px,5vw,76px);padding:clamp(30px,5vh,68px) 0 34px;align-items:start}
+.series,.key{font-size:14px;line-height:1.3;gap:9px;font-weight:650;color:var(--green)}
+.series:before,.key span:before{content:"";display:inline-block;background:currentColor}
+.series:before{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px #46e89c44}
+h1{font-size:clamp(36px,3.42vw,51px);letter-spacing:-.036em;line-height:1.15;margin:16px 0}
+h1 span{display:block;color:var(--sky)}
+p,h2{margin:0}
+.intro{color:#c7d5e7;font-size:16px;max-width:40ch}
+.trace{margin:26px 0;background:#0c131d;border:1px solid var(--line);border-radius:13px;overflow:hidden;padding:12px 16px 4px}
+.trace svg{width:100%;display:block}
+.key{justify-content:space-between;font-size:13px;color:#ffcb39}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key span:before{height:2px;width:15px}
+.key span+span{color:var(--green)}
+.note{color:var(--muted);font-size:14px;line-height:1.55}
+.note h2{font-size:15px;color:#e3ebf8;margin-bottom:5px}
+nav{min-width:0}
+nav h2{font-weight:650;font-size:18px;line-height:1.2;margin-bottom:15px;letter-spacing:-.25px}
+ul{padding:0;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;list-style:none}
+li+li{border-top:1px solid var(--line)}
+a{display:grid;grid-template-columns:44px 1fr 22px;align-items:center;gap:17px;padding:15px 20px;min-height:80px;text-decoration:none;color:inherit}
+.number{font:600 17px/1 Consolas,monospace;color:var(--sky);width:43px;height:40px;background:#102b41;border:1px solid #264968;justify-content:center;border-radius:8px}
+strong{font-size:17px;line-height:1.3;display:block;font-weight:650}
+.desc{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px}
+.next{stroke:#90abc5;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;fill:none}
+a:hover,a:focus-visible{background:#202e40}
+a:hover strong,a:focus-visible strong{color:var(--sky)}
+a:hover .next,a:focus-visible .next{stroke:var(--sky)}
+@media(max-height:820px) and (min-width:901px){main{padding:26px 0}header{min-height:72px}a{min-height:75px;padding:13px 18px}.trace{margin:20px 0;padding-top:10px}.trace svg{max-height:146px}}
+@media(max-width:900px){.shell{max-width:700px}header{min-height:74px}main{grid-template-columns:1fr;gap:24px;padding:26px 0}.trace{display:none}.summary{display:contents}.lead{grid-row:1}.note{grid-row:3;border-top:1px solid var(--line);padding-top:18px}h1{font-size:34px;margin:10px 0}h1 span{display:inline}.intro{max-width:none}}
+@media(max-width:590px){header{gap:6px}.brand{font-size:14px;gap:7px}.brand b{width:44px;height:31px;font-size:15px}.switch span{display:none}h1{font-size:29px}.intro{font-size:15px}nav h2{font-size:17px}a{padding:14px 12px;gap:10px;grid-template-columns:34px 1fr 16px}.number{width:34px;height:34px;font-size:15px}.next{width:16px}strong{font-size:16px}.desc{font-size:13px}}
+.back,.switch a,.download{display:inline-flex;min-height:36px;place-items:center;justify-content:center;text-decoration:none;min-width:0}
+.back{padding:0;display:flex;width:fit-content;color:var(--muted);font-size:14px;margin:0 0 10px;gap:8px}.back:hover{background:none;color:var(--sky)}
+.switch a{font-weight:600;font-size:14px;padding:7px 14px;gap:4px;color:#d5e3f6}.switch a[aria-current]{background:#205dda;color:white}.switch a:hover{background:#254480}
+li{display:flex;align-items:center}li .open{flex:1;min-width:0;padding-right:14px;gap:13px}li:hover{background:#202e40}
+.download{margin-right:15px;border:1px solid #3d536f;background:#121b28;color:#c1deff;border-radius:7px;font-size:13px;font-weight:600;gap:6px;padding:7px 10px}.download:hover{color:white;border-color:var(--sky)}
+.download svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.note p+p{margin-top:5px}.note b{color:#dce9ff}.note h2{font-size:16px}.trace{margin:20px 0} .trace svg{max-height:136px}
+@media(max-width:1120px){li .open{grid-template-columns:40px 1fr;padding-left:12px}.next{display:none}.download{margin-right:10px}}
+@media(max-width:590px){.switch a{padding:6px 10px}.switch span{display:none}li{align-items:stretch;flex-direction:column;padding-bottom:12px}li .open{grid-template-columns:34px 1fr 17px;gap:10px;min-height:auto;padding:13px 12px 8px}.next{display:block}.download{align-self:start;margin-left:56px;min-height:34px}.back{margin-bottom:4px}main{padding-top:12px}.series{margin-top:7px}}
+@media(max-width:355px){.brand{font-size:12px}.switch a{padding-inline:7px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><b>EIW</b> Electronics Lab</div>
+  <div class="switch" role="group" aria-label="Ngôn ngữ / Language">
+    <a href="./" lang="vi" hreflang="vi" aria-label="Tiếng Việt" aria-current="page">VI<span> · Tiếng Việt</span></a><a href="../en/electronics-lab/" lang="en" hreflang="en" aria-label="English">EN<span> · English</span></a>
+  </div>
+</header>
+<main>
+  <div class="summary">
+    <div class="lead">
+      <a class="back" href="../"><span aria-hidden="true">←</span> Trang chủ EIW</a>
+      <div class="series">Community Beta</div>
+      <h1><span>Thực hành</span> <b style="font-weight:inherit">khuếch đại BJT</b></h1>
+      <p class="intro">Chọn tên bài để mở mô phỏng. Chọn Tải HTML để lưu một bài và mở lại bằng trình duyệt khi không có Internet.</p>
+    </div>
+    <div class="trace" aria-hidden="true">
+      <div class="key"><span>Tín hiệu vào</span><span>Đầu ra đảo pha</span></div>
+      <svg viewBox="0 0 360 154" fill="none">
+        <defs><pattern id="grid" width="22.5" height="18" y="5" patternUnits="userSpaceOnUse"><path d="M0 18V0H22.5" stroke="#23374a" stroke-width="1.2"/></pattern></defs>
+        <rect width="360" height="144" y="5" fill="url(#grid)"/>
+        <path d="M0 77H360M180 5V149" stroke="#425672" stroke-dasharray="3 4"/>
+        <path d="M0 77L1.25 76.17L2.5 75.34L3.75 74.52L5 73.7L6.25 72.89L7.5 72.08L8.75 71.29L10 70.5L11.25 69.73L12.5 68.97L13.75 68.23L15 67.5L16.25 66.79L17.5 66.1L18.75 65.43L20 64.79L21.25 64.16L22.5 63.56L23.75 62.99L25 62.45L26.25 61.93L27.5 61.44L28.75 60.98L30 60.55L31.25 60.15L32.5 59.78L33.75 59.45L35 59.15L36.25 58.88L37.5 58.65L38.75 58.45L40 58.29L41.25 58.16L42.5 58.07L43.75 58.02L45 58L46.25 58.02L47.5 58.07L48.75 58.16L50 58.29L51.25 58.45L52.5 58.65L53.75 58.88L55 59.15L56.25 59.45L57.5 59.78L58.75 60.15L60 60.55L61.25 60.98L62.5 61.44L63.75 61.93L65 62.45L66.25 62.99L67.5 63.56L68.75 64.16L70 64.79L71.25 65.43L72.5 66.1L73.75 66.79L75 67.5L76.25 68.23L77.5 68.97L78.75 69.73L80 70.5L81.25 71.29L82.5 72.08L83.75 72.89L85 73.7L86.25 74.52L87.5 75.34L88.75 76.17L90 77L91.25 77.83L92.5 78.66L93.75 79.48L95 80.3L96.25 81.11L97.5 81.92L98.75 82.71L100 83.5L101.25 84.27L102.5 85.03L103.75 85.77L105 86.5L106.25 87.21L107.5 87.9L108.75 88.57L110 89.21L111.25 89.84L112.5 90.44L113.75 91.01L115 91.55L116.25 92.07L117.5 92.56L118.75 93.02L120 93.45L121.25 93.85L122.5 94.22L123.75 94.55L125 94.85L126.25 95.12L127.5 95.35L128.75 95.55L130 95.71L131.25 95.84L132.5 95.93L133.75 95.98L135 96L136.25 95.98L137.5 95.93L138.75 95.84L140 95.71L141.25 95.55L142.5 95.35L143.75 95.12L145 94.85L146.25 94.55L147.5 94.22L148.75 93.85L150 93.45L151.25 93.02L152.5 92.56L153.75 92.07L155 91.55L156.25 91.01L157.5 90.44L158.75 89.84L160 89.21L161.25 88.57L162.5 87.9L163.75 87.21L165 86.5L166.25 85.77L167.5 85.03L168.75 84.27L170 83.5L171.25 82.71L172.5 81.92L173.75 81.11L175 80.3L176.25 79.48L177.5 78.66L178.75 77.83L180 77L181.25 76.17L182.5 75.34L183.75 74.52L185 73.7L186.25 72.89L187.5 72.08L188.75 71.29L190 70.5L191.25 69.73L192.5 68.97L193.75 68.23L195 67.5L196.25 66.79L197.5 66.1L198.75 65.43L200 64.79L201.25 64.16L202.5 63.56L203.75 62.99L205 62.45L206.25 61.93L207.5 61.44L208.75 60.98L210 60.55L211.25 60.15L212.5 59.78L213.75 59.45L215 59.15L216.25 58.88L217.5 58.65L218.75 58.45L220 58.29L221.25 58.16L222.5 58.07L223.75 58.02L225 58L226.25 58.02L227.5 58.07L228.75 58.16L230 58.29L231.25 58.45L232.5 58.65L233.75 58.88L235 59.15L236.25 59.45L237.5 59.78L238.75 60.15L240 60.55L241.25 60.98L242.5 61.44L243.75 61.93L245 62.45L246.25 62.99L247.5 63.56L248.75 64.16L250 64.79L251.25 65.43L252.5 66.1L253.75 66.79L255 67.5L256.25 68.23L257.5 68.97L258.75 69.73L260 70.5L261.25 71.29L262.5 72.08L263.75 72.89L265 73.7L266.25 74.52L267.5 75.34L268.75 76.17L270 77L271.25 77.83L272.5 78.66L273.75 79.48L275 80.3L276.25 81.11L277.5 81.92L278.75 82.71L280 83.5L281.25 84.27L282.5 85.03L283.75 85.77L285 86.5L286.25 87.21L287.5 87.9L288.75 88.57L290 89.21L291.25 89.84L292.5 90.44L293.75 91.01L295 91.55L296.25 92.07L297.5 92.56L298.75 93.02L300 93.45L301.25 93.85L302.5 94.22L303.75 94.55L305 94.85L306.25 95.12L307.5 95.35L308.75 95.55L310 95.71L311.25 95.84L312.5 95.93L313.75 95.98L315 96L316.25 95.98L317.5 95.93L318.75 95.84L320 95.71L321.25 95.55L322.5 95.35L323.75 95.12L325 94.85L326.25 94.55L327.5 94.22L328.75 93.85L330 93.45L331.25 93.02L332.5 92.56L333.75 92.07L335 91.55L336.25 91.01L337.5 90.44L338.75 89.84L340 89.21L341.25 88.57L342.5 87.9L343.75 87.21L345 86.5L346.25 85.77L347.5 85.03L348.75 84.27L350 83.5L351.25 82.71L352.5 81.92L353.75 81.11L355 80.3L356.25 79.48L357.5 78.66L358.75 77.83L360 77" stroke="#ffcb39" stroke-width="2.3"/>
+        <path d="M0 77L1.25 79.57L2.5 82.14L3.75 84.7L5 87.25L6.25 89.77L7.5 92.27L8.75 94.74L10 97.18L11.25 99.58L12.5 101.93L13.75 104.24L15 106.5L16.25 108.7L17.5 110.84L18.75 112.92L20 114.92L21.25 116.86L22.5 118.72L23.75 120.5L25 122.2L26.25 123.81L27.5 125.33L28.75 126.76L30 128.1L31.25 129.33L32.5 130.47L33.75 131.51L35 132.44L36.25 133.27L37.5 133.99L38.75 134.6L40 135.1L41.25 135.5L42.5 135.78L43.75 135.94L45 136L46.25 135.94L47.5 135.78L48.75 135.5L50 135.1L51.25 134.6L52.5 133.99L53.75 133.27L55 132.44L56.25 131.51L57.5 130.47L58.75 129.33L60 128.1L61.25 126.76L62.5 125.33L63.75 123.81L65 122.2L66.25 120.5L67.5 118.72L68.75 116.86L70 114.92L71.25 112.92L72.5 110.84L73.75 108.7L75 106.5L76.25 104.24L77.5 101.93L78.75 99.58L80 97.18L81.25 94.74L82.5 92.27L83.75 89.77L85 87.25L86.25 84.7L87.5 82.14L88.75 79.57L90 77L91.25 74.43L92.5 71.86L93.75 69.3L95 66.75L96.25 64.23L97.5 61.73L98.75 59.26L100 56.82L101.25 54.42L102.5 52.07L103.75 49.76L105 47.5L106.25 45.3L107.5 43.16L108.75 41.08L110 39.08L111.25 37.14L112.5 35.28L113.75 33.5L115 31.8L116.25 30.19L117.5 28.67L118.75 27.24L120 25.9L121.25 24.67L122.5 23.53L123.75 22.49L125 21.56L126.25 20.73L127.5 20.01L128.75 19.4L130 18.9L131.25 18.5L132.5 18.22L133.75 18.06L135 18L136.25 18.06L137.5 18.22L138.75 18.5L140 18.9L141.25 19.4L142.5 20.01L143.75 20.73L145 21.56L146.25 22.49L147.5 23.53L148.75 24.67L150 25.9L151.25 27.24L152.5 28.67L153.75 30.19L155 31.8L156.25 33.5L157.5 35.28L158.75 37.14L160 39.08L161.25 41.08L162.5 43.16L163.75 45.3L165 47.5L166.25 49.76L167.5 52.07L168.75 54.42L170 56.82L171.25 59.26L172.5 61.73L173.75 64.23L175 66.75L176.25 69.3L177.5 71.86L178.75 74.43L180 77L181.25 79.57L182.5 82.14L183.75 84.7L185 87.25L186.25 89.77L187.5 92.27L188.75 94.74L190 97.18L191.25 99.58L192.5 101.93L193.75 104.24L195 106.5L196.25 108.7L197.5 110.84L198.75 112.92L200 114.92L201.25 116.86L202.5 118.72L203.75 120.5L205 122.2L206.25 123.81L207.5 125.33L208.75 126.76L210 128.1L211.25 129.33L212.5 130.47L213.75 131.51L215 132.44L216.25 133.27L217.5 133.99L218.75 134.6L220 135.1L221.25 135.5L222.5 135.78L223.75 135.94L225 136L226.25 135.94L227.5 135.78L228.75 135.5L230 135.1L231.25 134.6L232.5 133.99L233.75 133.27L235 132.44L236.25 131.51L237.5 130.47L238.75 129.33L240 128.1L241.25 126.76L242.5 125.33L243.75 123.81L245 122.2L246.25 120.5L247.5 118.72L248.75 116.86L250 114.92L251.25 112.92L252.5 110.84L253.75 108.7L255 106.5L256.25 104.24L257.5 101.93L258.75 99.58L260 97.18L261.25 94.74L262.5 92.27L263.75 89.77L265 87.25L266.25 84.7L267.5 82.14L268.75 79.57L270 77L271.25 74.43L272.5 71.86L273.75 69.3L275 66.75L276.25 64.23L277.5 61.73L278.75 59.26L280 56.82L281.25 54.42L282.5 52.07L283.75 49.76L285 47.5L286.25 45.3L287.5 43.16L288.75 41.08L290 39.08L291.25 37.14L292.5 35.28L293.75 33.5L295 31.8L296.25 30.19L297.5 28.67L298.75 27.24L300 25.9L301.25 24.67L302.5 23.53L303.75 22.49L305 21.56L306.25 20.73L307.5 20.01L308.75 19.4L310 18.9L311.25 18.5L312.5 18.22L313.75 18.06L315 18L316.25 18.06L317.5 18.22L318.75 18.5L320 18.9L321.25 19.4L322.5 20.01L323.75 20.73L325 21.56L326.25 22.49L327.5 23.53L328.75 24.67L330 25.9L331.25 27.24L332.5 28.67L333.75 30.19L335 31.8L336.25 33.5L337.5 35.28L338.75 37.14L340 39.08L341.25 41.08L342.5 43.16L343.75 45.3L345 47.5L346.25 49.76L347.5 52.07L348.75 54.42L350 56.82L351.25 59.26L352.5 61.73L353.75 64.23L355 66.75L356.25 69.3L357.5 71.86L358.75 74.43L360 77" stroke="#46e89c" stroke-width="2.3"/>
+      </svg>
+    </div>
+    <aside class="note">
+      <h2>Giới hạn mô hình</h2>
+      <p>Mô hình gần đúng phục vụ học tập. Kết quả thực tế phụ thuộc linh kiện và điều kiện đo.</p>
+      <p><b>07</b> · Giới hạn cắt đỉnh ước tính ở dải giữa, có thể sai lệch ở tần số thấp.</p>
+      <p><b>08</b> · Khi gần bão hòa, mô hình kẹp điện áp cực C để ước tính dạng sóng.</p>
+      <p><b>10</b> · Mô hình nhiệt đơn giản chỉ cho giá trị nhiệt độ ước tính.</p>
+    </aside>
+  </div>
+  <nav aria-labelledby="lessons">
+    <h2 id="lessons">Chọn bài thực hành</h2>
+    <ul>
+      <li><a class="open" href="./EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html">
+        <span class="number">02</span><span><strong>E chung · Phân cực cố định</strong><span class="desc">Thay đổi RB và theo dõi điểm Q trên đường tải DC.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html" download="EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html" aria-label="Tải HTML bài 02 · E chung · Phân cực cố định"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+      <li><a class="open" href="./EIW_AMP-03_HoiTiepCucC_v1.html">
+        <span class="number">03</span><span><strong>E chung · Hồi tiếp từ cực C</strong><span class="desc">So sánh điểm Q và độ lợi khi thay đổi điện trở hồi tiếp.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP-03_HoiTiepCucC_v1.html" download="EIW_AMP-03_HoiTiepCucC_v1.html" aria-label="Tải HTML bài 03 · E chung · Hồi tiếp từ cực C"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+      <li><a class="open" href="./EIW_AMP-04_RE_CE_v1.html">
+        <span class="number">04</span><span><strong>Điện trở RE và tụ thoát CE</strong><span class="desc">Đóng và ngắt CE để so sánh biên độ đầu ra.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP-04_RE_CE_v1.html" download="EIW_AMP-04_RE_CE_v1.html" aria-label="Tải HTML bài 04 · Điện trở RE và tụ thoát CE"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+      <li><a class="open" href="./EIW_AMP-05_EmitterFollower_v1.html">
+        <span class="number">05</span><span><strong>C chung · Mạch lặp điện áp</strong><span class="desc">Quan sát tác dụng của tầng đệm khi thay đổi tải.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP-05_EmitterFollower_v1.html" download="EIW_AMP-05_EmitterFollower_v1.html" aria-label="Tải HTML bài 05 · C chung · Mạch lặp điện áp"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+      <li><a class="open" href="./EIW_AMP-07_RCCoupled_v1.html">
+        <span class="number">07</span><span><strong>Khuếch đại ghép tầng RC</strong><span class="desc">Theo dõi hai lần đảo pha và tìm tầng cắt đỉnh trước.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP-07_RCCoupled_v1.html" download="EIW_AMP-07_RCCoupled_v1.html" aria-label="Tải HTML bài 07 · Khuếch đại ghép tầng RC"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+      <li><a class="open" href="./EIW_AMP-08_Differential_v3.html">
+        <span class="number">08</span><span><strong>Khuếch đại vi sai</strong><span class="desc">So sánh tín hiệu vi sai và tín hiệu cùng pha ở hai đầu vào.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP-08_Differential_v3.html" download="EIW_AMP-08_Differential_v3.html" aria-label="Tải HTML bài 08 · Khuếch đại vi sai"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+      <li><a class="open" href="./EIW_AMP-10_ClassB_AB_v1.html">
+        <span class="number">10</span><span><strong>Khuếch đại công suất lớp B và AB</strong><span class="desc">So sánh méo xuyên tâm, công suất tải và hiệu suất.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="./EIW_AMP-10_ClassB_AB_v1.html" download="EIW_AMP-10_ClassB_AB_v1.html" aria-label="Tải HTML bài 10 · Khuếch đại công suất lớp B và AB"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Tải HTML</a></li>
+    </ul>
+  </nav>
+</main>
+</div>
+<script>
+function useLabLanguage(){try{localStorage.setItem("eiw-lang",document.documentElement.lang)}catch{}}
+useLabLanguage();
+window.addEventListener("pageshow",useLabLanguage);
+document.querySelector("nav").addEventListener("click",useLabLanguage);
+</script>
+</body>
+</html>
