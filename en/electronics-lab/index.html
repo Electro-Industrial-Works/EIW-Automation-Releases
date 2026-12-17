@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>BJT amplifier experiments | EIW Electronics Lab — Community Beta</title>
-<meta name="description" content="Explore seven BJT amplifier circuits in EIW Electronics Lab. Adjust components, compare oscilloscope traces and download each HTML lab for offline practice.">
+<meta name="description" content="Explore ten BJT amplifier circuits in EIW Electronics Lab. Adjust components, compare oscilloscope traces and download each HTML lab for offline practice.">
 <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/">
 <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/">
 <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/">
@@ -13,7 +13,7 @@
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BJT amplifier experiments | EIW Electronics Lab — Community Beta">
-<meta property="og:description" content="Explore seven BJT amplifier circuits in EIW Electronics Lab. Adjust components, compare oscilloscope traces and download each HTML lab for offline practice.">
+<meta property="og:description" content="Explore ten BJT amplifier circuits in EIW Electronics Lab. Adjust components, compare oscilloscope traces and download each HTML lab for offline practice.">
 <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/">
 <meta property="og:site_name" content="EIW Automation Community">
 <meta property="og:locale" content="en_US">
@@ -106,12 +106,18 @@ li{display:flex;align-items:center}li .open{flex:1;min-width:0;padding-right:14p
       <p>These models are for learning. Measured values depend on the components and test conditions.</p>
       <p><b>07</b> · Clipping limits use midband loads and may differ at low frequencies.</p>
       <p><b>08</b> · The model clamps collector voltage to approximate the waveform near saturation.</p>
+      <p><b>09</b> · The Class A model holds the average collector current at ICQ. Under heavy distortion, power and efficiency are estimates.</p>
       <p><b>10</b> · A simplified thermal model provides temperature estimates only.</p>
     </aside>
   </div>
   <nav aria-labelledby="lessons">
     <h2 id="lessons">Choose a lab</h2>
     <ul>
+      <li><a class="open" href="../../electronics-lab/EIW_AMP-01_KhuechDai_EC_PhanCuc_CauChiaAp.html">
+        <span class="number">01</span><span><strong>Common emitter · Voltage-divider bias</strong><span class="desc">Adjust the bias divider and compare gain with and without CE.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="../../electronics-lab/EIW_AMP-01_KhuechDai_EC_PhanCuc_CauChiaAp.html" download="EIW_AMP-01_KhuechDai_EC_PhanCuc_CauChiaAp.html" aria-label="Download HTML for lab 01 · Common emitter · Voltage-divider bias"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download HTML</a></li>
       <li><a class="open" href="../../electronics-lab/EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html">
         <span class="number">02</span><span><strong>Common emitter · Fixed bias</strong><span class="desc">Adjust RB and track the Q point on the DC load line.</span></span>
         <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
@@ -132,6 +138,11 @@ li{display:flex;align-items:center}li .open{flex:1;min-width:0;padding-right:14p
         <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
       </a>
         <a class="download" href="../../electronics-lab/EIW_AMP-05_EmitterFollower_v1.html" download="EIW_AMP-05_EmitterFollower_v1.html" aria-label="Download HTML for lab 05 · Common collector · Emitter follower"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download HTML</a></li>
+      <li><a class="open" href="../../electronics-lab/EIW_AMP-06_BChung_v1.html">
+        <span class="number">06</span><span><strong>Common-base amplifier</strong><span class="desc">Vary the source resistance and see how CB affects gain.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="../../electronics-lab/EIW_AMP-06_BChung_v1.html" download="EIW_AMP-06_BChung_v1.html" aria-label="Download HTML for lab 06 · Common-base amplifier"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download HTML</a></li>
       <li><a class="open" href="../../electronics-lab/EIW_AMP-07_RCCoupled_v1.html">
         <span class="number">07</span><span><strong>RC-coupled amplifier</strong><span class="desc">Trace both phase inversions and find which stage clips first.</span></span>
         <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
@@ -142,6 +153,11 @@ li{display:flex;align-items:center}li .open{flex:1;min-width:0;padding-right:14p
         <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
       </a>
         <a class="download" href="../../electronics-lab/EIW_AMP-08_Differential_v3.html" download="EIW_AMP-08_Differential_v3.html" aria-label="Download HTML for lab 08 · Differential amplifier"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download HTML</a></li>
+      <li><a class="open" href="../../electronics-lab/EIW_AMP-09_ClassA_v1.html">
+        <span class="number">09</span><span><strong>Class A power amplifier</strong><span class="desc">Compare power and efficiency with RC and transformer coupling.</span></span>
+        <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </a>
+        <a class="download" href="../../electronics-lab/EIW_AMP-09_ClassA_v1.html" download="EIW_AMP-09_ClassA_v1.html" aria-label="Download HTML for lab 09 · Class A power amplifier"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download HTML</a></li>
       <li><a class="open" href="../../electronics-lab/EIW_AMP-10_ClassB_AB_v1.html">
         <span class="number">10</span><span><strong>Class B and AB power amplifier</strong><span class="desc">Compare crossover distortion, load power and efficiency.</span></span>
         <svg class="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
