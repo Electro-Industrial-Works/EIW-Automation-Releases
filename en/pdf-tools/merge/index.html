@@ -5,13 +5,19 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Merge PDF | EIW Tools"><meta property="og:description" content="Combine PDF files in your chosen order."><meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../../../assets/eiw-community-logo.png"><link rel="stylesheet" href="../../../assets/eiw-pdf/style.css"><style id="eiw-mobile-nav">
-@media screen and (max-width:900px),screen and (pointer:coarse) and (max-width:1100px){
-#eiw-pdf-home{align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:8px;color:white;display:inline-flex;background:#0b2943;font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-#eiw-pdf-home::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236df1d5' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
-.top nav{align-items:center}}
+#eiw-return{display:none}
+@media screen{
+html{scroll-padding-top:62px}
+#eiw-return{display:flex;position:sticky;top:0;z-index:25;box-sizing:border-box;align-items:center;flex:none;grid-column:1/-1;height:52px;margin:0;padding:4px max(12px,env(safe-area-inset-left),calc((100% - 1200px)/2));background:#fff;box-shadow:0 1px 0 #dce5ec,0 2px 8px #1233540d}
+#eiw-return>a{display:none;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;padding:0 14px;border:0;border-radius:10px;color:white;background:#00796e;font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a::before{content:"";width:19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#005d55}
+#eiw-return>a:focus-visible{outline:3px solid #009887;outline-offset:2px}
+.toolbar{top:52px}}
 </style>
 </head>
-<body data-tool="merge"><header><div class="top"><a class="brand" href="../../../en/"><img class="brand-mark" src="../../../assets/eiw-community-logo.png" width="36" height="36" alt=""> EIW Tools</a><nav><a id="eiw-pdf-home" href="../../../en/">Home</a><a href="../../../en/pdf-tools/">PDF Tools</a></nav><div class="language"><a class="" href="../../../pdf-tools/merge/" lang="vi" hreflang="vi">VI</a><a class="active" href="../../../en/pdf-tools/merge/" lang="en" hreflang="en">EN</a></div></div></header>
+<body data-tool="merge"><div id="eiw-return"><a id="eiw-pdf-home" href="../../../en/">Home</a></div><header><div class="top"><a class="brand" href="../../../en/"><img class="brand-mark" src="../../../assets/eiw-community-logo.png" width="36" height="36" alt=""> EIW Tools</a><nav><a href="../../../en/pdf-tools/">PDF Tools</a></nav><div class="language"><a class="" href="../../../pdf-tools/merge/" lang="vi" hreflang="vi">VI</a><a class="active" href="../../../en/pdf-tools/merge/" lang="en" hreflang="en">EN</a></div></div></header>
 <main><div class="crumb"><a href="../../../en/pdf-tools/">PDF Tools</a> / Merge PDF</div><h1>Merge PDF</h1><p class="lead">Combine PDF files in your chosen order.</p><p class="muted">Documents are processed on your device. No sign-in required.</p><nav class="tool-nav" aria-label="PDF tools"><a class="active" href="../../../en/pdf-tools/merge/">Merge PDF</a><a class="" href="../../../en/pdf-tools/split/">Split PDF</a><a class="" href="../../../en/pdf-tools/organize/">Organize PDF</a><a class="" href="../../../en/pdf-tools/image-to-pdf/">Image to PDF</a><a class="" href="../../../en/pdf-tools/pdf-to-image/">PDF to Image</a><a class="" href="../../../en/pdf-tools/compress/">Compress PDF</a></nav>
   <section class="panel" id="app" aria-label="Merge PDF">
     <div class="toolbar" id="toolbar"><button class="primary" id="run" disabled>Export result</button><button id="reset">Reset</button><span class="grow"></span><button id="undo" hidden>Undo</button><button id="all" hidden>Select all</button><button id="none" hidden>Deselect all</button><button id="delete" hidden>Delete pages</button><button id="insert" hidden>Insert PDF</button></div>

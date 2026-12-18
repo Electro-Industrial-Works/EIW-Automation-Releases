@@ -283,13 +283,14 @@ td.n{text-align:right;padding-left:.4em}
 </style>
 <style id="eiw-mobile-nav">
 #eiw-return{display:none}
-@media screen and (max-width:900px),screen and (pointer:coarse) and (max-width:1100px){
-#eiw-return{display:flex;align-items:center;flex:none;grid-column:1/-1;box-sizing:border-box;min-height:48px;margin:0;padding:2px max(12px,env(safe-area-inset-left));background:#0b2943;color:white}
-#eiw-return>a{display:none}
+@media screen{
+html{scroll-padding-top:62px}
+#eiw-return{display:flex;position:sticky;top:0;z-index:25;box-sizing:border-box;align-items:center;flex:none;grid-column:1/-1;height:52px;margin:0;padding:4px max(12px,env(safe-area-inset-left),calc((100% - 1200px)/2));background:#fff;box-shadow:0 1px 0 #dce5ec,0 2px 8px #1233540d}
+#eiw-return>a{display:none;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;padding:0 14px;border:0;border-radius:10px;color:white;background:#00796e;font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
-#eiw-return>a,#eiw-pdf-home{align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:8px;color:white;background:transparent;font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-#eiw-return>a::before,#eiw-pdf-home::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236df1d5' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
-#eiw-return>a:is(:hover,:active,:focus-visible){background:#164669;outline:2px solid #6df1d5;outline-offset:-2px}
+#eiw-return>a::before{content:"";width:19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#005d55}
+#eiw-return>a:focus-visible{outline:3px solid #009887;outline-offset:2px}
 }
 </style>
 </head>
