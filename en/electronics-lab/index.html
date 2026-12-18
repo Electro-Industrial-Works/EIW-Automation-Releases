@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="EIW Tools">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
-<meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/eiw-tools/lab-en.png"><link rel="stylesheet" href="../../assets/eiw-tools/portal.css"><script src="../../assets/eiw-tools/portal.js" defer></script></head>
+<meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/eiw-tools/lab-en.png"><meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/eiw-tools/lab-en.png"><link rel="stylesheet" href="../../assets/eiw-tools/portal.css"><script src="../../assets/eiw-tools/portal.js" defer></script></head>
 <body class="library">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arm" viewBox="0 0 24 24"><path d="M3 21h12l-1-3H4zm4-3 1-5m3 5-1-5m-3-4-2-4 3-2 4 6m-4-6 9 1v3l-6 1M5 5l-1 1m13-.5h2V9m-3 3 3-3 3 3m-6 0 1 2m5-2-1 2"/><circle cx="9" cy="11" r="3"/><path d="M9 11h.01"/></symbol>
@@ -71,12 +71,12 @@
 <div class="wrap catalog" id="lessons">
  <div class="find" role="search" hidden>
   <label class="search"><svg class="ic" aria-hidden="true"><use href="#search"/></svg><input aria-label="Search by experiment, ID or topic" type="search" maxlength="160" placeholder="Search by experiment, ID or topic" autocomplete="off" aria-controls="results"></label>
-  <select aria-label="Topics" aria-controls="results"><option value="">All topics (12)</option><option value="bjt">BJT amplifiers (8)</option><option value="power">Power amplifiers (3)</option><option value="coupling">Amplifier stage coupling (1)</option></select>
+  <select aria-label="Topics" aria-controls="results"><option value="">All topics (19)</option><option value="bjt">BJT amplifiers (8)</option><option value="power">Power amplifiers (3)</option><option value="coupling">Amplifier stage coupling (1)</option><option value="fet">JFET and MOSFET amplifiers (7)</option></select>
   <span id="result-status" role="status" aria-live="polite"></span>
  </div>
  <aside class="filters" hidden>
   <h2>Topics</h2>
-  <button type="button" data-filter="" aria-pressed="true">All topics<span>12</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>8</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>3</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>1</span></button>
+  <button type="button" data-filter="" aria-pressed="true">All topics<span>19</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>8</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>3</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>1</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>7</span></button>
  </aside>
  <div id="results">
  <section class="topic" id="topic-bjt" data-topic="bjt">
@@ -154,6 +154,48 @@
  <a class="open" href="../../electronics-lab/EIW_AMP-12_PhoiHopTroKhang_v1.html"><span class="code">AMP-12</span>
  <span><strong>Interstage impedance matching</strong><span class="desc">Compare voltage transfer and efficiency across five ways to couple two amplifier stages.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
  <a class="download" href="../../electronics-lab/EIW_AMP-12_PhoiHopTroKhang_v1.html" download="EIW_AMP-12_PhoiHopTroKhang_v1.html" aria-label="Download HTML · Interstage impedance matching"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li></ul>
+</section>
+</section><section class="topic" id="topic-fet" data-topic="fet">
+ <h2>JFET and MOSFET amplifiers<span class="total">7</span></h2>
+ <section class="series" id="group-jfet">
+ <h3>JFET</h3>
+ <ul><li id="FET-01" data-alt="Mạch khuếch đại JFET và MOSFET JFET Khuếch đại JFET cực nguồn chung – Tự phân cực">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_01_JFET_CucNguonChung_TuPhanCuc.html"><span class="code">FET-01</span>
+ <span><strong>Common-source JFET amplifier – Self-bias</strong><span class="desc">Adjust RS and compare gain with and without the bypass capacitor CS.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_01_JFET_CucNguonChung_TuPhanCuc.html" download="EIW_AMP_FET_01_JFET_CucNguonChung_TuPhanCuc.html" aria-label="Download HTML · Common-source JFET amplifier – Self-bias"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FET-02" data-alt="Mạch khuếch đại JFET và MOSFET JFET Khuếch đại JFET cực nguồn chung – Phân cực phân áp">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_02_JFET_CucNguonChung_PhanCucPhanAp.html"><span class="code">FET-02</span>
+ <span><strong>Common-source JFET amplifier – Voltage-divider bias</strong><span class="desc">Vary R1 and R2 to track the JFET operating point.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_02_JFET_CucNguonChung_PhanCucPhanAp.html" download="EIW_AMP_FET_02_JFET_CucNguonChung_PhanCucPhanAp.html" aria-label="Download HTML · Common-source JFET amplifier – Voltage-divider bias"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FET-03" data-alt="Mạch khuếch đại JFET và MOSFET JFET Khuếch đại JFET cực máng chung – Theo nguồn">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_03_JFET_CucMangChung_TheoNguon.html"><span class="code">FET-03</span>
+ <span><strong>Common-drain JFET amplifier – Source follower</strong><span class="desc">Vary the load RL and compare the input voltage with the source voltage.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_03_JFET_CucMangChung_TheoNguon.html" download="EIW_AMP_FET_03_JFET_CucMangChung_TheoNguon.html" aria-label="Download HTML · Common-drain JFET amplifier – Source follower"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FET-07" data-alt="Mạch khuếch đại JFET và MOSFET JFET Khuếch đại JFET cực cổng chung – Tự phân cực">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_07_JFET_CucCongChung.html"><span class="code">FET-07</span>
+ <span><strong>Common-gate JFET amplifier – Self-bias</strong><span class="desc">Compare the phase and amplitude of the source and drain signals.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_07_JFET_CucCongChung.html" download="EIW_AMP_FET_07_JFET_CucCongChung.html" aria-label="Download HTML · Common-gate JFET amplifier – Self-bias"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li></ul>
+</section><section class="series" id="group-mosfet">
+ <h3>MOSFET</h3>
+ <ul><li id="FET-04" data-alt="Mạch khuếch đại JFET và MOSFET MOSFET Khuếch đại E-MOSFET cực nguồn chung – Phân cực phân áp">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_04_EMOSFET_CucNguonChung_PhanCucPhanAp.html"><span class="code">FET-04</span>
+ <span><strong>Common-source E-MOSFET amplifier – Voltage-divider bias</strong><span class="desc">Explore how the threshold voltage and bias divider affect drain current.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_04_EMOSFET_CucNguonChung_PhanCucPhanAp.html" download="EIW_AMP_FET_04_EMOSFET_CucNguonChung_PhanCucPhanAp.html" aria-label="Download HTML · Common-source E-MOSFET amplifier – Voltage-divider bias"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FET-05" data-alt="Mạch khuếch đại JFET và MOSFET MOSFET Khuếch đại E-MOSFET cực nguồn chung – Hồi tiếp cực máng">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_05_EMOSFET_CucNguonChung_HoiTiepCucMang.html"><span class="code">FET-05</span>
+ <span><strong>Common-source E-MOSFET amplifier – Drain-feedback bias</strong><span class="desc">Change RD and VDD to observe the effect of drain feedback.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_05_EMOSFET_CucNguonChung_HoiTiepCucMang.html" download="EIW_AMP_FET_05_EMOSFET_CucNguonChung_HoiTiepCucMang.html" aria-label="Download HTML · Common-source E-MOSFET amplifier – Drain-feedback bias"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FET-06" data-alt="Mạch khuếch đại JFET và MOSFET MOSFET Khuếch đại D-MOSFET cực nguồn chung – Phân cực không">
+ <a class="open" href="../../electronics-lab/EIW_AMP_FET_06_DMOSFET_CucNguonChung_PhanCucKhong.html"><span class="code">FET-06</span>
+ <span><strong>Common-source D-MOSFET amplifier – Zero bias</strong><span class="desc">Vary IDSS and observe the operating point at zero gate-to-source bias.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_AMP_FET_06_DMOSFET_CucNguonChung_PhanCucKhong.html" download="EIW_AMP_FET_06_DMOSFET_CucNguonChung_PhanCucKhong.html" aria-label="Download HTML · Common-source D-MOSFET amplifier – Zero bias"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
 </li></ul>
 </section>
 </section>

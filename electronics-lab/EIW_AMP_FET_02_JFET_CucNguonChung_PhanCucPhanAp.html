@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khuếch đại JFET cực nguồn chung – Phân cực phân áp</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{color-scheme:dark;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--red:#f87171;--line:#303c50;--muted:#a4b5cb}
+body{margin:0;padding:14px;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.45}
+header,.layout,details{max-width:1440px;margin:0 auto 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{color:var(--blue);font-size:21px;margin:0}
+h2{color:#91d595;font-size:16px;margin:0 0 8px}
+h3{color:#81c784;margin:10px 0 4px;font-size:15px}
+.layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px}
+.layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:#1a202c;border:1px solid #2d3748;border-radius:12px;padding:12px 14px}
+button{cursor:pointer;background:#0f172a;border:1px solid #475569;color:#d0deef;border-radius:6px;padding:5px 10px;font-weight:600}
+button[aria-pressed=true]{border-color:var(--blue);background:#1c3941}
+svg,canvas{display:block;width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px}
+canvas{height:240px}
+svg text{fill:#c1cfe3;font-size:14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ctl{display:grid;grid-template-columns:70px 1fr 82px;gap:8px;min-height:28px;align-items:center}
+.ctl input{width:100%;accent-color:var(--blue)}
+.ctl input[type=number]{color:var(--blue);background:#101724;border:1px solid #34445d;border-radius:5px;text-align:right;font-weight:600}
+svg [data-k]{cursor:pointer;fill:#c4b5fd}svg .dc{fill:#7dd3fc;font-size:12px}select{background:#0f172a;color:#d0deef}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reads{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 14px}
+.reads div{display:flex;justify-content:space-between;border-bottom:1px dashed #2d384b}
+.reads b{color:#7dd3fc}
+summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}
+code{color:#fcd376;font-family:Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--line);padding:3px 8px;text-align:right}
+@media(max-width:1000px){.layout,.two{grid-template-columns:minmax(0,1fr)}.reads{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <b>EIW Electronics Lab</b>
+ <h1 data-en="Common-source JFET amplifier – Voltage-divider bias">Khuếch đại JFET cực nguồn chung – Phân cực phân áp</h1>
+ <div><button id="vi">Tiếng Việt</button> <button id="en">English</button></div>
+</header>
+
+<div class="layout">
+<div>
+ <div class="card">
+  <h2 data-en="Circuit diagram">Sơ đồ nguyên lý</h2>
+  <svg viewBox="0 0 340 290" role="img" aria-label="JFET N, R1, R2, RS, CS, RD, C1, C2, RL">
+   <path fill="none" stroke="#94a3b8" stroke-width="2" d="M60 25H290M105 25V145M170 25V45M170 95V125H155V165H170V195M155 145H105M105 145H88M80 145H30M105 145V195M105 245V265M170 245V265M30 265H320M170 110H230M240 110H300V150M300 200V265M30 145V180M30 220V265"/>
+   <g fill="#1a202c" stroke="#e2e8f0" stroke-width="2"><path d="M95 50h20v50H95zM160 45h20v50h-20zM95 195h20v50H95zM160 195h20v50h-20zM290 150h20v50h-20z"/><circle cx="30" cy="200" r="20"/></g>
+   <path stroke="#e2e8f0" stroke-width="3" d="M155 125V165M80 133v24M88 133v24M230 98v24M240 98v24"/>
+   <path fill="#e2e8f0" d="M153 145l-13-6v12z"/>
+   <g id="csg"><path fill="none" stroke="#c4b5fd" stroke-width="2" d="M170 180H225V215M225 223V265M213 215h24M213 223h24"/><text x="240" y="224" data-k="cs" tabindex="0"></text><circle cx="170" cy="180" r="3.5" fill="#e2e8f0"/><circle cx="225" cy="265" r="3.5" fill="#e2e8f0"/></g>
+   <text x="215" y="18" data-k="vdd" tabindex="0"></text><text x="182" y="74" data-k="rd" tabindex="0"></text><text x="40" y="240" data-k="r2" tabindex="0"></text><text x="30" y="74" data-k="r1" tabindex="0"></text><text x="112" y="260" data-k="rs" tabindex="0"></text><text x="55" y="122" data-k="c1" tabindex="0"></text><text x="215" y="90" data-k="c2" tabindex="0"></text><text x="232" y="252" data-k="rl" tabindex="0"></text><text x="36" y="170" data-k="vs" tabindex="0"></text><text x="176" y="145">JFET N</text><g class="dc" id="dcv"><text class="dc" x="180" y="127" id="svd"></text><text class="dc" x="178" y="167" id="svs"></text><text class="dc" x="110" y="180" id="svg"></text></g>
+  <circle cx="105" cy="265" r="3.5" fill="#e2e8f0"/><circle cx="170" cy="25" r="3.5" fill="#e2e8f0"/><circle cx="170" cy="110" r="3.5" fill="#e2e8f0"/><circle cx="105" cy="145" r="3.5" fill="#e2e8f0"/><circle cx="300" cy="265" r="3.5" fill="#e2e8f0"/><circle cx="170" cy="265" r="3.5" fill="#e2e8f0"/><circle cx="105" cy="25" r="3.5" fill="#e2e8f0"/></svg>
+ </div>
+ <div class="card">
+  <h2 data-en="Circuit controls">Điều chỉnh thông số</h2>
+  <div class="row">
+   <button data-p="std" data-en="Normal">Khuếch đại chuẩn</button>
+   <button data-p="ohm" data-en="Ohmic region">Vùng điện trở</button>
+   <button data-p="big" data-en="Large signal">Tín hiệu lớn</button>
+  </div>
+  <div class="row">
+   <label><input type="checkbox" id="byp" checked> <span data-en="Connect CS">Nối tụ CS</span></label>
+   <label><input type="checkbox" id="load" checked> <span data-en="Connect RL">Nối tải RL</span></label>
+  </div>
+  <label><input type="checkbox" id="showdc" checked> <span data-en="Show DC values">Hiện số đo DC</span></label>
+  <p data-en="Click a value on the diagram to edit it.">Bấm vào giá trị trên sơ đồ để sửa.</p>
+  <div id="ctls"></div>
+ </div>
+</div>
+<div>
+ <div class="card">
+  <h2 data-en="1. DC operating point Q">1. Điểm làm việc tĩnh Q</h2>
+  <p id="status" role="status"></p>
+  <div class="two"><canvas id="g1" aria-label="ID - VGS"></canvas><canvas id="g2" aria-label="ID - VDS"></canvas></div>
+  <div class="reads" id="reads"></div>
+ </div>
+ <div class="card">
+  <h2 data-en="2. AC signal (midband)">2. Tín hiệu AC (dải giữa)</h2>
+  <div class="row">CH1 <select id="ch1"><option value="s">vs</option><option value="g">vG</option></select> CH2 <select id="ch2"><option value="o">vout</option><option value="d">vD (DC)</option></select>
+  <label><select id="mode"><option value="roll" data-en="Rolling wave">Sóng chạy</option><option value="sweep" data-en="Sweep">Tia quét</option></select>
+  CH1 V/div <select id="d1"></select> CH2 V/div <select id="d2"></select>
+  <label><input type="checkbox" id="over"> <span data-en="Overlay">Chồng kênh</span></label>
+  <label><input type="checkbox" id="ideal" checked> <span data-en="Compare with pure sine">So với sin chuẩn</span></label>
+  <button id="save" data-en="Save / clear reference trace">Lưu / xóa sóng mẫu</button>
+  <button id="pause">⏯</button> <span data-en="Speed">Tốc độ</span> <input type="range" id="speed" min="0" max="3" step=".1" value=".8"></div>
+  <canvas id="g3" aria-label="CH1, CH2" style="height:340px"></canvas>
+  <p id="meas" role="status"></p>
+  <p data-en="Green: output. White dashed: undistorted sine. Violet: saved reference. The scale stays fixed when you change components and only steps up if the wave would leave the screen.">Xanh lá: sóng ra. Trắng đứt: sin không méo. Tím: sóng mẫu đã lưu. Thang đo giữ nguyên khi đổi linh kiện, chỉ tự tăng khi sóng sắp ra ngoài màn hình.</p>
+  <p id="gain"></p>
+  <h2 data-en="3. Frequency response |vout/vs|">3. Đáp tuyến tần số |vout/vs|</h2>
+  <canvas id="g4" aria-label="Bode"></canvas>
+  <p id="freq"></p>
+ </div>
+</div>
+</div>
+
+<details class="card" open>
+ <summary data-en="Practice">Thực hành</summary>
+ <div class="row" id="tabs" style="margin-top:10px"></div>
+ <p id="task"></p>
+ <button id="setup" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+ <button id="show" data-en="Show / hide explanation">Xem / ẩn giải thích</button>
+ <p id="live"></p>
+ <div id="ans" hidden><p id="why"></p><table id="ref"></table></div>
+</details>
+
+<details class="card">
+ <summary data-en="Formulas and model limits">Công thức và giới hạn mô hình</summary>
+ <h3>DC</h3>
+ <p><code>ID = IDSS·(1 − VGS/VP)² &nbsp; VG = VDD·R2/(R1 + R2) &nbsp; VGS = VG − ID·RS &nbsp; VDS = VDD − ID·(RD + RS)</code></p>
+ <p data-en="IG ≈ 0, so R1–R2 is an unloaded divider. Q is where the transfer curve meets the bias line. Saturation (amplifying) requires VDS ≥ VGS − VP.">IG ≈ 0 nên R1–R2 là cầu phân áp không tải. Q là giao điểm của đặc tuyến truyền đạt và đường phân cực. Vùng bão hòa (khuếch đại) cần VDS ≥ VGS − VP.</p>
+ <h3 data-en="Coupling and bypass capacitors">Tụ ghép và tụ thoát</h3>
+ <p><code>f₁ = 1/[2π(Rs + R1∥R2)·C1] &nbsp; f₂ = 1/[2π(RD + RL)·C2]<br>Zs = RS ∥ 1/(jωCS) &nbsp; fz = 1/(2π·RS·CS) &nbsp; fp = (1 + gm·RS)·fz</code></p>
+ <h3 data-en="Reading the oscilloscope">Cách đọc máy hiện sóng</h3>
+ <p data-en="Each channel has its own scale. THD uses harmonics 2–10. At frequencies away from midband the waveform shape is approximated: the midband distorted wave is scaled and phase-shifted.">Mỗi kênh có thang riêng. THD tính từ hài 2–10. Ngoài dải giữa, dạng sóng là gần đúng: lấy sóng méo ở dải giữa rồi đổi biên độ và pha.</p>
+ <h3>AC</h3>
+ <p><code>gm = (2·IDSS/|VP|)·(1 − VGS/VP)<br>CS: Av = −gm·(RD ∥ RL)<br>No CS: Av = −gm·(RD ∥ RL)/(1 + gm·RS) &nbsp; Zi ≈ R1 ∥ R2 &nbsp; Zo ≈ RD</code></p>
+ <p data-en="Educational model: channel-length modulation, gate current and high-frequency effects are ignored.">Mô hình học tập: bỏ qua điều chế chiều dài kênh, dòng cổng và hiệu ứng tần số cao.</p>
+</details>
+
+<details class="card">
+ <summary data-en="Data table and CSV">Bảng số liệu và CSV</summary>
+ <div class="row" style="margin-top:10px"><button id="rec" data-en="Record">Ghi số liệu</button><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clr" data-en="Clear">Xóa bảng</button></div>
+ <table id="log"></table>
+</details>
+
+<script>
+const $=id=>document.getElementById(id);
+// key: [label, min, max, step, default, unit]
+const P={vdd:['VDD',5,30,.5,18,'V'],rd:['RD',.2,10,.1,2.2,'kΩ'],rs:['RS',0,5,.01,2,'kΩ'],rl:['RL',1,100,1,10,'kΩ'],r1:['R1',100,10000,10,1600,'kΩ'],r2:['R2',10,2000,5,200,'kΩ'],idss:['IDSS',1,20,.5,8,'mA'],vp:['VP',-8,-1,.1,-4,'V'],vs:['vs (peak)',10,3000,10,100,'mV'],rsig:['Rs',0,10,.1,.6,'kΩ'],f:['f',1,100000,1,1000,'Hz',1],c1:['C1',.01,10,.01,1,'µF',1],c2:['C2',.01,10,.01,1,'µF',1],cs:['CS',.1,470,.1,100,'µF',1]};
+const S={};let lang='vi',exp=0,now;
+const t=(v,e)=>lang==='vi'?v:e;
+
+$('ctls').innerHTML=Object.entries(P).map(([k,p])=>`<div class="ctl"><label for="${k}">${p[0]} (${p[5]})</label><input type="range" id="${k}" min="${p[6]?Math.log10(p[1]):p[1]}" max="${p[6]?Math.log10(p[2]):p[2]}" step="any"><input type="number" id="o${k}" step="any" aria-label="${p[0]}"></div>`).join('');
+const put=(k,v)=>$(k).value=P[k][6]?Math.log10(v):v;
+
+// Giải dòng máng (mA, kΩ, V) bằng chia đôi; đúng cho cả ngắt, điện trở và bão hòa
+function solve(ov0,rs,v0,rt){
+  let lo=0,hi=200;const K=S.idss/(S.vp*S.vp);
+  for(let n=0;n<50;n++){
+    const i=(lo+hi)/2,ov=Math.max(0,ov0-i*rs),d=Math.min(ov,Math.max(0,v0-i*rt));
+    K*(2*ov*d-d*d)>i?lo=i:hi=i;
+  }
+  return lo;
+}
+function calc(){
+  const a=-S.vp,vg=S.vdd*S.r2/(S.r1+S.r2),id=solve(a+vg,S.rs,S.vdd,S.rd+S.rs),vgs=vg-id*S.rs,vds=S.vdd-id*(S.rd+S.rs);
+  const sat=vds>=vgs+a-1e-3,gm=2*S.idss/a*Math.max(0,1+vgs/a);
+  const rac=S.load?S.rd*S.rl/(S.rd+S.rl):S.rd,rsa=S.byp?0:S.rs;
+  const wave=[];
+  for(let n=0;n<=240;n++){
+    const v=S.vs/1000*Math.sin(n/60*Math.PI);
+    const i=solve(a+v+(rsa?vg:vgs),rsa,vds+id*(rac+rsa),rac+rsa);
+    wave.push([v,-(i-id)*rac]);
+  }
+  const o=wave.map(w=>w[1]),vpp=Math.max(...o)-Math.min(...o),av=vpp/(2*S.vs/1000);
+  return{vg,id,vgs,vds,sat,gm,rac,rsa,wave,vpp,av,theory:gm*rac/(1+gm*rsa),vd:S.vdd-id*S.rd,vsrc:id*S.rs};
+}
+// Đáp tuyến tín hiệu nhỏ bằng số phức [thực, ảo]
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],div=(a,b)=>{const m=b[0]**2+b[1]**2;return[(a[0]*b[0]+a[1]*b[1])/m,(a[1]*b[0]-a[0]*b[1])/m];};
+function resp(f,q){
+  if(!q.sat)return{m:q.av,ph:0,g:[1,0]}; // vùng điện trở: dùng độ lợi đo từ mô phỏng
+  const w=2*Math.PI*f,zc=u=>[0,-1000/(w*u)]; // kΩ
+  const zi=S.r1*S.r2/(S.r1+S.r2),vg=div([zi,0],add([S.rsig+zi,0],zc(S.c1)));
+  const zs=S.byp?div(mul([S.rs,0],zc(S.cs)),add([S.rs,0],zc(S.cs))):[S.rs,0];
+  const i=div(mul(vg,[q.gm,0]),add([1,0],mul([q.gm,0],zs)));
+  const z=S.load?div([S.rd*S.rl,0],add([S.rd+S.rl,0],zc(S.c2))):[S.rd,0];
+  const h=mul(i,[-z[0],-z[1]]);
+  return{m:Math.hypot(...h),ph:Math.atan2(h[1],h[0]),g:vg};
+}
+function thd(y){
+  const h=k=>{let a=0,b=0;for(let n=0;n<240;n++){const x=k*n/60*Math.PI;a+=y[n]*Math.cos(x);b+=y[n]*Math.sin(x);}return Math.hypot(a,b);};
+  let sum=0;for(let k=2;k<=10;k++)sum+=h(k)**2;return 100*Math.sqrt(sum)/(h(1)||1);
+}
+let base=null,memo=null,sweep=0,phase=0,paused=false,last=0,held=0;
+function scope(){
+  const q=now,h=resp(S.f,q),mid=Math.abs(q.theory)||1,k=q.sat?h.m/mid:1;
+  const shift=q.sat?Math.round((h.ph-Math.PI*Math.sign(h.ph||1))/Math.PI*60):0,vin=S.vs/1000;
+  const at=n=>((Math.round(n)%240)+240)%240;
+  const c1=n=>{const x=(n+phase)/60*Math.PI;return $('ch1').value==='s'?vin*Math.sin(x):vin*Math.hypot(...h.g)*Math.sin(x+Math.atan2(h.g[1],h.g[0]));};
+  const dc=$('ch2').value==='d',dcv=q.vd,c2=n=>q.wave[at(n+phase+shift)][1]*k+(dc?dcv:0);
+  const ac=Array.from({length:240},(_,n)=>q.wave[at(n)][1]*k);
+  const peak=Math.max(...ac.map(Math.abs)),top=Math.max(...ac),bot=Math.min(...ac);
+  const ST=[.01,.02,.05,.1,.2,.5,1,2,5,10],step=v=>ST.find(x=>x>=v)||10;
+  if(!base)base=[step(vin/.5),step(peak/1.2)];
+  const pick=(id,b,amp,lim)=>{const v=$(id).value;return v==='a'?step(amp/(lim*.8)):+v||Math.max(b,step(amp/lim));};
+  const o=$('over').checked,o1=o?0:2.5,o2=o?0:-1.4,s1=pick('d1',base[0],vin,o?3.8:1.4),s2=pick('d2',base[1],peak,o?3.8:2.5);
+  const p=plot('g3',0,240,-4,4,'',''),xs=Array.from({length:241},(_,n)=>n);
+  for(let y=-3;y<4;y++)p.line([[0,y],[240,y]],y?'#1c2436':'#263044');
+  for(let x=24;x<240;x+=24)p.line([[x,-4],[x,4]],'#1c2436');
+  const sw=$('mode').value==='sweep',pts=sw?xs.filter(n=>n<=(sweep%240)):xs,ph=phase;
+  if(sw)phase=0;
+  p.line([[0,o2],[240,o2]],'#2f6b45');p.line([[0,o1],[240,o1]],'#6b5a2a');
+  if(memo)p.line(pts.map(n=>[n,o2+memo[at(n+phase+shift)]/s2]),'#a78bfa');
+  let a=0,b=0;ac.forEach((v,n)=>{a+=v*Math.cos(n*Math.PI/60)/120;b+=v*Math.sin(n*Math.PI/60)/120;});
+  const sine=n=>{const x=at(n+phase+shift)*Math.PI/60;return a*Math.cos(x)+b*Math.sin(x);};
+  if($('ideal').checked)p.line(pts.map(n=>[n,o2+sine(n)/s2]),'#e2e8f0',[4,4]);
+  p.line(pts.map(n=>[n,o1+c1(n)/s1]),'#fbbf24');
+  p.line(pts.map(n=>[n,o2+(c2(n)-(dc?dcv:0))/s2]),'#4ade80');
+  phase=ph;
+  const u=v=>v<1?+(v*1000).toFixed(0)+' mV':+v.toFixed(2)+' V';
+  p.g.fillStyle='#fbbf24';p.g.fillText(`CH1: ${u(s1)}/${t('ô','div')}`,44,14);
+  p.g.fillStyle='#4ade80';p.g.fillText(`CH2: ${u(s2)}/${t('ô','div')}${dc?`  (DC ${dcv.toFixed(2)} V)`:''}`,170,14);
+  const d=thd(q.wave.map(w=>w[1])),level=d<3?t('méo không đáng kể','negligible distortion'):d<10?t('MÉO NHẸ','SLIGHT DISTORTION'):t('MÉO RÕ','CLEAR DISTORTION');
+  const big=peak/s2>(o?4:2.6)||vin/s1>(o?4:1.5);
+  const m=$('meas');m.style.color=d<3?'#4ade80':d<10?'#fbbf24':'#f87171';
+  m.textContent=`CH1 Vpp ${u(2*vin)} · vout Vpp ${u(top-bot)} · ${t('đỉnh','peaks')} +${u(Math.max(0,top))} / −${u(Math.max(0,-bot))} · THD ${d.toFixed(1)} % (${level})${big?t(' · Sóng vượt màn hình, hãy tăng V/ô.',' · Off screen, raise V/div.'):''}`;
+}
+function bode(){
+  const q=now,top=Math.max(.1,...Array.from({length:101},(_,n)=>resp(10**(n/20),q).m))*1.15;
+  const p=plot('g4',0,5,0,top,'log f (Hz)','|Av|');
+  p.line(Array.from({length:101},(_,n)=>[n/20,resp(10**(n/20),q).m]),'#38bdf8');
+  const mid=Math.abs(q.theory)*.707;p.line([[0,mid],[5,mid]],'#d2a13e',[5,4]);
+  p.dot(Math.log10(S.f),resp(S.f,q).m);
+  const hz=r=>(1000/(2*Math.PI*r)).toFixed(1)+' Hz';
+  $('freq').textContent=`f₁ = ${hz((S.rsig+S.r1*S.r2/(S.r1+S.r2))*S.c1)}; f₂ = ${S.load?hz((S.rd+S.rl)*S.c2):'—'}; fz = ${S.byp&&S.rs?hz(S.rs*S.cs):'—'}; fp = ${S.byp&&S.rs?hz(S.rs*S.cs/(1+q.gm*S.rs)):'—'}. |vout/vs| = ${resp(S.f,q).m.toFixed(2)} @ ${S.f} Hz; THD = ${thd(q.wave.map(w=>w[1])).toFixed(1)} %`;
+}
+function tick(t0){
+  if(!paused)sweep+=Math.min(50,t0-last)*+$('speed').value*.12;
+  if(!paused)phase=(phase+Math.min(50,t0-last)*+$('speed').value*.06)%240;
+  last=t0;scope();requestAnimationFrame(tick);
+}
+function plot(id,xmin,xmax,ymin,ymax,xl,yl){
+  const c=$(id),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;
+  c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);g.font='12px Segoe UI';
+  const X=x=>38+(x-xmin)/(xmax-xmin)*(w-50),Y=y=>h-24-(y-ymin)/(ymax-ymin)*(h-42);
+  g.fillStyle='#a4b5cb';
+  for(let k=0;k<=4;k++){
+    const x=xmin+(xmax-xmin)*k/4,y=ymin+(ymax-ymin)*k/4;
+    g.strokeStyle='#263044';g.beginPath();g.moveTo(X(x),Y(ymin));g.lineTo(X(x),Y(ymax));g.moveTo(X(xmin),Y(y));g.lineTo(X(xmax),Y(y));g.stroke();
+    if(xl){g.fillText(+x.toFixed(1),X(x)-8,h-10);g.fillText(+y.toFixed(1),4,Y(y)+4);}
+  }
+  g.fillText(yl,4,12);g.fillText(xl,w-80,h-1);
+  const line=(pts,col,dash=[])=>{g.save();g.beginPath();g.rect(38,18,w-50,h-42);g.clip();g.strokeStyle=col;g.lineWidth=2;g.setLineDash(dash);g.beginPath();pts.forEach((p,n)=>n?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke();g.restore();};
+  const dot=(x,y)=>{g.fillStyle='#fb7185';g.beginPath();g.arc(X(x),Y(y),5,0,7);g.fill();g.fillText('Q',X(x)+7,Y(y)-7);};
+  return{line,dot,g,w};
+}
+function draw(){
+  const q=now,a=-S.vp,seq=n=>Array.from({length:61},(_,k)=>n*k/60);
+  let p=plot('g1',S.vp,Math.max(0,q.vg+.5),0,S.idss,'VGS (V)','ID (mA)');
+  p.line(seq(a).map(x=>[S.vp+x,S.idss*(x/a)**2]),'#38bdf8');
+  p.line(S.rs?[[q.vg,0],[S.vp,(q.vg+a)/S.rs]]:[[q.vg,0],[q.vg,S.idss]],'#fbbf24');
+  p.dot(q.vgs,q.id);
+  const imax=Math.max(S.idss,S.vdd/(S.rd+S.rs))*1.05,K=S.idss/(a*a),ov=Math.max(0,a+q.vgs);
+  p=plot('g2',0,S.vdd,0,imax,'VDS (V)','ID (mA)');
+  p.line(seq(S.vdd).map(v=>{const d=Math.min(v,ov);return[v,K*(2*ov*d-d*d)]}),'#38bdf8');
+  p.line([[0,S.vdd/(S.rd+S.rs)],[S.vdd,0]],'#fbbf24');
+  const r=q.rac+q.rsa;
+  p.line([[0,q.id+q.vds/r],[q.vds+q.id*r,0]],'#4ade80',[5,4]);
+  p.dot(q.vds,q.id);
+  scope();bode();
+}
+function update(){
+  for(const k in P){S[k]=+(P[k][6]?10**$(k).value:+$(k).value).toPrecision(3);$('o'+k).value=S[k];}
+  S.byp=$('byp').checked;S.load=$('load').checked;
+  document.querySelectorAll('[data-k]').forEach(n=>{const k=n.dataset.k;n.textContent=`${k==='vdd'?'+VDD':P[k][0].split(' ')[0]} ${S[k]}${P[k][5].replace('Ω','')}`;});
+  const q=now=calc();
+  $('csg').style.opacity=$('byp').checked?1:.15;
+  $('status').textContent=q.sat?t('Vùng bão hòa: JFET sẵn sàng khuếch đại.','Saturation region: ready to amplify.'):t('Vùng điện trở: Q sai chỗ, độ lợi giảm mạnh.','Ohmic region: bad Q point, gain collapses.');
+  $('status').style.color=q.sat?'var(--lime)':'var(--red)';
+  $('reads').innerHTML=[['ID',q.id,'mA'],['VGS',q.vgs,'V'],['VDS',q.vds,'V'],['VG',q.vg,'V'],['VS',q.vsrc,'V'],['VD',q.vd,'V'],['gm',q.sat?q.gm:NaN,'mS'],['PQ',q.vds*q.id,'mW']].map(r=>`<div><span>${r[0]}</span><b>${isNaN(r[1])?'—':r[1].toFixed(2)+' '+r[2]}</b></div>`).join('');
+  let warn='';
+  if(q.vgs+S.vs/1000>0)warn+=t(' Cảnh báo: đỉnh dương làm vGS > 0, tiếp giáp cổng bắt đầu phân cực thuận (mô hình chưa tính dòng cổng).',' Warning: the positive peak drives vGS > 0, forward-biasing the gate junction (gate current not modelled).');
+  if(q.vgs-S.vs/1000<S.vp&&!q.rsa)warn+=t(' Đỉnh âm làm JFET ngắt.',' The negative peak cuts off the JFET.');
+  $('gain').textContent=`|Av| ${t('đo','measured')} = ${q.av.toFixed(2)}; ${t('lý thuyết tín hiệu nhỏ','small-signal theory')} = ${q.sat?q.theory.toFixed(2):'—'}. ${t('Đảo pha 180° ở dải giữa.','180° inversion at midband.')}${warn}`;
+  $('dcv').style.display=$('showdc').checked?'':'none';
+  $('svd').textContent=`VD ${q.vd.toFixed(2)} V`;$('svs').textContent=`VS ${q.vsrc.toFixed(2)} V`;$('svg').textContent=`VG ${q.vg.toFixed(2)} V`;
+  held=0;draw();live();
+}
+function live(){$('live').textContent=`${t('Số đo hiện tại','Current values')}: ID ${now.id.toFixed(2)} mA; VGS ${now.vgs.toFixed(2)} V; VDS ${now.vds.toFixed(2)} V; |vout/vs| ${resp(S.f,now).m.toFixed(2)}`;}
+function load(o={}){
+  for(const k in P)put(k,o[k]??P[k][4]);
+  $('byp').checked=o.byp??true;$('load').checked=o.load??true;update();
+}
+// [tên, name, nhiệm vụ, task, giải thích, explanation]
+const X=[
+['R2 và điểm Q','R2 and Q','Ghi VG, ID, VGS với R2 = 200 kΩ, rồi thử 100 và 330 kΩ. R2 tăng thì Q dịch thế nào?','Record VG, ID and VGS at R2 = 200 kΩ, then try 100 and 330 kΩ. How does Q move as R2 rises?','ID ≈ 1,63 → 2,00 → 2,44 mA. R2 lớn làm VG tăng, VGS bớt âm, ID tăng và VDS giảm.','ID ≈ 1.63 → 2.00 → 2.44 mA. A larger R2 raises VG, making VGS less negative: ID rises and VDS falls.'],
+['Độ ổn định của Q','Q-point stability','Đổi IDSS = 6, 8, 10 mA (mô phỏng sai khác giữa các linh kiện). ID thay đổi bao nhiêu? So với bài 1.','Set IDSS = 6, 8, 10 mA (device spread). How much does ID change? Compare with lesson 1.','ID ≈ 1,88 → 2,00 → 2,09 mA, ít thay đổi hơn mạch tự phân cực ở bài 1 (1,81 → 2,00 → 2,15 mA). VG và RS lớn làm đường phân cực thoải hơn nên Q ổn định hơn.','ID ≈ 1.88 → 2.00 → 2.09 mA, less than self-bias in lesson 1 (1.81 → 2.00 → 2.15 mA). VG with a larger RS gives a flatter bias line, so Q is steadier.'],
+['Vai trò tụ CS','Role of CS','Đọc |Av| khi nối CS, rồi bỏ CS. Điểm Q có đổi không?','Read |Av| with CS, then disconnect it. Does Q move?','Q không đổi vì tụ hở mạch với DC. |Av| giảm khoảng 3,6 → 0,72 do hệ số 1 + gm·RS = 5.','Q does not move since a capacitor blocks DC. |Av| drops from about 3.6 to 0.72 because 1 + gm·RS = 5.'],
+['Ảnh hưởng tải RL','Load effect','So sánh |Av| khi nối và ngắt RL = 10 kΩ.','Compare |Av| with RL = 10 kΩ connected and disconnected.','Ngắt tải, |Av| tăng khoảng 3,6 → 4,4 vì điện trở tải AC tăng từ RD ∥ RL lên RD.','Without the load |Av| rises from about 3.6 to 4.4 because the AC resistance grows from RD ∥ RL to RD.'],
+['Tụ và tần số','Capacitors and f','Đặt CS = 1 µF, f = 100 Hz. So độ lợi khi tăng CS lên 100 µF.','Set CS = 1 µF, f = 100 Hz. Compare the gain after raising CS to 100 µF.','Ở 100 Hz, tụ 1 µF chưa đủ thoát AC cho RS nên còn hồi tiếp âm: độ lợi chỉ khoảng 1,1. Với 100 µF, độ lợi về gần 3,6.','At 100 Hz a 1 µF capacitor does not bypass RS well, so feedback remains: gain is only about 1.1. With 100 µF it returns to about 3.6.']];
+// Cấu hình tham chiếu của từng thí nghiệm
+const V=[[{r2:100},{},{r2:330}],[{idss:6},{},{idss:10}],[{},{byp:false}],[{},{load:false}],[{cs:1,f:100},{cs:100,f:100}]];
+function reference(){
+  const keep={...S},head=['R2 (kΩ)','IDSS (mA)','RS','CS','RL','RD','CS (µF)','ID (mA)','VDS (V)','|vout/vs|'];
+  const body=V[exp].map(o=>{
+    for(const k in P)S[k]=P[k][4];Object.assign(S,{byp:true,load:true},o);
+    const q=calc();return[S.r2,S.idss,S.rs,S.byp?'✓':'✗',S.load?S.rl:'∞',S.rd,S.cs,q.id.toFixed(2),q.vds.toFixed(2),resp(S.f,q).m.toFixed(2)];
+  });
+  Object.assign(S,keep);
+  $('ref').innerHTML=[head,...body].map((r,n)=>'<tr>'+r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
+}
+function practice(){
+  const x=X[exp],i=lang==='vi'?0:1;
+  $('tabs').innerHTML=X.map((e,n)=>`<button aria-pressed="${n===exp}" data-x="${n}">${n+1}. ${e[i]}</button>`).join('');
+  $('task').textContent=x[2+i];$('why').textContent=x[4+i];reference();
+}
+const rows=[],H=['VDD (V)','RD (kΩ)','RS (kΩ)','RL (kΩ)','CS','ID (mA)','VGS (V)','VDS (V)','|Av|'];
+function table(){$('log').innerHTML=[H,...rows].map((r,n)=>'<tr>'+r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');}
+$('rec').onclick=()=>{rows.push([S.vdd,S.rd,S.rs,$('load').checked?S.rl:'∞',$('byp').checked?'✓':'✗',now.id.toFixed(3),now.vgs.toFixed(3),now.vds.toFixed(3),now.av.toFixed(3)]);table();};
+$('clr').onclick=()=>{rows.length=0;table();};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_AMP_FET_02.csv';a.click();};
+$('tabs').onclick=e=>{const n=e.target.dataset.x;if(n!==undefined){exp=+n;$('ans').hidden=true;practice();}};
+$('setup').onclick=()=>load(exp===4?{cs:1,f:100}:{});
+$('save').onclick=()=>{if(memo){memo=null;return;}const q=now,h=resp(S.f,q),k=q.sat?h.m/(Math.abs(q.theory)||1):1;memo=q.wave.slice(0,240).map(w=>w[1]*k);};
+$('pause').onclick=()=>paused=!paused;
+for(const k in P)$('o'+k).onchange=e=>{const v=parseFloat(e.target.value),p=P[k];if(isFinite(v))put(k,Math.min(p[2],Math.max(p[1],v)));update();};
+document.querySelectorAll('[data-k]').forEach(n=>{n.onclick=()=>{$('o'+n.dataset.k).focus();$('o'+n.dataset.k).select();};n.onkeydown=e=>{if(e.key==='Enter')n.onclick();};});
+$('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>load({std:{},ohm:{rd:8.2},big:{vs:1500}}[b.dataset.p]));
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
+  $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');
+  practice();update();
+}
+document.querySelectorAll('input:not([type=number])').forEach(i=>i.oninput=update);
+$('ch1').onchange=$('ch2').onchange=()=>{held=0;};
+onresize=draw;
+for(const id of ['d1','d2'])$(id).innerHTML='<option value="0" data-en="Standard">Chuẩn</option><option value="a">Auto</option>'+[.01,.02,.05,.1,.2,.5,1,2,5].map(v=>`<option value="${v}">${v} V</option>`).join('');
+$('vi').onclick=()=>setLang('vi');$('en').onclick=()=>setLang('en');
+table();load();setLang('vi');requestAnimationFrame(tick);
+</script>
+</body>
+</html>
