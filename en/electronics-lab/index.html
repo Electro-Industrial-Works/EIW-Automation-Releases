@@ -71,12 +71,12 @@
 <div class="wrap catalog" id="lessons">
  <div class="find" role="search" hidden>
   <label class="search"><svg class="ic" aria-hidden="true"><use href="#search"/></svg><input aria-label="Search by experiment, ID or topic" type="search" maxlength="160" placeholder="Search by experiment, ID or topic" autocomplete="off" aria-controls="results"></label>
-  <select aria-label="Topics" aria-controls="results"><option value="">All topics (33)</option><option value="bjt">BJT amplifiers (8)</option><option value="power">Power amplifiers (3)</option><option value="coupling">Amplifier stage coupling (1)</option><option value="fet">JFET and MOSFET amplifiers (7)</option><option value="filters">Filters and signal processing (3)</option><option value="digital">Digital electronics (3)</option><option value="opamp">Op-amp circuits (2)</option><option value="pulse">Pulse generators (4)</option><option value="osc">Oscillators (2)</option></select>
+  <select aria-label="Topics" aria-controls="results"><option value="">All topics (37)</option><option value="bjt">BJT amplifiers (8)</option><option value="power">Power amplifiers (3)</option><option value="coupling">Amplifier stage coupling (1)</option><option value="fet">JFET and MOSFET amplifiers (7)</option><option value="filters">Filters and signal processing (7)</option><option value="digital">Digital electronics (3)</option><option value="opamp">Op-amp circuits (2)</option><option value="pulse">Pulse generators (4)</option><option value="osc">Oscillators (2)</option></select>
   <span id="result-status" role="status" aria-live="polite"></span>
  </div>
  <aside class="filters" hidden>
   <h2>Topics</h2>
-  <button type="button" data-filter="" aria-pressed="true">All topics<span>33</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>8</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>3</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>1</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>7</span></button><button type="button" data-filter="filters" aria-pressed="false">Filters and signal processing<span>3</span></button><button type="button" data-filter="digital" aria-pressed="false">Digital electronics<span>3</span></button><button type="button" data-filter="opamp" aria-pressed="false">Op-amp circuits<span>2</span></button><button type="button" data-filter="pulse" aria-pressed="false">Pulse generators<span>4</span></button><button type="button" data-filter="osc" aria-pressed="false">Oscillators<span>2</span></button>
+  <button type="button" data-filter="" aria-pressed="true">All topics<span>37</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>8</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>3</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>1</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>7</span></button><button type="button" data-filter="filters" aria-pressed="false">Filters and signal processing<span>7</span></button><button type="button" data-filter="digital" aria-pressed="false">Digital electronics<span>3</span></button><button type="button" data-filter="opamp" aria-pressed="false">Op-amp circuits<span>2</span></button><button type="button" data-filter="pulse" aria-pressed="false">Pulse generators<span>4</span></button><button type="button" data-filter="osc" aria-pressed="false">Oscillators<span>2</span></button>
  </aside>
  <div id="results">
  <section class="topic" id="topic-bjt" data-topic="bjt">
@@ -199,7 +199,7 @@
 </li></ul>
 </section>
 </section><section class="topic" id="topic-filters" data-topic="filters">
- <h2>Filters and signal processing<span class="total">3</span></h2>
+ <h2>Filters and signal processing<span class="total">7</span></h2>
  <section class="series" id="group-passive">
  <h3>Passive filters</h3>
  <ul><li id="FILTER-01" data-alt="Mạch lọc và xử lý tín hiệu Mạch lọc thụ động Bộ lọc thụ động RC bậc 1">
@@ -218,6 +218,30 @@
  <a class="open" href="../../electronics-lab/EIW_Filter_03_ActiveSK_v1.html"><span class="code">FILTER-03</span>
  <span><strong>Active filters: first order and Sallen-Key</strong><span class="desc">Vary the gain and observe the response of a Sallen-Key filter.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
  <a class="download" href="../../electronics-lab/EIW_Filter_03_ActiveSK_v1.html" download="EIW_Filter_03_ActiveSK_v1.html" aria-label="Download HTML · Active filters: first order and Sallen-Key"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FILTER-04" data-alt="Mạch lọc và xử lý tín hiệu Mạch lọc tích cực Họ đáp ứng Butterworth, Chebyshev và Bessel">
+ <a class="open" href="../../electronics-lab/EIW_Filter_04_Ho_dap_ung_v1.html"><span class="code">FILTER-04</span>
+ <span><strong>Butterworth, Chebyshev and Bessel responses</strong><span class="desc">Compare three filter families at the same order and cutoff frequency.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_Filter_04_Ho_dap_ung_v1.html" download="EIW_Filter_04_Ho_dap_ung_v1.html" aria-label="Download HTML · Butterworth, Chebyshev and Bessel responses"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="FILTER-05" data-alt="Mạch lọc và xử lý tín hiệu Mạch lọc tích cực Bộ lọc thông dải và chắn dải tích cực">
+ <a class="open" href="../../electronics-lab/EIW_Filter_05_MFB_Twin_T_v1.html"><span class="code">FILTER-05</span>
+ <span><strong>Active band-pass and notch filters</strong><span class="desc">Vary the Q of an MFB filter and suppress 50 Hz hum with a Twin-T notch filter.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_Filter_05_MFB_Twin_T_v1.html" download="EIW_Filter_05_MFB_Twin_T_v1.html" aria-label="Download HTML · Active band-pass and notch filters"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li></ul>
+</section><section class="series" id="group-filter-apps">
+ <h3>Filter applications</h3>
+ <ul><li id="FILTER-06" data-alt="Mạch lọc và xử lý tín hiệu Ứng dụng của mạch lọc Lọc nguồn, chống chồng phổ trước ADC và phân tần loa">
+ <a class="open" href="../../electronics-lab/EIW_Filter_06_Ung_dung_v1.html"><span class="code">FILTER-06</span>
+ <span><strong>Power filtering, ADC anti-aliasing and speaker crossovers</strong><span class="desc">Explore ripple reduction, anti-aliasing before sampling and audio band separation.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_Filter_06_Ung_dung_v1.html" download="EIW_Filter_06_Ung_dung_v1.html" aria-label="Download HTML · Power filtering, ADC anti-aliasing and speaker crossovers"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li></ul>
+</section><section class="series" id="group-digital-filters">
+ <h3>Digital filters</h3>
+ <ul><li id="FILTER-07" data-alt="Mạch lọc và xử lý tín hiệu Bộ lọc số Lọc số cơ bản · Trung bình trượt, IIR và FIR">
+ <a class="open" href="../../electronics-lab/EIW_Filter_07_Loc_so_v1.html"><span class="code">FILTER-07</span>
+ <span><strong>Digital filters · Moving average, IIR and FIR</strong><span class="desc">Compare input and output signals for moving average, IIR and FIR filters.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_Filter_07_Loc_so_v1.html" download="EIW_Filter_07_Loc_so_v1.html" aria-label="Download HTML · Digital filters · Moving average, IIR and FIR"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
 </li></ul>
 </section>
 </section><section class="topic" id="topic-digital" data-topic="digital">
