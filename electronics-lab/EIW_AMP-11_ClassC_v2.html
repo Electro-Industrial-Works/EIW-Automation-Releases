@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW · AMP-11 Khuếch đại công suất lớp C</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#172033;--mut:#5d6a80;--line:#d8dfeb;--acc:#1d5fd6;--soft:#eaf1ff;--ok:#12804a;--warn:#b45309;--bad:#c02626;--ch1:#ffd43b;--ch2:#3bd9ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2d;--ink:#e6ebf5;--mut:#9aa7bd;--line:#2b3549;--acc:#6ea2ff;--soft:#1f2b47;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.logo{background:#1d5fd6;color:#fff;font-weight:800;letter-spacing:1px;border-radius:8px;padding:6px 10px}
+h1{font-size:19px;margin:0}header p{margin:0;color:var(--mut);font-size:13px}header .sp{flex:1}
+#state{font-weight:700;padding:5px 12px;border-radius:99px;border:2px solid currentColor}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;padding:0 16px 24px;max-width:1400px;margin:auto}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 b{background:var(--acc);color:#fff;border-radius:6px;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+h2 .tools{margin-left:auto;display:flex;gap:10px;font-weight:400;font-size:12px;color:var(--mut);flex-wrap:wrap;align-items:center}
+.wide{grid-column:1/-1}.stick{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+#res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 16px;align-items:start}
+@media(max-width:920px){.stick{position:static;max-height:none}main{grid-template-columns:minmax(0,1fr);padding:0 8px 20px}}
+button,select,input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#schemWrap{position:relative;overflow-x:auto}#schem{width:100%;min-width:700px;display:block}
+#schem .w{stroke:var(--ink);stroke-width:2;fill:none}#schem text{fill:var(--ink);font-size:14px}
+#schem .val{fill:var(--acc);font-weight:700}#schem .volt{fill:var(--ok);font-size:12px;font-weight:700}#schem .cur{fill:var(--bad);stroke:none;font-size:12px}
+.part{cursor:pointer}.part rect.hit{fill:transparent;stroke:transparent;stroke-dasharray:4 3}
+.part:hover rect.hit,.part.sel rect.hit{fill:var(--soft);fill-opacity:.55;stroke:var(--acc)}
+#pop{position:absolute;display:none;width:250px;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:10px;box-shadow:0 8px 24px #0004;z-index:5}
+.ctl{margin:0 0 7px}.ctl .top{display:flex;align-items:center;gap:6px}.ctl label{flex:1}
+.ctl .top button{padding:0 8px}.ctl input[type=number]{width:72px;padding:2px 6px;text-align:right}.ctl .u{width:30px;color:var(--mut)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);margin:2px 0 0}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:8px 0 4px;border-bottom:1px solid var(--line)}
+canvas{width:100%;display:block;border-radius:8px}#scope{height:320px;background:#07140f;touch-action:none}
+.runbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12px;color:var(--mut)}
+.runbar input{vertical-align:middle;width:110px;accent-color:var(--acc)}#run{min-width:92px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px}.chip b{font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--soft);border-radius:8px;padding:8px;overflow-x:auto;white-space:pre}
+#bode{height:240px;border:1px solid var(--line)}#msg{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--soft)}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.exp{grid-template-columns:1fr}}.exp ol{padding-left:20px;margin:6px 0}
+.lang{display:inline-flex}.lang button{border-radius:0}.lang button:first-child{border-radius:7px 0 0 7px}.lang button:last-child{border-radius:0 7px 7px 0}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+dialog{width:min(680px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 18px 14px}
+dialog::backdrop{background:#0008}dialog h3{font-size:14px;margin:14px 0 4px;color:var(--acc)}dialog ol,dialog ul{padding-left:20px;margin:4px 0}
+.ghead{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.ghead h2{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">EIW</span>
+  <div><h1 data-en="AMP-11 · Class C power amplifier">AMP-11 · Khuếch đại công suất lớp C</h1><p data-en="Simulation lab for study and research · Conduction angle, resonant tank, efficiency and frequency multiplication">Phòng thí nghiệm mô phỏng phục vụ học tập và nghiên cứu · Góc dẫn, mạch cộng hưởng, hiệu suất và nhân tần</p></div>
+  <span class="sp"></span><span id="state"></span>
+  <span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span>
+  <button id="help" data-en="? User guide">? Hướng dẫn</button>
+  <button id="reset" data-en="↺ Defaults">↺ Mặc định</button>
+</header>
+<dialog id="guide"><div class="ghead"><h2 data-en="User guide">Hướng dẫn sử dụng</h2><button id="gclose" data-en="✕ Close">✕ Đóng</button></div><div id="guideBody"></div></dialog>
+<template id="guideVi"><h3>Bắt đầu nhanh</h3><ol><li>Chỉnh VBB và Vs để đổi góc dẫn; chỉnh L, C, RL để đổi mạch cộng hưởng.</li><li>Xem xung iC và điện áp ra hình sin trên dao động ký.</li><li>Đường cộng hưởng cho biết tải phản ứng thế nào với f, 2f, 3f.</li></ol><h3>Giới hạn của mô phỏng</h3><p>Transistor tuyến tính từng đoạn (dẫn khi vBE &gt; VBE), L và C lý tưởng, bỏ qua điện dung ký sinh và thời gian tích trữ. Kết quả là trạng thái xác lập.</p><h3>Ứng dụng</h3><ul><li>Tầng công suất cao tần của máy phát CW, FM, và AM điều chế ở collector.</li><li>Mạch nhân tần (×2, ×3) trong bộ tạo sóng mang.</li><li>Nguồn cao tần cho gia nhiệt cảm ứng, thiết bị công nghiệp và điều khiển từ xa.</li></ul><h3>Những điểm quan trọng cần nắm</h3><ul><li>Góc dẫn θ &lt; 180°, do nền được phân cực dưới ngưỡng dẫn.</li><li>Dòng iC là xung; mạch cộng hưởng LC khôi phục điện áp hình sin.</li><li>Hiệu suất cao (lý tưởng tiến tới 100 % khi θ → 0, nhưng công suất ra cũng tiến tới 0).</li><li>Không tuyến tính theo biên độ: không dùng cho âm tần hay SSB.</li><li>Phải chỉnh đúng cộng hưởng; lệch cộng hưởng làm transistor nóng nhanh.</li><li>vCE có thể lên gần 2·VCC (khoảng 4·VCC khi điều chế AM ở collector), cần chọn điện áp đánh thủng đủ dư.</li><li>Máy phát thực tế cần lọc hài và tuân thủ quy định về tần số vô tuyến.</li></ul></template>
+<template id="guideEn"><h3>Quick start</h3><ol><li>Change VBB and Vs to set the conduction angle; L, C, RL set the tank.</li><li>Watch the iC pulses and the sinusoidal output on the oscilloscope.</li><li>The resonance curve shows how the load responds at f, 2f, 3f.</li></ol><h3>Limits of the simulation</h3><p>Piecewise-linear transistor (conducts when vBE &gt; VBE), ideal L and C, no parasitics or storage time. Results are steady-state.</p><h3>Applications</h3><ul><li>RF power stages in CW, FM and collector-modulated AM transmitters.</li><li>Frequency multipliers (×2, ×3) in carrier generation.</li><li>RF sources for induction heating, industrial equipment and remote control.</li></ul><h3>Key points</h3><ul><li>Conduction angle θ &lt; 180° because the base is biased below the threshold.</li><li>iC is a pulse; the LC tank restores a sinusoidal voltage.</li><li>High efficiency (ideally approaching 100 % as θ → 0, while output power also approaches 0).</li><li>Not amplitude-linear: unsuitable for audio or SSB.</li><li>The tank must be tuned; detuning heats the transistor quickly.</li><li>vCE can reach about 2·VCC (about 4·VCC with collector AM), so choose an ample breakdown voltage.</li><li>Real transmitters need harmonic filtering and must follow radio regulations.</li></ul></template>
+<main>
+<div class="col">
+  <section>
+    <h2><b>1</b><span data-en="Schematic">Sơ đồ nguyên lý</span>
+      <span class="tools"><label><input type="checkbox" id="showV" checked> <span data-en="DC values">Trị số DC</span></label></span></h2>
+    <div id="schemWrap"><svg id="schem" viewBox="0 0 800 500" role="img" aria-label="Sơ đồ khuếch đại vi sai"></svg><div id="pop"></div></div>
+    <div style="font-size:12px;color:var(--mut)" data-en="Click a component to change its value.">Bấm vào linh kiện để thay đổi giá trị.</div>
+  </section>
+  <section>
+    <h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span>
+      <span class="tools"><label>CH1 <select id="vd1"></select></label><label>CH2 <select id="vd2"></select></label>
+<label><span data-en="Input">Ngõ vào</span> <select id="ins"><option value="vbe">vBE</option></select></label>
+<label><span data-en="Output">Ngõ ra</span> <select id="src"><option value="vo">vo</option><option value="vce">vCE</option><option value="ic">iC</option></select></label>
+        <label><input type="checkbox" id="overlay"> <span data-en="Overlay channels">Chồng 2 kênh</span></label></span></h2>
+    <div class="runbar"><button id="run" class="pri"></button>
+      <label><span data-en="Display">Hiển thị</span> <select id="mode"><option value="roll" data-en="Running wave">Sóng chạy</option><option value="sweep" data-en="Sweeping beam">Tia quét</option></select></label>
+      <label><span data-en="Speed">Tốc độ</span> <input type="range" id="speed" min="0.1" max="3" step="0.1" value="0.8"></label>
+      <span data-en="Motion is slowed down for viewing">Chuyển động được làm chậm để dễ quan sát</span></div>
+    <canvas id="scope"></canvas><div class="chips" id="scopeInfo"></div>
+  </section>
+  <section>
+    <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
+    <div id="msg"></div><div id="res"></div>
+    <details open><summary data-en="Tank impedance |Z| – frequency">Trở kháng mạch cộng hưởng |Z| – tần số</summary><canvas id="bode"></canvas>
+      <div style="font-size:12px;color:var(--mut)" data-en="Blue: |Z| · Red dots: f, 2f, 3f of the drive">Xanh: |Z| · Chấm đỏ: f, 2f, 3f của tín hiệu kích</div></details>
+    <details><summary data-en="Formulas and step-by-step calculation">Công thức và phép tính từng bước</summary><div class="f" id="formula"></div></details>
+  </section>
+</div>
+<div class="col"><section class="stick"><h2><b>2</b><span data-en="Parameters">Thông số</span></h2><div id="params"></div></section></div>
+<section class="wide"><h2><b>5</b><span data-en="Explore – guided experiments">Khám phá – thí nghiệm có hướng dẫn</span></h2><div id="tabs" role="tablist"></div><div id="expBody"></div></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const VT=0.026,VSAT=0.2;
+const DEF={Vcc:12,VBB:-0.5,VBE:0.7,beta:80,Rb:50,L:1.3e-6,C:19.5e-9,RL:82,Vs:1.5,f:1e6,th:40,Ta:25};
+let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+const t=(a,b)=>lang==='en'?b:a;
+let P={...DEF},useRL=false,R=null,popK=null;
+const DEFS=[
+ ['Vcc','Nguồn VCC|Supply VCC','V',1,5,30,false,'Nguồn cấp'],
+ ['VBB','Phân cực nền VBB|Base bias VBB','V',1,-3,1,false,'Nguồn cấp'],
+ ['RL','Tải RL|Load RL','Ω',1,5,1000,true,'Điện trở'],
+ ['Rb','Điện trở nền RB|Base resistance RB','Ω',1,10,500,true,'Điện trở'],
+ ['L','Cuộn cảm L|Inductor L','µH',1e-6,0.1e-6,100e-6,true,'Tụ điện'],
+ ['C','Tụ C|Capacitor C','nF',1e-9,0.1e-9,500e-9,true,'Tụ điện'],
+ ['beta','Hệ số β|Current gain β','',1,20,300,false,'Transistor'],
+ ['VBE','Điện áp ngưỡng VBE|Threshold VBE','V',1,0.55,0.8,false,'Transistor'],
+ ['th','Nhiệt trở θJA|Thermal resistance θJA','°C/W',1,2,200,true,'Transistor'],
+ ['Ta','Nhiệt độ môi trường|Ambient temperature','°C',1,0,70,false,'Transistor'],
+ ['Vs','Biên độ đỉnh vs|Peak vs','V',1,0.1,5,true,'Nguồn tín hiệu'],
+ ['f','Tần số kích f|Drive frequency f','MHz',1e6,0.1e6,5e6,true,'Nguồn tín hiệu']];
+const GRP={'Nguồn cấp':'Power supply','Điện trở':'Resistors','Tụ điện':'Tank L, C','Transistor':'Transistor','Nguồn tín hiệu':'Signal source'};
+const nm=d=>d[1].split('|')[lang==='en'?1:0];
+const D=Object.fromEntries(DEFS.map(d=>[d[0],d]));
+const sig=(x,n=3)=>Number(x.toPrecision(n));
+function eng(x,u,n=3){if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0 '+u;
+ const Q=[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+ const [m,p]=Q.find(a=>Math.abs(x)>=a[0]*0.9995)||Q[6];return sig(x/m,n)+' '+p+u;}
+/* ---------- Điều khiển ---------- */
+const toPos=(d,v)=>d[6]?1000*Math.log(v/d[4])/Math.log(d[5]/d[4]):1000*(v-d[4])/(d[5]-d[4]);
+const fromPos=(d,p)=>{const v=d[6]?d[4]*Math.pow(d[5]/d[4],p/1000):d[4]+(d[5]-d[4])*p/1000;
+ if(d[0].startsWith('beta')||d[0]==='Rs')return Math.round(v);if(d[0]==='Vcc')return Math.round(v*2)/2;return sig(v,d[0]==='VBE'?2:3);};
+function makeCtl(k){const d=D[k],e=document.createElement('div');e.className='ctl';e.dataset.k=k;
+ e.innerHTML=`<div class="top"><label>${nm(d)}</label><button type="button" aria-label="−">−</button><input type="number" step="any"><button type="button" aria-label="+">+</button><span class="u">${d[2]}</span></div><input type="range" min="0" max="1000">`;
+ const [n,r]=e.querySelectorAll('input');r.oninput=()=>setP(k,fromPos(d,+r.value),r);
+ n.onchange=()=>{const v=parseFloat(n.value);if(isFinite(v))setP(k,Math.min(d[5],Math.max(d[4],v*d[3])));else sync();};e.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const s=i?1:-1,step={Vcc:.5,VBB:.05,beta:5,VBE:.01,Ta:5}[k],v=d[6]?sig(P[k]*(s>0?1.05:1/1.05),3):sig(P[k]+s*step,4);setP(k,Math.min(d[5],Math.max(d[4],v)));});
+ return e;}
+function sync(skip){document.querySelectorAll('.ctl').forEach(e=>{const d=D[e.dataset.k],[n,r]=e.querySelectorAll('input');n.value=sig(P[d[0]]/d[3],4);if(r!==skip)r.value=toPos(d,P[d[0]]);});}
+function setP(k,v,skip){P[k]=v;sync(skip);schedule();}
+let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update();});}}
+let grp='';DEFS.forEach(d=>{if(d[7]!==grp){grp=d[7];$('params').insertAdjacentHTML('beforeend',`<div class="grp" data-en="${GRP[grp]}">${grp==='Tụ điện'?'Mạch cộng hưởng':grp}</div>`);}$('params').appendChild(makeCtl(d[0]));});
+
+/* ---------- Tính toán ---------- */
+const TAU=2*Math.PI,M=400,RS=1;
+const idrv=u=>Math.max(0,P.beta*(P.VBB+P.Vs*Math.sin(TAU*u)-P.VBE)/P.Rb);
+let T=[];
+function sigAt(u){const p=(u-Math.floor(u))*M,i=Math.floor(p),k=p-i,a=T[i%M],b=T[(i+1)%M],L=n=>a[n]*(1-k)+b[n]*k;return {vbe:P.VBB+P.Vs*Math.sin(TAU*u),vo:L('vo'),vce:L('vce'),ic:L('ic')};}
+function compute(){const {Vcc,L,C,RL,f}=P,f0=1/(TAU*Math.sqrt(L*C)),Q=RL*Math.sqrt(C/L);
+ const m=Math.min(50,Math.max(1,Math.ceil(f0/f/10))),N=M*m,dt=1/(f*N),a=dt/C,cyc=Math.min(600,Math.ceil(3*Q*Math.max(1,f/f0))+60);
+ let v=0,iL=0,sat=false;T=[];
+ for(let c=0;c<cyc;c++)for(let n=0;n<N;n++){let i=idrv(n/N),nv=(v+a*(i-iL))/(1+a/RL);
+  const lim=Math.max(0,(Vcc-VSAT-nv)/RS);let s=false;
+  if(i>lim){s=true;nv=(v+a*((Vcc-VSAT)/RS-iL))/(1+a*(1/RS+1/RL));i=Math.max(0,(Vcc-VSAT-nv)/RS);}
+  v=nv;iL+=dt/L*v;if(c===cyc-1){if(s)sat=true;if(n%m===0)T.push({vo:v,vce:Vcc-v,ic:i});}}
+ const avg=g=>T.reduce((s,x,i)=>s+g(x,i),0)/M,o={f0,Q,BW:f0/Q,sat};
+ const harm=n=>{let p=0,q=0;T.forEach((x,i)=>{p+=x.vo*Math.cos(TAU*n*i/M);q+=x.vo*Math.sin(TAU*n*i/M);});return Math.hypot(p,q)*2/M;};
+ const H=[...Array(10)].map((_,i)=>harm(i+1));o.nh=H.indexOf(Math.max(...H))+1;o.V1=H[o.nh-1];
+ o.thd=o.V1>1e-6?100*Math.sqrt(H.reduce((s,x,i)=>s+(i+1===o.nh?0:x*x),0))/o.V1:0;
+ o.Idc=avg(x=>x.ic);o.Ip=Math.max(...T.map(x=>x.ic));o.Pdc=Vcc*o.Idc;const vm=avg(x=>x.vo);o.PL=o.V1**2/(2*RL);o.Pt=avg(x=>(x.vo-vm)**2)/RL;
+ o.PD=Math.max(0,avg(x=>x.vce*x.ic));o.eta=o.Pdc>1e-9?100*o.PL/o.Pdc:0;o.Tj=P.Ta+o.PD*P.th;
+ const k=(P.VBE-P.VBB)/P.Vs;o.angle=k>=1?0:k<=-1?360:2*Math.acos(k)*180/Math.PI;
+ const mx=n=>Math.max(...T.map(x=>Math.abs(x[n])));o.max={vbe:Math.abs(P.VBB)+P.Vs,vo:mx('vo'),vce:mx('vce'),ic:o.Ip};return o;}
+
+/* ---------- Sơ đồ ---------- */
+const part=(k,x,y,wd,ht,body)=>`<g class="part" data-k="${k}" tabindex="0" role="button" aria-label="${t('Sửa','Edit')} ${nm(D[k])}"><rect class="hit" x="${x}" y="${y}" width="${wd}" height="${ht}" rx="8"/>${body}</g>`;
+const tx=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" style="fill:var(--ink)"/>`;
+const w=d=>`<path class="w" d="${d}"/>`;
+const box=(x,y,wd,ht)=>`<rect x="${x}" y="${y}" width="${wd}" height="${ht}" style="fill:var(--card)" class="w"/>`;
+const resV=(x,y)=>`<path class="w" d="M${x} ${y}l9 5-18 10 18 10-18 10 18 10-18 10 9 5"/>`;
+function drawSchem(){const v=$('showV').checked,pos=P.VBB>0;
+ const gnd=(x,y)=>w(`M${x-18} ${y}h36M${x-11} ${y+8}h22M${x-4} ${y+16}h8`);
+ const term=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" style="fill:var(--card)" class="w"/>`;
+ let s=w('M460 41V128M460 142V248M320 75H600M320 195H680M320 75V99M320 171V195M600 75V105M600 165V195M460 312V420M90 280V326M90 374V420M90 280H223M237 280H330M390 280H436')+dot(460,75)+dot(460,195)+term(460,36)+term(685,195)+gnd(460,420)+gnd(90,420);
+ s+=part('Vcc',390,6,150,40,tx(474,34,'+VCC = '+eng(P.Vcc,'V'),'val'));
+ s+=part('L',250,92,90,86,w('M320 99'+'a9 9 0 0 1 0 18'.repeat(4))+tx(298,130,'L','','end')+tx(298,149,eng(P.L,'H'),'val','end'));
+ s+=part('C',435,105,120,60,w('M440 128h40M440 142h40')+tx(490,130,'C')+tx(490,149,eng(P.C,'F'),'val'));
+ s+=part('RL',580,100,110,70,resV(600,105)+tx(620,130,'RL')+tx(620,149,eng(P.RL,'Ω'),'val'));
+ s+=part('beta',410,244,100,72,`<circle cx="450" cy="280" r="34" class="w"/><path d="M436 258v44" style="stroke:var(--ink);stroke-width:5;fill:none"/>`+w('M436 268L460 248M436 292L460 312')+`<path d="M460 312L445 307L453 298Z" style="fill:var(--ink)"/>`+tx(492,276,'Q (NPN)')+tx(492,295,'β = '+P.beta,'val'));
+ s+=tx(428,272,'B','','end')+tx(470,244,'C')+tx(470,330,'E');
+ s+=part('Rb',325,262,70,36,`<path class="w" d="M330 280l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9"/>`+tx(360,256,'RB','','middle')+tx(360,314,eng(P.Rb,'Ω'),'val','middle'));
+ const long=pos?237:223,short=pos?223:237;
+ s+=part('VBB',195,252,70,62,w(`M${long} 260v40`)+`<path d="M${short} 270v20" style="stroke:var(--ink);stroke-width:5;fill:none"/>`+tx(long+(pos?8:-8),266,'+','',pos?'start':'end')+tx(short+(pos?-8:8),266,'−','',pos?'end':'start')+tx(230,246,'VBB','','middle')+tx(230,322,eng(P.VBB,'V'),'val','middle'));
+ s+=part('Vs',55,322,130,56,`<circle cx="90" cy="350" r="24" class="w"/>`+w('M76 350q7-16 14 0t14 0')+tx(124,346,'vs')+tx(124,366,eng(P.Vs,'V'),'val'));
+ s+=tx(685,180,'vCE','','middle')+tx(670,222,'vo = VCC − vCE','val','middle');
+ if(v&&R)s+=tx(474,222,'IDC = '+eng(R.Idc,'A'),'cur')+tx(390,64,'f0 = '+eng(R.f0,'Hz'),'volt','middle');
+ $('schem').innerHTML=s;if(popK)$('schem').querySelectorAll(`[data-k="${popK}"]`).forEach(g=>g.classList.add('sel'));}
+function openPop(k,g){popK=k;const pop=$('pop');pop.innerHTML='';pop.appendChild(makeCtl(k));if(k==='Vs')pop.appendChild(makeCtl('f'));if(k==='beta')['VBE','th'].forEach(x=>pop.appendChild(makeCtl(x)));
+ pop.insertAdjacentHTML('beforeend',`<button>${t('Đóng','Close')}</button>`);pop.querySelector('button').onclick=closePop;pop.style.display='block';
+ const wr=$('schemWrap').getBoundingClientRect(),b=g.getBoundingClientRect();pop.style.left=Math.max(0,Math.min(wr.width-254,b.left-wr.left))+'px';
+ let top=b.bottom-wr.top+6;if(top+pop.offsetHeight>wr.height)top=Math.max(0,b.top-wr.top-pop.offsetHeight-6);pop.style.top=top+'px';sync();drawSchem();}
+function closePop(){popK=null;$('pop').style.display='none';drawSchem();}
+$('schem').addEventListener('click',e=>{const g=e.target.closest('.part');g?openPop(g.dataset.k,g):closePop();});
+$('schem').addEventListener('keydown',e=>{const g=e.target.closest('.part');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(g.dataset.k,g);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+
+/* ---------- Canvas ---------- */
+function ctxOf(c){const r=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.font='11px system-ui';return [x,W,H];}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function line(x,pts,col,wd=1.5,dash=[]){x.beginPath();x.setLineDash(dash);pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=col;x.lineWidth=wd;x.stroke();x.setLineDash([]);}
+
+/* ---------- Dao động ký ---------- */
+const STEPS=[1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2,0.1,0.2,0.5,1,2,5,10];
+const DIV=()=>t('ô','div');
+function fillDiv(){['vd1','vd2'].forEach(id=>{const v=$(id).value||'0';$(id).innerHTML=`<option value="0">${t('Tự động','Auto')}</option>`+STEPS.map(s=>`<option value="${s}">${eng(s,'')}/${DIV()}</option>`).join('');$(id).value=v;$(id).onchange=drawScope;});}
+let cursor=null,phase=0,last=null,running=!matchMedia('(prefers-reduced-motion: reduce)').matches;const SPAN=3;
+function drawScope(){
+ const c=$('scope'),r=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W||!R)return;
+ if(c.width!==Math.round(W*r)||c.height!==Math.round(H*r)){c.width=Math.round(W*r);c.height=Math.round(H*r);}
+ const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.font='11px system-ui';x.textAlign='left';
+ const over=$('overlay').checked,src=$('src').value,ins=$('ins').value,sweep=$('mode').value==='sweep',a=u=>sigAt(u)[ins],b=u=>sigAt(u)[src];
+ for(let i=0;i<=10;i++){const X=Math.round(i*W/10)+.5;line(x,[[X,0],[X,H]],'#1c3f31',1);}
+ for(let j=0;j<=8;j++){const Y=Math.round(j*H/8)+.5;line(x,[[0,Y],[W,Y]],j===4?'#3d7a61':'#1c3f31',1);}
+ const div=over?3.6:1.7,auto=m=>{return STEPS.find(s=>s*div>=m*1.05)||10;};
+ const n2=src,s1=+$('vd1').value||auto(R.max[ins]),s2=+$('vd2').value||auto(R.max[src]),z1=over?H/2:H/4,z2=over?H/2:3*H/4;
+ if(!over)line(x,[[0,H/2],[W,H/2]],'#6aa88c',1.5);
+ const M=600,beam=(phase/SPAN)%1;
+ const trace=(arr,z,s,col)=>{const pt=p=>[p*W,z-arr(p*SPAN+(sweep?0:phase))/s*H/8];
+  x.save();x.strokeStyle=col;x.lineWidth=2;x.lineJoin='round';x.shadowColor=col;x.shadowBlur=8;
+  if(!sweep){x.beginPath();for(let i=0;i<=M;i++){const q=pt(i/M);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();}
+  else{const G=30;for(let g=0;g<G;g++){const age=((beam-(g+.5)/G)%1+1)%1;x.globalAlpha=Math.max(.12,1-age);x.beginPath();
+    for(let i=0;i<=M/G;i++){const q=pt((g+i*G/M)/G);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();}
+   const d=pt(beam);x.globalAlpha=1;x.shadowBlur=16;x.fillStyle='#fff';x.beginPath();x.arc(d[0],d[1],3.5,0,7);x.fill();}
+  x.restore();};
+ trace(a,z1,s1,css('--ch1'));trace(b,z2,s2,css('--ch2'));
+ x.fillStyle=css('--ch1');x.fillText(`CH1 ${ins}  ${eng(s1,'V')}/${DIV()}`,8,14);
+ x.fillStyle=css('--ch2');x.fillText(`CH2 ${n2}  ${eng(s2,'V')}/${DIV()}`,8,over?28:H/2+16);
+ x.fillStyle='#8fc7ae';x.textAlign='right';x.fillText(`${eng(SPAN/P.f/10,'s')}/${DIV()}   ${running?'● RUN':'❚❚ STOP'}`,W-8,14);
+ if(cursor!==null){const X=cursor*W,u=cursor*SPAN+(sweep?0:phase);line(x,[[X,0],[X,H]],'#ffffff88',1,[4,3]);
+  x.fillStyle='#fff';x.fillText(`t=${eng(cursor*SPAN/P.f,'s')}  ${ins}=${eng(a(u),'V')}  ${n2}=${eng(b(u),n2==='ic'?'A':'V')}`,W-8,H-8);}}
+function tick(now){const dt=last===null?0:Math.min(0.1,(now-last)/1000);last=now;if(running){phase=(phase+dt*+$('speed').value)%(SPAN*1000);drawScope();}requestAnimationFrame(tick);}
+const runLabel=()=>{$('run').textContent=running?t('⏸ Dừng','⏸ Stop'):t('▶ Chạy','▶ Run');};
+$('run').onclick=()=>{running=!running;runLabel();drawScope();};$('mode').onchange=drawScope;
+const sc=$('scope');sc.onpointermove=sc.onpointerdown=e=>{const r=sc.getBoundingClientRect();cursor=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));drawScope();};
+sc.onpointerleave=()=>{cursor=null;drawScope();};
+
+/* ---------- Đường cộng hưởng ---------- */
+function drawBode(){const c=$('bode');if(!c||!c.clientWidth||!R)return;
+ const [x,W,H]=ctxOf(c),L=52,B=24,F=Math.max(3.4*P.f,2*R.f0),Z=f=>1/Math.hypot(1/P.RL,2*Math.PI*f*P.C-1/(2*Math.PI*f*P.L)),X=f=>L+f/F*(W-L-10),Y=z=>H-B-z/(P.RL*1.1)*(H-B-8);
+ x.fillStyle=css('--mut');for(let k=0;k<=4;k++){const f=F*k/4,z=P.RL*k/4;line(x,[[X(f),4],[X(f),H-B]],css('--line'),1);line(x,[[L,Y(z)],[W-8,Y(z)]],css('--line'),1);x.textAlign='center';x.fillText(eng(f,'Hz'),Math.min(W-28,X(f)),H-8);x.textAlign='right';x.fillText(eng(z,'Ω',2),L-4,Y(z)+4);}
+ line(x,[...Array(600)].map((_,i)=>{const f=F*(i+1)/600;return [X(f),Y(Z(f))];}),css('--acc'),2.5);
+ x.textAlign='left';[1,2,3].forEach(n=>{const f=n*P.f;if(f>F)return;x.fillStyle=css('--bad');x.beginPath();x.arc(X(f),Y(Z(f)),5,0,7);x.fill();x.fillText(n===1?'f':n+'f',X(f)+7,Y(Z(f))-5);});}
+
+/* ---------- Kết quả ---------- */
+function status(){
+ if(!(R.Ip>0))return [t('NGẮT HOÀN TOÀN','NEVER CONDUCTS'),'--bad',t('Đỉnh vBE không vượt ngưỡng. Tăng Vs hoặc VBB.','The vBE peak stays below threshold. Raise Vs or VBB.')];
+ if(R.Tj>150)return [t('QUÁ NHIỆT','OVERHEATING'),'--bad',t('Tj vượt 150 °C.','Tj exceeds 150 °C.')];
+ if(R.angle>=180)return [t('KHÔNG CÒN LỚP C','NOT CLASS C'),'--warn',t('Góc dẫn từ 180° trở lên. Giảm VBB.','Conduction angle is 180° or more. Lower VBB.')];
+ if(R.sat)return [t('QUÁ KÍCH – BÃO HÒA','OVERDRIVEN – SATURATION'),'--warn',t('Đỉnh xung iC đẩy transistor vào bão hòa (chế độ quá áp).','The iC pulse drives the transistor into saturation (overvoltage mode).')];
+ if(Math.abs(R.nh*P.f-R.f0)>R.f0/(2*Math.max(1,R.Q)))return [t('LỆCH CỘNG HƯỞNG','DETUNED'),'--warn',t('Mạch LC không cộng hưởng đúng ở f hoặc hài của f.','The tank is not tuned to f or one of its harmonics.')];
+ return R.nh>1?[t('NHÂN TẦN ×'+R.nh,'FREQUENCY MULTIPLIER ×'+R.nh),'--ok',t('Mạch cộng hưởng chọn hài bậc cao của xung iC.','The tank selects a harmonic of the iC pulse.')]:[t('LỚP C – CỘNG HƯỞNG','CLASS C – TUNED'),'--ok',t('iC là xung hẹp nhưng vo gần sin nhờ mạch cộng hưởng.','iC is a narrow pulse, yet vo is nearly sinusoidal thanks to the tank.')];}
+function render(){const [st,c,m]=status();$('state').textContent=st;$('state').style.color=`var(${c})`;$('msg').textContent=m;
+ const W_=v=>eng(v,'W'),eta=sig(R.eta,3)+' %';
+ const g=[[t('Xung dòng','Current pulse'),[t('Góc dẫn θ (không bão hòa)','Conduction angle θ'),sig(R.angle,3)+'°'],[t('iC đỉnh','Peak iC'),eng(R.Ip,'A')],['IDC',eng(R.Idc,'A')]],
+ [t('Mạch cộng hưởng','Resonant tank'),['f0',eng(R.f0,'Hz')],['Q = RL/(ω0·L)',sig(R.Q,3)],[t('Băng thông','Bandwidth'),eng(R.BW,'Hz')]],
+ [t('Ngõ ra','Output'),[t('Hài trội','Dominant harmonic'),R.nh+'f'],[t('Biên độ đỉnh hài trội','Its peak amplitude'),eng(R.V1,'V')],['THD',sig(R.thd,3)+' %']],
+ [t('Công suất và nhiệt','Power and heat'),['Pdc',W_(R.Pdc)],[t('PL (hài trội)','PL (dominant)'),W_(R.PL)],[t('PL tổng trên tải','Total load power'),W_(R.Pt)],[t('Hiệu suất η','Efficiency η'),eta],[t('Tiêu tán trên Q','Q dissipation'),W_(R.PD)],['Tj',sig(R.Tj,3)+' °C']]];
+ $('res').innerHTML=g.map(([h,...r])=>`<table><tr><th colspan="2" class="grp">${h}</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</table>`).join('');
+ $('scopeInfo').innerHTML=[['θ',sig(R.angle,3)+'°'],['PL',W_(R.PL)],['η',eta],['THD',sig(R.thd,3)+'%'],['f0',eng(R.f0,'Hz')]].map(a=>`<span class="chip">${a[0]} <b>${a[1]}</b></span>`).join('');
+ $('formula').textContent=`cos(θ/2) = (VBE − VBB)/Vs  →  θ = ${sig(R.angle,3)}°
+iC,p ≈ β·(VBB + Vs − VBE)/RB  (${t('khi chưa bão hòa','before saturation')})
+f0 = 1/(2π√LC) = ${eng(R.f0,'Hz')}     Q = RL·√(C/L) = ${sig(R.Q,3)}
+Pdc = VCC·IDC = ${eng(R.Pdc,'W')}     PL = V²/(2·RL) = ${eng(R.PL,'W')}
+η = PL/Pdc = ${sig(R.eta,3)} %
+η (${t('lý thuyết, cộng hưởng ở f','theory, tuned to f')}) = (θ − sinθ)/[4(sin(θ/2) − (θ/2)cos(θ/2))]·V/VCC`;}
+function update(){R=compute();drawSchem();render();drawScope();drawBode();}
+
+/* ---------- Khám phá ---------- */
+const E=(title,set,goal,steps,q,a)=>({t:title,set,goal,steps,q,a});
+const EXPS=[
+E(['1. Góc dẫn','1. Conduction angle'],{},['Liên hệ VBB, Vs với θ.','Relate VBB and Vs to θ.'],[['Bấm "Thiết lập", xem iC.','Đổi VBB: −1, −0,5, 0 V.','Ghi θ, PL, η.'],['Press "Set up" and view iC.','Set VBB to −1, −0.5, 0 V.','Note θ, PL, η.']],['Thu hẹp θ được và mất gì?','What does a narrower θ gain and cost?'],['Hiệu suất tăng nhưng công suất ra giảm.','Efficiency rises but output power falls.']),
+E(['2. Lệch cộng hưởng','2. Detuning'],{f:1.15e6},['Thấy vai trò cộng hưởng.','See why tuning matters.'],[['Bấm "Thiết lập" (f = 1,15 MHz).','Ghi vo, η, PD.','Chỉnh C để f0 bằng f.'],['Press "Set up" (f = 1.15 MHz).','Note vo, η, PD.','Adjust C until f0 equals f.']],['Vì sao lệch thì nóng hơn?','Why does detuning heat the transistor?'],['Trở kháng tải giảm và lệch pha, vCE còn lớn lúc iC chảy.','The load impedance drops and shifts phase, so vCE is high while iC flows.']),
+E(['3. Hệ số phẩm chất Q','3. Quality factor Q'],{RL:15},['Liên hệ Q với độ sạch của sóng sin.','Relate Q to waveform purity.'],[['Bấm "Thiết lập" (Q thấp).','Ghi Q và THD.','Tăng RL lên 82, 220 Ω.'],['Press "Set up" (low Q).','Note Q and THD.','Raise RL to 82 and 220 Ω.']],['Q cao có nhược điểm gì?','What is the drawback of high Q?'],['Băng thông hẹp, phải chỉnh cộng hưởng chính xác.','Narrow bandwidth, so tuning must be precise.']),
+E(['4. Nhân đôi tần số','4. Frequency doubler'],{f:0.5e6},['Lấy 2f từ xung dòng.','Extract 2f from the pulses.'],[['Bấm "Thiết lập" (f = 500 kHz, f0 ≈ 1 MHz).','Đếm chu kỳ vo so với vBE.','Đổi f = 333 kHz.'],['Press "Set up" (f = 500 kHz, f0 ≈ 1 MHz).','Count vo cycles against vBE.','Set f = 333 kHz.']],['Vì sao làm được?','Why does it work?'],['Xung iC hẹp chứa nhiều hài; mạch LC chọn một hài.','Narrow iC pulses are rich in harmonics; the tank picks one.']),
+E(['5. Quá kích','5. Overdrive'],{Vs:2.5},['Quan sát bão hòa.','Observe saturation.'],[['Bấm "Thiết lập".','Xem xung iC và vCE.','Giảm Vs đến khi hết bão hòa.'],['Press "Set up".','View the iC pulse and vCE.','Lower Vs until saturation ends.']],['Xung iC thay đổi thế nào?','How does the iC pulse change?'],['Đỉnh xung bị lõm vì vCE xuống tới VCEsat.','The pulse top dips because vCE reaches VCEsat.'])];
+let exp=0;
+function showExp(i){exp=i;const l=lang==='en'?1:0,e=EXPS[i];$('tabs').innerHTML='';
+ EXPS.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v.t[l];b.setAttribute('role','tab');b.setAttribute('aria-selected',j===i);b.onclick=()=>showExp(j);$('tabs').appendChild(b);});
+ $('expBody').innerHTML=`<div class="exp"><div><b>${t('Mục tiêu:','Goal:')}</b> ${e.goal[l]}<ol>${e.steps[l].map(s=>`<li>${s}</li>`).join('')}</ol><button class="pri" id="apply">▶ ${t('Thiết lập thí nghiệm','Set up experiment')}</button></div>
+  <div><b>${t('Câu hỏi:','Question:')}</b> ${e.q[l]}<details><summary>${t('Xem giải thích','Show explanation')}</summary><p>${e.a[l]}</p></details></div></div>`;
+ $('apply').onclick=()=>{P={...DEF,...e.set};$('src').value='vo';closePop();sync();update();$('schem').scrollIntoView({behavior:'smooth',block:'center'});};}
+
+/* ---------- Ngôn ngữ ---------- */
+function applyLang(){document.documentElement.lang=lang;document.title=t('EIW · AMP-11 Khuếch đại công suất lớp C','EIW · AMP-11 Class C power amplifier');
+ document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.vi===undefined)e.dataset.vi=e.innerHTML;e.innerHTML=lang==='en'?e.dataset.en:e.dataset.vi;});
+ document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();showExp(exp);runLabel();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+$('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
+$('showV').onchange=drawSchem;$('src').onchange=$('ins').onchange=drawScope;$('overlay').onchange=drawScope;
+$('reset').onclick=()=>{P={...DEF};$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};
+window.addEventListener('resize',()=>{if(R){drawScope();drawBode();}});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>update());
+sync();applyLang();update();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
