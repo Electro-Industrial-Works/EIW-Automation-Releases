@@ -29,12 +29,63 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 #eiw-return>a:focus-visible{outline:3px solid #009887;outline-offset:2px}
 }
 </style>
+<style id="eiw-compact">
+@media screen{
+ html{scroll-padding-top:68px}
+ #eiw-return{position:static;display:flex;flex:0 0 auto;grid-column:auto;order:9;width:auto;height:auto;padding:0;margin:0 0 0 auto;background:none;box-shadow:none;justify-self:end}
+ #eiw-return>a{padding:0 12px;min-width:44px;font:700 14px/1.15 system-ui,sans-serif;gap:6px}
+ .eiw-line{box-sizing:border-box;display:flex;align-items:center;position:sticky;top:0;z-index:25;grid-column:1/-1;flex:none;gap:12px;background:white;color:#102940;box-shadow:0 2px 8px #12335414;padding:6px max(12px,calc((100% - 1200px)/2));min-height:56px}
+ .eiw-line #eiw-return{margin-left:0}
+ .eiw-line>:first-child{margin-right:auto}
+ .eiw-line .logo,.eiw-badge{display:inline-flex;align-items:center;justify-content:center;font:800 15px/1.2 system-ui;letter-spacing:.5px;color:white;background:#134c97;border-radius:8px;padding:7px 9px}
+ .eiw-line .lang,.eiw-line .langs,.eiw-line .eiw-choices{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;margin:0}
+ .eiw-line button{margin:0;white-space:nowrap}
+ .eiw-line b{font:700 16px/1.15 system-ui;color:#102940}
+ .eiw-line b .id{color:#00796e}
+ @media(max-width:720px){
+  #eiw-return>a{padding:0 9px;gap:5px;font-size:13px}
+  .eiw-line{gap:6px;padding:5px 8px}
+  .eiw-line button{font-size:12px;padding-inline:6px;min-width:0}
+  .eiw-line b{font-size:13px;max-width:110px}
+  .eiw-line b .id{display:block;font-size:11px}
+  .eiw-line .logo{font-size:13px;padding:6px}
+ }
+ @media(max-width:390px){
+  .eiw-line{gap:4px;padding-inline:5px}
+  .eiw-line button{font-size:11px;padding-inline:4px}
+  .eiw-line b{max-width:78px;font-size:12px}
+ }
+}
+
+@media screen{
+ .site-header,body>header:has(>.top){position:sticky;top:0;z-index:25;background:white;box-shadow:0 2px 8px #12335414}
+ .site-header :is(.header-row,.header-inner),body>header .top{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;flex-wrap:wrap;gap:6px 16px;min-height:56px;padding-block:6px}
+ .site-header .brand,body>header .top .brand{margin:0 auto 0 0;min-width:0;white-space:normal;line-height:1.1;display:flex;align-items:center}
+ .site-header .brand img,body>header .top .brand img{flex:none;width:36px;height:36px}
+ .site-header nav,body>header .top nav{flex:0 1 auto;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:0}
+ .site-header #eiw-return,.top #eiw-return{margin:0}
+ .toolbar{top:66px}
+}
+@media screen and (max-width:1100px){
+ .site-header :is(.header-row,.header-inner),body>header .top{gap:5px 8px}
+ .site-header nav,body>header .top nav{order:10;flex:1 0 100%;font-size:.86rem;justify-content:flex-start}
+ .site-header .brand,body>header .top .brand{font-size:15px;gap:6px;flex:1 1 0}
+ .site-header .brand img,body>header .top .brand img{width:32px;height:32px}
+ .site-header .language,.top .language{margin:0}
+ .toolbar{top:100px}
+ html{scroll-padding-top:116px}
+}
+@media screen and (max-width:400px){
+ .site-header .brand,body>header .top .brand{font-size:13px}
+ .site-header .brand img,body>header .top .brand img{width:28px;height:28px}
+}
+</style>
 </head>
 <body>
-<div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+
 
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="site-header"><div class="shell header-row">
+  <header class="site-header"><div class="shell header-row"><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
     <a class="brand" href="../../../"><img src="../../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
     <nav aria-label="Navigation">
       <a href="../../">Knowledge Hub</a>

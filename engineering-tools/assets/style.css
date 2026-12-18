@@ -230,3 +230,49 @@ footer .ic{color:var(--teal)}
   .bar .nav .ic{display:none}
   .eiw-home{padding:0 7px;gap:4px}
 }
+
+@media screen{
+ html{scroll-padding-top:68px}
+ #app>header,.site-head{position:sticky;top:0;z-index:25;background:white;box-shadow:0 2px 8px #12335414}
+ .bar,.head-row{flex-direction:row;min-height:60px;gap:12px;padding:0;align-items:center}
+ .bar .brand,.head-row .brand{font-size:1.18rem;gap:9px}
+ .bar .brand img,.head-row .brand img{height:36px;width:36px}
+ #eiw-return{display:flex;position:static;height:auto;box-shadow:none;width:auto;margin:0;padding:0;order:6;flex:none}
+ #eiw-return>a,.bar .eiw-home{min-width:44px;min-height:44px;padding:0 12px;font:700 14px/1.2 system-ui,sans-serif;order:5}
+ .bar nav{width:auto;gap:14px}
+ .bar .lang{padding-left:8px}
+ .head-row nav{gap:1rem}
+ .head-row #menu-links>a:first-child{display:none}
+ .head-row nav a{font-size:.88rem}
+ .head-row .switch>.ic{display:none}
+ .head-row .menu{order:4}
+ .bar .nav{min-height:44px;min-width:44px;justify-content:center}
+ .head-row .switch a{height:32px}
+ .filters{top:72px;max-height:calc(100vh - 84px)}
+}
+@media screen and (max-width:1100px){
+ .head-row{width:96%;gap:7px}
+ .head-row nav{gap:.7rem}
+ .head-row nav a{font-size:.82rem}
+}
+@media screen and (max-width:820px){
+ .bar,.head-row{width:calc(100% - 20px);gap:4px;min-height:56px}
+ .bar nav,.head-row .switch{gap:4px}
+ .bar .lang{padding:0}
+ .bar .nav span{display:none}
+ .bar .brand,.head-row .brand{font-size:1rem;gap:6px}
+ .bar .brand img,.head-row .brand img{height:32px;width:32px}
+ .bar .lang button,.head-row .switch a{width:32px}
+ .head-row .switch div{padding:1px}
+ .bar .nav .ic{display:block;font-size:1rem}
+ .bar .brand span{white-space:normal;line-height:1.06;max-width:100px;font-size:14px}
+ .bar .brand span b{display:none}
+ #eiw-return>a,.bar .eiw-home{padding:0 9px;gap:5px;font-size:13px}
+}
+@media screen and (max-width:410px){
+ .bar .brand span{max-width:85px}
+}
+@media screen and (max-width:374px){
+ .bar .brand span{display:none}
+ .head-row .brand{font-size:0;gap:0}
+}

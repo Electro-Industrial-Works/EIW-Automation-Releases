@@ -23,7 +23,7 @@ function render(){
   root.innerHTML=`<header><div class="wrap bar">
     <a href="${href()}" class="brand"><img src="${base}assets/mark.svg" width="42" height="42" alt=""><span><b>EIW</b> Engineering Tools</span></a>
     <nav><a class="eiw-home" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${lang==='en'?'en/':''}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${tr('Trang chủ|Home')}</a>
-      ${tool?`<a class="nav" href="${href()}">${icon('grid')}<span>${tr('Danh mục|Catalog')}</span></a>`:
+      ${tool?`<a class="nav" aria-label="${tr('Danh mục|Catalog')}" href="${href()}">${icon('grid')}<span>${tr('Danh mục|Catalog')}</span></a>`:
       `<button class="nav" id="saved" aria-label="${tr('Đã lưu|Saved')}">${icon('star')}<span>${tr('Đã lưu|Saved')}</span><b id="total"></b></button>`}
       <div class="lang">${icon('globe')}${['vi','en'].map(l=>`<button lang="${l}" data-lang="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('')}</div>
     </nav></div></header>
