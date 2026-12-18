@@ -171,3 +171,5 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_08_Nguon_xung_tang_giam_ap_Buck_Boost.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_09_Nguon_xung_cach_ly_Flyback.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_10_Nguon_xung_cach_ly_Forward.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_11_Nguon_xung_cach_ly_Push_Pull.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_12_Nguon_xung_cach_ly_Half_Bridge.html
