@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW · OP_AMP 11 · Chỉnh lưu chính xác</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#172033;--mut:#5d6a80;--line:#d8dfeb;--acc:#1d5fd6;--soft:#eaf1ff;--ok:#12804a;--warn:#b45309;--bad:#c02626;--ch1:#ffd43b;--ch2:#3bd9ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2d;--ink:#e6ebf5;--mut:#9aa7bd;--line:#2b3549;--acc:#6ea2ff;--soft:#1f2b47;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.48 system-ui,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.logo{background:#1d5fd6;color:#fff;font-weight:800;letter-spacing:1px;border-radius:8px;padding:6px 10px}
+h1{font-size:19px;margin:0}header p{margin:0;color:var(--mut);font-size:13px}header .sp{flex:1}
+#state{font-weight:700;padding:5px 12px;border-radius:99px;border:2px solid currentColor}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 b{background:var(--acc);color:#fff;border-radius:6px;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+h2 .tools{margin-left:auto;display:flex;gap:10px;font-weight:400;font-size:12px;color:var(--mut);flex-wrap:wrap;align-items:center}
+button,select,input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#schemWrap{position:relative;overflow-x:auto}#schem{width:100%;min-width:0;display:block}
+#schem .w{stroke:var(--ink);stroke-width:2;fill:none}#schem text{fill:var(--ink);font-size:14px}
+#schem .val{fill:var(--acc);font-weight:700}#schem .volt{fill:var(--ok);font-size:12px;font-weight:700}#schem .cur{fill:var(--bad);stroke:none;font-size:12px}
+.part{cursor:pointer}.part rect.hit{fill:transparent;stroke:transparent;stroke-dasharray:4 3}
+.part:hover rect.hit,.part.sel rect.hit{fill:var(--soft);fill-opacity:.55;stroke:var(--acc)}
+#pop{position:absolute;display:none;width:250px;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:10px;box-shadow:0 8px 24px #0004;z-index:5}
+.ctl{margin:0 0 7px}.ctl .top{display:flex;align-items:center;gap:6px}.ctl label{flex:1}
+.ctl input[type=number]{width:82px;padding:2px 6px;text-align:right}.ctl .u{width:34px;color:var(--mut)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);margin:2px 0 0}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:8px 0 4px;border-bottom:1px solid var(--line)}
+canvas{width:100%;display:block;border-radius:8px}#scope{height:320px;background:#07140f;touch-action:none}
+.runbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12px;color:var(--mut)}
+.runbar input{vertical-align:middle;width:110px;accent-color:var(--acc)}#run{min-width:92px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px}.chip b{font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--soft);border-radius:8px;padding:8px;overflow-x:auto;white-space:pre}
+#xfer,#err{height:260px;border:1px solid var(--line)}#msg{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--soft)}
+#logWrap{overflow-x:auto;font-size:12px}#logWrap td,#logWrap th{white-space:nowrap}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.exp{grid-template-columns:1fr}}.exp ol{padding-left:20px;margin:6px 0}
+.lang{display:inline-flex}.lang button{border-radius:0}.lang button:first-child{border-radius:7px 0 0 7px}.lang button:last-child{border-radius:0 7px 7px 0}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+dialog{width:min(680px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 18px 14px}
+dialog::backdrop{background:#0008}dialog h3{font-size:14px;margin:14px 0 4px;color:var(--acc)}dialog ol,dialog ul{padding-left:20px;margin:4px 0}
+.ghead{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.ghead h2{margin:0}
+
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.app{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
+.app h3{font-size:14px;margin:0 0 4px;color:var(--acc)}.app p{margin:4px 0}.mut{color:var(--mut);font-size:13px}
+#ld{height:240px;border:1px solid var(--line)}
+:root{--fs:clamp(14px,.92vw,18px);--sm:calc(var(--fs) - 1px);--tiny:calc(var(--fs) - 2px);--pad:clamp(10px,.86vw,22px);--gap:clamp(9px,.76vw,18px);--edge:clamp(12px,1vw,24px)}
+header,main{width:100%;padding-inline:var(--edge);margin:0}
+header{gap:var(--gap);padding-block:calc(var(--gap)*.78)}
+header>div{min-width:0;flex:1 1 340px}
+h1{font-size:calc(var(--fs)*1.34);line-height:1.3}
+header p{margin-top:2px;font-size:var(--sm)}
+header .sp{display:none}
+#state{color:var(--ok);font-size:var(--tiny);text-align:center}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);padding-bottom:var(--edge)}
+.wide{grid-column:1/-1}
+section{padding:var(--pad);scroll-margin-block-start:var(--gap)}
+h2{font-size:calc(var(--fs) + 1px);line-height:1.4;margin-bottom:.5em}
+h2 b{width:1.78em;height:1.78em;font-size:var(--tiny)}
+button.pri,h2 b,#tabs button[aria-selected=true],.lang button[aria-pressed=true]{background:#1d5fd6;border-color:#1d5fd6}
+h2 .tools,.runbar,.chip,.hint,#readout{font-size:var(--tiny)}
+#live,td,#msg,.chip b,.f,#example,#assume{font-size:var(--sm)}
+#schemaPanel,#wavePanel,#controls,#results{display:flex;flex-direction:column}
+#schemWrap{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;scrollbar-width:thin}
+#schem{height:auto;min-width:0}
+#schem text{font-family:system-ui,"Segoe UI",sans-serif}
+#pop{width:min(290px,96%);max-height:98%;overflow-y:auto}
+#pop label{font-size:13px}
+#pop .ctl .top{gap:3px}
+#pop .ctl input[type=number]{width:66px}
+h2 .tools{gap:6px 11px;align-items:center}
+.tools label,.runbar label{display:inline-flex;align-items:center;gap:4px}
+input[type=checkbox],input[type=range]{accent-color:var(--acc)}
+.tools select,.runbar select{padding:4px 6px}
+.legacy #wavePanel h2 .tools{flex:1 0 100%;justify-content:space-between;gap:5px}
+.legacy #schemaPanel h2 .tools{flex:1 0 100%;justify-content:space-between}
+.legacy #schemaPanel h2 .tools label:first-child{flex:1}
+.legacy #ftype{flex:1}
+.legacy .runbar>span{flex:1 1 140px;line-height:1.3}
+.runbar{gap:.65em;margin-bottom:.6em}
+.runbar input{margin:0;width:clamp(78px,7vw,150px)}
+.screen{flex:1 1 0%;min-height:clamp(218px,15vw,360px);position:relative}
+#scope{position:absolute;inset:0;height:100%;touch-action:pan-y;cursor:crosshair}
+#scopeInfo{gap:.45em;margin-top:6px}
+.chip{padding:.32em .45em;text-align:center;white-space:nowrap;flex:1 0 auto;color:var(--mut);background:var(--bg)}
+.chip b{color:var(--ink);margin-left:.2em}
+#params{display:grid;gap:5px;align-items:center;flex:1}
+.grp{font-size:var(--tiny);margin:3px 0;padding:2px 0;font-weight:650}
+#params .ctl{margin:0;display:grid;grid-template-columns:minmax(132px,.9fr) minmax(90px,1fr) auto auto auto 2.3em;gap:5px;align-items:center;font-size:var(--sm)}
+#params .top{display:contents}
+#params .ctl label{font-weight:550;line-height:1.3}
+#params .ctl input[type=range]{grid-row:1;grid-column:2;margin:0;cursor:pointer}
+#params .ctl button{height:2em;width:2em;padding:0}
+#params input[type=number]{width:5.5em;appearance:textfield;-moz-appearance:textfield}
+#params input[type=number]::-webkit-inner-spin-button,#params input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.old1 #params input[type=number]{width:6em}
+#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(1.65 * var(--gap));row-gap:.45em;flex:1}
+#res table{min-width:0}
+td,th{padding:.3em .22em;overflow-wrap:anywhere}
+td.n{color:var(--acc);padding-left:.4em;white-space:normal}
+#msg,#live,#scenario{padding:.54em .78em;background:var(--soft);border-radius:7px}
+#msg{margin:0 0 .65em}
+#scenario{border-left:3px solid var(--acc)}
+#live{font-weight:600;margin:.45em 0}
+#readout{margin-top:4px;min-height:1.5em;font-variant-numeric:tabular-nums}
+#readout,.hint,#assume{color:var(--mut)}
+#bode{height:clamp(235px,18vw,410px);margin:8px 0}
+.response details:first-child,#math{margin-top:0}
+.response #math{border-top:1px solid var(--line);margin-top:.75em;padding-top:.65em}
+.f{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:7px 0;padding:.7em .85em}
+.exp{gap:var(--gap)}
+.exp>div+div{border-left:1px solid var(--line);padding-left:calc(var(--pad) + var(--gap)*.5)}
+.exp p,#guide p,#example,#assume{margin:.4em 0}
+.exp strong,.exp b,a{color:var(--acc)}
+#tabs{gap:6px}
+#tabs button{font-size:var(--sm);flex:1 0 auto;max-width:100%;white-space:normal;padding:.5em .65em}
+#tabs button[aria-selected=true]{color:#fff}
+#flow{padding-left:1.4em;margin:.45em 0}
+#flow li+li{margin-top:.4em}
+#flow li::marker{color:var(--acc);font-weight:bold}
+#chart{min-width:0}
+#key{display:flex;flex-wrap:wrap;gap:.4em 1em;font-size:var(--sm)}
+#key span::before{content:"";vertical-align:middle;display:inline-block;width:17px;height:3px;margin-right:6px;background:var(--color)}
+#math summary{font-size:calc(var(--fs) + 1px)}
+#actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#actions button{flex:1 1 auto}
+#trial{color:var(--acc);background:var(--soft);font-weight:600}
+#readout,.n,.chip{font-variant-numeric:tabular-nums}
+#schem .ic{font-size:16px;font-weight:bold}
+#schem .focus{fill:var(--soft);stroke:var(--acc);stroke-width:1.6}
+#schem .pin{font-weight:bold;fill:var(--ok)}
+#schem .part text.val{text-decoration:underline;text-underline-offset:3px}
+#schem .part:focus rect.hit{stroke:var(--acc)}
+#zoomBox,#panHint{display:none}
+.advanced .runbar>span:last-child{margin-left:0}
+#theory{display:flex;flex-direction:column}
+#theory #flow{display:grid;align-content:space-evenly;flex:1}
+#theory #assume{margin-top:auto}
+.advanced #chart{display:flex;flex-direction:column}
+.advanced #chart #bode{flex:1 0 190px;min-height:190px;height:0}
+@media(max-width:959px){.advanced #chart #bode{min-height:245px}}
+#theory #flow li{padding-bottom:4px}
+.advanced #params .ctl{font-size:var(--fs)}
+.advanced #res table:only-child{grid-column:1/-1}
+.advanced #res{margin-bottom:.65em}
+.advanced #msg{margin:0}
+.advanced #schem{max-height:50vh}
+.advanced #bode{height:clamp(206px,15vw,330px)}
+.advanced #math{margin-bottom:.6em}
+#apply{margin-top:6px}
+@media(min-width:960px){
+ .legacy #res table:nth-child(3):last-child{grid-column:1/-1}
+ .legacy #res table:nth-child(3):last-child tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(1.65 * var(--gap))}
+ .legacy #res table:nth-child(3):last-child tr{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);align-items:center}
+ .legacy #res table:nth-child(3):last-child tr:first-child{grid-column:1/-1}
+ .legacy #res table:nth-child(3):last-child :is(td,th){border:0}
+ .legacy #res table:nth-child(3):last-child tr:last-child:nth-child(even){grid-column:1/-1}
+ .legacy #res table:nth-child(3):last-child tbody{height:100%}
+ .old3 #res table:first-child{grid-row:1/3}
+ .old3 #res table:nth-child(3):last-child{grid-column:2}
+ .old3 #res table:nth-child(3):last-child tbody{grid-template-columns:minmax(0,1fr)}
+ .old3 #res table:nth-child(4){grid-column:1/-1}
+ .legacy #tabs button{flex:1 1 22%}
+ .old1 #tabs button,.old2 #tabs button{flex-basis:29%}
+}
+@media(min-width:960px) and (max-height:815px){
+ :root{--gap:9px;--pad:10px;--fs:14px}
+ header{padding-block:6px}
+ h2{margin-bottom:5px}
+ #scenario{padding-block:5px}
+ #schem,.advanced #schem{max-height:clamp(265px,41vh,340px)}
+ .runbar{margin-bottom:5px}
+ td{padding-block:3px}
+ .screen{min-height:202px}
+ #params{gap:4px}
+}
+@media(min-width:960px) and (max-width:1210px){
+ .tools select,.runbar select{padding-inline:3px}
+ .legacy #wavePanel h2 .tools{justify-content:start;gap:6px 10px}
+ .legacy #schemaPanel h2 .tools{gap:6px}
+ #params .ctl{font-size:13px;gap:4px;grid-template-columns:minmax(108px,.95fr) minmax(70px,1fr) auto auto auto 2.1em}
+ #res{column-gap:10px}
+ #res td{font-size:12px}
+ #run{min-width:76px}
+ #scopeInfo{gap:4px}
+}
+@media(max-width:959px){
+ :root{--pad:11px;--edge:10px;--gap:9px}
+ main{grid-template-columns:minmax(0,1fr)}
+ header>div{flex:1 1 calc(100% - 80px)}
+ .screen{min-height:clamp(238px,41vw,340px)}
+ #params .ctl{min-width:0}
+ #zoomBox{display:inline-flex;align-items:center;gap:2px}
+ #schemaPanel:has(#zoom:checked) #schem{min-width:max(700px,125%);max-height:none}
+ #schemaPanel:has(#zoom:checked) #panHint{display:block}
+}
+@media(max-width:650px){
+ :root{--edge:8px;--pad:10px}
+ h1{font-size:16px}header{font-size:13px;gap:6px}header p{font-size:12px}
+ header button{padding-inline:6px}#state{font-size:11px}
+ #params .ctl,.advanced #params .ctl{display:block;font-size:13px}
+ #params .top{display:flex;flex-wrap:wrap;gap:4px}
+ #params input[type=range]{display:block;width:100%;margin-top:.3em!important}
+ #params .top label{min-width:74px}
+ #params input[type=number]{width:4.6em}
+ #res{grid-template-columns:minmax(0,1fr)}
+ .legacy #wavePanel h2 .tools,.legacy #schemaPanel h2 .tools{justify-content:flex-start;gap:6px 10px}
+ .exp{grid-template-columns:minmax(0,1fr)}
+ .exp>div+div{padding:9px 0 0;border-left:0;border-top:1px solid var(--line)}
+ #scopeInfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .chip{white-space:normal;min-width:0}
+ #tabs button{flex:1 1 145px}
+ .tools select{max-width:177px}
+ .runbar{gap:6px}
+ #run{min-width:76px}
+ .f{font-size:12px}
+ #pop .top{flex-wrap:wrap}
+ #pop .top label{flex-basis:100%}
+}
+
+
+#schemaPanel{grid-area:1/1}#wavePanel{grid-area:1/2}#controls{grid-area:2/1}#results{grid-area:2/2}
+#scenario{grid-area:1/1/2/3}#schemaPanel,#wavePanel{grid-row:2}#controls,#results{grid-row:3}
+#schem .w{stroke-linejoin:round;stroke-linecap:round}
+#schem text{font-size:15px;font-variant-numeric:tabular-nums}
+#schem .ic{font-weight:700;font-size:16px}
+#schem .pin{fill:var(--ok);font-weight:700}
+#schem .supply{fill:var(--mut);font-weight:600}
+#schem .part text.val{font-weight:650}
+#schem .part:focus{outline:none}
+#schem .band{fill:var(--soft)}
+#schem .on{fill:var(--ok);stroke:var(--ok)}
+#schem .off{fill:var(--card);stroke:var(--ink)}
+#schem .feedback{stroke:var(--acc)}
+#zoomBox{display:inline-flex}
+#params .ctl .top{align-items:center}
+#schemWrap{overflow-y:hidden}
+#schemTitle{white-space:nowrap}
+#scopeInfo .chip{flex:1 1 auto}
+.runbar{gap:.5em}
+.runbar select,#wavePanel select{max-width:110px;padding-inline:4px}
+#vd1,#vd2{width:5.7em}
+#schemaPanel h2 .tools{gap:6px;flex-wrap:wrap}
+#model{color:var(--mut)}#state{white-space:normal}
+#msg.warning,#state.warning{color:var(--warn)}
+#res table td{width:50%}
+#res table td.n{width:auto}
+#summary{border-left:4px solid var(--acc)}
+#memory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;gap:1em;list-style:none}
+#memory li{padding-inline-start:.9em;border-left:2px solid var(--line)}
+.app{display:flex;flex-direction:column;align-items:start}
+.app p{margin:0 0 .7em}.app button{margin-top:auto}
+#logBox{margin:0}#logWrap td{max-width:600px;white-space:normal}
+#state.warning{border-color:currentColor}
+#tabs button[aria-selected=true]{background:#1d5fd6;border-color:#1d5fd6}
+#scope{touch-action:pan-y}
+#pop .ctl{font-size:13px}#pop .ctl button{padding-inline:6px}
+#bode{border:1px solid var(--line)}
+@media(min-width:960px){
+ main.advanced:has(#zoom:checked) #schemaPanel,main.advanced:has(#zoom:checked) #wavePanel{grid-column:1/-1}
+ main.advanced:has(#zoom:checked) #wavePanel{grid-row:3}
+ main.advanced:has(#zoom:checked) :is(#controls,#results){grid-row:4}
+ main.advanced:has(#zoom:checked) #schem{max-height:75vh}
+}
+@media(max-width:959px){
+ #scenario,#schemaPanel,#wavePanel,#controls,#results{grid-area:auto}
+ #scenario{grid-row:1}#schemaPanel{grid-row:2}#wavePanel{grid-row:3}#controls{grid-row:4}#results{grid-row:5}
+ #memory{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:650px){.apps{grid-template-columns:minmax(0,1fr)}#schemaPanel h2 .tools{flex-basis:100%}#wavePanel h2 .tools{flex-basis:100%}}
+
+</style>
+</head>
+<body>
+<header><span class="logo">EIW</span>
+<div><h1 id="title">OP_AMP 11 · Chỉnh lưu chính xác</h1><p>EIW Electronics Lab · <span data-en="Operational amplifiers · 11 / 12">Khuếch đại thuật toán · Bài 11 / 12</span></p></div>
+<span id="state"></span>
+<span class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span>
+<button id="help" data-en="? User guide">? Hướng dẫn</button>
+<button id="reset" data-en="↺ Defaults">↺ Mặc định</button>
+</header>
+<dialog id="guide"><div class="ghead"><h2 data-en="User guide">Hướng dẫn sử dụng</h2><button id="gclose" data-en="✕ Close">✕ Đóng</button></div><div id="guideBody"></div></dialog>
+<main class="advanced">
+<div class="wide" id="scenario"></div>
+<section id="schemaPanel"><h2><b>1</b><span id="schemTitle" data-en="Schematic">Sơ đồ nguyên lý</span>
+<span class="tools"><select aria-label="Cấu hình / Circuit" id="cfg"></select>
+<label id="zoomBox"><input type="checkbox" id="zoom"><span data-en="Zoom">Phóng to</span></label>
+<label><input type="checkbox" id="showV" checked><span data-en="Values">Trị số</span></label></span></h2>
+<div id="panHint" class="hint" data-en="Scroll horizontally to view the circuit.">Cuộn ngang để xem hai bên sơ đồ.</div>
+<div id="schemWrap"><svg id="schem" viewBox="0 0 740 358" role="group" aria-labelledby="schemTitle"></svg><div id="pop"></div></div>
+<div id="live"></div><div class="hint" data-en="Click an underlined value to edit. Green labels identify signal nodes.">Bấm trị số gạch chân để chỉnh. Nhãn xanh lục đánh dấu điểm đo.</div></section>
+<section id="controls"><h2><b>2</b><span data-en="Parameters">Thông số</span><span class="tools"><button id="back" data-en="Restore circuit">Đặt lại mạch</button></span></h2><div id="params"></div></section>
+<section id="results"><h2><b>3</b><span data-en="Measurements">Kết quả đo</span><span class="tools" id="model"></span></h2><div id="res"></div><div id="msg"></div></section>
+<section id="wavePanel"><h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span><span class="tools"><label>CH1 <select id="src1"></select></label><label>CH2 <select id="src2"></select></label>
+<label><input type="checkbox" id="overlay"><span data-en="Overlay">Chồng kênh</span></label></span></h2>
+<div class="runbar"><button class="pri" id="run"></button>
+<select id="mode" aria-label="Quét / Sweep"><option value="cursor" data-en="Cursor">Con trỏ</option><option value="sweep" data-en="Sweep">Tia quét</option></select>
+<select id="speed" aria-label="Tốc độ / Speed"><option value="8">8 s</option><option value="4" selected>4 s</option><option value="2">2 s</option></select><span data-en="per screen">mỗi màn</span>
+<label>CH1<select id="vd1"></select></label><label>CH2<select id="vd2"></select></label></div>
+<div class="screen"><canvas id="scope" tabindex="0" role="img"></canvas></div><output id="readout"></output><div id="scopeInfo" class="chips"></div></section>
+<section id="chart"><h2 id="graphName"></h2><canvas id="bode" role="img"></canvas><div id="graphNote" class="hint"></div></section>
+<section id="theory"><h2 data-en="How it works">Mạch hoạt động thế nào?</h2><ol id="flow"></ol>
+<details id="math" open><summary data-en="Formulas and worked example">Công thức và ví dụ</summary><div class="f" id="formula"></div><p id="example"></p></details><p id="assume"></p></section>
+<section id="lab" class="wide"><h2><b>5</b><span data-en="Explore – guided experiments">Khám phá – thí nghiệm có hướng dẫn</span></h2>
+<div id="tabs"></div><div class="exp"><div id="experiment"></div><div><b data-en="Check your understanding">Tự kiểm tra</b><p id="question"></p><details id="answerBox"><summary data-en="Show answer">Xem giải thích</summary><p id="answer"></p></details></div></div></section>
+<section class="wide"><h2><b>6</b><span data-en="Applications">Ứng dụng của mạch</span></h2><div class="apps" id="apps"></div></section>
+<section class="wide" id="summary"><h2 data-en="Key takeaways">Ghi nhớ</h2><ul id="memory"></ul></section>
+<section class="wide" id="log"><details id="logBox"><summary data-en="Research data table">Bảng số liệu nghiên cứu</summary>
+<p><button class="pri" id="rec" data-en="＋ Record current data">＋ Ghi số liệu hiện tại</button> <button id="csv" data-en="Download CSV">Tải CSV</button> <button id="clr" data-en="Clear table">Xóa bảng</button></p><div id="logWrap"></div></details></section>
+</main>
+
+<script>
+"use strict";
+const $=k=>document.getElementById(k),TAU=2*Math.PI,pi=Math.PI;
+const fmt=(x,d=3)=>String(+x.toFixed(d)).replace('.',t(',','.')).replace('-','−');
+const hz=x=>fmt(x,2)+' Hz',pct=x=>fmt(100*x,2)+' %',ms=x=>fmt(1000*x,3)+' ms';
+const mag=z=>Math.hypot(z[0],z[1]),mul=([a,b],[c,d])=>[a*c-b*d,b*c+a*d],div=([a,b],[c,d])=>[(a*c+b*d)/(c*c+d*d),(b*c-a*d)/(c*c+d*d)];
+const db=z=>mag(z)<1e-12?'−∞ dB':fmt(20*Math.log10(mag(z)),2)+' dB';
+const phase=z=>mag(z)<1e-12?'—':fmt(Math.atan2(z[1],z[0])*180/pi,1)+'°';
+const def=(k,name,unit,min,max,step,value)=>({k,name,unit,min,max,step,value});
+const text=(x,y,v,cl='',an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}" class="${cl}">${v}</text>`;
+const wire=d=>`<path d="${d}" class="w" stroke-linejoin="round"/>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.7" fill="var(--ink)"/>`;
+const ground=(x,y)=>wire(`M${x} ${y}v7m-15 0h30m-24 6h18m-12 6h6`);
+const pin=(x,y,s,dy=-12)=>`<circle class="w" style="fill:var(--card)" cx="${x}" cy="${y}" r="4.5"/>`+text(x,y+dy,s,'pin');
+const arrow=(x,y,x2)=>wire(`M${x} ${y}H${x2}m-8 -5l8 5 -8 5`);
+const part=(k,x,y,w,h,inner)=>`<g class="part" role="button" tabindex="0" aria-label="${t('Chỉnh','Edit')} ${k}" data-k="${k}"><rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${inner}</g>`;
+const mark=(k,x,y,v,width=114)=>part(k,x-width/2,y-19,width,27,text(x,y,v,'val'));
+const rh=(x,y)=>wire(`M${x} ${y}l5 -8 10 16 10 -16 10 16 10 -16 10 16 5 -8`);
+const rv=(x,y)=>wire(`M${x} ${y}l8 5 -16 10 16 10 -16 10 16 10 -16 10 8 5`);
+const ch=(x,y)=>wire(`M${x} ${y-16}v32m12 -32v32`),cv=(x,y)=>wire(`M${x-16} ${y}h32m-32 12h32`);
+const bell=(x,y,k,value)=>text(x,y,k,'ic')+text(x,y+20,value,'val');
+const drawOp=(x,y)=>wire(`M${x} ${y-53}v106l100 -53Z`)+text(x+14,y-15,'−','ic')+text(x+14,y+26,'+','ic');
+function control(d){
+ const e=document.createElement('div');e.className='ctl';e.dataset.k=d.k;
+ const title=d.name+' '+d.unit;
+ e.innerHTML=`<div class="top"><label>${d.name}</label><button aria-label="− ${title}">−</button><input aria-label="${title}" type="number"><button aria-label="+ ${title}">+</button><span class="u">${d.unit}</span></div><input type="range" aria-label="${title}">`;
+ const [n,r]=e.querySelectorAll('input');
+ for(const a of [n,r]){a.min=d.min;a.max=d.max;a.step=d.step;a.value=P[d.k]}
+ const set=v=>{
+  P[d.k]=+Math.min(d.max,Math.max(d.min,d.min+Math.round((v-d.min)/d.step)*d.step)).toFixed(7);
+  for(const q of document.querySelectorAll(`.ctl[data-k="${d.k}"] input`))q.value=P[d.k];paint()
+ };
+ n.onchange=()=>set(n.value===''?P[d.k]:+n.value);n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
+ r.oninput=()=>set(+r.value);
+ e.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>set(P[d.k]+(j?1:-1)*d.step));
+ return e;
+}
+function closePop(){$('pop').style.display='none';$('pop').replaceChildren()}
+function edit(g){
+ const d=L.params.find(p=>p.k===g.dataset.k);if(!d)return;
+ const p=$('pop'),r=$('schemWrap'),a=r.getBoundingClientRect(),b=g.getBoundingClientRect(),btn=document.createElement('button');
+ btn.textContent=t('Đóng','Close');btn.onclick=closePop;p.replaceChildren(control(d),btn);
+ p.style.display='block';p.style.left=r.scrollLeft+Math.max(0,Math.min(a.width-p.offsetWidth,b.left-a.left))+'px';
+ p.style.top=r.scrollTop+Math.max(0,b.bottom-a.top+p.offsetHeight+5<a.height?b.bottom-a.top+4:b.top-a.top-p.offsetHeight-5)+'px';
+ p.querySelector('input').focus({preventScroll:true});
+}
+function ctx(c){
+ const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.font=(w>770?13:11.5)+'px "Segoe UI", sans-serif';x.lineJoin='round';
+ const line=(pts,color,size=1,dash=[])=>{x.strokeStyle=color;x.lineWidth=size;x.setLineDash(dash);x.beginPath();pts.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));x.stroke();x.setLineDash([])};
+ const label=(s,u,v,col,align='left')=>{x.fillStyle=col;x.textAlign=align;x.fillText(s,u,v)};
+ const circle=(a,b,r,col)=>{x.beginPath();x.arc(a,b,r,0,TAU);x.fillStyle=col;x.fill()};
+ return {w,h,x,line,label,circle}
+}
+const ID='11';
+let lang='vi',P={},L,A,m=0,logs=[],sel=0,elapsed=0,hover=null,last=null,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{lang=localStorage.getItem('eiw-lang')==='en'?'en':'vi'}catch{}
+const t=(vi,en)=>lang==='vi'?vi:en,B=s=>String(s).split('|')[lang==='vi'?0:1]??String(s).split('|')[0];
+const d=(k,name,unit,min,max,step,value)=>def(k,B(name),unit,min,max,step,value);
+const sin=u=>Math.sin(TAU*u),cos=u=>Math.cos(TAU*u),sq=u=>u%1<.5?1:-1,tri=u=>1-4*Math.abs(u%1-.5);
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),limit=10.5,clip=x=>clamp(x,-limit,limit);
+const F=(x,u='',n=3)=>Number.isFinite(x)?fmt(x,n)+(u?' '+u:''):'∞'+(u?' '+u:'');
+const V=x=>F(x,'V'),mv=x=>F(x,'mV'),ma=x=>F(x,'mA'),K=x=>F(x,'kΩ'),D=x=>F(x,'dB',2),H=x=>F(x,'Hz',2),nF=x=>F(x,'nF');
+const tx=text,w=wire,g=ground,o=dot,p=pin,T=(x,y,s)=>tx(x,y,s,'ic'),N=(x,y,s)=>tx(x,y,s,'pin'),M=(k,x,y,s,width=126)=>mark(k,x,y,s,width);
+const R=(x,y,s,k='',dy=-19,width=125)=>rh(x,y)+(k?M(k,x+30,y+dy,s,width):tx(x+30,y+dy,s,'val'));
+const C=(x,y,s,k='',dy=-24,width=130)=>ch(x,y)+(k?M(k,x+6,y+dy,s,width):tx(x+6,y+dy,s,'val'));
+const vert=(x,y,s,k='',dx=75,width=120)=>rv(x,y)+(k?M(k,x+dx,y+35,s,width):tx(x+dx,y+35,s,'val'));
+const op=(x,y,name='U1',plus=false)=>w(`M${x} ${y-56}v112l112 -56Z`)+T(x+14,y-16,plus?'+':'−')+T(x+14,y+26,plus?'−':'+')+T(x+48,y+5,name);
+const rail=(s='U1',power='±12 V')=>tx(728,22,s+' · '+power,'supply','end');
+const foot=(s)=>'<rect class="band" x="9" y="321" width="722" height="34" rx="6"/>'+tx(370,344,B(s),'ic');
+const key=(x,y,k,s,width=138)=>M(k,x,y,s,width);
+const pk=a=>Math.max(...a.map(Math.abs)),mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function data(names,fn,n=1200){
+ const channels=names.map(v=>{const [name,unit='V']=v.split(':');return {name,unit,v:[]}});
+ for(let i=0;i<=n;i++)fn(i/n,i).forEach((v,k)=>channels[k].v.push(v));
+ return channels
+}
+const graph=(name,x,y,min,max,fn,point,log=false)=>({name:B(name),x:B(x),y:B(y),min,max,fn,point,log});
+function done(svg,span,channels,vals,live,msg,chart,warning='',status=''){
+ return {svg,span,channels,vals:vals.map(([k,v])=>[B(k),v]),live:B(live),msg:B(msg),chart,warning:B(warning),status:B(status)||B('Đang đo|Measuring')}
+}
+const sat=flag=>flag?'Bão hòa|Saturation':'';
+const freq=(v=1000)=>d('f','Tần số f|Frequency f','Hz',100,5000,100,v);
+const load=(v=1000)=>d('rl','Điện trở tải RL|Load RL','Ω',100,5000,100,v);
+const input=(v=1)=>d('a','Biên độ Vin|Vin peak','V',.1,3,.1,v);
+const opnote='Nguồn ±12 V, giới hạn Vo ±10,5 V. Bỏ qua dòng vào, trễ và giới hạn dòng ra.|±12 V rails, ±10.5 V output swing. Input currents, delays and current limits are ignored.';
+const shunt=(x,y)=>w(`M${x} ${y}v25`)+g(x,y+25);
+const sourcePin=(x,y,name,k,v,dy=36)=>p(x,y,name)+M(k,x,y+dy,v,111);
+const lin=(u,n=3)=>sin(n*u);
+
+
+const title='Chỉnh lưu chính xác|Precision rectifiers',modes=['Nửa sóng đảo|Inverting half-wave','Toàn sóng|Full-wave'];
+const refs=[['Texas Instruments · SBOA227B','https://www.ti.com/lit/ab/sboa227b/sboa227b.pdf']];
+function info(m){return {intro:'Tín hiệu chỉ 100 mV đỉnh, nhỏ hơn sụt áp thuận diode. Làm sao chỉnh lưu được tín hiệu này?|Rectify a 100 mV peak signal below the forward voltage of a diode.',
+ params:[d('a','Biên độ Vin|Vin peak','mV',10,1500,10,100),d('vf','Sụt áp Vf|Diode drop Vf','V',.1,.9,.05,.65),freq(),...m?[d('r4','Điện trở R4|Summer R4','kΩ',8,15,.5,10)]:[d('r2','Điện trở R2|Feedback R2','kΩ',5,30,1,10)]],
+ steps:['Vin dương làm VA âm. D2 dẫn, D1 khóa. U1 bù sụt áp D2 để Vh = −Vin·R2/R1.|Positive Vin drives VA negative. D2 conducts and D1 is off. U1 compensates D2 to make Vh = −Vin·R2/R1.',
+ 'Vin âm làm VA dương. D1 dẫn để giữ hồi tiếp, D2 khóa và Vh về 0.|Negative Vin drives VA positive. D1 maintains feedback, D2 turns off and Vh returns to zero.',
+ m?'U2 cộng đảo Vin với Vh. R4 = 10 kΩ cho trọng số 2 của Vh. Hai điểm Vin nối chung một nguồn.|U2 sums and inverts Vin and Vh. A 10 kΩ R4 gives Vh a weight of 2. Both Vin labels share a source.':'Đo tại Vh sau D2. Nửa sóng được giữ có dấu âm.|Probe Vh after D2. The retained half-cycle is negative.'],
+ formula:m?'Vh = −max(Vin,0)\nVo = −Vin − (R5/R4)Vh\nR4 = 10 kΩ  ⇒  Vo = abs(Vin)':'Vo = Vh = −(R2/R1)·max(Vin,0)\nVdc = −(R2/R1)·Vin,pk/π',
+ example:m?'Với R4 = 10 kΩ, sin 100 mV đỉnh cho Vo trung bình 2 × 100/π ≈ 63,66 mV.|With 10 kΩ R4 and a 100 mV peak sine, mean Vo is about 63.66 mV.':'R1 = R2 và Vin đỉnh 100 mV cho Vo thấp nhất −100 mV và trung bình −31,83 mV.|Equal resistors and a 100 mV peak sine give −100 mV minimum and −31.83 mV mean.',
+ note:'Diode được mô hình bằng sụt áp cố định khi dẫn. Bỏ qua tốc độ chuyển mạch và dòng rò. Kênh D so sánh là diode đơn chỉnh lưu dương.|Constant forward drop, no leakage or switching delay. Channel D is a positive passive half-wave reference.'}}
+function diode(x,y,label){
+ return w(`M${x-25} ${y}h11m0 -14v28m0 -14l28 -14v28l-28 -14m28 0h11`)+T(x,y-21,label)
+}
+function simulate(m){
+ const {a,vf,f,r4,r2}=P,ratio=m?1:r2/10,l=m?20/r4:0,vh=x=>-ratio*Math.max(0,x),out=x=>m?-x-l*vh(x):vh(x),avg=m?a*l/pi:-a*ratio/pi;
+ const svg=rail(m?'U1, U2':'U1')+
+ op(160,203)+p(26,183,'Vin')+w('M31 183H52M112 183H160M134 183V58H208M268 58H365V203H348M272 203H298M285 203V122H243M193 122H134M160 223H137V266')+
+ R(52,183,'R1 · 10 kΩ')+o(134,183)+o(134,122)+o(285,203)+o(365,203)+g(137,266)+diode(218,122,'D1')+diode(323,203,'D2')+N(282,226,'VA')+N(382,182,'Vh')+
+ R(208,58,'R2 · '+K(m?10:r2),m?'':'r2')+M('a',67,242,mv(a),111)+M('vf',250,274,'Vf = '+V(vf))+M('f',219,307,'f = '+H(f),137)+
+ (m?w('M365 203H397M457 203H516M483 203V72H552M612 72H661V223H628M661 223H706M483 203V283H457M397 283H351M516 243H507V286')+p(346,283,'Vin')+op(516,223,'U2')+g(507,286)+o(483,203)+o(661,223)+
+ R(397,203,'R4 · '+K(r4),'r4',30,106)+R(397,283,'R3 · 20 kΩ','',26)+R(552,72,'R5 · 20 kΩ')+p(711,223,'Vo'):
+ w('M365 203H646M546 203V229M546 289V293')+o(546,203)+vert(546,229,'RL · 100 kΩ','',79)+g(546,293)+p(651,203,'Vo')+T(527,103,'Vo = Vh')+tx(529,133,'Vin > 0   →   D2')+tx(529,156,'Vin < 0   →   D1'))+
+ foot('Vin > 0    →    D2 '+B('dẫn|on')+'      ·      Vin < 0    →    D1 '+B('dẫn|on'));
+ const ch=data(['Vin:mV','Vo:mV','Vh:mV','VA:mV','D:mV'],u=>{const x=a*lin(u);return [x,out(x),vh(x),x>1e-8?vh(x)-1000*vf:x< -1e-8?1000*vf:0,Math.max(0,x-vf*1000)]});
+ return done(svg,3/f,ch,[['Vo TB|Vo mean',mv(avg)],['Vo max',mv(Math.max(0,out(-a),out(a)))],['Vo min',mv(Math.min(0,out(a)))],['Vh min',mv(-ratio*a)],['Vin đỉnh|Vin peak',mv(a)],['Vf',V(vf)],['D đỉnh|D peak',mv(Math.max(0,a-1000*vf))],['f vào|Input f',H(f)]],
+ 'Vin = '+mv(a)+'    ·    Vo('+mv(a)+') = '+mv(out(a)),m&&r4!==10?'R4 lệch làm hai nửa sóng có độ cao khác nhau.|A mismatched R4 produces unequal peaks.':'Chọn CH2 = VA để thấy U1 tự bù sụt áp thuận.|Select VA on CH2 to see U1 compensate the diode drop.',
+ graph('Đặc tuyến chỉnh lưu|Rectifier transfer','Vin (mV)','Vo (mV)',-a,a,out,a))
+}
+const experiments=[['Tín hiệu nhỏ|Small signal',0,{},'Đổi CH2 từ Vo sang D rồi sang VA.|Switch CH2 from Vo to D and then VA.','D chưa dẫn, nhưng Vo có nửa sóng âm.|D stays off but Vo has a negative half-wave.','Ai cung cấp điện áp mở D2?|What supplies the forward drop?','Ngõ ra VA của U1 đi âm hơn Vh một lượng Vf.|U1 drives VA one Vf below Vh.'],['Cân bằng hai nửa|Equal peaks',1,{r4:12.5},'Giảm R4 về 10 kΩ.|Reduce R4 to 10 kΩ.','Hai đỉnh bằng nhau, tần số gợn gấp đôi f.|Peaks match and ripple frequency doubles.','Vì sao cần hệ số 2?|Why a weight of 2?','Khi Vin dương, −Vin − 2(−Vin) = Vin.|For positive Vin, −Vin − 2(−Vin) = Vin.']];
+const apps=[['Đo mức âm|Audio level',1,{},'Lấy trị tuyệt đối trước khi lọc trung bình.|Take absolute value before averaging.'],['Tách bán kỳ|Half-wave detection',0,{a:30,r2:20},'Chọn và khuếch đại bán kỳ dương của tín hiệu nhỏ, cho ra xung âm.|Select and amplify positive input half-cycles as negative pulses.']];
+const points=['Diode nằm trong vòng phản hồi.|The diode sits in the feedback loop.','VA và Vh là hai điểm khác nhau.|VA and Vh are different nodes.','Chỉnh lưu toàn sóng cần đúng tỉ số điện trở.|Accurate full-wave output needs matched ratios.'];
+
+
+function options(id,items,idx=0){
+ const el=$(id);el.replaceChildren(...items.map((s,i)=>new Option(s,i)));el.selectedIndex=Math.min(items.length-1,Math.max(0,idx))
+}
+const head=()=>['#',B('Cấu hình|Circuit'),B('Thông số|Parameters'),B('Kết quả đo|Measurements')];
+const row=items=>items.map(([a,b])=>a+' = '+b).join(' · ');
+function logRender(){
+ $('logWrap').innerHTML=logs.length?'<table><thead><tr>'+head().map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+logs.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>':B('Chưa có số liệu. Bảng được giữ đến khi tải lại trang.|No data yet. Records last until this page is reloaded.');
+ $('csv').disabled=$('clr').disabled=!logs.length
+}
+$('rec').onclick=()=>{logs.push([logs.length+1,B(modes[m]),row(L.params.map(v=>[v.name,F(P[v.k],v.unit,6)])),row(A.vals)]);logRender()};
+function csvText(){return '\uFEFF'+[head(),...logs].map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));a.download='EIW_OP_AMP_'+ID+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('clr').onclick=()=>{logs=[];logRender()};
+function setup(mode,params={},scroll=false){
+ m=mode;L=info(m);P=Object.fromEntries(L.params.map(x=>[x.k,x.value]));Object.assign(P,params);
+ elapsed=0;hover=null;refresh(true);
+ if(scroll)$('schemaPanel').scrollIntoView({block:'start'})
+}
+function example(i){
+ sel=i;const [name,mode,params,action,obs,q,ans]=experiments[i];
+ $('tabs').replaceChildren(...experiments.map((e,j)=>{const b=document.createElement('button');b.textContent=(j+1)+'. '+B(e[0]);b.setAttribute('aria-selected',String(j===i));b.onclick=()=>example(j);return b}));
+ $('experiment').innerHTML='<p><b>'+B('Thao tác|Action')+'</b> · '+B(action)+'</p><p><b>'+B('Quan sát|Observe')+'</b> · '+B(obs)+'</p><button class="pri" id="apply">▶ '+B('Thiết lập thí nghiệm|Set up experiment')+'</button>';
+ $('question').textContent=B(q);$('answer').textContent=B(ans);$('answerBox').open=false;
+ $('apply').onclick=()=>setup(mode,params,true)
+}
+function renderText(){
+ $('scenario').textContent=B(L.intro);$('flow').innerHTML=L.steps.map(s=>'<li>'+B(s)+'</li>').join('');
+ for(const k of ['formula','example'])$(k).textContent=B(L[k]);
+ $('assume').textContent=B(L.note||opnote);
+ $('memory').innerHTML=points.map(s=>'<li>'+B(s)+'</li>').join('');
+ $('apps').innerHTML=apps.map(([s,j,v,desc])=>'<div class="app"><h3>'+B(s)+'</h3><p>'+B(desc)+'</p><button>'+B('Thử mạch|Try circuit')+' →</button></div>').join('');
+ $('apps').querySelectorAll('button').forEach((el,j)=>el.onclick=()=>setup(apps[j][1],apps[j][2],true));
+ $('guideBody').innerHTML='<h3>'+B('Bắt đầu nhanh|Quick start')+'</h3><ol>'+[
+ B(L.intro),B('Chọn cấu hình ngay trên sơ đồ. Bấm vào trị số gạch chân hoặc dùng thanh trượt, phím ± hay ô nhập. Nhấn Enter để áp dụng số vừa nhập.|Choose a circuit above the drawing. Click an underlined value, drag a slider, use ± or type a value and press Enter.'),
+ B('Chọn điểm đo cho CH1 và CH2. Mỗi kênh có thang riêng, nhãn trục chỉ giá trị. Khi chồng kênh cùng đơn vị, chọn Tự động cho cả hai để dùng chung thang.|Choose CH1 and CH2 probes. Each channel has its own scale. In overlay mode choose Auto on both channels to share a scale when units match.'),
+ B('Tốc độ chỉ điều khiển con trỏ hoặc tia quét. Bấm vào sóng để dừng và đọc mẫu. Trục ngang ghi thời gian của mạch.|Speed controls only the cursor or sweep. Click the scope to pause and read a sample. Its axis shows circuit time.'),
+ B('Chọn thí nghiệm, bấm Thiết lập thí nghiệm rồi làm theo Thao tác. Ghi kết quả ở bảng cuối trang, tải CSV trước khi đóng tệp.|Select an experiment, load the setup and follow the action. Record results at the bottom. Download the CSV before closing the file.')].map(s=>'<li>'+s+'</li>').join('')+'</ol><h3>'+B('Giả thiết|Assumptions')+'</h3><p>'+B(L.note||opnote)+'</p><h3>'+B('Đọc thêm khi có mạng|Online reading')+'</h3>'+refs.map(([name,url])=>'<p><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+'</a></p>').join('')
+}
+function refresh(reset=false){
+ closePop();L=info(m);document.documentElement.lang=lang;
+ for(const e of document.querySelectorAll('[data-en]')){if(e.dataset.vi===undefined)e.dataset.vi=e.textContent;e.textContent=B(e.dataset.vi+'|'+e.dataset.en)}
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ $('title').textContent='OP_AMP '+ID+' · '+B(title);document.title='EIW · '+$('title').textContent;
+ options('cfg',modes.map(B),m);$('cfg').hidden=modes.length===1;
+ $('params').replaceChildren(...L.params.map(control));
+ renderText();example(sel);logRender();paint(reset)
+}
+const scales=[0,.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000];
+function paint(reset=false){
+ A=simulate(m);
+ $('schem').innerHTML=A.svg;
+ for(const el of $('schem').querySelectorAll('.val'))el.style.visibility=$('showV').checked?'visible':'hidden';
+ $('state').textContent=A.warning||A.status;
+ for(const k of ['state','msg'])$(k).classList.toggle('warning',!!A.warning);
+ $('live').textContent=A.live;$('msg').textContent=A.msg;
+ $('model').textContent=B(modes[m]);
+ const half=Math.ceil(A.vals.length/2);
+ $('res').innerHTML=[A.vals.slice(0,half),A.vals.slice(half)].map(rows=>'<table><tbody>'+rows.map(([k,v])=>'<tr><td>'+k+'</td><td class="n">'+v+'</td></tr>').join('')+'</tbody></table>').join('');
+ $('scopeInfo').innerHTML=A.vals.slice(0,3).map(([k,v])=>'<span class="chip">'+k+' <b>'+v+'</b></span>').join('');
+ for(const j of [1,2]){
+  const id='src'+j,idx=reset?j-1:$(id).selectedIndex;
+  options(id,A.channels.map(c=>c.name),idx);scaleOpts(j,reset)
+ }
+ $('scope').setAttribute('aria-label',A.channels.map(a=>a.name).join(', '));
+ draw();plot();labelRun()
+}
+function scaleOpts(j,reset){
+ const id='vd'+j,c=A.channels[+$('src'+j).value];options(id,scales.map(v=>v?'±'+F(v):B('Tự động|Auto')),reset?0:$(id).selectedIndex);
+ $(id).title=B('Giới hạn trục dọc|Vertical limits')+' ('+c.unit+')'
+}
+function draw(){
+ if(!A)return;
+ const {w,h,x,line,label,circle}=ctx($('scope')),left=54,end=w-26,bot=h-26,width=end-left;
+ const overlay=$('overlay').checked,sz=A.channels[0].v.length-1;
+ const X=i=>left+width*i/sz,k=Math.round((hover??elapsed)*sz),divs=w<480?4:8;
+ const [factor,unit]=A.span<.001?[1e6,'µs']:A.span<1?[1000,'ms']:[1,'s'];
+ const time=i=>fmt(A.span*factor*i/sz,3);
+ for(let j=0;j<=divs;j++){
+  const u=j*sz/divs;line([[X(u),0],[X(u),bot]],'#254739');label(fmt(A.span*factor*j/divs,2),X(u),h-8,'#c6ded0','center')
+ }
+ label('t ('+unit+')',5,h-8,'#c6ded0');
+ const ca=A.channels[+$('src1').value],cb=A.channels[+$('src2').value];
+ const shared=overlay&&ca.unit===cb.unit&&!+$('vd1').value&&!+$('vd2').value;
+ const joint=shared?Math.max(.001,ca.peak??(ca.peak=pk(ca.v)*1.12),cb.peak??(cb.peak=pk(cb.v)*1.12)):0;
+ const read=['t = '+time(k)+' '+unit];
+ for(const j of [1,2]){
+  const c=A.channels[+$('src'+j).value],col=j===1?'#ffda44':'#46e1fc',data=c.v,height=bot/(overlay?1:2),base=overlay?0:(j-1)*height;
+  const range=joint||scales[+$('vd'+j).value]||Math.max(.001,c.peak??(c.peak=pk(data)*1.12)),mid=base+height/2+6;
+  const Y=y=>mid-(height/2-18)*y/range;
+  label('CH'+j+' · '+c.name+' ('+c.unit+')',overlay&&j===2?w-8:7,base+13,col,overlay&&j===2?'right':'left');
+  for(const v of [-range,0,range]){
+   if(!overlay||j===1)line([[left,Y(v)],[end,Y(v)]],v?'#244437':'#537e71');
+   if(!overlay||j===1)label(fmt(v,range<.1?4:2),left-6,Y(v)+4,col,'right');
+   else if(v&&!shared)label(fmt(v,range<.1?4:2),end-4,Y(v)+4,col,'right')
+  }
+  x.save();x.beginPath();x.rect(left-1,Y(range)-1,width+2,Y(-range)-Y(range)+2);x.clip();
+  const pts=[],endSample=$('mode').value==='sweep'?k:sz;for(let a=0;a<=endSample;a++)pts.push([X(a),Y(data[a])]);
+  line(pts,col,1.9);circle(X(k),Y(data[k]),3,'white');x.restore();
+  read.push(c.name+' = '+F(data[k],c.unit,4));
+ }
+ if(shared)read.push(B('Cùng thang|Shared scale'));if(!overlay)line([[0,bot/2],[w,bot/2]],'#417058');
+ line([[X(k),0],[X(k),bot]],'#ffffffbb',1,[4,3]);$('readout').textContent=read.join(' · ')
+}
+function plot(){
+ if(!A)return;const g=A.chart,{w,h,line,label,circle}=ctx($('bode')),l=56,r=w-31,top=29,b=h-34;
+ const at=u=>g.log?g.min*(g.max/g.min)**u:g.min+u*(g.max-g.min);
+ const X=f=>l+(r-l)*(g.log?Math.log(f/g.min)/Math.log(g.max/g.min):(f-g.min)/(g.max-g.min));
+ const xs=Array.from({length:601},(_,i)=>at(i/600)).concat(g.point).sort((a,b)=>a-b);
+ const ys=xs.map(g.fn),lo=Math.min(...ys,0),hi=Math.max(...ys,0)===lo?1:Math.max(...ys,0),pad=(hi-lo)*.06;
+ const Y=y=>b-(b-top)*(y-lo+pad)/(hi-lo+2*pad);
+ const css=getComputedStyle(document.documentElement),color=k=>css.getPropertyValue('--'+k).trim(),grid=color('line'),ink=color('mut'),accent=color('acc');
+ const num=v=>Math.abs(v)>=100000?fmt(v/1000,1)+'k':fmt(+v.toPrecision(4),5);
+ for(let j=0;j<=4;j++){
+  const y=lo+((hi||lo?hi:1)-lo)*j/4;line([[l,Y(y)],[r,Y(y)]],Math.abs(y)<1e-10?ink:grid);label(num(y),l-5,Y(y)+4,ink,'right')
+ }
+ const divs=w>460?6:3;
+ for(let j=0;j<=divs;j++){
+  const x=at(j/divs);line([[X(x),top],[X(x),b]],grid);label(num(x),X(x),b+15,ink,'center')
+ }
+ label(g.y,8,16,ink);label(g.x,(l+r)/2,h-4,ink,'center');
+ if(g.extra)line(xs.map(x=>[X(x),Y(g.extra(x))]),color('warn'),3.5);
+ line(xs.map((x,j)=>[X(x),Y(ys[j])]),accent,2.2,g.extra?[8,4]:[]);
+ const u=X(g.point);line([[u,top],[u,b]],color('bad'),1.5,[5,3]);circle(u,Y(g.fn(g.point)),4.2,color('bad'));
+ $('graphName').textContent=g.name;$('graphNote').textContent=B('Điểm đỏ|Red marker')+' · '+g.x+' = '+num(g.point)+'   →   '+g.y+' = '+num(g.fn(g.point));
+ $('bode').setAttribute('aria-label',g.name+' · '+$('graphNote').textContent)
+}
+function labelRun(){$('run').textContent=run?B('Ⅱ Dừng|Ⅱ Pause'):B('▶ Chạy|▶ Run')}
+function tick(now){
+ if(last===null)last=now;
+ if(now-last>=33){if(run&&hover===null){elapsed=(elapsed+Math.min(now-last,130)/(1000*+$('speed').value))%1;draw()}last=now}
+ requestAnimationFrame(tick)
+}
+$('cfg').onchange=()=>{const j=+$('cfg').value;sel=Math.max(0,experiments.findIndex(e=>e[1]===j));
+ const inherit=info(j).params.filter(d=>ID!=='03'&&!(ID==='10'&&d.k==='rf')&&P[d.k]>=d.min&&P[d.k]<=d.max);
+ setup(j,Object.fromEntries(inherit.map(d=>[d.k,P[d.k]])))};
+$('run').onclick=()=>{run=!run;hover=null;last=null;labelRun();draw()};
+$('scope').onpointermove=e=>{const b=e.currentTarget.getBoundingClientRect();hover=clamp((e.clientX-b.left-54)/(b.width-80),0,1);draw()};
+$('scope').onpointerleave=()=>{hover=null;draw()};
+$('scope').onpointerdown=e=>{$('scope').onpointermove(e);elapsed=hover;run=false;labelRun()};
+$('scope').onkeydown=e=>{if(e.key===' '){e.preventDefault();$('run').click()}};
+for(const j of [1,2]){$('src'+j).onchange=()=>{scaleOpts(j,true);draw()};$('vd'+j).onchange=draw}
+$('overlay').onchange=$('mode').onchange=draw;
+$('schem').onclick=e=>{const a=e.target.closest('.part');if(a)edit(a)};
+$('schem').onkeydown=e=>{const a=e.target.closest('.part');if(a&&['Enter',' '].includes(e.key)){e.preventDefault();edit(a)}};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.part'))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+$('showV').onchange=()=>paint();
+$('back').onclick=()=>setup(m);
+$('reset').onclick=()=>{sel=0;$('showV').checked=true;$('zoom').checked=$('overlay').checked=false;$('mode').value='cursor';$('speed').value='4';$('math').open=true;setup(0)};
+$('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang)}catch{}refresh()});
+new ResizeObserver(draw).observe($('scope'));new ResizeObserver(plot).observe($('bode'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',plot);
+setup(0);requestAnimationFrame(tick);
+
+</script>
+</body></html>
