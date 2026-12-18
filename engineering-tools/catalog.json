@@ -1,0 +1,306 @@
+{
+  "topics": [
+    {
+      "id": "industrial-electrical",
+      "vi": "Điện công nghiệp",
+      "en": "Industrial electrical"
+    },
+    {
+      "id": "electronics",
+      "vi": "Điện tử",
+      "en": "Electronics"
+    },
+    {
+      "id": "plc-automation",
+      "vi": "PLC và tự động hóa",
+      "en": "PLC & automation"
+    },
+    {
+      "id": "mechanics-conversions",
+      "vi": "Cơ khí và chuyển đổi",
+      "en": "Mechanics & conversions"
+    }
+  ],
+  "tools": [
+    {
+      "id": "ET01",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Dòng điện động cơ",
+        "en": "Motor current"
+      },
+      "description": {
+        "vi": "Tính dòng định mức của động cơ 1 pha hoặc 3 pha.",
+        "en": "Estimate full-load current for single- or three-phase motors."
+      },
+      "file": "et01/index.html",
+      "published": true
+    },
+    {
+      "id": "ET02",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Công suất, điện áp và dòng điện",
+        "en": "Power, voltage & current"
+      },
+      "description": {
+        "vi": "Tìm P, U, I hoặc hệ số công suất cos φ của tải AC.",
+        "en": "Solve for P, U, I or power factor in an AC circuit."
+      },
+      "file": "et02/index.html",
+      "published": true
+    },
+    {
+      "id": "ET03",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Tiết diện dây dẫn",
+        "en": "Cable cross-section"
+      },
+      "description": {
+        "vi": "Tra tiết diện dây đồng hoặc nhôm theo dòng tải và cách lắp đặt.",
+        "en": "Size copper or aluminium conductors by load and installation."
+      },
+      "file": "et03/index.html",
+      "published": true
+    },
+    {
+      "id": "ET04",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Sụt áp đường dây",
+        "en": "Voltage drop"
+      },
+      "description": {
+        "vi": "Ước tính sụt áp và điện áp cuối đường dây AC hoặc DC.",
+        "en": "Estimate voltage drop and receiving voltage for AC or DC."
+      },
+      "file": "et04/index.html",
+      "published": true
+    },
+    {
+      "id": "ET05",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "CB, contactor và relay nhiệt",
+        "en": "Breaker, contactor & overload"
+      },
+      "description": {
+        "vi": "Ước tính cấp dòng thiết bị cho động cơ khởi động trực tiếp.",
+        "en": "Screen device ratings for direct-on-line motor starting."
+      },
+      "file": "et05/index.html",
+      "published": true
+    },
+    {
+      "id": "ET06",
+      "topic": "electronics",
+      "title": {
+        "vi": "Mã màu điện trở",
+        "en": "Resistor colour code"
+      },
+      "description": {
+        "vi": "Đọc giá trị và sai số của điện trở 4 hoặc 5 vòng màu.",
+        "en": "Decode resistance and tolerance from four or five bands."
+      },
+      "file": "et06/index.html",
+      "published": true
+    },
+    {
+      "id": "ET07",
+      "topic": "electronics",
+      "title": {
+        "vi": "Điện trở và tụ điện",
+        "en": "Resistors & capacitors"
+      },
+      "description": {
+        "vi": "Tính giá trị tương đương khi mắc nối tiếp hoặc song song.",
+        "en": "Find the equivalent value of series or parallel components."
+      },
+      "file": "et07/index.html",
+      "published": true
+    },
+    {
+      "id": "ET08",
+      "topic": "electronics",
+      "title": {
+        "vi": "Mạch phân áp",
+        "en": "Voltage divider"
+      },
+      "description": {
+        "vi": "Tính điện áp đầu ra có tải hoặc không tải.",
+        "en": "Calculate loaded or unloaded output voltage."
+      },
+      "file": "et08/index.html",
+      "published": true
+    },
+    {
+      "id": "ET09",
+      "topic": "electronics",
+      "title": {
+        "vi": "Điện trở hạn dòng LED",
+        "en": "LED series resistor"
+      },
+      "description": {
+        "vi": "Tính điện trở, mức E12 và công suất tỏa nhiệt cho chuỗi LED.",
+        "en": "Find a resistor, E12 value and dissipation for a string of LEDs."
+      },
+      "file": "et09/index.html",
+      "published": true
+    },
+    {
+      "id": "ET10",
+      "topic": "electronics",
+      "title": {
+        "vi": "Hằng số thời gian RC",
+        "en": "RC time constant"
+      },
+      "description": {
+        "vi": "Tính thời gian nạp, xả và tần số cắt của mạch RC.",
+        "en": "Find charge and discharge times and RC cutoff frequency."
+      },
+      "file": "et10/index.html",
+      "published": true
+    },
+    {
+      "id": "ET11",
+      "topic": "electronics",
+      "title": {
+        "vi": "Tạo xung NE555",
+        "en": "NE555 timer"
+      },
+      "description": {
+        "vi": "Tính thời gian và tần số ở chế độ Astable hoặc Monostable.",
+        "en": "Calculate astable timing and monostable pulse width."
+      },
+      "file": "et11/index.html",
+      "published": true
+    },
+    {
+      "id": "ET12",
+      "topic": "electronics",
+      "title": {
+        "vi": "Tần số và Duty Cycle",
+        "en": "Frequency & duty cycle"
+      },
+      "description": {
+        "vi": "Quy đổi tần số, chu kỳ, độ rộng xung và tỷ lệ mức cao.",
+        "en": "Convert pulse frequency, period, high time and duty cycle."
+      },
+      "file": "et12/index.html",
+      "published": true
+    },
+    {
+      "id": "ET13",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Tín hiệu Analog",
+        "en": "Analog signals"
+      },
+      "description": {
+        "vi": "Quy đổi hai chiều giữa 4–20 mA, 0–10 V và đại lượng kỹ thuật.",
+        "en": "Convert between 4–20 mA, 0–10 V and engineering values."
+      },
+      "file": "et13/index.html",
+      "published": true
+    },
+    {
+      "id": "ET14",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Analog Scaling PLC",
+        "en": "PLC analog scaling"
+      },
+      "description": {
+        "vi": "Chuyển đổi Raw Value và Engineering Value theo dải tùy chỉnh.",
+        "en": "Scale raw PLC counts to engineering units or back."
+      },
+      "file": "et14/index.html",
+      "published": true
+    },
+    {
+      "id": "ET15",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "BIN, DEC, HEX và bit",
+        "en": "BIN, DEC, HEX & bits"
+      },
+      "description": {
+        "vi": "Đổi hệ đếm và bật tắt từng bit của từ 8, 16 hoặc 32 bit.",
+        "en": "Convert bases and toggle individual bits in 8-, 16- or 32-bit words."
+      },
+      "file": "et15/index.html",
+      "published": true
+    },
+    {
+      "id": "ET16",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Địa chỉ Modbus",
+        "en": "Modbus addresses"
+      },
+      "description": {
+        "vi": "Quy đổi địa chỉ tham chiếu, offset và mã hàm đọc.",
+        "en": "Map reference numbers, protocol offsets and read function codes."
+      },
+      "file": "et16/index.html",
+      "published": true
+    },
+    {
+      "id": "ET17",
+      "topic": "mechanics-conversions",
+      "title": {
+        "vi": "Mô-men và công suất trục",
+        "en": "Torque & shaft power"
+      },
+      "description": {
+        "vi": "Tính mô-men, công suất cơ hoặc tốc độ quay của trục.",
+        "en": "Solve for torque, mechanical power or rotational speed."
+      },
+      "file": "et17/index.html",
+      "published": true
+    },
+    {
+      "id": "ET18",
+      "topic": "mechanics-conversions",
+      "title": {
+        "vi": "Tỷ số truyền và tốc độ",
+        "en": "Gear ratio & speed"
+      },
+      "description": {
+        "vi": "Tính tốc độ đầu ra theo số răng, đường kính hoặc tỷ số truyền.",
+        "en": "Use tooth counts, diameters or gear ratio to find output speed."
+      },
+      "file": "et18/index.html",
+      "published": true
+    },
+    {
+      "id": "ET19",
+      "topic": "mechanics-conversions",
+      "title": {
+        "vi": "Quy đổi đơn vị kỹ thuật",
+        "en": "Engineering unit converter"
+      },
+      "description": {
+        "vi": "Đổi áp suất, nhiệt độ, chiều dài, công suất, năng lượng và lưu lượng.",
+        "en": "Convert pressure, temperature, length, power, energy and flow."
+      },
+      "file": "et19/index.html",
+      "published": true
+    },
+    {
+      "id": "ET20",
+      "topic": "mechanics-conversions",
+      "title": {
+        "vi": "Điện năng và chi phí",
+        "en": "Energy use & cost"
+      },
+      "description": {
+        "vi": "Ước tính điện năng tiêu thụ và tiền điện theo thời gian sử dụng.",
+        "en": "Estimate electricity use and cost from operating hours."
+      },
+      "file": "et20/index.html",
+      "published": true
+    }
+  ]
+}
