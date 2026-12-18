@@ -12,6 +12,11 @@ EIW Automation Community chia sẻ công cụ và kiến thức kỹ thuật cho
 
 AI có thể thiết kế sai. Điều quan trọng là bạn có công cụ để phát hiện, sửa chữa và kiểm chứng thiết kế đó.
 
+### Học và thực hành miễn phí
+
+- [Electronics Lab](https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/) có mô phỏng điện tử tương tác và tệp HTML để học ngoại tuyến. Bắt đầu với [mạch OP-AMP](https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/#topic-opamp) hoặc [mạch lọc](https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/#topic-filters).
+- [Thư viện bài học RelayWork và PLCWork](https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/) có hướng dẫn và tệp thực hành. Xem [các bài mới](https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/#latest) và [thử thách tự động hóa](https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/).
+
 ### EIW RelayWork — Phần mềm mô phỏng mạch điện miễn phí và thiết kế với AI
 
 ![Giao diện RelayWork mô phỏng nút nhấn và đèn 24 VDC](https://electro-industrial-works.github.io/EIW-Automation-Releases/relaywork/help/assets/ai-vi/run.png)
@@ -71,6 +76,11 @@ EIW Automation Community shares tools and knowledge across EIW products. Charita
 **From idea to simulation with AI.**
 
 AI-generated designs can contain errors. What matters is having the tools to identify, correct, and verify them.
+
+### Free lessons and practice files
+
+- [Electronics Lab](https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/) offers interactive electronics simulations and offline HTML downloads. Start with [op-amp circuits](https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/#topic-opamp) or [filters](https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/#topic-filters).
+- The [RelayWork and PLCWork lesson library](https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/) includes guides and practice files. Browse the [latest lessons](https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/#latest) and the [automation challenge](https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/).
 
 ### EIW RelayWork — Free Electrical Circuit Simulator & AI-Assisted Circuit Design
 
