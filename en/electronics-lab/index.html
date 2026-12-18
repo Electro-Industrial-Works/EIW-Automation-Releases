@@ -85,12 +85,12 @@
 <div class="wrap catalog" id="lessons">
  <div class="find" role="search" hidden>
   <label class="search"><svg class="ic" aria-hidden="true"><use href="#search"/></svg><input aria-label="Search by experiment, ID or topic" type="search" maxlength="160" placeholder="Search by experiment, ID or topic" autocomplete="off" aria-controls="results"></label>
-  <select aria-label="Topics" aria-controls="results"><option value="">All topics (56)</option><option value="bjt">BJT amplifiers (8)</option><option value="power">Power amplifiers (3)</option><option value="coupling">Amplifier stage coupling (1)</option><option value="fet">JFET and MOSFET amplifiers (7)</option><option value="filters">Filters and signal processing (7)</option><option value="digital">Digital electronics (12)</option><option value="opamp">Op-amp circuits (12)</option><option value="pulse">Pulse generators (4)</option><option value="osc">Oscillators (2)</option></select>
+  <select aria-label="Topics" aria-controls="results"><option value="">All topics (60)</option><option value="bjt">BJT amplifiers (8)</option><option value="power">Power amplifiers (3)</option><option value="coupling">Amplifier stage coupling (1)</option><option value="fet">JFET and MOSFET amplifiers (7)</option><option value="filters">Filters and signal processing (7)</option><option value="digital">Digital electronics (12)</option><option value="opamp">Op-amp circuits (12)</option><option value="pulse">Pulse generators (4)</option><option value="osc">Oscillators (6)</option></select>
   <span id="result-status" role="status" aria-live="polite"></span>
  </div>
  <aside class="filters" hidden>
   <h2>Topics</h2>
-  <button type="button" data-filter="" aria-pressed="true">All topics<span>56</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>8</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>3</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>1</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>7</span></button><button type="button" data-filter="filters" aria-pressed="false">Filters and signal processing<span>7</span></button><button type="button" data-filter="digital" aria-pressed="false">Digital electronics<span>12</span></button><button type="button" data-filter="opamp" aria-pressed="false">Op-amp circuits<span>12</span></button><button type="button" data-filter="pulse" aria-pressed="false">Pulse generators<span>4</span></button><button type="button" data-filter="osc" aria-pressed="false">Oscillators<span>2</span></button>
+  <button type="button" data-filter="" aria-pressed="true">All topics<span>60</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>8</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>3</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>1</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>7</span></button><button type="button" data-filter="filters" aria-pressed="false">Filters and signal processing<span>7</span></button><button type="button" data-filter="digital" aria-pressed="false">Digital electronics<span>12</span></button><button type="button" data-filter="opamp" aria-pressed="false">Op-amp circuits<span>12</span></button><button type="button" data-filter="pulse" aria-pressed="false">Pulse generators<span>4</span></button><button type="button" data-filter="osc" aria-pressed="false">Oscillators<span>6</span></button>
  </aside>
  <div id="results">
  <section class="topic" id="topic-bjt" data-topic="bjt">
@@ -452,7 +452,7 @@
 </li></ul>
 </section>
 </section><section class="topic" id="topic-osc" data-topic="osc">
- <h2>Oscillators<span class="total">2</span></h2>
+ <h2>Oscillators<span class="total">6</span></h2>
  <section class="series" id="group-feedback">
  <h3>Feedback and RC oscillators</h3>
  <ul><li id="OSC-01" data-alt="Mạch dao động Hồi tiếp và dao động RC Điều kiện dao động Barkhausen">
@@ -464,6 +464,30 @@
  <a class="open" href="../../electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html"><span class="code">OSC-02</span>
  <span><strong>RC oscillators: phase shift and Wien bridge</strong><span class="desc">Compare the frequencies and waveforms of RC phase-shift and Wien bridge oscillators.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
  <a class="download" href="../../electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html" download="EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html" aria-label="Download HTML · RC oscillators: phase shift and Wien bridge"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li></ul>
+</section><section class="series" id="group-lc-crystal">
+ <h3>LC and crystal oscillators</h3>
+ <ul><li id="OSC-03" data-alt="Mạch dao động Dao động LC và thạch anh Dao động LC · Colpitts và Hartley">
+ <a class="open" href="../../electronics-lab/EIW_OSC_03_DaoDongLC_Colpitts_Hartley_v1.html"><span class="code">OSC-03</span>
+ <span><strong>LC oscillators · Colpitts and Hartley</strong><span class="desc">Vary inductance and capacitance to compare Colpitts and Hartley oscillator frequencies.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_OSC_03_DaoDongLC_Colpitts_Hartley_v1.html" download="EIW_OSC_03_DaoDongLC_Colpitts_Hartley_v1.html" aria-label="Download HTML · LC oscillators · Colpitts and Hartley"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="OSC-04" data-alt="Mạch dao động Dao động LC và thạch anh Dao động thạch anh và độ ổn định tần số">
+ <a class="open" href="../../electronics-lab/EIW_OSC_04_DaoDongThachAnh_DoOnDinhTanSo_v1.html"><span class="code">OSC-04</span>
+ <span><strong>Crystal oscillators and frequency stability</strong><span class="desc">Explore a Pierce oscillator and crystal impedance near resonance.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_OSC_04_DaoDongThachAnh_DoOnDinhTanSo_v1.html" download="EIW_OSC_04_DaoDongThachAnh_DoOnDinhTanSo_v1.html" aria-label="Download HTML · Crystal oscillators and frequency stability"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li></ul>
+</section><section class="series" id="group-wave-generators">
+ <h3>Multivibrators and waveform generation</h3>
+ <ul><li id="OSC-05" data-alt="Mạch dao động Đa hài và tạo dạng sóng Đa hài và IC 555">
+ <a class="open" href="../../electronics-lab/EIW_OSC_05_DaHai_IC555_v1.html"><span class="code">OSC-05</span>
+ <span><strong>Multivibrators with the 555 timer</strong><span class="desc">Compare capacitor charging, discharging and output pulses in astable and monostable 555 circuits.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_OSC_05_DaHai_IC555_v1.html" download="EIW_OSC_05_DaHai_IC555_v1.html" aria-label="Download HTML · Multivibrators with the 555 timer"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+<li id="OSC-06" data-alt="Mạch dao động Đa hài và tạo dạng sóng Sóng tam giác, lọc sin từ xung vuông và VCO">
+ <a class="open" href="../../electronics-lab/EIW_OSC_06_SongTamGiac_Sin_VCO_v1.html"><span class="code">OSC-06</span>
+ <span><strong>Triangle waves, sine filtering and VCOs</strong><span class="desc">Generate a triangle wave, filter a square wave into a near sine wave and tune a VCO.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_OSC_06_SongTamGiac_Sin_VCO_v1.html" download="EIW_OSC_06_SongTamGiac_Sin_VCO_v1.html" aria-label="Download HTML · Triangle waves, sine filtering and VCOs"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
 </li></ul>
 </section>
 </section>
