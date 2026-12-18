@@ -1,155 +1,191 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="utf-8">
-  <base href="../">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>EIW Automation Community — Electrical, PLC and BJT Simulation</title>
-  <meta name="description" content="Explore circuits with RelayWork, ladder logic with PLCWork and PLC connectivity with PLCLink. Try ten BJT amplifier simulations in EIW Electronics Lab.">
+  <title>EIW Tools — Engineering tools for learning and work</title>
+  <meta name="description" content="Explore RelayWork, PLCWork and PLCLink for automation, simulate circuits in EIW Electronics Lab and discover everyday utilities.">
   <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">
   <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">
   <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">
   <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="EIW Automation Community — Electrical, PLC and BJT Simulation">
-  <meta property="og:description" content="Explore circuits with RelayWork, ladder logic with PLCWork and PLC connectivity with PLCLink. Try ten BJT amplifier simulations in EIW Electronics Lab.">
+  <meta property="og:site_name" content="EIW Tools">
+  <meta property="og:title" content="EIW Tools — Engineering tools for learning and work">
+  <meta property="og:description" content="Explore RelayWork, PLCWork and PLCLink for automation, simulate circuits in EIW Electronics Lab and discover everyday utilities.">
   <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/eiw-community-logo.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="vi_VN">
-  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="./favicon.ico">
-  <link rel="stylesheet" href="./site.css">
-  <script src="./site.js?v=kh10" defer></script>
-<link rel="stylesheet" href="./assets/knowledge/library.css">
-<link rel="stylesheet" href="./assets/knowledge/weekly-challenge.css">
-<link rel="stylesheet" href="./assets/password-vault/vault-site.css">
-</head>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/eiw-tools/portal.css"><script src="../assets/eiw-tools/portal.js" defer></script></head>
 <body class="home" data-counter-page="home">
-<a class="skip" href="./en/#main"><span data-copy="vi">Đến nội dung</span><span data-copy="en" lang="en">Skip to content</span></a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="./en/" data-en-href="./en/"><img class="brand-logo" src="./assets/eiw-community-logo.png" alt="" width="1024" height="1024"><span>EIW Automation<br>Community</span></a>
-    <nav aria-label="Điều hướng chính / Main navigation">
-      <a href="./en/#relaywork">RelayWork</a><a href="./en/#plcwork">PLCWork</a><a href="./en/#plclink">PLCLink</a><a href="./en/#guides"><span data-copy="vi">Tài liệu</span><span data-copy="en" lang="en">Guides</span></a><a href="./en/#community"><span data-copy="vi">Cộng đồng</span><span data-copy="en" lang="en">Community</span></a>
-    </nav>
-    <div class="language" role="group" aria-label="Ngôn ngữ / Language">
-      <button type="button" data-language="vi" aria-pressed="false" lang="vi">VI</button>
-      <button type="button" data-language="en" aria-pressed="true" lang="en">EN</button>
-    </div>
-    <noscript><a href="./" hreflang="vi" lang="vi">Tiếng Việt</a></noscript>
-  </div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arm" viewBox="0 0 24 24"><path d="M3 21h12l-1-3H4zm4-3 1-5m3 5-1-5m-3-4-2-4 3-2 4 6m-4-6 9 1v3l-6 1M5 5l-1 1m13-.5h2V9m-3 3 3-3 3 3m-6 0 1 2m5-2-1 2"/><circle cx="9" cy="11" r="3"/><path d="M9 11h.01"/></symbol>
+<symbol id="scope" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="2.5"/><path d="M5 11h2l2-4 3 7 2-5 1.5 2H19M12 18v3m-4 0h8"/></symbol>
+<symbol id="apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 9-12 9-12 0zm0 2H2c0 4 1 6 5 6m11-6h4c0 4-1 6-5 6m-5 4v6m-4 0h8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4h12q4 0 4 4v8q0 4-4 4H6q-4 0-4-4V8q0-4 4-4Zm4 4 6 4-6 4z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+</svg>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+ <div class="wrap head-row">
+  <a class="brand" href="#top"><img width="42" height="42" src="../assets/eiw-community-logo.png" alt="">EIW Tools</a>
+  <nav id="menu-links" aria-label="Main navigation">
+    <a href="#top" aria-current="page">Home</a>
+    <a href="#guides">Guides</a>
+    <a href="./knowledge/">Knowledge Hub</a>
+    <a href="./weekly-challenge/">Weekly Challenge</a>
+    <a href="#community">Community</a>
+  </nav>
+  <div class="switch" role="group" aria-label="Language"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><div><a href="../" lang="vi" hreflang="vi" title="Tiếng Việt">VI</a><a href="../en/" lang="en" hreflang="en" title="English" aria-current="page">EN</a></div></div>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"><svg class="ic" aria-hidden="true"><use href="#menu"/></svg></button>
+ </div>
 </header>
 <main id="main">
-  <div class="showcase">
-    <section class="hero community-hero" aria-labelledby="home-title">
-      <div class="wrap">
-        <h1 id="home-title"><span data-copy="vi">Từ ý tưởng đến kết nối PLC với AI.</span><span data-copy="en" lang="en">From Idea to PLC Connectivity with AI.</span></h1>
-        <p class="intro"><span data-copy="vi">Thiết kế và mô phỏng mạch điện với RelayWork, lập trình Ladder và mô phỏng I/O với PLCWork. Dùng PLCLink để thử đọc dữ liệu PLC và chuyển chương trình sang OpenPLC cục bộ trong lab. Rà soát và kiểm chứng các thiết kế do AI đề xuất trước khi áp dụng.</span><span data-copy="en" lang="en">Design and simulate circuits with RelayWork, program Ladder logic and simulate I/O with PLCWork, and use PLCLink for read-only PLC tests and local OpenPLC program transfer in the lab. Review and verify AI-assisted designs before applying them.</span></p>
-        <nav class="product-jumps" aria-label="Sản phẩm / Products">
-          <a class="button secondary" href="./en/#relaywork">RelayWork</a>
-          <a class="button secondary" href="./en/#plcwork">PLCWork</a>
-          <a class="button secondary" href="./en/#plclink">PLCLink</a>
-        </nav>
-      </div>
-    </section>
 
-    <nav class="wrap home-library-entry" aria-label="Explore EIW"><a href="./en/#relaywork" data-en-href="./en/#relaywork"><span data-copy="vi">Phần mềm tự động hóa miễn phí</span><span data-copy="en" lang="en">Free automation software</span></a><a class="home-library-primary" href="./en/knowledge/" data-en-href="./en/knowledge/"><span data-copy="vi">Thư viện bài học thực hành</span><span data-copy="en" lang="en">Practice lesson library</span></a><a href="./en/#guides" data-en-href="./en/#guides"><span data-copy="vi">Video và tài liệu hướng dẫn</span><span data-copy="en" lang="en">Videos and guides</span></a><a class="home-weekly-challenge" data-weekly-challenge href="./en/weekly-challenge/" data-en-href="./en/weekly-challenge/"><span data-copy="vi">Thử thách hằng tuần</span><span data-copy="en" lang="en">Weekly Challenge</span></a><a href="./en/electronics-lab/" data-en-href="./en/electronics-lab/" style="grid-column:1 / -1"><span data-copy="vi">Electronics Lab · 10 bài thực hành khuếch đại BJT</span><span data-copy="en" lang="en">Electronics Lab · 10 BJT amplifier experiments</span></a></nav>
-    <div class="wrap product-grid">
+<section class="hero" aria-labelledby="home-title">
+ <div class="wrap hero-row">
+  <div class="hero-copy">
+   <p class="eyebrow">EIW Tools ecosystem</p>
+   <h1 id="home-title">Engineering tools for <span>learning and work</span></h1>
+   <p class="intro">Design circuits, program PLCs, run electronics experiments and explore tools for everyday tasks.</p>
+  </div>
+  <img class="board" width="812" height="400" alt="" fetchpriority="high" src="../assets/eiw-tools/eiw-board.svg">
+ </div>
+</section>
+<nav class="wrap categories" aria-label="Tool categories">
+ <a href="#automation"><span class="icon-box"><svg class="ic" aria-hidden="true"><use href="#arm"/></svg></span><span>Automation</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+ <a href="#electronics-lab"><span class="icon-box"><svg class="ic" aria-hidden="true"><use href="#scope"/></svg></span><span>Electronics Lab</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+ <a href="#utilities"><span class="icon-box"><svg class="ic" aria-hidden="true"><use href="#apps"/></svg></span><span>Everyday utilities</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+ <a href="#engineering"><span class="icon-box"><svg class="ic" aria-hidden="true"><use href="#chip"/></svg></span><span>Engineering &amp; technology</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+ <a href="#guides"><span class="icon-box"><svg class="ic" aria-hidden="true"><use href="#book"/></svg></span><span>Documentation &amp; Tutorials</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+</nav>
+<section class="wrap automation" id="automation" aria-labelledby="automation-title">
+ <h2 id="automation-title">Automation</h2>
+ <div class="product-grid">
       <article class="product-card" id="relaywork" aria-labelledby="relaywork-title">
         <header class="product-heading">
-          <h2 id="relaywork-title">EIW RelayWork <span>2.4.0</span></h2>
-          <p class="product-availability"><span data-copy="vi">MIỄN PHÍ · ONLINE &amp; OFFLINE</span><span data-copy="en" lang="en">FREE · ONLINE &amp; OFFLINE</span></p>
-          <p><span data-copy="vi">Mô phỏng mạch điện miễn phí và thiết kế mạch relay, timer DC với AI</span><span data-copy="en" lang="en">Free electrical circuit simulation and AI-assisted DC relay and timer circuit design</span></p>
+          <h3 id="relaywork-title">EIW RelayWork <span>2.4.0</span></h3>
+          <p class="product-availability">FREE · ONLINE &amp; OFFLINE</p>
+          <p>Free electrical circuit simulation and AI-assisted DC relay and timer circuit design</p>
         </header>
       <figure class="preview">
-        <div class="preview-title"><span class="status-dot" aria-hidden="true"></span><span data-copy="vi">Mô phỏng mạch 24 VDC</span><span data-copy="en" lang="en">24 VDC circuit simulation</span></div>
-        <img id="app-preview" src="./relaywork/help/assets/ai-en/run.png" alt="RelayWork simulating a pushbutton and lamp circuit" fetchpriority="high">
+        <div class="preview-title"><span class="status-dot" aria-hidden="true"></span>24 VDC circuit simulation</div>
+        <img id="app-preview" src="../relaywork/help/assets/ai-en/run.png" alt="RelayWork simulating a pushbutton and lamp circuit" fetchpriority="high">
       </figure>
-        <p class="product-features"><span data-copy="vi">85 thiết bị · 20 bài thực hành · Thiết kế với AI</span><span data-copy="en" lang="en">85 devices · 20 practice lessons · AI-assisted design</span></p>
+        <p class="product-features">85 devices · 20 practice lessons · AI-assisted design</p>
         <div class="actions">
-          <a class="button outline" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0"><span data-copy="vi">Tải bản offline</span><span data-copy="en" lang="en">Download offline edition</span></a>
-          <a class="button primary" id="launch-app" data-counter-click="relaywork_open_click" href="./relaywork/EIW_RelayWork_2.4.html"><span data-copy="vi">Mở trực tuyến</span><span data-copy="en" lang="en">Open online</span></a>
+          <a class="button outline" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0"><svg class="ic" aria-hidden="true"><use href="#download"></use></svg>Download offline edition</a>
+          <a class="button primary" id="launch-app" data-counter-click="relaywork_open_click" href="../relaywork/EIW_RelayWork_2.4.html"><svg class="ic" aria-hidden="true"><use href="#external"></use></svg>Open online</a>
         </div>
         <div class="product-links">
-          <a href="./en/products/relaywork/" data-en-href="./en/products/relaywork/">RelayWork · <span data-copy="vi">Giới thiệu</span><span data-copy="en" lang="en">Overview</span></a>
-          <a href="./en/#relaywork-guides"><span data-copy="vi">Tài liệu RelayWork</span><span data-copy="en" lang="en">RelayWork guides</span></a>
+          <a href="../en/products/relaywork/">RelayWork · Overview</a>
+          <a href="#relaywork-guides">RelayWork guides</a>
         </div>
       </article>
 
       <article class="product-card" id="plcwork" aria-labelledby="plcwork-title">
         <header class="product-heading">
-          <h2 id="plcwork-title">EIW PLCWork <span>2.4.0</span></h2>
-          <p class="product-availability"><span data-copy="vi">MIỄN PHÍ · WINDOWS x64</span><span data-copy="en" lang="en">FREE · WINDOWS x64</span></p>
-          <p><span data-copy="vi">Mô phỏng PLC Ladder miễn phí và lập trình với AI qua PWL v1</span><span data-copy="en" lang="en">Free PLC ladder logic simulation and AI-assisted programming with PWL v1</span></p>
+          <h3 id="plcwork-title">EIW PLCWork <span>2.4.0</span></h3>
+          <p class="product-availability">FREE · WINDOWS x64</p>
+          <p>Free PLC ladder logic simulation and AI-assisted programming with PWL v1</p>
         </header>
         <figure class="preview">
-          <figcaption class="preview-title"><span class="status-dot" aria-hidden="true"></span><span data-copy="vi">Ladder và Animation Canvas · Bài 5</span><span data-copy="en" lang="en">Ladder and Animation Canvas · Lesson 5</span></figcaption>
-          <img src="./assets/plcwork-2.4-traffic-light.jpg" width="1502" height="858" alt="PLCWork 2.4 running Ladder and simulating a traffic light on the Animation Canvas">
+          <figcaption class="preview-title"><span class="status-dot" aria-hidden="true"></span>Ladder and Animation Canvas · Lesson 5</figcaption>
+          <img src="../assets/plcwork-2.4-traffic-light.jpg" width="1502" height="858" alt="PLCWork 2.4 running Ladder and simulating a traffic light on the Animation Canvas">
         </figure>
-        <p class="product-features"><span data-copy="vi">10 bài thực hành · Thiết kế với AI · PWL v1</span><span data-copy="en" lang="en">10 practice lessons · AI-assisted design · PWL v1</span></p>
+        <p class="product-features">10 practice lessons · AI-assisted design · PWL v1</p>
         <div class="actions">
-          <a class="button primary" id="plcwork-download" data-counter-click="plcwork_download_click" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe"><span data-copy="vi">Tải bộ cài Windows x64</span><span data-copy="en" lang="en">Download Windows x64 Setup</span></a>
+          <a class="button primary" id="plcwork-download" data-counter-click="plcwork_download_click" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe"><svg class="ic" aria-hidden="true"><use href="#download"></use></svg>Download Windows x64 Setup</a>
         </div>
         <div class="product-links">
-          <a href="./en/products/plcwork/" data-en-href="./en/products/plcwork/">PLCWork · <span data-copy="vi">Giới thiệu</span><span data-copy="en" lang="en">Overview</span></a>
-          <a href="./en/#plcwork-guides"><span data-copy="vi">Hướng dẫn cài đặt</span><span data-copy="en" lang="en">Installation guides</span></a>
-          <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0">GitHub Release</a>
+          <a href="../en/products/plcwork/">PLCWork · Overview</a>
+          <a href="#plcwork-guides">Installation guides</a>
+          
         </div>
-        <p id="plcwork-downloads" hidden><span data-copy="vi">Lượt tải bộ cài trên GitHub (lũy kế)</span><span data-copy="en" lang="en">GitHub installer downloads (lifetime)</span> <span data-download-count></span></p>
+        <p id="plcwork-downloads" hidden>GitHub installer downloads (lifetime) <span data-download-count></span></p>
       </article>
       <article class="product-card" id="plclink" aria-labelledby="plclink-title">
         <header class="product-heading">
-          <h2 id="plclink-title">EIW PLCLink <span>3.4 Community Beta</span></h2>
-          <p class="product-availability"><span data-copy="vi">MIỄN PHÍ · COMMUNITY BETA</span><span data-copy="en" lang="en">FREE · COMMUNITY BETA</span></p>
-          <p><span data-copy="vi">Đọc dữ liệu PLC trong lab và chuyển chương trình sang OpenPLC cục bộ trên Windows 11 x64.</span><span data-copy="en" lang="en">Read PLC data in the lab and transfer programs to local OpenPLC on Windows 11 x64.</span></p>
+          <h3 id="plclink-title">EIW PLCLink <span>3.4 Community Beta</span></h3>
+          <p class="product-availability">FREE · COMMUNITY BETA</p>
+          <p>Read PLC data in the lab and transfer programs to local OpenPLC on Windows 11 x64.</p>
         </header>
         <figure class="preview">
           <figcaption class="preview-title"><span class="status-dot" aria-hidden="true"></span>CPU224 · Experimental</figcaption>
-          <img src="./assets/plclink-34-cpu224-en.png" data-en-src="./assets/plclink-34-cpu224-en.png" width="950" height="606" alt="EIW PLCLink V34 window with Siemens S7-200 CPU224 selected" data-en-alt="EIW PLCLink V34 window with Siemens S7-200 CPU224 selected" loading="lazy">
+          <img src="../assets/plclink-34-cpu224-en.png" width="950" height="606" alt="EIW PLCLink V34 window with Siemens S7-200 CPU224 selected" loading="lazy">
         </figure>
-        <p class="product-features"><span data-copy="vi">Monitor chỉ đọc · OpenPLC cục bộ</span><span data-copy="en" lang="en">Read-only Monitor · Local OpenPLC</span></p>
+        <p class="product-features">Read-only Monitor · Local OpenPLC</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/EIW_PLCLink_V34_Community_Beta_Win11_x64_RC2.zip"><span data-copy="vi">Tải ZIP Windows x64</span><span data-copy="en" lang="en">Download Windows x64 ZIP</span></a>
+          <a class="button primary" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/EIW_PLCLink_V34_Community_Beta_Win11_x64_RC2.zip"><svg class="ic" aria-hidden="true"><use href="#download"></use></svg>Download Windows x64 ZIP</a>
         </div>
         <div class="product-links">
-          <a href="./en/#plclink-guides"><span data-copy="vi">Tài liệu PLCLink</span><span data-copy="en" lang="en">PLCLink guides</span></a>
-          <a href="./en/products/plclink/" data-en-href="./en/products/plclink/"><span data-copy="vi">Giới thiệu và hướng dẫn</span><span data-copy="en" lang="en">Overview and setup</span></a>
-          <a href="./en/products/plclink/#community-testing" data-en-href="./en/products/plclink/#community-testing"><span data-copy="vi">Tham gia kiểm thử</span><span data-copy="en" lang="en">Join testing</span></a>
+          <a href="#plclink-guides">PLCLink guides</a>
+          <a href="../en/products/plclink/">Overview and setup</a>
+          <a href="../en/products/plclink/#community-testing">Join testing</a>
         </div>
       </article>
     </div>
+ <p class="review"><svg class="ic" aria-hidden="true"><use href="#info"/></svg>Review and verify AI-assisted designs before applying them.</p>
+</section>
+<section class="lab-feature" id="electronics-lab" aria-labelledby="lab-title">
+ <div class="wrap lab-row">
+  <div>
+   <p class="eyebrow">Community Beta</p>
+   <h2 id="lab-title">EIW Electronics Lab <span>— Interactive electronics lab</span></h2>
+   <p>Change component values and watch waveforms respond in interactive circuit simulations. Learn online or download individual HTML experiments to work offline.</p>
+   <a class="button primary" href="./electronics-lab/">Open Electronics Lab<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
+  <img class="real-lab" width="1320" height="840" src="../assets/eiw-tools/lab-en.png" alt="AMP-01 simulation with the common-emitter circuit, DC load line and input and output waveforms.">
+ </div>
+</section>
+<div class="wrap tools" id="eiw-tools">
+ <section id="utilities"><h2 id="eiw-tools-title">Everyday utilities</h2><a class="tools-vault-link" href="../en/products/password-vault/">
+          <img width="54" height="54" alt="" src="../assets/password-vault/Logo_EIW_KetMatKhau.png">
+          <span><strong>EIW Password Vault V4.5</strong><br>An encrypted JSON vault that works offline</span><svg class="ic" aria-hidden="true"><use href="#arrow"></use></svg></a></section>
+ <section id="engineering"><h2>Engineering &amp; technology</h2>
+  <p class="pending"><svg class="ic" aria-hidden="true"><use href="#chip"/></svg>In development</p>
+ </section>
+</div>
 
-  <section class="wrap tools-section" id="eiw-tools" aria-labelledby="eiw-tools-title">
-    <div class="section-heading"><h2 id="eiw-tools-title">EIW Tools</h2></div>
-    <div class="tools-grid">
-      <article class="tools-card"><h3><span data-copy="vi">Công cụ kỹ thuật</span><span data-copy="en" lang="en">Engineering Tools</span></h3>
-        <ul class="tools-links"><li><a href="./en/#relaywork">RelayWork</a></li>
-          <li><a href="./en/#plcwork">PLCWork</a></li>
-          <li><a href="./en/#plclink">PLCLink</a></li></ul></article>
-      <article class="tools-card"><h3><span data-copy="vi">Tiện ích hằng ngày</span><span data-copy="en" lang="en">Everyday Utilities</span></h3>
-        <a class="tools-vault-link" href="./en/products/password-vault/" data-preview-vault-link>
-          <img width="54" height="54" alt="" src="./assets/password-vault/Logo_EIW_KetMatKhau.png">
-          <span><strong><span data-copy="vi">EIW Két Mật Khẩu V4.5</span><span data-copy="en" lang="en">EIW Password Vault V4.5</span></strong><br><span data-copy="vi">Két JSON mã hóa dùng ngoại tuyến</span><span data-copy="en" lang="en">An encrypted JSON vault that works offline</span></span></a></article>
-    </div>
-  </section>
-  <section class="guides wrap" id="guides" aria-labelledby="guides-title">
-    <h2 id="guides-title"><span data-copy="vi">Tài liệu và hướng dẫn</span><span data-copy="en" lang="en">Documentation and guides</span></h2>
-    <div class="guide-groups">
+<section class="guides wrap" id="guides" aria-labelledby="guides-title">
+ <h2 id="guides-title">Documentation &amp; Tutorials</h2>
+ <nav class="resource-list" aria-labelledby="guides-title">
+  <a href="./knowledge/"><svg class="ic" aria-hidden="true"><use href="#book"/></svg><span><strong>Knowledge Hub</strong>Lessons and practice exercises</span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+  <a href="./knowledge/rw01-start-stop-24vdc/#video"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span><strong>Video tutorials</strong>24 VDC START–STOP circuit</span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+  <a href="./weekly-challenge/" data-weekly-challenge><svg class="ic" aria-hidden="true"><use href="#trophy"/></svg><span><strong>Weekly Challenge</strong>Solve automation problems</span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+  <a href="./knowledge/#technical-guides"><svg class="ic" aria-hidden="true"><use href="#chip"/></svg><span><strong>Technical guides · VI/EN</strong>Control circuits and PLCs</span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ </nav>
+ <div class="guide-groups">
       <section class="product-guide" id="relaywork-guides" aria-labelledby="relaywork-guides-title">
         <div class="section-heading">
           <h3 id="relaywork-guides-title">RelayWork</h3>
-          <a href="./relaywork/help/index.html#en-home" data-en-href="./relaywork/help/index.html#en-home">Help Center</a>
+          <a href="../relaywork/help/index.html#en-home">Help Center</a>
         </div>
     <div class="guides-grid">
-      <a class="guide" href="./relaywork/help/index.html#en-quick-start" data-en-href="./relaywork/help/index.html#en-quick-start"><strong><span data-copy="vi">Bắt đầu nhanh</span><span data-copy="en" lang="en">Quick Start</span></strong><span><span data-copy="vi">Mở ví dụ, chạy mô phỏng và lưu bản vẽ JSON.</span><span data-copy="en" lang="en">Open an example, run a simulation and save a JSON drawing.</span></span></a>
-      <a class="guide" href="./relaywork/help/index.html#en-manual--ai-design" data-en-href="./relaywork/help/index.html#en-manual--ai-design"><strong><span data-copy="vi">Thiết kế với AI</span><span data-copy="en" lang="en">AI-Assisted Design</span></strong><span><span data-copy="vi">Tạo prompt và nhập văn bản cho mạch relay hoặc timer được hỗ trợ.</span><span data-copy="en" lang="en">Generate a prompt and import text for supported relay or timer circuits.</span></span></a>
-      <a class="guide" href="./relaywork/help/index.html#en-devices" data-en-href="./relaywork/help/index.html#en-devices"><strong><span data-copy="vi">Tra cứu 85 thiết bị</span><span data-copy="en" lang="en">Browse 85 device entries</span></strong><span><span data-copy="vi">Ký hiệu, đầu nối và hướng dẫn sử dụng linh kiện.</span><span data-copy="en" lang="en">Symbols, terminals and guidance for circuit components.</span></span></a>
-      <a class="guide" href="./relaywork/help/index.html#en-lessons" data-en-href="./relaywork/help/index.html#en-lessons"><strong><span data-copy="vi">20 bài thực hành</span><span data-copy="en" lang="en">20 practical lessons</span></strong><span><span data-copy="vi">Ví dụ có hình, thao tác thử và kết quả mong đợi.</span><span data-copy="en" lang="en">Illustrated examples with test steps and expected results.</span></span></a>
+      <a class="guide" href="../relaywork/help/index.html#en-quick-start"><strong>Quick Start</strong><span>Open an example, run a simulation and save a JSON drawing.</span></a>
+      <a class="guide" href="../relaywork/help/index.html#en-manual--ai-design"><strong>AI-Assisted Design</strong><span>Generate a prompt and import text for supported relay or timer circuits.</span></a>
+      <a class="guide" href="../relaywork/help/index.html#en-devices"><strong>Browse 85 device entries</strong><span>Symbols, terminals and guidance for circuit components.</span></a>
+      <a class="guide" href="../relaywork/help/index.html#en-lessons"><strong>20 practical lessons</strong><span>Illustrated examples with test steps and expected results.</span></a>
     </div>
-    <p class="pdf-link"><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0"><span data-copy="vi">Tìm bộ PDF VI/EN trong GitHub Releases</span><span data-copy="en" lang="en">Find the VI/EN PDF bundle in GitHub Releases</span></a></p>
+    <p class="pdf-link"><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/RelayWork-v2.4.0">VI/EN PDF manuals on GitHub Releases</a></p>
       </section>
       <section class="product-guide" id="plcwork-guides" aria-labelledby="plcwork-guides-title">
         <div class="section-heading">
@@ -157,12 +193,12 @@
           <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0">GitHub Release</a>
         </div>
         <div class="guides-grid">
-          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/INSTALL.vi.md" hreflang="vi"><strong><span data-copy="vi">Hướng dẫn cài đặt (VI)</span><span data-copy="en" lang="en">Installation guide (Vietnamese)</span></strong><span><span data-copy="vi">Cài và gỡ PLCWork trên Windows x64.</span><span data-copy="en" lang="en">Install and uninstall PLCWork on Windows x64.</span></span></a>
-          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/INSTALL.en.md" hreflang="en"><strong><span data-copy="vi">Hướng dẫn cài đặt (EN)</span><span data-copy="en" lang="en">Installation guide (English)</span></strong><span><span data-copy="vi">Các bước cài đặt và xử lý khi thiếu runtime.</span><span data-copy="en" lang="en">Setup steps and what to do if the runtime is missing.</span></span></a>
+          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/INSTALL.vi.md" hreflang="vi"><strong>Installation guide (Vietnamese)</strong><span>Install and uninstall PLCWork on Windows x64.</span></a>
+          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/INSTALL.en.md" hreflang="en"><strong>Installation guide (English)</strong><span>Setup steps and what to do if the runtime is missing.</span></a>
         </div>
-        <p class="pdf-link"><a href="./en/plcwork/help/" data-en-href="./en/plcwork/help/">Help Center · <span data-copy="vi">Thiết kế lặp với AI</span><span data-copy="en" lang="en">AI-Assisted Iterative Design</span></a></p>
-        <p class="guide-detail"><span data-copy="vi">Help Center VI/EN có sẵn trong ứng dụng và mở được khi ngoại tuyến.</span><span data-copy="en" lang="en">The VI/EN Help Center is included in the application and works offline.</span></p>
-        <p class="safety-note"><span data-copy="vi">Lập trình và mô phỏng Ladder cho nhiều dòng PLC Siemens, Mitsubishi và OMRON. Xuất chương trình để tiếp tục kiểm tra và triển khai bằng phần mềm chính hãng.</span><span data-copy="en" lang="en">Program and simulate Ladder logic for multiple Siemens, Mitsubishi, and OMRON PLC families. Export programs for further verification and deployment using the manufacturers’ software.</span></p>
+        <p class="pdf-link"><a href="../en/plcwork/help/">Help Center · AI-Assisted Iterative Design</a></p>
+        <p class="guide-detail">The VI/EN Help Center is included in the application and works offline.</p>
+        <p class="safety-note">Program and simulate Ladder logic for multiple Siemens, Mitsubishi, and OMRON PLC families. Export programs for further verification and deployment using the manufacturers’ software.</p>
       </section>
       <section class="product-guide" id="plclink-guides" aria-labelledby="plclink-guides-title">
         <div class="section-heading">
@@ -170,18 +206,26 @@
           <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCLink-v3.4.0-beta">GitHub Release</a>
         </div>
         <div class="guides-grid">
-          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/PLCLink_3.4_Quick_Start_VI_EN.md"><strong><span data-copy="vi">Cài đặt PLCLink</span><span data-copy="en" lang="en">PLCLink setup</span></strong><span><span data-copy="vi">Giải nén và mở bản portable Windows x64.</span><span data-copy="en" lang="en">Extract and launch the portable Windows x64 app.</span></span></a>
-          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/PLCLink_3.4_Compatibility_Matrix_VI_EN.md"><strong><span data-copy="vi">Ma trận tương thích</span><span data-copy="en" lang="en">Compatibility matrix</span></strong><span><span data-copy="vi">Đối chiếu model, giao thức và phạm vi được hỗ trợ.</span><span data-copy="en" lang="en">Check supported models, protocols and limits.</span></span></a>
-          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/PLCLink_3.4_Community_Test_VI_EN.md"><strong><span data-copy="vi">Kiểm thử cộng đồng</span><span data-copy="en" lang="en">Community testing</span></strong><span><span data-copy="vi">Thử Monitor chỉ đọc trong lab và gửi phản hồi tự nguyện.</span><span data-copy="en" lang="en">Try read-only Monitor in the lab and share feedback voluntarily.</span></span></a>
-          <a class="guide" href="./en/products/plclink/#openplc" data-en-href="./en/products/plclink/#openplc"><strong><span data-copy="vi">Cấu hình OpenPLC</span><span data-copy="en" lang="en">OpenPLC setup</span></strong><span><span data-copy="vi">Dùng Runtime 4.4.0 cục bộ với 40 ms và TON IEC.</span><span data-copy="en" lang="en">Use local Runtime 4.4.0 with 40 ms and IEC TON.</span></span></a>
+          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/PLCLink_3.4_Quick_Start_VI_EN.md"><strong>PLCLink setup</strong><span>Extract and launch the portable Windows x64 app.</span></a>
+          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/PLCLink_3.4_Compatibility_Matrix_VI_EN.md"><strong>Compatibility matrix</strong><span>Check supported models, protocols and limits.</span></a>
+          <a class="guide" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCLink-v3.4.0-beta/PLCLink_3.4_Community_Test_VI_EN.md"><strong>Community testing</strong><span>Try read-only Monitor in the lab and share feedback voluntarily.</span></a>
+          <a class="guide" href="../en/products/plclink/#openplc"><strong>OpenPLC setup</strong><span>Use local Runtime 4.4.0 with 40 ms and IEC TON.</span></a>
         </div>
       </section>
     </div>
-  </section>
-  <section class="community" id="community"><div class="wrap community-layout">
-    <div><h2>EIW Automation Community</h2><p><span data-copy="vi">Chia sẻ công cụ và tài liệu thực hành về điện và tự động hóa.</span><span data-copy="en" lang="en">Tools and learning resources for electrical engineering and automation.</span></p><a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A" target="_blank" rel="noopener noreferrer"><span data-copy="vi">Kênh YouTube Điện tử - Góc nhìn NGƯỜI ĐI LÀM</span><span data-copy="en" lang="en">YouTube Channel – Điện tử - Góc nhìn NGƯỜI ĐI LÀM</span></a><p><a href="./en/knowledge/" data-en-href="./en/knowledge/"><span data-copy="vi">Hướng dẫn thực hành</span><span data-copy="en" lang="en">Practice guides</span></a></p></div>
-  </div></section>
+</section>
+<section class="resources" id="community" aria-labelledby="community-title">
+ <div class="wrap community-row">
+  <div><h2 id="community-title">Learning and community</h2>
+   <p>EIW Automation Community</p></div>
+  <a href="https://www.youtube.com/channel/UCnOXtGtYjDxmeWewhJpr22A" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span>YouTube · Điện tử - Góc nhìn NGƯỜI ĐI LÀM</span><svg class="ic" aria-hidden="true"><use href="#external"/></svg></a>
+ </div>
+</section>
 </main>
-<footer><div class="wrap footer-inner"><span>© 2026 James Dang – EIW</span><a href="./privacy.html?lang=en" data-en-href="./privacy.html?lang=en"><span data-copy="vi">Quyền riêng tư</span><span data-copy="en" lang="en">Privacy</span></a></div></footer>
+<footer><div class="wrap footer-row">
+ <span>© 2026 James Dang – EIW</span>
+ <a href="../privacy.html?lang=en">Privacy</a>
+ <a href="#top" aria-label="Back to top">Back to top<svg class="ic" aria-hidden="true"><use href="#up"/></svg></a>
+</div></footer>
 </body>
 </html>

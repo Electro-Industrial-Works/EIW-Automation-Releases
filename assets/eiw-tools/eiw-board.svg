@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 812 400">
+<defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+<radialGradient id="light"><stop stop-color="#00c9c0" stop-opacity=".48"/><stop offset="1" stop-color="#0075ac" stop-opacity="0"/></radialGradient>
+<linearGradient id="base" x2="100%" y2="100%"><stop offset="0" stop-color="#1a6f89"/><stop offset="0.55" stop-color="#124256"/><stop offset="1" stop-color="#0a253e"/></linearGradient><linearGradient id="side" x2="100%" y2="0"><stop offset="0" stop-color="#0d425d"/><stop offset="0.446" stop-color="#116179"/><stop offset="0.47" stop-color="#47a2b9"/><stop offset="0.49" stop-color="#103449"/><stop offset="1" stop-color="#042544"/></linearGradient><linearGradient id="lid" x2="100%" y2="100%"><stop offset="0" stop-color="#317088"/><stop offset="0.37" stop-color="#194b69"/><stop offset="1" stop-color="#092742"/></linearGradient><linearGradient id="edge" x2="100%" y2="100%"><stop offset="0" stop-color="#b0feff"/><stop offset="0.33" stop-color="#2ec5d7"/><stop offset="0.7" stop-color="#62e5d6"/><stop offset="1" stop-color="#3383cf"/></linearGradient><linearGradient id="tin" x2="0" y2="100%"><stop offset="0" stop-color="#488b96"/><stop offset="0.2" stop-color="#ddfff9"/><stop offset="0.35" stop-color="#72c5ca"/><stop offset="0.46" stop-color="#407b8b"/><stop offset="0.85" stop-color="#8db5b7"/><stop offset="1" stop-color="#dcfdfa"/></linearGradient><linearGradient id="metal" x2="100%" y2="100%"><stop offset="0" stop-color="#f6ffff"/><stop offset="0.7" stop-color="#9afdea"/><stop offset="1" stop-color="#63dce4"/></linearGradient>
+<g id="via"><circle r="4.4" fill="#0a3045" stroke="currentColor" stroke-width="1.4"/><circle r="1.5" fill="currentColor"/></g>
+<g id="led"><circle r="8" fill="currentColor" opacity=".7" filter="url(#glow)"/><circle r="3" fill="white" stroke="currentColor" stroke-width="2"/></g>
+<g id="smd"><rect width="21" height="10" y="2.5" fill="#051525"/><rect width="21" height="9" fill="url(#tin)"/><rect width="13" height="10" x="4" y="-1" fill="#123449" stroke="#3b7383" stroke-width="1"/></g>
+<g id="pin"><path d="M-4 84h8v13l7 10v22H3v-21l-7-9Z" fill="#052337"/>
+<path d="M-4 84h8v12l7 10v19H3v-18l-7-10Z" fill="url(#tin)" stroke="#82ece3" stroke-width=".65"/>
+<path d="M-4 97h8m-1 10h8" stroke="#cffef5" stroke-width="1.8"/></g>
+</defs>
+<ellipse cx="400" cy="216" rx="377" ry="210" fill="url(#light)"/><g transform="matrix(.92 -.42 .77 .52 404 226)"><g transform="rotate(0)" fill="none">
+<path d="M-112 118V154l-96 96V444l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M-112 118V154l-96 96V444l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-112" y="154" color="#33d6d4"/>
+<path d="M-98 118V165l-90 90V350" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="-188" y="350" color="#5af9ec"/>
+<path d="M-84 118V176l-84 84V378l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-84" y="176" color="#41bacf"/>
+<path d="M-70 118V187l-78 78V299" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M-70 118V187l-78 78V299" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-148" y="299" color="#50ffe9"/>
+<path d="M-56 118V198l-72 72V445l-56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="-56" y="198" color="#41bacf"/>
+<path d="M-42 118V209l-66 66V472" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-108" y="472" color="#5af9ec"/>
+<path d="M-28 118V220l-60 60V408l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M-28 118V220l-60 60V408l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-28" y="220" color="#33d6d4"/>
+<path d="M-14 118V231l-54 54V314" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="-68" y="314" color="#5af9ec"/>
+<path d="M0 118V242l0 0V342l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="0" y="242" color="#41bacf"/>
+<path d="M14 118V231l54 54V275" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M14 118V231l54 54V275" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="68" y="275" color="#50ffe9"/>
+<path d="M28 118V220l60 60V433l56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="28" y="220" color="#41bacf"/>
+<path d="M42 118V209l66 66V472" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="108" y="472" color="#5af9ec"/>
+<path d="M56 118V198l72 72V420l56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M56 118V198l72 72V420l56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="56" y="198" color="#33d6d4"/>
+<path d="M70 118V187l78 78V338" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="148" y="338" color="#5af9ec"/>
+<path d="M84 118V176l84 84V378l56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="84" y="176" color="#41bacf"/>
+<path d="M98 118V165l90 90V311" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M98 118V165l90 90V311" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="188" y="311" color="#50ffe9"/>
+<path d="M112 118V154l96 96V469l56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="112" y="154" color="#41bacf"/>
+<use xlink:href="#via" x="127" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="139" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="151" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="163" y="132" color="#3a91aa"/>
+<use xlink:href="#smd" x="125" y="152" />
+<use xlink:href="#smd" x="125" y="168" />
+<use xlink:href="#smd" x="-43" y="181" />
+<use xlink:href="#smd" x="-43" y="166" />
+<use xlink:href="#smd" x="192" y="243" /></g><g transform="rotate(90)" fill="none">
+<path d="M-112 118V158l-96 96V390l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-112" y="158" color="#41bacf"/>
+<path d="M-98 118V169l-90 90V311" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M-98 118V169l-90 90V311" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-188" y="311" color="#50ffe9"/>
+<path d="M-84 118V180l-84 84V457l-56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="-84" y="180" color="#41bacf"/>
+<path d="M-70 118V191l-78 78V484" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-148" y="484" color="#5af9ec"/>
+<path d="M-56 118V202l-72 72V420l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M-56 118V202l-72 72V420l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-56" y="202" color="#33d6d4"/>
+<path d="M-42 118V213l-66 66V326" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="-108" y="326" color="#5af9ec"/>
+<path d="M-28 118V224l-60 60V354l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-28" y="224" color="#41bacf"/>
+<path d="M-14 118V235l-54 54V275" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M-14 118V235l-54 54V275" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-68" y="275" color="#50ffe9"/>
+<path d="M0 118V246l0 0V421l-56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="0" y="246" color="#41bacf"/>
+<path d="M14 118V235l54 54V460" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="68" y="460" color="#5af9ec"/>
+<path d="M28 118V224l60 60V408l56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M28 118V224l60 60V408l56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="28" y="224" color="#33d6d4"/>
+<path d="M42 118V213l66 66V326" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="108" y="326" color="#5af9ec"/>
+<path d="M56 118V202l72 72V366l56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="56" y="202" color="#41bacf"/>
+<path d="M70 118V191l78 78V299" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M70 118V191l78 78V299" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="148" y="299" color="#50ffe9"/>
+<path d="M84 118V180l84 84V457l56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="84" y="180" color="#41bacf"/>
+<path d="M98 118V169l90 90V496" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="188" y="496" color="#5af9ec"/>
+<path d="M112 118V158l96 96V444l56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M112 118V158l96 96V444l56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="112" y="158" color="#33d6d4"/>
+<use xlink:href="#via" x="127" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="139" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="151" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="163" y="132" color="#3a91aa"/>
+<use xlink:href="#smd" x="125" y="152" />
+<use xlink:href="#smd" x="125" y="168" />
+<use xlink:href="#smd" x="-43" y="181" />
+<use xlink:href="#smd" x="-43" y="166" />
+<use xlink:href="#smd" x="192" y="243" /></g><g transform="rotate(180)" fill="none">
+<path d="M-112 118V154l-96 96V469l-56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="-112" y="154" color="#41bacf"/>
+<path d="M-98 118V165l-90 90V496" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-188" y="496" color="#5af9ec"/>
+<path d="M-84 118V176l-84 84V432l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M-84 118V176l-84 84V432l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-84" y="176" color="#33d6d4"/>
+<path d="M-70 118V187l-78 78V338" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="-148" y="338" color="#5af9ec"/>
+<path d="M-56 118V198l-72 72V366l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-56" y="198" color="#41bacf"/>
+<path d="M-42 118V209l-66 66V287" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M-42 118V209l-66 66V287" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-108" y="287" color="#50ffe9"/>
+<path d="M-28 118V220l-60 60V433l-56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="-28" y="220" color="#41bacf"/>
+<path d="M-14 118V231l-54 54V460" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-68" y="460" color="#5af9ec"/>
+<path d="M0 118V242l0 0V396l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M0 118V242l0 0V396l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="0" y="242" color="#33d6d4"/>
+<path d="M14 118V231l54 54V314" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="68" y="314" color="#5af9ec"/>
+<path d="M28 118V220l60 60V354l56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="28" y="220" color="#41bacf"/>
+<path d="M42 118V209l66 66V287" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M42 118V209l66 66V287" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="108" y="287" color="#50ffe9"/>
+<path d="M56 118V198l72 72V445l56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="56" y="198" color="#41bacf"/>
+<path d="M70 118V187l78 78V484" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="148" y="484" color="#5af9ec"/>
+<path d="M84 118V176l84 84V432l56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M84 118V176l84 84V432l56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="84" y="176" color="#33d6d4"/>
+<path d="M98 118V165l90 90V350" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="188" y="350" color="#5af9ec"/>
+<path d="M112 118V154l96 96V390l56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="112" y="154" color="#41bacf"/>
+<use xlink:href="#via" x="127" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="139" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="151" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="163" y="132" color="#3a91aa"/>
+<use xlink:href="#smd" x="125" y="152" />
+<use xlink:href="#smd" x="125" y="168" />
+<use xlink:href="#smd" x="-43" y="181" />
+<use xlink:href="#smd" x="-43" y="166" />
+<use xlink:href="#smd" x="192" y="243" /></g><g transform="rotate(270)" fill="none">
+<path d="M-112 118V158l-96 96V444l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M-112 118V158l-96 96V444l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-112" y="158" color="#33d6d4"/>
+<path d="M-98 118V169l-90 90V350" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="-188" y="350" color="#5af9ec"/>
+<path d="M-84 118V180l-84 84V378l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-84" y="180" color="#41bacf"/>
+<path d="M-70 118V191l-78 78V299" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M-70 118V191l-78 78V299" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-148" y="299" color="#50ffe9"/>
+<path d="M-56 118V202l-72 72V445l-56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="-56" y="202" color="#41bacf"/>
+<path d="M-42 118V213l-66 66V472" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="-108" y="472" color="#5af9ec"/>
+<path d="M-28 118V224l-60 60V408l-56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M-28 118V224l-60 60V408l-56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="-28" y="224" color="#33d6d4"/>
+<path d="M-14 118V235l-54 54V314" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="-68" y="314" color="#5af9ec"/>
+<path d="M0 118V246l0 0V342l-56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="0" y="246" color="#41bacf"/>
+<path d="M14 118V235l54 54V275" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M14 118V235l54 54V275" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="68" y="275" color="#50ffe9"/>
+<path d="M28 118V224l60 60V433l56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="28" y="224" color="#41bacf"/>
+<path d="M42 118V213l66 66V472" stroke="#4295bd" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="108" y="472" color="#5af9ec"/>
+<path d="M56 118V202l72 72V420l56 56v106" stroke="#33d6d4" opacity="0.88" stroke-width="1.65"/>
+<path d="M56 118V202l72 72V420l56 56v106" stroke="#33d6d4" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="56" y="202" color="#33d6d4"/>
+<path d="M70 118V191l78 78V338" stroke="#5bacce" opacity="0.55" stroke-width="1"/>
+<use xlink:href="#via" x="148" y="338" color="#5af9ec"/>
+<path d="M84 118V180l84 84V378l56 56v106" stroke="#39c2c9" opacity="0.5" stroke-width="1"/>
+<use xlink:href="#via" x="84" y="180" color="#41bacf"/>
+<path d="M98 118V169l90 90V311" stroke="#4cf9e5" opacity="0.92" stroke-width="1.65"/>
+<path d="M98 118V169l90 90V311" stroke="#4cf9e5" opacity=".52" stroke-width="4" filter="url(#glow)"/>
+<use xlink:href="#led" x="188" y="311" color="#50ffe9"/>
+<path d="M112 118V158l96 96V469l56 56v106" stroke="#3d89b7" opacity="0.45" stroke-width="1"/>
+<use xlink:href="#via" x="112" y="158" color="#41bacf"/>
+<use xlink:href="#via" x="127" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="139" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="151" y="132" color="#3a91aa"/>
+<use xlink:href="#via" x="163" y="132" color="#3a91aa"/>
+<use xlink:href="#smd" x="125" y="152" />
+<use xlink:href="#smd" x="125" y="168" />
+<use xlink:href="#smd" x="-43" y="181" />
+<use xlink:href="#smd" x="-43" y="166" />
+<use xlink:href="#smd" x="192" y="243" /></g></g>
+<g transform="matrix(.92 -.42 .77 .52 404 223)"><rect x="-134" y="-134" width="268" height="268" rx="16" fill="#082136" stroke="#29ecde" stroke-width="2" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 220)"><rect x="-130" y="-130" width="260" height="260" rx="14" fill="#30efdf" stroke="#58fcfc" stroke-width="4" filter="url(#soft)"/></g>
+<path d="M191.06 178.4l231.84 -105.83999999999999l194.04 131.04v22q0 4 -6 7l-219.84 100.33999999999999q-6 2.7 -12 0l-182.04 -122.94q-6 -4 -6 -8Z" fill="url(#side)"/><g transform="matrix(.92 -.42 .77 .52 404 208)"><rect x="-126" y="-126" width="252" height="252" rx="9" fill="#06394c" stroke="#73fff3" stroke-width="3" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 205)"><rect x="-126" y="-126" width="252" height="252" rx="9" fill="#114257" stroke="#15fedd" stroke-width="6" filter="url(#glow)"/></g>
+<path d="M191.06 175.4l231.84 -105.83999999999999l194.04 131.04v14q0 4 -6 7l-219.84 100.33999999999999q-6 2.7 -12 0l-182.04 -122.94q-6 -4 -6 -8Z" fill="url(#side)"/><g transform="matrix(.92 -.42 .77 .52 404 188)"><rect x="-126" y="-126" width="252" height="252" rx="10" fill="url(#base)" stroke="url(#edge)" stroke-width="2.6" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 188)"><rect x="-119" y="-119" width="238" height="238" rx="8" fill="#0a2b44" stroke="#2882a1" stroke-width="1" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 188)"><g transform="rotate(0)"><use xlink:href="#via" x="108" y="108" color="#79fbe2"/></g><g transform="rotate(90)"><use xlink:href="#via" x="108" y="108" color="#79fbe2"/></g><g transform="rotate(180)"><use xlink:href="#via" x="108" y="108" color="#79fbe2"/></g><g transform="rotate(270)"><use xlink:href="#via" x="108" y="108" color="#79fbe2"/></g></g>
+<g transform="matrix(.92 -.42 .77 .52 404 183)"><rect x="-103" y="-103" width="206" height="206" rx="8" fill="#092239" stroke="#30c8de" stroke-width="2" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 175)"><g transform="rotate(0)"><use xlink:href="#pin" x="-72" y="0" /><use xlink:href="#pin" x="-60" y="0" /><use xlink:href="#pin" x="-48" y="0" /><use xlink:href="#pin" x="-36" y="0" /><use xlink:href="#pin" x="-24" y="0" /><use xlink:href="#pin" x="-12" y="0" /><use xlink:href="#pin" x="0" y="0" /><use xlink:href="#pin" x="12" y="0" /><use xlink:href="#pin" x="24" y="0" /><use xlink:href="#pin" x="36" y="0" /><use xlink:href="#pin" x="48" y="0" /><use xlink:href="#pin" x="60" y="0" /><use xlink:href="#pin" x="72" y="0" /></g><g transform="rotate(90)"><use xlink:href="#pin" x="-72" y="0" /><use xlink:href="#pin" x="-60" y="0" /><use xlink:href="#pin" x="-48" y="0" /><use xlink:href="#pin" x="-36" y="0" /><use xlink:href="#pin" x="-24" y="0" /><use xlink:href="#pin" x="-12" y="0" /><use xlink:href="#pin" x="0" y="0" /><use xlink:href="#pin" x="12" y="0" /><use xlink:href="#pin" x="24" y="0" /><use xlink:href="#pin" x="36" y="0" /><use xlink:href="#pin" x="48" y="0" /><use xlink:href="#pin" x="60" y="0" /><use xlink:href="#pin" x="72" y="0" /></g><g transform="rotate(180)"><use xlink:href="#pin" x="-72" y="0" /><use xlink:href="#pin" x="-60" y="0" /><use xlink:href="#pin" x="-48" y="0" /><use xlink:href="#pin" x="-36" y="0" /><use xlink:href="#pin" x="-24" y="0" /><use xlink:href="#pin" x="-12" y="0" /><use xlink:href="#pin" x="0" y="0" /><use xlink:href="#pin" x="12" y="0" /><use xlink:href="#pin" x="24" y="0" /><use xlink:href="#pin" x="36" y="0" /><use xlink:href="#pin" x="48" y="0" /><use xlink:href="#pin" x="60" y="0" /><use xlink:href="#pin" x="72" y="0" /></g><g transform="rotate(270)"><use xlink:href="#pin" x="-72" y="0" /><use xlink:href="#pin" x="-60" y="0" /><use xlink:href="#pin" x="-48" y="0" /><use xlink:href="#pin" x="-36" y="0" /><use xlink:href="#pin" x="-24" y="0" /><use xlink:href="#pin" x="-12" y="0" /><use xlink:href="#pin" x="0" y="0" /><use xlink:href="#pin" x="12" y="0" /><use xlink:href="#pin" x="24" y="0" /><use xlink:href="#pin" x="36" y="0" /><use xlink:href="#pin" x="48" y="0" /><use xlink:href="#pin" x="60" y="0" /><use xlink:href="#pin" x="72" y="0" /></g></g>
+<path d="M245.14000000000001 135.6l172.96 -78.96l144.76 97.76v30q0 4 -6 7l-160.96 73.46q-6 2.7 -12 0l-132.76 -89.66000000000001q-6 -4 -6 -8Z" fill="url(#side)"/><g transform="matrix(.92 -.42 .77 .52 404 150)"><rect x="-94" y="-94" width="188" height="188" rx="7" fill="#12415a" stroke="#59ffff" stroke-width="2" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 145)"><rect x="-94" y="-94" width="188" height="188" rx="7" fill="url(#lid)" stroke="url(#edge)" stroke-width="2.8" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 144)"><rect x="-86" y="-86" width="172" height="172" rx="6" fill="none" stroke="#4886a1" stroke-width="1" /></g>
+<g transform="matrix(.92 -.42 .77 .52 404 144)"><circle cx="-72" cy="-72" r="4" fill="#83fff3"/>
+<path d="M-69 -28h40v12h-25v9h23V5h-23v10h26v12h-41Zm48 0h15v55h-15Zm21 0h15l7 33 7-33h14l7 33 7-33h15L58 27H43l-7-31-7 31H14Z" fill="url(#metal)"/>
+<path d="M-17 55h34m-34 5h34" stroke="#4bb5c7" stroke-width="1.5"/></g>
+
+</svg>
