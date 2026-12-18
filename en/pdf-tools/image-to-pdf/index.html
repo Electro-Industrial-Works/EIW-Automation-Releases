@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to PDF | EIW Tools</title><meta name="description" content="Combine JPG, PNG and WebP images into a PDF.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/image-to-pdf/"><link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/image-to-pdf/"><link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/image-to-pdf/"><link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/image-to-pdf/">
+<meta property="og:type" content="website"><meta property="og:title" content="Image to PDF | EIW Tools"><meta property="og:description" content="Combine JPG, PNG and WebP images into a PDF."><meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/image-to-pdf/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../../assets/eiw-community-logo.png"><link rel="stylesheet" href="../../../assets/eiw-pdf/style.css"></head>
+<body data-tool="image-to-pdf"><header><div class="top"><a class="brand" href="../../../en/"><img class="brand-mark" src="../../../assets/eiw-community-logo.png" width="36" height="36" alt=""> EIW Tools</a><nav><a href="../../../en/">Home</a><a href="../../../en/pdf-tools/">PDF Tools</a></nav><div class="language"><a class="" href="../../../pdf-tools/image-to-pdf/" lang="vi" hreflang="vi">VI</a><a class="active" href="../../../en/pdf-tools/image-to-pdf/" lang="en" hreflang="en">EN</a></div></div></header>
+<main><div class="crumb"><a href="../../../en/pdf-tools/">PDF Tools</a> / Image to PDF</div><h1>Image to PDF</h1><p class="lead">Combine JPG, PNG and WebP images into a PDF.</p><p class="muted">Documents are processed on your device. No sign-in required.</p><nav class="tool-nav" aria-label="PDF tools"><a class="" href="../../../en/pdf-tools/merge/">Merge PDF</a><a class="" href="../../../en/pdf-tools/split/">Split PDF</a><a class="" href="../../../en/pdf-tools/organize/">Organize PDF</a><a class="active" href="../../../en/pdf-tools/image-to-pdf/">Image to PDF</a><a class="" href="../../../en/pdf-tools/pdf-to-image/">PDF to Image</a><a class="" href="../../../en/pdf-tools/compress/">Compress PDF</a></nav>
+  <section class="panel" id="app" aria-label="Image to PDF">
+    <div class="toolbar" id="toolbar"><button class="primary" id="run" disabled>Export result</button><button id="reset">Reset</button><span class="grow"></span><button id="undo" hidden>Undo</button><button id="all" hidden>Select all</button><button id="none" hidden>Deselect all</button><button id="delete" hidden>Delete pages</button><button id="insert" hidden>Insert PDF</button></div>
+    <div class="panel-body">
+      <div class="drop" id="drop"><p><strong>Drop files here</strong></p><button type="button" id="pick">Choose files</button><input id="file" type="file" aria-label="Choose files" multiple><input id="insert-file" type="file" accept="application/pdf,.pdf" multiple><p id="file-hint" class="muted"></p></div>
+      <div id="options" class="control-row"></div>
+      <div class="notice" id="warning">Results are saved as new files. Unlock password-protected PDFs first. Page copies may lose bookmarks or document structure.</div>
+      <div class="notice" id="special" role="status" hidden></div>
+      <div class="status" id="status" role="status" aria-live="polite">Choose files to get started.</div>
+      <div id="items"></div><div id="result" class="result" hidden></div>
+    </div>
+  </section><section class="help"><h2>How to use</h2><ol><li>Choose or drop files.</li><li>Review pages and options.</li><li>Export the result and reopen it to verify.</li></ol></section>
+<div class="advanced" id="download"><div>
+<strong>EIW PDF Tools V1.0 — Windows</strong>
+<p>For advanced processing, stronger compression or large files. Extract the full ZIP and open <code>Start_EIW_PDF_Tools.cmd</code>. The EXE is not Authenticode-signed.</p>
+<p><a class="button primary" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/EIW_PDF_Tools_V1.0_Windows_x64.zip">Download the Windows 11 x64 EXE (ZIP)</a>
+ · <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PDF-Tools-v1.0">GitHub Release</a></p>
+<p><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/LICENSE_FREEWARE_VI_EN.txt">Freeware terms VI/EN</a>
+ · <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/USER_GUIDE_VI.md" lang="vi">Hướng dẫn VI</a>
+ · <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/USER_GUIDE_EN.md" lang="en">English guide</a>
+ · <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ Runtime</a></p>
+<details><summary>Show SHA-256</summary>
+<p>ZIP <code style="overflow-wrap:anywhere">EDE1B9821FF60ADA91E1332BA7E28A6A83472D4210D6102298C2F3D77CF89956</code></p>
+<p>EXE <code style="overflow-wrap:anywhere">6665C70BB447E575022DE9029D66FCCBCF9448C65F7CA67743DC7A4CEBBC5438</code></p>
+<p><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/EIW_PDF_Tools_V1.0_Windows_x64.zip.sha256">SHA-256 ZIP (.sha256)</a></p>
+</details></div></div>
+</main><footer>© EIW Tools · <a href="../../../assets/eiw-pdf/vendor/THIRD_PARTY.md">Library license</a></footer>
+<script src="../../../assets/eiw-pdf/vendor/pdf-lib.js"></script><script type="module" src="../../../assets/eiw-pdf/app.mjs"></script></body></html>

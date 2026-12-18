@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghép PDF | EIW Tools</title><meta name="description" content="Gộp nhiều tệp PDF theo thứ tự bạn chọn.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/"><link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/"><link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/"><link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/">
+<meta property="og:type" content="website"><meta property="og:title" content="Ghép PDF | EIW Tools"><meta property="og:description" content="Gộp nhiều tệp PDF theo thứ tự bạn chọn."><meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../assets/eiw-community-logo.png"><link rel="stylesheet" href="../../assets/eiw-pdf/style.css"></head>
+<body data-tool="merge"><header><div class="top"><a class="brand" href="../../"><img class="brand-mark" src="../../assets/eiw-community-logo.png" width="36" height="36" alt=""> EIW Tools</a><nav><a href="../../">Trang chủ</a><a href="../../pdf-tools/">PDF Tools</a></nav><div class="language"><a class="active" href="../../pdf-tools/merge/" lang="vi" hreflang="vi">VI</a><a class="" href="../../en/pdf-tools/merge/" lang="en" hreflang="en">EN</a></div></div></header>
+<main><div class="crumb"><a href="../../pdf-tools/">PDF Tools</a> / Ghép PDF</div><h1>Ghép PDF</h1><p class="lead">Gộp nhiều tệp PDF theo thứ tự bạn chọn.</p><p class="muted">Tài liệu được xử lý trên thiết bị của bạn. Không cần đăng nhập.</p><nav class="tool-nav" aria-label="Các tiện ích PDF"><a class="active" href="../../pdf-tools/merge/">Ghép PDF</a><a class="" href="../../pdf-tools/split/">Tách PDF</a><a class="" href="../../pdf-tools/organize/">Tổ chức trang PDF</a><a class="" href="../../pdf-tools/image-to-pdf/">Ảnh sang PDF</a><a class="" href="../../pdf-tools/pdf-to-image/">PDF sang ảnh</a><a class="" href="../../pdf-tools/compress/">Nén PDF</a></nav>
+  <section class="panel" id="app" aria-label="Ghép PDF">
+    <div class="toolbar" id="toolbar"><button class="primary" id="run" disabled>Xuất kết quả</button><button id="reset">Làm mới</button><span class="grow"></span><button id="undo" hidden>Hoàn tác</button><button id="all" hidden>Chọn tất cả</button><button id="none" hidden>Bỏ chọn</button><button id="delete" hidden>Xóa trang</button><button id="insert" hidden>Chèn PDF</button></div>
+    <div class="panel-body">
+      <div class="drop" id="drop"><p><strong>Kéo thả tệp vào đây</strong></p><button type="button" id="pick">Chọn tệp</button><input id="file" type="file" aria-label="Chọn tệp" multiple><input id="insert-file" type="file" accept="application/pdf,.pdf" multiple><p id="file-hint" class="muted"></p></div>
+      <div id="options" class="control-row"></div>
+      <div class="notice" id="warning">Kết quả được lưu thành tệp mới. PDF có mật khẩu cần được mở khóa trước. Bản sao trang có thể mất bookmark hoặc cấu trúc của tài liệu.</div>
+      <div class="notice" id="special" role="status" hidden></div>
+      <div class="status" id="status" role="status" aria-live="polite">Hãy chọn tệp để bắt đầu.</div>
+      <div id="items"></div><div id="result" class="result" hidden></div>
+    </div>
+  </section><section class="help"><h2>Cách sử dụng</h2><ol><li>Chọn hoặc kéo thả tệp.</li><li>Kiểm tra danh sách trang và tùy chọn.</li><li>Xuất kết quả và mở lại tệp để kiểm tra.</li></ol></section>
+<div class="advanced" id="download"><div>
+<strong>EIW PDF Tools V1.0 — Windows</strong>
+<p>Dành cho xử lý chuyên sâu, nén mạnh hoặc tệp lớn. Giải nén toàn bộ và mở <code>Start_EIW_PDF_Tools.cmd</code>. EXE chưa ký Authenticode.</p>
+<p><a class="button primary" href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/EIW_PDF_Tools_V1.0_Windows_x64.zip">Tải EXE cho Windows 11 x64 (ZIP)</a>
+ · <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PDF-Tools-v1.0">GitHub Release</a></p>
+<p><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/LICENSE_FREEWARE_VI_EN.txt">Điều khoản Freeware VI/EN</a>
+ · <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/USER_GUIDE_VI.md" lang="vi">Hướng dẫn VI</a>
+ · <a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/USER_GUIDE_EN.md" lang="en">English guide</a>
+ · <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist">Visual C++ Runtime từ Microsoft</a></p>
+<details><summary>Xem SHA-256</summary>
+<p>ZIP <code style="overflow-wrap:anywhere">EDE1B9821FF60ADA91E1332BA7E28A6A83472D4210D6102298C2F3D77CF89956</code></p>
+<p>EXE <code style="overflow-wrap:anywhere">6665C70BB447E575022DE9029D66FCCBCF9448C65F7CA67743DC7A4CEBBC5438</code></p>
+<p><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PDF-Tools-v1.0/EIW_PDF_Tools_V1.0_Windows_x64.zip.sha256">SHA-256 ZIP (.sha256)</a></p>
+</details></div></div>
+</main><footer>© EIW Tools · <a href="../../assets/eiw-pdf/vendor/THIRD_PARTY.md">Giấy phép thư viện</a></footer>
+<script src="../../assets/eiw-pdf/vendor/pdf-lib.js"></script><script type="module" src="../../assets/eiw-pdf/app.mjs"></script></body></html>
