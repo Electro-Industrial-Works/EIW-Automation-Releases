@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng logic cơ bản</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{color-scheme:dark;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--line:#303c50}
+body{margin:0;padding:14px;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.45}
+header,.layout,details{max-width:1440px;margin:0 auto 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{color:var(--blue);font-size:21px;margin:0}h2{color:#91d595;font-size:16px;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px}
+.layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:#1a202c;border:1px solid #2d3748;border-radius:12px;padding:12px 14px}
+button{cursor:pointer;background:#0f172a;border:1px solid #475569;color:#d0deef;border-radius:6px;padding:5px 10px;font-weight:600}
+button[aria-pressed=true]{border-color:var(--blue);background:#1c3941}
+svg,canvas{display:block;width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px}
+canvas{height:250px}svg text{fill:#c1cfe3;font-size:14px;font-weight:600}svg .sw{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+input[type=range]{accent-color:var(--blue)}
+summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}
+table{border-collapse:collapse;margin-top:8px}td,th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+tr.on td{background:#1c3941;color:var(--lime);font-weight:700}
+code{color:#fcd376;font-family:Consolas,monospace}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <b>EIW Electronics Lab</b>
+ <h1 data-en="Basic logic gates">Cổng logic cơ bản</h1>
+ <div><button id="vi">Tiếng Việt</button> <button id="en">English</button></div>
+</header>
+<div class="layout">
+<div>
+ <div class="card">
+  <h2 data-en="Circuit diagram">Sơ đồ nguyên lý</h2>
+  <svg id="sch" viewBox="0 0 340 170" role="img" aria-label="logic gate"></svg>
+  <p data-en="Click switch A or B to change an input." style="margin:6px 0 0">Bấm vào công tắc A hoặc B để đổi mức đầu vào.</p>
+ </div>
+ <div class="card">
+  <h2 data-en="Controls">Điều chỉnh</h2>
+  <div class="row" id="gates"></div>
+  <div class="row"><label><input type="checkbox" id="tie"> <span data-en="Tie both inputs to A">Nối hai đầu vào vào A</span></label></div>
+  <div class="row"><span data-en="Inputs">Đầu vào</span>
+   <button id="auto" data-en="Automatic">Tự động</button><button id="man" data-en="Manual">Thủ công</button></div>
+  <div class="row"><label for="tpd">tpd</label><input type="range" id="tpd" min="0" max="20" step="1" value="0"><b id="otpd"></b></div>
+  <div class="row"><label for="speed" data-en="Speed">Tốc độ</label><input type="range" id="speed" min=".2" max="3" step=".1" value="1">
+   <button id="pause">⏯</button><button id="reset" data-en="Restart">Chạy lại</button></div>
+ </div>
+</div>
+<div>
+ <div class="card">
+  <h2 data-en="1. Truth table">1. Bảng chân lý</h2>
+  <p><b id="expr" style="color:var(--amber)"></b></p>
+  <table id="tt"></table>
+  <p id="read" role="status"></p>
+ </div>
+ <div class="card">
+  <h2 data-en="2. Logic analyzer">2. Giản đồ thời gian</h2>
+  <canvas id="an" aria-label="A, B, Y"></canvas>
+  <p data-en="Amber: A, blue: B, green: Y. In automatic mode A and B count 00 → 11. Y lags the inputs by tpd." style="margin:6px 0 0">Vàng: A, xanh dương: B, xanh lá: Y. Ở chế độ tự động A, B đếm từ 00 đến 11. Y trễ so với đầu vào một khoảng tpd.</p>
+ </div>
+</div>
+</div>
+
+<details class="card" open>
+ <summary data-en="Practice">Thực hành</summary>
+ <div class="row" id="tabs" style="margin-top:10px"></div>
+ <p id="task"></p>
+ <button id="setup" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+ <button id="show" data-en="Show / hide explanation">Xem / ẩn giải thích</button>
+ <div id="ans" hidden><p id="why"></p><div style="overflow-x:auto"><table id="ref"></table></div></div>
+</details>
+
+<details class="card">
+ <summary data-en="Formulas and key facts">Công thức và điểm cần nhớ</summary>
+ <p><code>AND: Y = A·B &nbsp; OR: Y = A + B &nbsp; NOT: Y = Ā<br>NAND: Y = ¬(A·B) &nbsp; NOR: Y = ¬(A + B) &nbsp; XOR: Y = A ⊕ B &nbsp; XNOR: Y = ¬(A ⊕ B)</code></p>
+ <p><code>De Morgan: ¬(A·B) = Ā + B̄ &nbsp; ¬(A + B) = Ā·B̄</code></p>
+ <p data-en="NAND and NOR are universal gates: with both inputs tied together they become NOT, and any other gate can be built from them. XOR gives 1 when the number of 1 inputs is odd.">NAND và NOR là cổng vạn năng: nối hai đầu vào với nhau thì thành cổng NOT, và có thể tạo mọi cổng khác từ chúng. XOR cho Y = 1 khi số đầu vào bằng 1 là số lẻ.</p>
+ <p data-en="Logic levels (5 V TTL): input low ≤ 0.8 V, input high ≥ 2.0 V. Real gates need time tpd (a few ns to tens of ns) to respond, which limits the working frequency.">Mức logic (TTL 5 V): đầu vào thấp ≤ 0,8 V, cao ≥ 2,0 V. Cổng thật cần thời gian tpd (vài ns đến vài chục ns) để đáp ứng, điều này giới hạn tần số làm việc.</p>
+</details>
+
+<details class="card">
+ <summary data-en="Applications">Ứng dụng</summary>
+ <ul><li data-en="AND: safety interlocks, e.g. a press runs only when the operator presses both hand buttons.">AND: điều kiện an toàn, ví dụ máy dập chỉ chạy khi người vận hành bấm cả hai nút hai tay.</li><li data-en="OR: shared alarm, where any one door or window sensor sounds the siren.">OR: báo động chung, chỉ cần một cảm biến cửa hoặc cửa sổ kích hoạt là còi kêu.</li><li data-en="NOT: inverts a signal level, producing active-low enable signals for chips.">NOT: đảo mức tín hiệu, tạo tín hiệu cho phép tích cực mức thấp trong các vi mạch.</li><li data-en="XOR: compares two bits, checks parity in data transmission and is the key element of an adder.">XOR: so sánh hai bit, kiểm tra chẵn lẻ khi truyền dữ liệu và là phần tử chính của bộ cộng.</li><li data-en="NAND, NOR: build any digital circuit from one gate type, e.g. the 74HC00 chip (4 NAND gates).">NAND, NOR: xây dựng mọi mạch số chỉ từ một loại cổng, ví dụ vi mạch 74HC00 (4 cổng NAND).</li><li data-en="tpd: sets the top speed of computers and chips; a faster circuit needs gates with a smaller tpd.">tpd: quyết định tốc độ tối đa của máy tính và vi mạch; mạch càng nhanh thì cần cổng có tpd càng nhỏ.</li></ul>
+</details>
+
+<details class="card">
+ <summary data-en="Data table and CSV">Bảng số liệu và CSV</summary>
+ <div class="row" style="margin-top:10px"><button id="rec" data-en="Record">Ghi số liệu</button><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clr" data-en="Clear">Xóa bảng</button></div>
+ <table id="log"></table>
+</details>
+
+<script>
+const $=id=>document.getElementById(id);
+let lang='vi';const t=(v,e)=>lang==='vi'?v:e;
+const FN={and:(a,b)=>a&b,or:(a,b)=>a|b,not:a=>1-a,nand:(a,b)=>1-(a&b),nor:(a,b)=>1-(a|b),xor:(a,b)=>a^b,xnor:(a,b)=>1-(a^b)};
+const EX={and:'Y = A·B',or:'Y = A + B',not:'Y = Ā',nand:'Y = ¬(A·B)',nor:'Y = ¬(A + B)',xor:'Y = A ⊕ B',xnor:'Y = ¬(A ⊕ B)'};
+const S={g:'and',tie:false,mode:'auto',tpd:0,speed:1,t:0,pause:false,ev:[[-1e9,0,0]]};
+const mod=x=>((x%2)+2)%2;
+function inp(T){
+  if(S.mode==='auto')return[mod(Math.floor(T/20)),mod(Math.floor(T/40))];
+  let r=S.ev[0];for(const e of S.ev)if(e[0]<=T)r=e;return[r[1],r[2]];
+}
+function eff(T,g=S.g,tie=S.tie){const[a,b]=inp(T);return g==='not'?[a,0]:[a,tie?a:b];}
+const out=T=>FN[S.g](...eff(T-S.tpd));
+const single=()=>S.g==='not'||S.tie;
+
+function build(){
+  const g=S.g,inv=['nand','nor','xnor','not'].includes(g),base={nand:'and',nor:'or',xnor:'xor'}[g]||g;
+  const d=base==='and'?'M150 70h28a30 30 0 0 1 0 60h-28z':base==='not'?'M150 72L150 128L204 100z':'M146 70c20 0 50 5 64 30c-14 25-44 30-64 30c12-20 12-40 0-60z';
+  const tip=base==='and'?208:base==='not'?204:210,ox=inv?tip+10:tip;
+  const wa=g==='not'?'M70 85H120V100H150':'M70 85H150',wb=S.tie?'M130 85V115H150':'M70 115H150';
+  $('sch').innerHTML=`<g fill="none" stroke-width="2.5" stroke-linecap="round"><path id="wa" d="${wa}"/>${g==='not'?'':`<path id="wb" d="${wb}"/>`}<path id="wy" d="M${ox} 100H277"/></g>
+  <path d="${d}" fill="#1a202c" stroke="#e2e8f0" stroke-width="2.5"/>${base==='xor'?'<path d="M138 70c12 20 12 40 0 60" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>':''}
+  ${inv?`<circle cx="${tip+5}" cy="100" r="5" fill="#1a202c" stroke="#e2e8f0" stroke-width="2.5"/>`:''}
+  ${S.tie&&g!=='not'?'<circle cx="130" cy="85" r="4" fill="#e2e8f0"/>':''}
+  <g class="sw" id="sa" tabindex="0"><rect x="8" y="70" width="62" height="29" rx="5" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><text id="ta" x="18" y="90"></text></g>
+  <g class="sw" id="sb" tabindex="0" ${g==='not'?'style="display:none"':''}><rect x="8" y="101" width="62" height="29" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text id="tb" x="18" y="121"></text></g>
+  <circle id="led" cx="290" cy="100" r="13" stroke="#e2e8f0" stroke-width="2"/><text x="284" y="136">Y</text><text id="ty" x="268" y="72"></text>
+  <text x="150" y="156" style="font-size:13px">${g.toUpperCase()}</text>`;
+  $('sa').onclick=()=>flip(0);$('sb').onclick=()=>flip(1);
+  for(const k of['sa','sb'])$(k).onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$(k).onclick();};
+  tableBuild();
+}
+function flip(i){
+  if(S.mode==='auto')setMode('manual');
+  const[a,b]=inp(S.t);const n=[a,b];n[i]=1-n[i];S.ev.push([S.t,n[0],n[1]]);
+}
+function setMode(m){
+  const[a,b]=inp(S.t);S.mode=m;S.ev=[[-1e9,a,b]];
+  $('auto').setAttribute('aria-pressed',m==='auto');$('man').setAttribute('aria-pressed',m==='man'||m==='manual');
+}
+function tableBuild(){
+  const one=single(),rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+  $('tt').innerHTML=`<tr>${one?'<th>A</th>':'<th>A</th><th>B</th>'}<th>Y</th></tr>`+rows.map((r,i)=>`<tr data-r="${i}">${r.map(v=>`<td>${v}</td>`).join('')}<td>${FN[S.g](r[0],r[1]??r[0])}</td></tr>`).join('');
+  $('expr').textContent=EX[S.g]+(S.tie&&S.g!=='not'?'  (B = A)':'');
+}
+const col=v=>v?'#4ade80':'#64748b';
+function refresh(){
+  const[a,b]=inp(S.t),[ea,eb]=eff(S.t),y=out(S.t);
+  $('wa')?.setAttribute('stroke',col(ea));$('wb')?.setAttribute('stroke',col(S.tie?ea:eb));$('wy').setAttribute('stroke',col(y));
+  $('led').setAttribute('fill',y?'#4ade80':'#1f2937');
+  $('ta').textContent='A = '+a;$('tb').textContent='B = '+b;$('sb').style.opacity=S.tie?.35:1;
+  $('ty').textContent=y?'1 (H)':'0 (L)';
+  document.querySelectorAll('#tt tr[data-r]').forEach(r=>r.classList.toggle('on',+r.dataset.r===(single()?ea:ea*2+eb)));
+  $('read').textContent=`A = ${a}, B = ${S.g==='not'?'—':S.tie?a+' (= A)':b} → Y = ${y}   (tpd = ${S.tpd} ns)`;
+}
+function draw(){
+  const c=$('an'),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;
+  const g=c.getContext('2d');g.scale(r,r);g.font='12px Segoe UI';
+  const L=34,W=w-L-8,T0=S.t-160,rh=(h-26)/3;
+  g.fillStyle='#a4b5cb';
+  for(let k=Math.ceil(T0/20)*20;k<=S.t;k+=20){const x=L+(k-T0)/160*W;g.strokeStyle=k%40?'#18202f':'#263044';g.beginPath();g.moveTo(x,4);g.lineTo(x,h-18);g.stroke();if(!(k%40))g.fillText(k+' ns',x-14,h-4);}
+  [['A',v=>inp(v)[0],'#fbbf24'],['B',v=>inp(v)[1],'#38bdf8'],['Y',out,'#4ade80']].forEach(([n,f,cl],i)=>{
+    const hi=4+i*rh+6,lo=4+(i+1)*rh-12;g.fillStyle=cl;g.fillText(n,10,(hi+lo)/2+4);
+    g.strokeStyle=cl;g.lineWidth=2;g.beginPath();let pv=null;
+    for(let x=0;x<=W;x++){const v=f(T0+x/W*160),yy=v?hi:lo;if(pv===null)g.moveTo(L+x,yy);else{if(yy!==pv)g.lineTo(L+x,pv);g.lineTo(L+x,yy);}pv=yy;}
+    g.stroke();g.lineWidth=1;
+  });
+}
+let last=0;
+function tick(ms){
+  if(!S.pause)S.t+=Math.min(60,ms-last)/1000*15*S.speed;
+  last=ms;refresh();draw();requestAnimationFrame(tick);
+}
+function load(cfg){
+  Object.assign(S,{g:'and',tie:false,mode:'auto',tpd:0},cfg);S.t=0;S.ev=[[-1e9,0,0]];
+  $('tie').checked=S.tie;$('tpd').value=S.tpd;$('otpd').textContent=S.tpd+' ns';
+  setMode(S.mode);document.querySelectorAll('#gates button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));
+  $('tie').disabled=S.g==='not';build();
+}
+$('gates').innerHTML=Object.keys(FN).map(g=>`<button data-g="${g}">${g.toUpperCase()}</button>`).join('');
+$('gates').onclick=e=>{const g=e.target.dataset.g;if(g)load({g,tie:S.tie&&g!=='not',mode:S.mode,tpd:S.tpd});};
+$('tie').onchange=e=>load({g:S.g,tie:e.target.checked,mode:S.mode,tpd:S.tpd});
+$('auto').onclick=()=>setMode('auto');$('man').onclick=()=>setMode('manual');
+$('tpd').oninput=e=>{S.tpd=+e.target.value;$('otpd').textContent=S.tpd+' ns';};
+$('speed').oninput=e=>S.speed=+e.target.value;
+$('pause').onclick=()=>S.pause=!S.pause;
+$('reset').onclick=()=>{S.t=0;S.ev=[[-1e9,0,0]];};
+
+// [tên, name, nhiệm vụ, task, giải thích, explanation, cổng cần so sánh, cấu hình đầu bài]
+const X=[
+['AND và OR','AND and OR','Chọn AND, bấm Thủ công rồi đặt A, B qua 4 tổ hợp. Y = 1 khi nào? Làm tương tự với OR.','Select AND, press Manual and set A, B through all 4 combinations. When is Y = 1? Repeat with OR.','AND chỉ cho Y = 1 khi cả A và B đều bằng 1. OR cho Y = 1 khi có ít nhất một đầu vào bằng 1.','AND gives Y = 1 only when both A and B are 1. OR gives Y = 1 when at least one input is 1.',[['and'],['or']],{g:'and',mode:'manual'}],
+['XOR và XNOR','XOR and XNOR','Chọn XOR rồi XNOR. Y thay đổi thế nào khi hai đầu vào giống nhau, khác nhau?','Select XOR, then XNOR. How does Y change when the inputs are equal or different?','XOR cho Y = 1 khi hai đầu vào khác nhau; XNOR ngược lại nên dùng để so sánh bằng nhau.','XOR gives Y = 1 when the inputs differ; XNOR is the opposite, so it is used as an equality check.',[['xor'],['xnor']],{g:'xor',mode:'manual'}],
+['NAND, NOR là cổng đảo','NAND, NOR are inverted','So sánh bảng chân lý AND với NAND, OR với NOR.','Compare the truth tables of AND with NAND, and OR with NOR.','NAND = AND rồi đảo, NOR = OR rồi đảo: mọi giá trị Y bị đảo so với cổng gốc.','NAND = AND then invert, NOR = OR then invert: every Y is inverted compared with the base gate.',[['and'],['nand'],['or'],['nor']],{g:'nand',mode:'manual'}],
+['Nối hai đầu vào','Tied inputs','Chọn NAND, tích Nối hai đầu vào vào A. Điều gì xảy ra? Thử với NOR và AND.','Select NAND and tick Tie both inputs to A. What happens? Try NOR and AND.','Với NAND và NOR, Y = Ā nên chúng hoạt động như cổng NOT; AND vẫn cho Y = A. Đây là lý do NAND, NOR là cổng vạn năng.','With NAND and NOR, Y = Ā, so they act as NOT gates; AND still gives Y = A. This is why NAND and NOR are universal gates.',[['nand',1],['nor',1],['and',1]],{g:'nand',tie:true,mode:'manual'}],
+['Thời gian trễ tpd','Propagation delay tpd','Ở chế độ Tự động, kéo tpd lên 10 ns. Y chậm hơn A, B bao nhiêu? Dừng hình để đo.','In Automatic mode set tpd to 10 ns. How far does Y lag A and B? Pause the picture to measure it.','Y đổi trạng thái chậm hơn đầu vào đúng 10 ns. Cổng thật có tpd khác nhau tùy họ logic, và tpd giới hạn tần số làm việc tối đa của mạch.','Y changes exactly 10 ns after the input. Real gates have different tpd per logic family, and tpd limits the maximum operating frequency.',[['and']],{g:'and',mode:'auto',tpd:10}]];
+let exp=0;
+function practice(){
+  const x=X[exp],i=lang==='vi'?0:1;
+  $('tabs').innerHTML=X.map((e,n)=>`<button aria-pressed="${n===exp}" data-x="${n}">${n+1}. ${e[i]}</button>`).join('');
+  $('task').textContent=x[2+i];$('why').textContent=x[4+i];
+  const v=x[6],tied=v[0][1],rows=tied?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+  $('ref').innerHTML=`<tr>${tied?'<th>A</th>':'<th>A</th><th>B</th>'}${v.map(c=>`<th>${c[0].toUpperCase()}${c[1]?'(A,A)':''}</th>`).join('')}</tr>`+rows.map(r=>`<tr>${r.map(q=>`<td>${q}</td>`).join('')}${v.map(c=>`<td>${FN[c[0]](r[0],r[1]??r[0])}</td>`).join('')}</tr>`).join('');
+}
+$('tabs').onclick=e=>{const n=e.target.dataset.x;if(n!==undefined){exp=+n;$('ans').hidden=true;practice();}};
+$('setup').onclick=()=>load(X[exp][7]);
+$('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
+const rows=[],H=['Gate','A','B','Y','tpd (ns)'];
+function table(){$('log').innerHTML=[H,...rows].map((r,n)=>'<tr>'+r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');}
+$('rec').onclick=()=>{const[a]=inp(S.t),[ea,eb]=eff(S.t);rows.push([S.g.toUpperCase()+(S.tie?' (tied)':''),ea,S.g==='not'?'—':eb,out(S.t),S.tpd]);table();};
+$('clr').onclick=()=>{rows.length=0;table();};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_Digital_01.csv';a.click();};
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
+  document.title=document.querySelector('h1').textContent;
+  $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');practice();
+}
+function labLanguage(){
+  // Prefer the referring catalog, including when two language tabs are open.
+  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
+    const from=new URL(document.referrer);
+    const directory=from.pathname.replace(/index[.]html$/, '');
+    if(from.origin===location.origin){
+      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
+      if(directory===new URL('./',location.href).pathname)return 'vi';
+    }
+  }
+  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+}
+for(const id of ['vi','en'])$(id).onclick=()=>{
+  try{localStorage.setItem('eiw-lang',id);}catch{}
+  setLang(id);
+};
+table();load({});setLang(labLanguage());requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW · Filter_03 Bộ lọc tích cực bậc 1 và bậc 2</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#172033;--mut:#5d6a80;--line:#d8dfeb;--acc:#1d5fd6;--soft:#eaf1ff;--ok:#12804a;--warn:#b45309;--bad:#c02626;--ch1:#ffd43b;--ch2:#3bd9ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2d;--ink:#e6ebf5;--mut:#9aa7bd;--line:#2b3549;--acc:#6ea2ff;--soft:#1f2b47;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.logo{background:#1d5fd6;color:#fff;font-weight:800;letter-spacing:1px;border-radius:8px;padding:6px 10px}
+h1{font-size:19px;margin:0}header p{margin:0;color:var(--mut);font-size:13px}header .sp{flex:1}
+#state{font-weight:700;padding:5px 12px;border-radius:99px;border:2px solid currentColor}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;padding:0 16px 24px;max-width:1400px;margin:auto}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 b{background:var(--acc);color:#fff;border-radius:6px;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+h2 .tools{margin-left:auto;display:flex;gap:10px;font-weight:400;font-size:12px;color:var(--mut);flex-wrap:wrap;align-items:center}
+.wide{grid-column:1/-1}.stick{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+#res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 16px;align-items:start}
+@media(max-width:920px){.stick{position:static;max-height:none}main{grid-template-columns:minmax(0,1fr);padding:0 8px 20px}}
+button,select,input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#schemWrap{position:relative;overflow-x:auto}#schem{width:100%;min-width:700px;display:block}
+#schem .w{stroke:var(--ink);stroke-width:2;fill:none}#schem text{fill:var(--ink);font-size:14px}
+#schem .val{fill:var(--acc);font-weight:700}#schem .volt{fill:var(--ok);font-size:12px;font-weight:700}#schem .cur{fill:var(--bad);stroke:none;font-size:12px}
+.part{cursor:pointer}.part rect.hit{fill:transparent;stroke:transparent;stroke-dasharray:4 3}
+.part:hover rect.hit,.part.sel rect.hit{fill:var(--soft);fill-opacity:.55;stroke:var(--acc)}
+#pop{position:absolute;display:none;width:250px;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:10px;box-shadow:0 8px 24px #0004;z-index:5}
+.ctl{margin:0 0 7px}.ctl .top{display:flex;align-items:center;gap:6px}.ctl label{flex:1}
+.ctl .top button{padding:0 8px}.ctl input[type=number]{width:72px;padding:2px 6px;text-align:right}.ctl .u{width:30px;color:var(--mut)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);margin:2px 0 0}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:8px 0 4px;border-bottom:1px solid var(--line)}
+canvas{width:100%;display:block;border-radius:8px}#scope{height:320px;background:#07140f;touch-action:none}
+.runbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12px;color:var(--mut)}
+.runbar input{vertical-align:middle;width:110px;accent-color:var(--acc)}#run{min-width:92px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px}.chip b{font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--soft);border-radius:8px;padding:8px;overflow-x:auto;white-space:pre}
+#bode{height:240px;border:1px solid var(--line)}#msg{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--soft)}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.exp{grid-template-columns:1fr}}.exp ol{padding-left:20px;margin:6px 0}
+.lang{display:inline-flex}.lang button{border-radius:0}.lang button:first-child{border-radius:7px 0 0 7px}.lang button:last-child{border-radius:0 7px 7px 0}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+dialog{width:min(680px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 18px 14px}
+dialog::backdrop{background:#0008}dialog h3{font-size:14px;margin:14px 0 4px;color:var(--acc)}dialog ol,dialog ul{padding-left:20px;margin:4px 0}
+.ghead{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.ghead h2{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">EIW</span>
+  <div><h1 data-en="Filter_03 · Active filters: first order and Sallen-Key">Filter_03 · Bộ lọc tích cực bậc 1 và bậc 2 (Sallen-Key)</h1><p data-en="Simulation lab for study and research · Op-amp filters, gain K, Q factor, op-amp limits and applications">Phòng thí nghiệm mô phỏng phục vụ học tập và nghiên cứu · Bộ lọc dùng op-amp, độ lợi K, hệ số Q, giới hạn của op-amp và ứng dụng</p></div>
+  <span class="sp"></span><span id="state"></span>
+  <span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span>
+  <button id="help" data-en="? User guide">? Hướng dẫn</button>
+  <button id="reset" data-en="↺ Defaults">↺ Mặc định</button>
+</header>
+<dialog id="guide"><div class="ghead"><h2 data-en="User guide">Hướng dẫn sử dụng</h2><button id="gclose" data-en="✕ Close">✕ Đóng</button></div><div id="guideBody"></div></dialog>
+<template id="guideVi"><h3>Bắt đầu nhanh</h3><ol><li>Chọn dạng bộ lọc: bậc 1 thông thấp/thông cao hoặc Sallen-Key bậc 2 thông thấp/thông cao.</li><li>Chỉnh R1, R2, C1, C2 và độ lợi K ở <b>Thông số</b> hoặc bấm vào linh kiện; theo dõi f0, Q ở <b>Kết quả đo</b>.</li><li>Tăng K để thấy Q tăng; giảm GBW của op-amp để thấy giới hạn tần số cao; dùng tín hiệu <b>Vuông</b> để thấy dao động tắt dần.</li></ol><h3>Ứng dụng</h3><ul><li>Lọc chống chồng phổ trước ADC và lọc tái tạo sau DAC.</li><li>Lọc nhiễu cho cảm biến sinh học (ECG, EMG) và thiết bị đo.</li><li>Mạch điều chỉnh âm sắc, phân tần loa tích cực, lọc ù và lọc rung ồn tần thấp (rumble).</li><li>Tầng cơ sở để ghép tầng thành bộ lọc bậc cao (bài Filter_04).</li></ul><h3>Những điểm quan trọng cần nắm</h3><ul><li>Op-amp có trở kháng vào lớn và trở kháng ra nhỏ nên tải và các tầng sau hầu như không làm lệch fc (khác với bộ lọc RC thụ động).</li><li>Độ lợi vùng thông K = 1 + Rf/Rg.</li><li>Sallen-Key: f0 = 1/(2π√(R1R2C1C2)); Q = √A/B với A = R1R2C1C2.</li><li>Khi K = 1, Q chỉ phụ thuộc tỉ số linh kiện; tăng K làm Q tăng, và K ≥ 3 thì mạch mất ổn định (tự dao động).</li><li>Bậc 2 dốc ±40 dB/decade; Q = 0,707 cho đáp ứng phẳng tối đa (Butterworth).</li><li>Op-amp thực có tích số độ lợi–băng thông GBW; nên chọn GBW ≥ 100·K·f0, nếu không f0 và Q bị lệch.</li><li>Điện áp ra bị giới hạn bởi nguồn cấp op-amp: tín hiệu lớn sẽ bị cắt đỉnh.</li><li>Sai số linh kiện (R 1 %, C 5–10 %) làm lệch f0 và Q; mạch Q cao rất nhạy.</li></ul><h3>Giới hạn của mô phỏng</h3><p>Op-amp mô hình một cực (GBW) với trở kháng ra bằng 0, bỏ qua độ trượt (slew rate), nhiễu và điện áp lệch; trạng thái xác lập tuyến tính, có cắt đỉnh ở ngõ ra.</p></template>
+<template id="guideEn"><h3>Quick start</h3><ol><li>Pick the filter: first-order low-pass/high-pass or Sallen-Key second-order low-pass/high-pass.</li><li>Change R1, R2, C1, C2 and the gain K in <b>Parameters</b> or click a part; follow f0 and Q in <b>Measurements</b>.</li><li>Raise K to see Q grow; lower the op-amp GBW to see the high-frequency limit; use the <b>Square</b> signal to see ringing.</li></ol><h3>Applications</h3><ul><li>Anti-aliasing before an ADC and reconstruction after a DAC.</li><li>Noise filtering for biomedical sensors (ECG, EMG) and instruments.</li><li>Tone controls, active speaker crossovers, hum and rumble filters.</li><li>The building block for cascaded higher-order filters (lesson Filter_04).</li></ul><h3>Key points</h3><ul><li>An op-amp has high input and low output impedance, so loads and following stages barely move fc (unlike a passive RC filter).</li><li>Pass-band gain K = 1 + Rf/Rg.</li><li>Sallen-Key: f0 = 1/(2π√(R1R2C1C2)); Q = √A/B with A = R1R2C1C2.</li><li>With K = 1, Q depends only on component ratios; raising K raises Q, and K ≥ 3 makes the circuit unstable (it oscillates).</li><li>Second order rolls off at ±40 dB/decade; Q = 0.707 gives the maximally flat (Butterworth) response.</li><li>A real op-amp has a gain–bandwidth product GBW; choose GBW ≥ 100·K·f0 or f0 and Q drift.</li><li>The output is limited by the op-amp supply: large signals are clipped.</li><li>Component tolerances (R 1 %, C 5–10 %) shift f0 and Q; high-Q designs are very sensitive.</li></ul><h3>Limits of the simulation</h3><p>Single-pole op-amp (GBW) with zero output impedance; slew rate, noise and offset are ignored; the response is linear steady-state with output clipping.</p></template>
+<main>
+<div class="col">
+  <section>
+    <h2><b>1</b><span data-en="Schematic">Sơ đồ nguyên lý</span>
+      <span class="tools"><label><span data-en="Filter">Bộ lọc</span> <select id="ftype"><option value="sklp" data-en="Sallen-Key low-pass">Sallen-Key thông thấp</option><option value="skhp" data-en="Sallen-Key high-pass">Sallen-Key thông cao</option><option value="a1lp" data-en="1st-order low-pass">Bậc 1 thông thấp</option><option value="a1hp" data-en="1st-order high-pass">Bậc 1 thông cao</option></select></label><label><span data-en="Signal">Tín hiệu</span> <select id="wave"><option value="sin" data-en="Sine">Hình sin</option><option value="sq" data-en="Square">Vuông</option><option value="tri" data-en="Triangle">Tam giác</option><option value="mix" data-en="Sine + noise">Sin + nhiễu</option></select></label><label><input type="checkbox" id="showV" checked> <span data-en="Values">Hiện trị số</span></label></span></h2>
+    <div id="schemWrap"><svg id="schem" viewBox="20 40 690 430" role="img" aria-label="Sơ đồ khuếch đại vi sai"></svg><div id="pop"></div></div>
+    <div style="font-size:12px;color:var(--mut)" data-en="Click a component to change its value.">Bấm vào linh kiện để thay đổi giá trị.</div>
+  </section>
+  <section>
+    <h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span>
+      <span class="tools"><label>CH1 <select id="vd1"></select></label><label>CH2 <select id="vd2"></select></label>
+<label><span data-en="Input">Ngõ vào</span> <select id="ins"><option value="vs">vs</option></select></label>
+<label><span data-en="Output">Ngõ ra</span> <select id="src"><option value="vo">vo</option></select></label>
+        <label><input type="checkbox" id="overlay"> <span data-en="Overlay channels">Chồng 2 kênh</span></label></span></h2>
+    <div class="runbar"><button id="run" class="pri"></button>
+      <label><span data-en="Display">Hiển thị</span> <select id="mode"><option value="roll" data-en="Running wave">Sóng chạy</option><option value="sweep" data-en="Sweeping beam">Tia quét</option></select></label>
+      <label><span data-en="Speed">Tốc độ</span> <input type="range" id="speed" min="0.1" max="3" step="0.1" value="0.8"></label>
+      <span data-en="Motion is slowed down for viewing">Chuyển động được làm chậm để dễ quan sát</span></div>
+    <canvas id="scope"></canvas><div class="chips" id="scopeInfo"></div>
+  </section>
+  <section>
+    <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
+    <div id="msg"></div><div id="res"></div>
+    <details open><summary data-en="Frequency response (gain and phase)">Đáp ứng tần số (độ lợi và pha)</summary><canvas id="bode"></canvas>
+      <div style="font-size:12px;color:var(--mut)" data-en="Blue: gain (dB) · Orange dashed: phase (right axis) · Red: operating frequency · Green: noise frequency">Xanh: độ lợi (dB) · Cam nét đứt: pha (trục phải) · Đỏ: tần số đang dùng · Lục: tần số nhiễu</div></details>
+    <details><summary data-en="Formulas and step-by-step calculation">Công thức và phép tính từng bước</summary><div class="f" id="formula"></div></details>
+  </section>
+</div>
+<div class="col"><section class="stick"><h2><b>2</b><span data-en="Parameters">Thông số</span></h2><div id="params"></div></section></div>
+<section class="wide"><h2><b>5</b><span data-en="Explore – guided experiments">Khám phá – thí nghiệm có hướng dẫn</span></h2><div id="tabs" role="tablist"></div><div id="expBody"></div></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const VT=0.026,VSAT=0.2;
+const DEF={R1:10e3,R2:10e3,C1:22e-9,C2:11e-9,K:1,GBW:10e6,Vsup:12,Rs:10,Vs:1,f:1000,Vn:0.5,fn:5000};
+let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+const t=(a,b)=>lang==='en'?b:a;
+let P={...DEF},useRL=false,R=null,popK=null;
+const DEFS=[
+ ['R1','Điện trở R1|Resistor R1','kΩ',1e3,0.1e3,1e6,true,'Mạng lọc RC'],
+ ['R2','Điện trở R2 (chỉ bậc 2)|Resistor R2 (2nd order only)','kΩ',1e3,0.1e3,1e6,true,'Mạng lọc RC'],
+ ['C1','Tụ C1|Capacitor C1','nF',1e-9,0.1,1e4,true,'Mạng lọc RC'],
+ ['C2','Tụ C2 (chỉ bậc 2)|Capacitor C2 (2nd order only)','nF',1e-9,0.1,1e4,true,'Mạng lọc RC'],
+ ['Rs','Nội trở nguồn Rs|Source resistance Rs','Ω',1,1,1e5,true,'Mạng lọc RC'],
+ ['K','Độ lợi K = 1 + Rf/Rg|Gain K = 1 + Rf/Rg','',1,1,3.5,false,'Op-amp'],
+ ['GBW','Tích GBW của op-amp|Op-amp GBW','MHz',1e6,0.01,100,true,'Op-amp'],
+ ['Vsup','Nguồn cấp op-amp ±V|Op-amp supply ±V','V',1,3,18,false,'Op-amp'],
+ ['Vs','Biên độ đỉnh vs|Peak vs','V',1,0.01,10,true,'Tín hiệu'],
+ ['f','Tần số tín hiệu f|Signal frequency f','Hz',1,1,1e6,true,'Tín hiệu'],
+ ['Vn','Biên độ nhiễu (đỉnh)|Noise amplitude (peak)','V',1,0,3,false,'Tín hiệu'],
+ ['fn','Tần số nhiễu fn|Noise frequency fn','Hz',1,1,1e6,true,'Tín hiệu']];
+const GRP={'Mạng lọc RC':'RC network','Op-amp':'Op-amp','Tín hiệu':'Signal'};
+const nm=d=>d[1].split('|')[lang==='en'?1:0];
+const D=Object.fromEntries(DEFS.map(d=>[d[0],d]));
+const sig=(x,n=3)=>Number(x.toPrecision(n));
+function eng(x,u,n=3){if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0 '+u;
+ const Q=[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+ const [m,p]=Q.find(a=>Math.abs(x)>=a[0]*0.9995)||Q[6];return sig(x/m,n)+' '+p+u;}
+/* ---------- Điều khiển ---------- */
+const toPos=(d,v)=>d[6]?1000*Math.log(v/d[4])/Math.log(d[5]/d[4]):1000*(v-d[4])/(d[5]-d[4]);
+const fromPos=(d,p)=>{const v=d[6]?d[4]*Math.pow(d[5]/d[4],p/1000):d[4]+(d[5]-d[4])*p/1000;
+ if(d[0].startsWith('beta')||d[0]==='Rs')return Math.round(v);if(d[0]==='Vcc')return Math.round(v*2)/2;return sig(v,d[0]==='VBE'?2:3);};
+function makeCtl(k){const d=D[k],e=document.createElement('div');e.className='ctl';e.dataset.k=k;
+ e.innerHTML=`<div class="top"><label>${nm(d)}</label><button type="button" aria-label="−">−</button><input type="number" step="any"><button type="button" aria-label="+">+</button><span class="u">${d[2]}</span></div><input type="range" min="0" max="1000">`;
+ const [n,r]=e.querySelectorAll('input');r.oninput=()=>setP(k,fromPos(d,+r.value),r);
+ n.onchange=()=>{const v=parseFloat(n.value);if(isFinite(v))setP(k,Math.min(d[5],Math.max(d[4],v*d[3])));else sync();};e.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const s=i?1:-1,step={Vn:.05,K:.05,Vsup:.5}[k],v=d[6]?sig(P[k]*(s>0?1.05:1/1.05),3):sig(P[k]+s*step,4);setP(k,Math.min(d[5],Math.max(d[4],v)));});
+ return e;}
+function sync(skip){document.querySelectorAll('.ctl').forEach(e=>{const d=D[e.dataset.k],[n,r]=e.querySelectorAll('input');n.value=sig(P[d[0]]/d[3],4);if(r!==skip)r.value=toPos(d,P[d[0]]);});}
+function setP(k,v,skip){P[k]=v;sync(skip);schedule();}
+let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update();});}}
+let grp='';DEFS.forEach(d=>{if(d[7]!==grp){grp=d[7];$('params').insertAdjacentHTML('beforeend',`<div class="grp" data-en="${GRP[grp]}">${grp==='Tụ điện'?'Mạch cộng hưởng':grp}</div>`);}$('params').appendChild(makeCtl(d[0]));});
+
+/* ---------- Tính toán ---------- */
+const TAU=2*Math.PI,ft=()=>$('ftype').value,wv=()=>$('wave').value;
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];},ca=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+/* hàm truyền phức: op-amp một cực, G = 1/(1/K + j f/GBW) */
+function Hf(fr){const {R1,R2,C1,C2,K,GBW,Rs}=P,w=TAU*fr,k=ft(),G=cd([1,0],[1/K,fr/GBW]);let H;
+ const Y1=cd([0,w*C1],[1,w*C1*Rs]);
+ if(k==='a1lp')H=cd(G,[1,w*(R1+Rs)*C1]);
+ else if(k==='a1hp'){const n=cm(Y1,[R1,0]);H=cm(G,cd(n,ca([1,0],n)));}
+ else if(k==='sklp'){const Rp=R1+Rs,A=Rp*R2*C1*C2,B=[C2*(Rp+R2)+Rp*C1*(1-G[0]),-Rp*C1*G[1]];H=cd(G,[1-w*w*A-w*B[1],w*B[0]]);}
+ else{const Ra=R1,Rb=R2,T=[0,w*C2*Ra*Rb],oneK=[1-G[0],-G[1]],num=cm(G,cm(Y1,T));
+  let den=ca(cm(Y1,ca(T,[Ra,0])),ca([0,w*C2*Ra],ca(cm([0,w*C2*Rb],oneK),[1,0])));H=cd(num,den);}
+ return [Math.hypot(H[0],H[1]),Math.atan2(H[1],H[0])];}
+function comps(){const {Vs,f,Vn,fn}=P,w=wv(),c=[];
+ if(w==='sq'){const N=101;for(let n=1;n<=N;n+=2){const s=Math.sin(Math.PI*n/(2*N+2))/(Math.PI*n/(2*N+2));c.push({fr:n*f,a:4*Vs/(Math.PI*n)*s});}}
+ else if(w==='tri'){for(let n=1;n<=31;n+=2)c.push({fr:n*f,a:8*Vs/(Math.PI*Math.PI*n*n)*(((n-1)/2)%2?-1:1)});}
+ else{c.push({fr:f,a:Vs});if(w==='mix'&&Vn>0)c.push({fr:fn,a:Vn});}
+ return c;}
+let CS=[];
+const lim=()=>P.Vsup-1.5;
+function sigAt(u){const t=u/P.f;let a=0,b=0;for(const k of CS){const s=TAU*k.fr*t;a+=k.a*Math.sin(s);b+=k.a*k.m*Math.sin(s+k.p);}return {vs:a,vo:Math.max(-lim(),Math.min(lim(),b)),raw:b};}
+function compute(){const {R1,R2,C1,C2,K,Rs,f,fn,GBW}=P,k=ft(),o={k,K};
+ CS=comps().map(q=>{const [m,p]=Hf(q.fr);return {...q,m,p};});
+ if(k==='a1lp'||k==='a1hp'){o.f0=1/(TAU*(R1+Rs)*C1);o.Q=NaN;o.stable=true;}
+ else{const A=k==='sklp'?(R1+Rs)*R2*C1*C2:C1*C2*R1*R2,B=k==='sklp'?C2*(R1+Rs+R2)+(R1+Rs)*C1*(1-K):R1*(C1+C2)+R2*C2*(1-K);o.f0=1/(TAU*Math.sqrt(A));o.Q=Math.sqrt(A)/B;o.stable=B>0;o.zeta=B/(2*Math.sqrt(A));}
+ const [m,p]=Hf(f),[mn]=Hf(fn);o.m=m;o.p=p;o.mn=mn;o.lp=k.endsWith('lp');
+ const N=3000,fs=[...Array(N+1)].map((_,i)=>o.f0*10**(-2+4*i/N)),mg=fs.map(x=>Hf(x)[0]),lv=K*Math.SQRT1_2,cr=[];
+ for(let i=0;i<N;i++)if((mg[i]-lv)*(mg[i+1]-lv)<0){const a=Math.log(fs[i]),b=Math.log(fs[i+1]);cr.push(Math.exp(a+(b-a)*(lv-mg[i])/(mg[i+1]-mg[i])));}
+ o.fc3=cr.length?(o.lp?cr[cr.length-1]:cr[0]):NaN;const pk=Math.max(...mg);o.peak=pk>K*1.001?pk/K:NaN;o.fpk=fs[mg.indexOf(pk)];
+ o.m10=Hf(o.lp?10*o.f0:o.f0/10)[0]/K;o.gbwr=GBW/(K*o.f0);
+ const M=900,s=[...Array(M)].map((_,i)=>sigAt(3*i/M)),pp=g=>Math.max(...s.map(x=>x[g]))-Math.min(...s.map(x=>x[g]));
+ o.vipp=pp('vs');o.vopp=pp('vo');o.clip=s.some(x=>Math.abs(x.raw)>lim());o.max={vs:Math.max(...s.map(x=>Math.abs(x.vs))),vo:Math.max(...s.map(x=>Math.abs(x.vo)))};
+ o.snr=wv()==='mix'&&P.Vn>0&&mn>0?20*Math.log10(m/mn):NaN;o.gmax=Math.max(pk,K);return o;}
+
+/* ---------- Sơ đồ ---------- */
+const part=(k,x,y,wd,ht,body)=>`<g class="part" data-k="${k}" tabindex="0" role="button" aria-label="${t('Sửa','Edit')} ${nm(D[k])}"><rect class="hit" x="${x}" y="${y}" width="${wd}" height="${ht}" rx="8"/>${body}</g>`;
+const tx=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" style="fill:var(--ink)"/>`;
+const w=d=>`<path class="w" d="${d}"/>`;
+const resH=(x,y)=>w(`M${x} ${y}l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9`);
+const resV=(x,y)=>w(`M${x} ${y}l9 5-18 10 18 10-18 10 18 10-18 10 9 5`);
+const capH=(x,y)=>w(`M${x} ${y-18}v36M${x+14} ${y-18}v36`);
+const capV=(x,y)=>w(`M${x-18} ${y}h36M${x-18} ${y+14}h36`);
+const lab=(x,y,n,val,a='middle')=>tx(x,y-14,n,'',a)+tx(x,y+26,val,'val',a);
+function drawSchem(){const k=ft(),v=$('showV').checked,gnd=(x,y)=>w(`M${x-18} ${y}h36M${x-11} ${y+8}h22M${x-4} ${y+16}h8`),Y=180,fb=P.K>1.001;
+ let s=w(`M80 ${Y}V276M80 324V440M80 ${Y}H120M80 440H470M500 ${Y}H430`)+gnd(80,440)+`<circle cx="680" cy="200" r="5" style="fill:var(--card)" class="w"/>`;
+ s+=part('Vs',35,262,130,60,`<circle cx="80" cy="300" r="24" class="w"/>`+w('M66 300q7-16 14 0t14 0')+tx(114,296,'vs')+tx(114,316,eng(P.Vs,'V'),'val'));
+ s+=part('Rs',110,150,80,70,resH(120,Y)+lab(150,Y,'Rs',eng(P.Rs,'Ω')));
+ s+=w(`M180 ${Y}H${k==='a1hp'?215:k==='skhp'?205:k==='sklp'?200:210}`);
+ const Rr=(key,x,nm_,val)=>part(key,x-10,150,80,70,resH(x,Y)+lab(x+30,Y,nm_,val));
+ const Cc=(key,x,nm_,val)=>part(key,x-14,148,42,76,capH(x,Y)+tx(x+7,Y-24,nm_,'','middle')+tx(x+7,Y+36,val,'val','middle'));
+ if(k==='a1lp')s+=Rr('R1',210,'R1',eng(P.R1,'Ω'))+w(`M270 ${Y}H430M400 ${Y}V240M400 254V440`)+capV(400,240)+dot(400,Y)+part('C1',290,230,110,44,tx(372,246,'C1','','end')+tx(372,266,eng(P.C1,'F'),'val','end'));
+ else if(k==='a1hp')s+=Cc('C1',215,'C1',eng(P.C1,'F'))+w(`M229 ${Y}H430M400 ${Y}V195M400 255V440`)+resV(400,195)+dot(400,Y)+part('R1',290,205,110,60,tx(382,230,'R1','','end')+tx(382,248,eng(P.R1,'Ω'),'val','end'));
+ else if(k==='sklp'){s+=Rr('R1',200,'R1',eng(P.R1,'Ω'))+w(`M260 ${Y}H310M370 ${Y}H430M285 ${Y}V110H440M454 110H640V200M420 ${Y}V240M420 254V440`)+resH(310,Y)+capH(440,110)+capV(420,240)+dot(285,Y)+dot(420,Y)
+   +part('R2',300,150,80,70,lab(340,Y,'R2',eng(P.R2,'Ω')))+part('C1',428,80,60,66,tx(447,86,'C1','','middle')+tx(447,142,eng(P.C1,'F'),'val','middle'))+part('C2',300,228,110,44,tx(392,246,'C2','','end')+tx(392,266,eng(P.C2,'F'),'val','end'));}
+ else{s+=Cc('C1',205,'C1',eng(P.C1,'F'))+w(`M219 ${Y}H310M324 ${Y}H430M285 ${Y}V110H400M460 110H640V200M420 ${Y}V195M420 255V440`)+capH(310,Y)+resH(400,110)+resV(420,195)+dot(285,Y)+dot(420,Y)
+   +part('R1',390,80,80,66,lab(430,110,'R1',eng(P.R1,'Ω')))+part('C2',300,148,42,76,tx(317,Y-24,'C2','','middle')+tx(317,Y+36,eng(P.C2,'F'),'val','middle'))+part('R2',300,205,110,60,tx(402,230,'R2','','end')+tx(402,248,eng(P.R2,'Ω'),'val','end'));}
+ s+=part('GBW',495,138,115,126,`<path d="M500 140V260L600 200Z" style="fill:var(--card)" class="w"/>`+tx(508,186,'+')+tx(508,230,'−')+tx(555,132,'GBW = '+eng(P.GBW,'Hz'),'val','middle'));
+ s+=w('M600 200H680')+dot(640,200)+w(`M640 200V300`);
+ s+=w('M470 220H500M470 220V300');
+ if(fb){s+=w('M640 300H610M550 300H470')+resH(550,300)+w('M470 300V315M470 375V440')+resV(470,315)+part('K',530,264,120,60,lab(580,300,'Rf',eng(10e3*(P.K-1),'Ω')))+part('K',484,320,100,56,tx(490,346,'Rg')+tx(490,364,'10 kΩ','val'));}
+ else s+=w('M640 300H470');
+ s+=tx(680,184,'vo','','middle');
+ if(v&&R)s+=tx(300,64,'f0 = '+eng(R.f0,'Hz')+(isNaN(R.Q)?'':'   Q = '+sig(R.Q,3))+'   K = '+sig(P.K,3),'volt','middle')+tx(300,84,'|H(f)| = '+sig(20*Math.log10(R.m),3)+' dB   φ = '+sig(R.p*180/Math.PI,3)+'°','cur','middle');
+ $('schem').innerHTML=s;if(popK)$('schem').querySelectorAll(`[data-k="${popK}"]`).forEach(g=>g.classList.add('sel'));}
+function openPop(k,g){popK=k;const pop=$('pop');pop.innerHTML='';pop.appendChild(makeCtl(k));if(k==='Vs')['f','Vn','fn'].forEach(x=>pop.appendChild(makeCtl(x)));if(k==='GBW')pop.appendChild(makeCtl('Vsup'));
+ pop.insertAdjacentHTML('beforeend',`<button>${t('Đóng','Close')}</button>`);pop.querySelector('button').onclick=closePop;pop.style.display='block';
+ const wr=$('schemWrap').getBoundingClientRect(),b=g.getBoundingClientRect();pop.style.left=Math.max(0,Math.min(wr.width-254,b.left-wr.left))+'px';
+ let top=b.bottom-wr.top+6;if(top+pop.offsetHeight>wr.height)top=Math.max(0,b.top-wr.top-pop.offsetHeight-6);pop.style.top=top+'px';sync();drawSchem();}
+function closePop(){popK=null;$('pop').style.display='none';drawSchem();}
+$('schem').addEventListener('click',e=>{const g=e.target.closest('.part');g?openPop(g.dataset.k,g):closePop();});
+$('schem').addEventListener('keydown',e=>{const g=e.target.closest('.part');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(g.dataset.k,g);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+
+/* ---------- Canvas ---------- */
+function ctxOf(c){const r=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.font='11px system-ui';return [x,W,H];}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function line(x,pts,col,wd=1.5,dash=[]){x.beginPath();x.setLineDash(dash);pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=col;x.lineWidth=wd;x.stroke();x.setLineDash([]);}
+
+/* ---------- Dao động ký ---------- */
+const STEPS=[1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2,0.1,0.2,0.5,1,2,5,10];
+const DIV=()=>t('ô','div');
+function fillDiv(){['vd1','vd2'].forEach(id=>{const v=$(id).value||'0';$(id).innerHTML=`<option value="0">${t('Tự động','Auto')}</option>`+STEPS.map(s=>`<option value="${s}">${eng(s,'')}/${DIV()}</option>`).join('');$(id).value=v;$(id).onchange=drawScope;});}
+let cursor=null,phase=0,last=null,running=!matchMedia('(prefers-reduced-motion: reduce)').matches;const SPAN=3;
+function drawScope(){
+ const c=$('scope'),r=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W||!R)return;
+ if(c.width!==Math.round(W*r)||c.height!==Math.round(H*r)){c.width=Math.round(W*r);c.height=Math.round(H*r);}
+ const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.font='11px system-ui';x.textAlign='left';
+ const over=$('overlay').checked,src=$('src').value,ins=$('ins').value,sweep=$('mode').value==='sweep',a=u=>sigAt(u)[ins],b=u=>sigAt(u)[src];
+ for(let i=0;i<=10;i++){const X=Math.round(i*W/10)+.5;line(x,[[X,0],[X,H]],'#1c3f31',1);}
+ for(let j=0;j<=8;j++){const Y=Math.round(j*H/8)+.5;line(x,[[0,Y],[W,Y]],j===4?'#3d7a61':'#1c3f31',1);}
+ const div=over?3.6:1.7,auto=m=>{return STEPS.find(s=>s*div>=m*1.05)||10;};
+ const n2=src,s1=+$('vd1').value||auto(R.max[ins]),s2=+$('vd2').value||auto(R.max[src]),z1=over?H/2:H/4,z2=over?H/2:3*H/4;
+ if(!over)line(x,[[0,H/2],[W,H/2]],'#6aa88c',1.5);
+ const M=600,beam=(phase/SPAN)%1;
+ const trace=(arr,z,s,col)=>{const pt=p=>[p*W,z-arr(p*SPAN+(sweep?0:phase))/s*H/8];
+  x.save();x.strokeStyle=col;x.lineWidth=2;x.lineJoin='round';x.shadowColor=col;x.shadowBlur=8;
+  if(!sweep){x.beginPath();for(let i=0;i<=M;i++){const q=pt(i/M);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();}
+  else{const G=30;for(let g=0;g<G;g++){const age=((beam-(g+.5)/G)%1+1)%1;x.globalAlpha=Math.max(.12,1-age);x.beginPath();
+    for(let i=0;i<=M/G;i++){const q=pt((g+i*G/M)/G);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();}
+   const d=pt(beam);x.globalAlpha=1;x.shadowBlur=16;x.fillStyle='#fff';x.beginPath();x.arc(d[0],d[1],3.5,0,7);x.fill();}
+  x.restore();};
+ trace(a,z1,s1,css('--ch1'));trace(b,z2,s2,css('--ch2'));
+ x.fillStyle=css('--ch1');x.fillText(`CH1 ${ins}  ${eng(s1,'V')}/${DIV()}`,8,14);
+ x.fillStyle=css('--ch2');x.fillText(`CH2 ${n2}  ${eng(s2,'V')}/${DIV()}`,8,over?28:H/2+16);
+ x.fillStyle='#8fc7ae';x.textAlign='right';x.fillText(`${eng(SPAN/P.f/10,'s')}/${DIV()}   ${running?'● RUN':'❚❚ STOP'}`,W-8,14);
+ if(cursor!==null){const X=cursor*W,u=cursor*SPAN+(sweep?0:phase);line(x,[[X,0],[X,H]],'#ffffff88',1,[4,3]);
+  x.fillStyle='#fff';x.fillText(`t=${eng(cursor*SPAN/P.f,'s')}  ${ins}=${eng(a(u),'V')}  ${n2}=${eng(b(u),'V')}`,W-8,H-8);}}
+function tick(now){const dt=last===null?0:Math.min(0.1,(now-last)/1000);last=now;if(running){phase=(phase+dt*+$('speed').value)%(SPAN*1000);drawScope();}requestAnimationFrame(tick);}
+const runLabel=()=>{$('run').textContent=running?t('⏸ Dừng','⏸ Stop'):t('▶ Chạy','▶ Run');};
+$('run').onclick=()=>{running=!running;runLabel();drawScope();};$('mode').onchange=drawScope;
+const sc=$('scope');sc.onpointermove=sc.onpointerdown=e=>{const r=sc.getBoundingClientRect();cursor=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));drawScope();};
+sc.onpointerleave=()=>{cursor=null;drawScope();};
+
+/* ---------- Đáp ứng tần số ---------- */
+function drawBode(){const c=$('bode');if(!c||!c.clientWidth||!R)return;
+ const [x,W,H]=ctxOf(c),L=46,Rm=44,B=24,lo=Math.floor(Math.log10(Math.min(R.f0/50,P.f/3,P.fn/3))),hi=Math.ceil(Math.log10(Math.max(R.f0*50,P.f*3,P.fn*3))),
+ X=f=>L+(Math.log10(f)-lo)/(hi-lo)*(W-L-Rm),top=6,dbT=Math.min(80,Math.ceil(20*Math.log10(R.gmax)/10)*10+10),dbB=dbT-80,Y=d=>top+(dbT-Math.max(dbB,Math.min(dbT,d)))/(dbT-dbB)*(H-B-top),Yp=p=>top+(180-p)/360*(H-B-top);
+ x.fillStyle=css('--mut');x.font='11px system-ui';
+ for(let k=lo;k<=hi;k++){line(x,[[X(10**k),top],[X(10**k),H-B]],css('--line'),1);x.textAlign='center';x.fillText(eng(10**k,'Hz',1),Math.min(W-Rm-6,Math.max(L+10,X(10**k))),H-8);}
+ x.textAlign='right';for(let d=dbB;d<=dbT;d+=10){line(x,[[L,Y(d)],[W-Rm,Y(d)]],css('--line'),1);x.fillText(d,L-4,Y(d)+4);}
+ x.textAlign='left';[-180,-90,0,90,180].forEach(p=>x.fillText(p+'°',W-Rm+6,Yp(p)+4));
+ const g=f=>20*Math.log10(Math.max(1e-9,Hf(f)[0])),ph=f=>Hf(f)[1]*180/Math.PI,N=400,F=i=>10**(lo+(hi-lo)*i/N);
+ const ref=20*Math.log10(P.K)-3;line(x,[[L,Y(ref)],[W-Rm,Y(ref)]],'#8a8a8a',1,[3,3]);
+ line(x,[...Array(N+1)].map((_,i)=>[X(F(i)),Y(g(F(i)))]),css('--acc'),2.5);
+ line(x,[...Array(N+1)].map((_,i)=>[X(F(i)),Yp(ph(F(i)))]),'#f08c00',1.6,[5,3]);
+ line(x,[[X(R.f0),top],[X(R.f0),H-B]],css('--acc'),1,[2,3]);x.fillStyle=css('--acc');x.textAlign='center';x.fillText('f0',X(R.f0),top+10);
+ const dotAt=(f,col,lab)=>{x.fillStyle=col;x.beginPath();x.arc(X(f),Y(g(f)),5,0,7);x.fill();x.textAlign='left';x.fillText(lab,X(f)+7,Y(g(f))-6);};
+ dotAt(P.f,css('--bad'),'f');if(wv()==='mix'&&P.Vn>0)dotAt(P.fn,'#2e9e5b','fn');}
+
+/* ---------- Kết quả ---------- */
+function status(){const two=R.k.startsWith('sk');
+ if(!R.stable)return [t('MẤT ỔN ĐỊNH','UNSTABLE'),'--bad',t('K quá lớn so với ngưỡng (Q âm): mạch tự dao động, mô hình tuyến tính không còn đúng. Giảm K.','K exceeds the limit (negative Q): the circuit oscillates and the linear model no longer holds. Lower K.')];
+ if(R.clip)return [t('CẮT ĐỈNH','CLIPPING'),'--warn',t('Ngõ ra chạm giới hạn nguồn cấp op-amp. Giảm vs, K hoặc tăng nguồn cấp.','The output hits the op-amp supply limit. Reduce vs or K, or raise the supply.')];
+ if(R.gbwr<20)return [t('GBW QUÁ THẤP','GBW TOO LOW'),'--warn',t('GBW chỉ gấp '+sig(R.gbwr,3)+' lần K·f0: op-amp làm lệch f0 và Q. Chọn GBW ≥ 100·K·f0.','GBW is only '+sig(R.gbwr,3)+' times K·f0: the op-amp shifts f0 and Q. Use GBW ≥ 100·K·f0.')];
+ if(two&&R.Q>Math.SQRT1_2&&Math.abs(Math.log(P.f/R.fpk))<0.15)return [t('ĐỈNH CỘNG HƯỞNG','RESONANT PEAK'),'--warn',t('Q > 0,707 nên biên độ bị nâng lên quanh f0.','Q > 0.707 lifts the gain near f0.')];
+ const r=isNaN(R.fc3)?0:P.f/R.fc3,pass=R.lp?r<0.7:r>1.4;
+ if(!isNaN(R.fc3)&&r>=0.7&&r<=1.4)return [t('VÙNG CHUYỂN TIẾP','TRANSITION'),'--warn',t('Gần tần số cắt: biên độ và pha thay đổi nhanh.','Near cut-off: amplitude and phase change quickly.')];
+ return pass?[t('VÙNG THÔNG','PASS-BAND'),'--ok',t('Tín hiệu đi qua với độ lợi K.','The signal passes with gain K.')]:[t('VÙNG CHẶN','STOP-BAND'),'--warn',t('Tín hiệu bị suy giảm '+(two?'40':'20')+' dB/decade.','The signal is attenuated at '+(two?'40':'20')+' dB/decade.')];}
+function render(){const [st,c,m]=status();$('state').textContent=st;$('state').style.color=`var(${c})`;$('msg').textContent=m;
+ const dB=v=>sig(20*Math.log10(v),3)+' dB',k=R.k,two=k.startsWith('sk'),F=v=>isNaN(v)?'—':eng(v,'Hz');
+ const g=[[t('Thông số bộ lọc','Filter parameters'),['f0',eng(R.f0,'Hz')],[t('Độ lợi vùng thông K','Pass-band gain K'),sig(P.K,3)+' ('+dB(P.K)+')'],['Q',isNaN(R.Q)?'—':sig(R.Q,3)],['ζ',two?sig(R.zeta,3):'—'],['fc (−3 dB)',F(R.fc3)],[t('Đỉnh cộng hưởng','Resonant peak'),isNaN(R.peak)?t('không có','none'):dB(R.peak)+' @ '+eng(R.fpk,'Hz')],[t('Độ dốc','Slope'),(R.lp?'−':'+')+(two?'40':'20')+' dB/decade'],[R.lp?t('Suy giảm tại 10·f0','Attenuation at 10·f0'):t('Suy giảm tại f0/10','Attenuation at f0/10'),dB(R.m10)]],
+ [t('Op-amp','Op-amp'),['GBW/(K·f0)',sig(R.gbwr,3)+(R.gbwr<100?t('  (nên ≥ 100)','  (should be ≥ 100)'):'')],[t('Giới hạn ra','Output limit'),'±'+sig(lim(),3)+' V']],
+ [t('Tại tần số f','At frequency f'),['|H(f)|',sig(R.m,3)+' ('+dB(R.m)+')'],[t('Pha φ','Phase φ'),sig(R.p*180/Math.PI,3)+'°'],['vs p-p',eng(R.vipp,'V')],['vo p-p',eng(R.vopp,'V')]]];
+ if(!isNaN(R.snr))g.push([t('Lọc nhiễu','Noise rejection'),[t('|H| tại fn','|H| at fn'),dB(R.mn)],[t('Cải thiện tỉ số tín/nhiễu','SNR improvement'),sig(R.snr,3)+' dB']]);
+ $('res').innerHTML=g.map(([h,...r])=>`<table><tr><th colspan="2" class="grp">${h}</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</table>`).join('');
+ $('scopeInfo').innerHTML=[['f0',eng(R.f0,'Hz')],['Q',isNaN(R.Q)?'—':sig(R.Q,3)],['|H|',dB(R.m)],['φ',sig(R.p*180/Math.PI,3)+'°']].map(a=>`<span class="chip">${a[0]} <b>${a[1]}</b></span>`).join('');
+ const Fm={sklp:'H(s) = K / (1 + sB + s²A)\nA = R1·R2·C1·C2   B = C2(R1 + R2) + R1·C1(1 − K)   (C1: '+t('tụ hồi tiếp','feedback cap')+', C2: '+t('tụ nối đất','ground cap')+')',skhp:'H(s) = K·s²A / (1 + sB + s²A)\nA = R1·R2·C1·C2   B = R1(C1 + C2) + R2·C2(1 − K)',a1lp:'H(s) = K / (1 + s·R·C)   '+t('(R gồm cả Rs)','(R includes Rs)'),a1hp:'H(s) = K·sRC / (1 + s·R·C)'}[k];
+ $('formula').textContent=`${Fm}\nf0 = 1/(2π√A) = ${eng(R.f0,'Hz')}${two?'   Q = √A/B = '+sig(R.Q,3)+'   ζ = 1/(2Q)':''}\nK = 1 + Rf/Rg = ${sig(P.K,3)}   ${t('Rf = (K − 1)·Rg với Rg = 10 kΩ','Rf = (K − 1)·Rg with Rg = 10 kΩ')}\n${two?t('K = 1: Q = 0,707 khi C1 = 2·C2 và R1 = R2 (thông thấp);','K = 1: Q = 0.707 when C1 = 2·C2 and R1 = R2 (low-pass);')+'\n'+t('K = 3 − 1/Q khi R1 = R2 và C1 = C2; K ≥ 3 → dao động.','K = 3 − 1/Q when R1 = R2 and C1 = C2; K ≥ 3 → oscillation.'):''}`;}
+function update(){R=compute();drawSchem();render();drawScope();drawBode();}
+
+/* ---------- Khám phá ---------- */
+const E=(title,set,goal,steps,q,a,c='sklp',wf='sin')=>({t:title,set,goal,steps,q,a,c,w:wf});
+const EXPS=[
+E(['1. Bậc 1 tích cực: độ lợi và cách ly','1. Active first order: gain and isolation'],{K:2,Rs:1000,f:658},['Thấy K đặt độ lợi, R + Rs đặt fc.','See K set the gain and R + Rs set fc.'],[['Bấm "Thiết lập" (bậc 1 thông thấp, K = 2).','Ghi độ lợi vùng thông và fc.','Đổi K = 1 và 3; đổi Rs = 10 Ω rồi so lại.'],['Press "Set up" (1st-order low-pass, K = 2).','Note the pass-band gain and fc.','Set K = 1 and 3; set Rs = 10 Ω and compare.']],['Vì sao không còn lo ảnh hưởng của tải?','Why is the load no longer a concern?'],['Op-amp có trở kháng vào rất lớn và trở kháng ra rất nhỏ nên tầng sau hầu như không kéo dòng khỏi mạng RC.','The op-amp has very high input and very low output impedance, so the next stage draws almost no current from the RC network.'],'a1lp'),
+E(['2. Bậc 2 dốc −40 dB/decade','2. Second order falls at −40 dB/decade'],{f:10230},['So sánh độ dốc với bậc 1.','Compare the slope with first order.'],[['Bấm "Thiết lập" (Sallen-Key, f ≈ 10·f0).','Ghi suy giảm; đổi sang bậc 1 và so sánh.','Đo pha khi f ≫ f0 (tiến tới −180°).'],['Press "Set up" (Sallen-Key, f ≈ 10·f0).','Note the attenuation; switch to first order and compare.','Read the phase for f ≫ f0 (tends to −180°).']],['Vì sao đáp ứng Q = 0,707 gọi là phẳng tối đa?','Why is Q = 0.707 called maximally flat?'],['Đó là giá trị Q lớn nhất để đáp ứng biên độ không có đỉnh trong dải thông (Butterworth).','It is the largest Q giving no peak in the pass-band (Butterworth).']),
+E(['3. Độ lợi K quyết định Q','3. Gain K sets Q'],{R1:10e3,R2:10e3,C1:15.9e-9,C2:15.9e-9,K:2,f:1000},['Điều chỉnh Q bằng độ lợi, không đổi f0.','Tune Q with gain without moving f0.'],[['Bấm "Thiết lập" (R1 = R2, C1 = C2, K = 2: Q = 1).','Đổi K: 1, 2, 2,5, 2,9 và ghi Q, đỉnh cộng hưởng.','Đặt K = 3,2: mạch mất ổn định.'],['Press "Set up" (R1 = R2, C1 = C2, K = 2: Q = 1).','Set K to 1, 2, 2.5, 2.9 and note Q and the peak.','Set K = 3.2: the circuit becomes unstable.']],['Công thức Q theo K khi các linh kiện bằng nhau?','Q versus K with equal components?'],['Q = 1/(3 − K): K càng gần 3 thì Q càng lớn và K = 3 là biên dao động.','Q = 1/(3 − K): the closer K is to 3 the higher Q is, and K = 3 is the oscillation boundary.']),
+E(['4. Dao động tắt dần theo Q','4. Ringing versus Q'],{R1:10e3,R2:10e3,C1:15.9e-9,C2:15.9e-9,K:2.8,f:100},['Nhìn Q qua đáp ứng sóng vuông.','See Q in the square-wave response.'],[['Bấm "Thiết lập" (sóng vuông 100 Hz, K = 2,8: Q ≈ 5).','Quan sát dao động tắt dần của vo.','Giảm K: 2, 1; dao động mất dần.'],['Press "Set up" (100 Hz square, K = 2.8: Q ≈ 5).','Watch vo ring.','Lower K to 2 and 1; the ringing fades.']],['Dao động tắt nhanh hay chậm phụ thuộc gì?','What sets how fast ringing decays?'],['Phụ thuộc ζ = 1/(2Q): Q càng cao thì dao động càng lâu.','It depends on ζ = 1/(2Q): the higher Q is, the longer it rings.'],'sklp','sq'),
+E(['5. Giới hạn GBW của op-amp','5. Op-amp GBW limit'],{R1:1000,R2:1000,C1:1.59e-9,C2:1.59e-9,K:2,f:100000,GBW:1e6},['Thấy op-amp chậm làm lệch đáp ứng.','See a slow op-amp distort the response.'],[['Bấm "Thiết lập" (f0 ≈ 100 kHz, GBW = 1 MHz).','Ghi đỉnh cộng hưởng và độ lợi tại f.','Tăng GBW lên 10 MHz, 100 MHz rồi so sánh.'],['Press "Set up" (f0 ≈ 100 kHz, GBW = 1 MHz).','Note the peak and the gain at f.','Raise GBW to 10 MHz and 100 MHz and compare.']],['Quy tắc chọn op-amp?','Rule for picking the op-amp?'],['GBW nên ≥ 100·K·f0; mạch Q cao cần GBW lớn hơn nữa.','GBW should be ≥ 100·K·f0; high-Q designs need even more.']),
+E(['6. Ứng dụng: lọc nhiễu cảm biến, chống chồng phổ','6. Application: sensor noise and anti-aliasing'],{f:200,Vn:0.5,fn:5000},['Triệt nhiễu cao tần mạnh hơn bộ lọc RC.','Reject high-frequency noise better than an RC.'],[['Bấm "Thiết lập" (tín hiệu 200 Hz + nhiễu 5 kHz).','Ghi cải thiện tỉ số tín/nhiễu (so với Filter_01).','Đổi sang bậc 1 và so sánh.'],['Press "Set up" (200 Hz signal + 5 kHz noise).','Note the SNR improvement (compare Filter_01).','Switch to first order and compare.']],['Vì sao bậc 2 phù hợp chống chồng phổ hơn?','Why is second order better for anti-aliasing?'],['Dốc −40 dB/decade nên cùng một tần số nhiễu bị triệt mạnh hơn, mà tín hiệu hữu ích vẫn đi qua với Q = 0,707.','The −40 dB/decade slope rejects the same noise harder while the useful signal passes with Q = 0.707.'],'sklp','mix'),
+E(['7. Ứng dụng: lọc rung ồn tần thấp (rumble)','7. Application: rumble filter'],{R1:11.2e3,R2:22.5e3,C1:100e-9,C2:100e-9,K:1,f:1000,Vn:1,fn:50},['Loại nhiễu 50 Hz khỏi tín hiệu âm thanh.','Remove 50 Hz hum from an audio signal.'],[['Bấm "Thiết lập" (Sallen-Key thông cao, f0 ≈ 100 Hz).','Ghi suy giảm tại fn và cải thiện tỉ số tín/nhiễu.','Tăng C1, C2 để dịch fc xuống rồi so lại.'],['Press "Set up" (Sallen-Key high-pass, f0 ≈ 100 Hz).','Note the attenuation at fn and the SNR improvement.','Raise C1 and C2 to move fc down and compare.']],['Vì sao thông cao bậc 2 hay dùng trong âm thanh?','Why are second-order high-passes common in audio?'],['Cắt tiếng ù và rung tần thấp mà vẫn giữ nguyên dải âm, đồng thời bỏ thành phần một chiều.','They cut hum and rumble yet keep the audio band, and remove DC.'],'skhp','mix')];
+let exp=0;
+function showExp(i){exp=i;const l=lang==='en'?1:0,e=EXPS[i];$('tabs').innerHTML='';
+ EXPS.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v.t[l];b.setAttribute('role','tab');b.setAttribute('aria-selected',j===i);b.onclick=()=>showExp(j);$('tabs').appendChild(b);});
+ $('expBody').innerHTML=`<div class="exp"><div><b>${t('Mục tiêu:','Goal:')}</b> ${e.goal[l]}<ol>${e.steps[l].map(s=>`<li>${s}</li>`).join('')}</ol><button class="pri" id="apply">▶ ${t('Thiết lập thí nghiệm','Set up experiment')}</button></div>
+  <div><b>${t('Câu hỏi:','Question:')}</b> ${e.q[l]}<details><summary>${t('Xem giải thích','Show explanation')}</summary><p>${e.a[l]}</p></details></div></div>`;
+ $('apply').onclick=()=>{P={...DEF,...e.set};$('ftype').value=e.c;$('wave').value=e.w;$('src').value='vo';closePop();sync();update();$('schem').scrollIntoView({behavior:'smooth',block:'center'});};}
+
+/* ---------- Ngôn ngữ ---------- */
+function applyLang(){document.documentElement.lang=lang;document.title=t('EIW · Filter_03 Bộ lọc tích cực bậc 1 và bậc 2','EIW · Filter_03 Active filters: first order and Sallen-Key');
+ document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.vi===undefined)e.dataset.vi=e.innerHTML;e.innerHTML=lang==='en'?e.dataset.en:e.dataset.vi;});
+ document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();showExp(exp);runLabel();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+$('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
+$('showV').onchange=drawSchem;$('src').onchange=$('ins').onchange=drawScope;$('overlay').onchange=drawScope;
+$('reset').onclick=()=>{P={...DEF};$('ftype').value='sklp';$('wave').value='sin';$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};
+window.addEventListener('resize',()=>{if(R){drawScope();drawBode();}});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>update());
+$('ftype').onchange=$('wave').onchange=()=>{closePop();update();};sync();applyLang();update();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

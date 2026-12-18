@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ cơ số và mã hóa</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{color-scheme:dark;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--line:#303c50}
+body{margin:0;padding:14px;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.45}
+header,.layout,details{max-width:1440px;margin:0 auto 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{color:var(--blue);font-size:21px;margin:0}h2{color:#91d595;font-size:16px;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:420px minmax(0,1fr);gap:14px}
+.layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:#1a202c;border:1px solid #2d3748;border-radius:12px;padding:12px 14px}
+button{cursor:pointer;background:#0f172a;border:1px solid #475569;color:#d0deef;border-radius:6px;padding:5px 10px;font-weight:600}
+button[aria-pressed=true]{border-color:var(--blue);background:#1c3941}
+input[type=text]{width:130px;background:#101724;color:var(--blue);border:1px solid #34445d;border-radius:5px;padding:4px 7px;font:600 14px Consolas,monospace}
+input[type=range]{accent-color:var(--blue)}
+svg{display:block;width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px}
+svg text{fill:#c1cfe3;font-size:12px;font-weight:600}svg .sw{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.row label{width:48px}
+summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}
+table{border-collapse:collapse;width:100%;margin-top:6px}td,th{border:1px solid var(--line);padding:4px 9px;text-align:left}
+td.v{font-family:Consolas,monospace;color:var(--lime);font-weight:700}
+code{color:#fcd376;font-family:Consolas,monospace}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <b>EIW Electronics Lab</b>
+ <h1 data-en="Number systems and codes">Hệ cơ số và mã hóa</h1>
+ <div><button id="vi">Tiếng Việt</button> <button id="en">English</button></div>
+</header>
+<div class="layout">
+<div>
+ <div class="card">
+  <h2 data-en="Circuit: binary to Gray converter">Sơ đồ: mạch đổi nhị phân sang mã Gray</h2>
+  <svg id="sch" viewBox="0 0 340 190" role="img" aria-label="binary to Gray converter"></svg>
+  <p data-en="Click a switch to flip a bit. Each Gray bit is the XOR of two neighbouring binary bits (G7 = B7). White outline: bit that just changed." style="margin:6px 0 0">Bấm công tắc để đổi bit. Mỗi bit Gray là XOR của hai bit nhị phân kề nhau (G7 = B7). Viền trắng: bit vừa đổi.</p>
+ </div>
+ <div class="card">
+  <h2 data-en="Controls">Điều chỉnh</h2>
+  <div class="row"><span data-en="Width">Độ rộng</span><button id="w4" data-en="4 bits">4 bit</button><button id="w8" data-en="8 bits">8 bit</button></div>
+  <div class="row"><label for="idec">DEC</label><input type="text" id="idec"><label for="ihex" style="width:auto">HEX</label><input type="text" id="ihex" style="width:70px"></div>
+  <div class="row"><label for="ibin">BIN</label><input type="text" id="ibin" style="width:190px"></div>
+  <div class="row"><button id="inc">+1</button><button id="dec">−1</button><button id="not">NOT</button><button id="neg" data-en="Two's complement">Bù 2</button><button id="zero" data-en="Clear">Xóa</button></div>
+  <div class="row"><button id="count" data-en="Auto count">Đếm tự động</button><label for="speed" style="width:auto" data-en="Speed">Tốc độ</label><input type="range" id="speed" min=".3" max="4" step=".1" value="1"></div>
+  <p id="flips" role="status" style="margin:0"></p>
+ </div>
+</div>
+<div>
+ <div class="card">
+  <h2 data-en="1. Conversion results">1. Kết quả chuyển đổi</h2>
+  <p><code id="sum"></code></p>
+  <table id="res"></table>
+ </div>
+ <div class="card">
+  <h2 data-en="2. Application: BCD to 7-segment display">2. Ứng dụng: BCD điều khiển LED 7 đoạn</h2>
+  <svg id="seg" viewBox="0 0 300 98" role="img" aria-label="7-segment"></svg>
+  <p data-en="A digital clock or meter stores each decimal digit as a 4-bit BCD group and a decoder lights the segments." style="margin:6px 0 0">Đồng hồ số hay đồng hồ đo lưu mỗi chữ số thập phân thành nhóm 4 bit BCD, rồi mạch giải mã làm sáng các đoạn LED.</p>
+ </div>
+</div>
+</div>
+
+<details class="card" open>
+ <summary data-en="Practice">Thực hành</summary>
+ <div class="row" id="tabs" style="margin-top:10px"></div>
+ <p id="task"></p>
+ <button id="setup" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+ <button id="show" data-en="Show / hide explanation">Xem / ẩn giải thích</button>
+ <div id="ans" hidden><p id="why"></p><div style="overflow-x:auto"><table id="ref"></table></div></div>
+</details>
+
+<details class="card">
+ <summary data-en="Applications">Ứng dụng</summary>
+ <ul id="apps"></ul>
+</details>
+
+<details class="card">
+ <summary data-en="Formulas and key facts">Công thức và điểm cần nhớ</summary>
+ <p><code>N = Σ bᵢ·2ⁱ &nbsp; HEX: 1 chữ số = 4 bit &nbsp; OCT: 1 chữ số = 3 bit<br>Bù 2: −N = ¬N + 1 &nbsp; Số có dấu n bit: −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1<br>Gray: Gᵢ = Bᵢ ⊕ Bᵢ₊₁ &nbsp; (G = B ⊕ (B &gt;&gt; 1))</code></p>
+ <p data-en="BCD (8421) writes each decimal digit in 4 bits, so it is not the same as plain binary. Gray code changes exactly one bit between consecutive values." style="margin:6px 0">BCD (8421) viết mỗi chữ số thập phân bằng 4 bit nên khác với nhị phân thuần. Mã Gray chỉ đổi đúng một bit giữa hai giá trị liên tiếp.</p>
+</details>
+
+<details class="card">
+ <summary data-en="Data table and CSV">Bảng số liệu và CSV</summary>
+ <div class="row" style="margin-top:10px"><button id="rec" data-en="Record">Ghi số liệu</button><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clr" data-en="Clear">Xóa bảng</button></div>
+ <table id="log"></table>
+</details>
+
+<script>
+const $=id=>document.getElementById(id);
+let lang='vi';const t=(v,e)=>lang==='vi'?v:e;
+const S={v:165,prev:165,w:8,count:false,speed:1};
+const mask=()=>(1<<S.w)-1,gray=v=>(v^(v>>1))&mask();
+const bin=(v,w=S.w)=>v.toString(2).padStart(w,'0').replace(/(?=(\d{4})+$)/g,' ').trim();
+const sgn=(v,w=S.w)=>v>=1<<(w-1)?v-(1<<w):v;
+const bcd=v=>String(v).split('').map(d=>(+d).toString(2).padStart(4,'0')).join(' ');
+const CTL='NUL SOH STX ETX EOT ENQ ACK BEL BS TAB LF VT FF CR SO SI DLE DC1 DC2 DC3 DC4 NAK SYN ETB CAN EM SUB ESC FS GS RS US'.split(' ');
+const ascii=v=>S.w<8?'—':v<32?CTL[v]+' ('+t('điều khiển','control')+')':v<127?'“'+String.fromCharCode(v)+'”':v===127?'DEL':t('ngoài ASCII chuẩn','outside standard ASCII');
+const ones=v=>v.toString(2).split('1').length-1;
+const col=v=>v?'#4ade80':'#64748b',X=i=>24+(7-i)*42;
+
+function drawSch(){
+  const v=S.v,g=gray(v),b=i=>(v>>i)&1,gb=i=>(g>>i)&1,ch=(S.v^S.prev);
+  let w='<g fill="none" stroke-width="2.2" stroke-linecap="round">',d='',s='';
+  for(let i=0;i<8;i++){
+    const x=X(i),on=i<S.w,c=col(b(i)),ring=ch>>i&1;
+    w+=`<path d="M${x} 40V${i===7?135:i===0?68:68}" stroke="${c}"/>`;
+    s+=`<text x="${x-(on?String(1<<i).length*3.3:3)}" y="11">${on?1<<i:'–'}</text>`;
+    s+=`<g class="sw" ${on?`data-b="${i}"`:''} opacity="${on?1:.3}"><rect x="${x-17}" y="16" width="34" height="24" rx="4" fill="#0f172a" stroke="${ring?'#fff':'#fbbf24'}" stroke-width="${ring?3:2}"/><text x="${x-4}" y="33" style="font-size:14px">${b(i)}</text></g>`;
+    if(i>0)d+=`<circle cx="${x}" cy="58" r="3.5" fill="#e2e8f0"/>`;
+    if(i<7)d+=`<circle cx="${x}" cy="68" r="3.5" fill="#e2e8f0"/>`;
+    // XOR_i nhận B(i+1) và B(i)
+    if(i<7){const xm=x-21,xl=X(i+1);
+      w+=`<path d="M${xl} 58H${xm-6}V82" stroke="${col(b(i+1))}"/><path d="M${x} 68H${xm+6}V82" stroke="${c}"/><path d="M${xm} 102V118H${x}V135" stroke="${col(gb(i))}"/>`;
+      s+=`<circle cx="${xm}" cy="92" r="10" fill="#1a202c" stroke="#e2e8f0" stroke-width="2"/><path d="M${xm-10} 92h20M${xm} 82v20" stroke="#e2e8f0" stroke-width="1.5"/>`;}
+    s+=`<circle cx="${x}" cy="145" r="10" fill="${gb(i)?'#4ade80':'#1f2937'}" stroke="${(gray(S.prev)^g)>>i&1?'#fff':'#94a3b8'}" stroke-width="${(gray(S.prev)^g)>>i&1?3:2}"/><text x="${x-9}" y="176" style="font-size:11px">G${i}</text>`;
+  }
+  $('sch').innerHTML=w+'</g>'+s+d;
+}
+const SEG=[63,6,91,79,102,109,125,7,127,111],LN=[[3,5,23,5],[25,7,25,25],[25,29,25,47],[3,49,23,49],[1,29,1,47],[1,7,1,25],[3,27,23,27]];
+function drawSeg(){
+  const ds=String(S.v).padStart(3,'0');let h='';
+  [...ds].forEach((c,k)=>{const x=40+k*85,m=SEG[+c];
+    h+=LN.map((l,i)=>`<line x1="${x+l[0]}" y1="${l[1]+4}" x2="${x+l[2]}" y2="${l[3]+4}" stroke="${m>>i&1?'#f87171':'#2a1618'}" stroke-width="5" stroke-linecap="round"/>`).join('')+`<text x="${x-2}" y="92" style="font-size:12px">${(+c).toString(2).padStart(4,'0')}</text>`;});
+  $('seg').innerHTML=h;
+}
+function render(){
+  const v=S.v,n=1<<S.w;
+  $('res').innerHTML=[
+   ['BIN',bin(v),t('Nhị phân','Binary')],['OCT',v.toString(8),t('Bát phân','Octal')],['DEC',v,t('Thập phân không dấu','Unsigned decimal')],
+   [t('Có dấu','Signed'),sgn(v),t('Bù 2, '+S.w+' bit','Two\'s complement, '+S.w+' bits')],['HEX','0x'+v.toString(16).toUpperCase().padStart(S.w/4,'0'),t('Thập lục phân','Hexadecimal')],
+   ['BCD',bcd(v),t('Mỗi chữ số thập phân 4 bit','4 bits per decimal digit')],['Gray',bin(gray(v)),t('Mã Gray','Gray code')],
+   [t('Bù 2 của −N','Two\'s compl. of −N'),bin((n-v)%n),t('Biểu diễn của −N','Representation of −N')],
+   ['ASCII',ascii(v),t('Mã ký tự','Character code')],[t('Số bit 1','Count of 1s'),ones(v),ones(v)%2?t('lẻ','odd'):t('chẵn','even')]
+  ].map(r=>`<tr><th>${r[0]}</th><td class="v">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  const terms=[...Array(S.w).keys()].reverse().filter(i=>v>>i&1).map(i=>1<<i);
+  $('sum').textContent=terms.length?terms.join(' + ')+' = '+v:'0';
+  const f=bin(S.v^S.prev,S.w).split('1').length-1,fg=ones(gray(S.v)^gray(S.prev));
+  $('flips').textContent=t(`Số bit đổi so với bước trước: nhị phân ${f}, Gray ${fg}`,`Bits changed since the last step: binary ${f}, Gray ${fg}`);
+  for(const[id,val]of[['idec',v],['ihex',v.toString(16).toUpperCase()],['ibin',v.toString(2).padStart(S.w,'0')]])if(document.activeElement!==$(id))$(id).value=val;
+  $('w4').setAttribute('aria-pressed',S.w===4);$('w8').setAttribute('aria-pressed',S.w===8);$('count').setAttribute('aria-pressed',S.count);
+  drawSch();drawSeg();
+}
+function set(nv,keep){if(!keep)S.prev=S.v;S.v=((nv%(1<<S.w))+(1<<S.w))%(1<<S.w);render();}
+$('sch').onclick=e=>{const g=e.target.closest('[data-b]');if(g)set(S.v^(1<<g.dataset.b));};
+$('w4').onclick=()=>{S.w=4;set(S.v);};$('w8').onclick=()=>{S.w=8;set(S.v);};
+$('inc').onclick=()=>set(S.v+1);$('dec').onclick=()=>set(S.v-1);$('not').onclick=()=>set(~S.v);$('neg').onclick=()=>set(-S.v);$('zero').onclick=()=>set(0);
+for(const[id,r]of[['idec',10],['ihex',16],['ibin',2]])$(id).oninput=e=>{const x=parseInt(e.target.value.replace(/[\s_]/g,'').replace(/^0x/i,''),r);if(!isNaN(x)&&x>=0&&x<1<<S.w)set(x);};
+$('count').onclick=()=>{S.count=!S.count;render();};$('speed').oninput=e=>S.speed=+e.target.value;
+let acc=0,last=0;
+function tick(ms){if(S.count){acc+=ms-last;if(acc>700/S.speed){acc=0;set(S.v+1);}}last=ms;requestAnimationFrame(tick);}
+
+// [tên, name, nhiệm vụ, task, giải thích, explanation, độ rộng, giá trị, cấu hình đầu bài]
+const X2=[
+['Nhị phân ↔ thập phân','Binary ↔ decimal','Chọn 8 bit, đặt các công tắc thành 1011 0101. Đọc giá trị thập phân. Dòng “tổng” cho bạn biết cách tính.','Select 8 bits and set the switches to 1011 0101. Read the decimal value. The “sum” line shows how it is computed.','128 + 32 + 16 + 4 + 1 = 181. Mỗi bit có trọng số 2ⁱ; cộng các trọng số của bit bằng 1.','128 + 32 + 16 + 4 + 1 = 181. Each bit has weight 2ⁱ; add the weights of the bits that are 1.',8,[181,75,255],{w:8,v:181}],
+['Thập lục phân','Hexadecimal','Gõ vào ô HEX các giá trị 3F, A7 và FF. Quan sát mối liên hệ giữa mỗi chữ số hex và nhóm 4 bit.','Type 3F, A7 and FF in the HEX box. Watch how each hex digit maps to a group of 4 bits.','Mỗi chữ số hex ứng với đúng 4 bit (A = 1010, F = 1111) nên hex là cách viết gọn của nhị phân, dùng cho địa chỉ bộ nhớ và mã màu.','Each hex digit maps to exactly 4 bits (A = 1010, F = 1111), so hex is a short way to write binary, used for memory addresses and colour codes.',8,[63,167,255],{w:8,v:63}],
+['Số có dấu (bù 2)','Signed numbers (two’s complement)','Ở 8 bit, nhập 127, 128 và 255 vào ô DEC rồi đọc dòng “Có dấu”. Sau đó đặt 5 và bấm “Bù 2”.','At 8 bits, enter 127, 128 and 255 in the DEC box and read the “Signed” row. Then set 5 and press “Two’s complement”.','Bit cao nhất là bit dấu: 127 → +127, 128 → −128, 255 → −1. Bù 2 của 5 là 1111 1011 (−5): đảo bit rồi cộng 1.','The top bit is the sign bit: 127 → +127, 128 → −128, 255 → −1. The two’s complement of 5 is 1111 1011 (−5): invert, then add 1.',8,[127,128,255,251],{w:8,v:5}],
+['BCD khác nhị phân','BCD is not binary','Nhập 59 rồi 99 và so sánh dòng BIN với dòng BCD. Xem LED 7 đoạn thay đổi thế nào.','Enter 59, then 99, and compare the BIN row with the BCD row. Watch the 7-segment display.','99 = 0110 0011 (nhị phân) nhưng = 1001 1001 (BCD). BCD tốn nhiều bit hơn nhưng mỗi nhóm 4 bit ứng ngay với một chữ số hiển thị.','99 = 0110 0011 (binary) but = 1001 1001 (BCD). BCD uses more bits, yet each 4-bit group maps straight onto one displayed digit.',8,[59,99],{w:8,v:59}],
+['Mã Gray','Gray code','Chọn 4 bit, bấm Đếm tự động. Theo dõi dòng “Số bit đổi” khi đếm từ 7 sang 8.','Select 4 bits and press Auto count. Watch the “Bits changed” line when counting from 7 to 8.','Từ 0111 sang 1000, nhị phân đổi cả 4 bit còn Gray (0100 → 1100) chỉ đổi 1 bit. Vì thế mã Gray dùng cho bộ mã hóa quay, tránh đọc sai khi các bit không đổi cùng lúc.','From 0111 to 1000 binary flips all 4 bits while Gray (0100 → 1100) flips one. That is why Gray code is used in rotary encoders: it avoids misreads when bits do not switch together.',4,[7,8],{w:4,v:7,count:true}]];
+let exp=0;
+function practice(){
+  const x=X2[exp],i=lang==='vi'?0:1,w=x[6];
+  $('tabs').innerHTML=X2.map((e,n)=>`<button aria-pressed="${n===exp}" data-x="${n}">${n+1}. ${e[i]}</button>`).join('');
+  $('task').textContent=x[2+i];$('why').textContent=x[4+i];
+  $('ref').innerHTML='<tr>'+['DEC','BIN',t('Có dấu','Signed'),'HEX','BCD','Gray'].map(h=>`<th>${h}</th>`).join('')+'</tr>'+x[7].map(v=>`<tr>${[v,bin(v,w),sgn(v,w),v.toString(16).toUpperCase(),bcd(v),bin(v^(v>>1),w)].map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+$('tabs').onclick=e=>{const n=e.target.dataset.x;if(n!==undefined){exp=+n;$('ans').hidden=true;practice();}};
+$('setup').onclick=()=>{const c=X2[exp][8];S.w=c.w;S.count=!!c.count;S.prev=c.v;set(c.v,true);};
+$('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
+const APPS=[['Hệ thập lục: địa chỉ bộ nhớ, mã màu web (#RRGGBB), địa chỉ MAC, dữ liệu gỡ lỗi vi điều khiển.','Hexadecimal: memory addresses, web colour codes (#RRGGBB), MAC addresses, microcontroller debugging.'],
+['BCD: đồng hồ số, máy tính bỏ túi, đồng hồ đo điện và cân điện tử, vì mỗi chữ số hiển thị ứng với một nhóm 4 bit.','BCD: digital clocks, calculators, power meters and scales, since each displayed digit is one 4-bit group.'],
+['Bù 2: cách mọi bộ xử lý lưu số nguyên có dấu; cộng và trừ dùng chung một bộ cộng. Dữ liệu ADC cũng thường ở dạng bù 2.','Two’s complement: how every processor stores signed integers; addition and subtraction share one adder. ADC data is often two’s complement too.'],
+['Mã Gray: bộ mã hóa quay (núm xoay, cảm biến góc), cảm biến vị trí và bản đồ Karnaugh.','Gray code: rotary encoders (knobs, angle sensors), position sensors and Karnaugh maps.'],
+['ASCII: gửi văn bản qua UART, bàn phím, màn hình LCD ký tự. Bit chẵn lẻ (parity) kiểm tra lỗi truyền.','ASCII: sending text over UART, keyboards and character LCDs. A parity bit detects transmission errors.']];
+function apps(){$('apps').innerHTML=APPS.map(a=>`<li>${t(a[0],a[1])}</li>`).join('');}
+const rows=[],H=['BIN','DEC','HEX','Signed','Gray'];
+function table(){$('log').innerHTML=[H,...rows].map((r,n)=>'<tr>'+r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');}
+$('rec').onclick=()=>{rows.push([bin(S.v),S.v,S.v.toString(16).toUpperCase(),sgn(S.v),bin(gray(S.v))]);table();};
+$('clr').onclick=()=>{rows.length=0;table();};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_Digital_02.csv';a.click();};
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
+  document.title=document.querySelector('h1').textContent;
+  $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');practice();apps();render();
+}
+function labLanguage(){
+  // Prefer the referring catalog, including when two language tabs are open.
+  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
+    const from=new URL(document.referrer);
+    const directory=from.pathname.replace(/index[.]html$/, '');
+    if(from.origin===location.origin){
+      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
+      if(directory===new URL('./',location.href).pathname)return 'vi';
+    }
+  }
+  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+}
+for(const id of ['vi','en'])$(id).onclick=()=>{
+  try{localStorage.setItem('eiw-lang',id);}catch{}
+  setLang(id);
+};
+table();setLang(labLanguage());requestAnimationFrame(tick);
+</script>
+</body>
+</html>

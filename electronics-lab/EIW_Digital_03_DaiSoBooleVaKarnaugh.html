@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đại số Boole và bảng Karnaugh</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{color-scheme:dark;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--line:#303c50}
+body{margin:0;padding:14px;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.45}
+header,.layout,details{max-width:1440px;margin:0 auto 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{color:var(--blue);font-size:21px;margin:0}h2{color:#91d595;font-size:16px;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:450px minmax(0,1fr);gap:14px}
+.layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#1a202c;border:1px solid #2d3748;border-radius:12px;padding:12px 14px}
+button{cursor:pointer;background:#0f172a;border:1px solid #475569;color:#d0deef;border-radius:6px;padding:5px 10px;font-weight:600}
+button[aria-pressed=true]{border-color:var(--blue);background:#1c3941}
+button.c{width:36px;padding:1px;font-family:Consolas,monospace}.c.v1{color:var(--lime);border-color:#2f6b45}.c.v2{color:var(--amber);border-color:#6b5a2a}
+svg{display:block;width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px}
+svg text{fill:#c1cfe3;font-size:13px;font-weight:600}svg .cell{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}
+table{border-collapse:collapse;margin-top:4px}td,th{border:1px solid var(--line);padding:2px 10px;text-align:center}
+code{color:#fcd376;font-family:Consolas,monospace}.big{font:700 19px Consolas,monospace;color:var(--amber)}
+@media(max-width:1000px){.layout,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <b>EIW Electronics Lab</b>
+ <h1 data-en="Boolean algebra and Karnaugh maps">Đại số Boole và bảng Karnaugh</h1>
+ <div><button id="vi">Tiếng Việt</button> <button id="en">English</button></div>
+</header>
+<div class="layout">
+<div>
+ <div class="card">
+  <h2 data-en="Circuit diagram (minimized)">Sơ đồ nguyên lý (đã rút gọn)</h2>
+  <svg id="sch" viewBox="0 0 420 200" role="img" aria-label="AND-OR circuit"></svg>
+  <p id="check" role="status" style="margin:6px 0 0"></p>
+ </div>
+ <div class="card">
+  <h2 data-en="Controls">Điều chỉnh</h2>
+  <div class="row"><span data-en="Variables">Số biến</span><button id="n3">3</button><button id="n4">4</button></div>
+  <div class="row" id="pre"></div>
+  <div class="row"><button id="x0" data-en="Turn X into 0">Đổi X thành 0</button><button id="clr" data-en="All 0">Đặt tất cả 0</button></div>
+  <p data-en="Click a cell of the table or the K-map: 0 → 1 → X (don't care)." style="margin:0">Bấm vào ô của bảng hoặc bảng Karnaugh: 0 → 1 → X (không quan tâm).</p>
+ </div>
+</div>
+<div>
+ <div class="card">
+  <h2 data-en="1. Truth table and K-map">1. Bảng chân lý và bảng Karnaugh</h2>
+  <div class="two"><table id="tt"></table><svg id="km" viewBox="0 0 276 240" role="img" aria-label="Karnaugh map"></svg></div>
+ </div>
+ <div class="card">
+  <h2 data-en="2. Minimized expression">2. Biểu thức rút gọn</h2>
+  <p class="big" id="expr"></p>
+  <p id="legend" style="margin:0 0 6px"></p>
+  <p id="cost" style="margin:0"></p>
+ </div>
+ <div class="card">
+  <h2 data-en="3. Check a Boolean law">3. Kiểm tra định lý Boole</h2>
+  <div class="row" id="laws"></div>
+  <div style="overflow-x:auto"><table id="lawt"></table></div>
+ </div>
+</div>
+</div>
+
+<details class="card" open>
+ <summary data-en="Practice">Thực hành</summary>
+ <div class="row" id="tabs" style="margin-top:10px"></div>
+ <p id="task"></p>
+ <button id="setup" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+ <button id="show" data-en="Show / hide explanation">Xem / ẩn giải thích</button>
+ <div id="ans" hidden><p id="why"></p><div style="overflow-x:auto"><table id="ref"></table></div></div>
+</details>
+
+<details class="card">
+ <summary data-en="Applications">Ứng dụng</summary>
+ <ul id="apps"></ul>
+</details>
+
+<details class="card">
+ <summary data-en="Formulas and key facts">Công thức và điểm cần nhớ</summary>
+ <p><code>A + 0 = A &nbsp; A·1 = A &nbsp; A + A' = 1 &nbsp; A·A' = 0 &nbsp; A + A·B = A<br>A + A'B = A + B &nbsp; (A·B)' = A' + B' &nbsp; (A + B)' = A'·B'</code></p>
+ <p data-en="Notation: A' means NOT A. Rules for K-map groups: only 1s (and X where it helps); sizes 1, 2, 4, 8, 16; neighbours include opposite edges; use the fewest and largest groups. Each group becomes one AND term, and the terms are ORed (sum of products)." style="margin:6px 0">Ký hiệu: A' nghĩa là NOT A. Quy tắc nhóm ô: chỉ nhóm ô 1 (và ô X khi có lợi); kích thước 1, 2, 4, 8, 16; các ô ở mép đối diện cũng kề nhau; dùng ít nhóm nhất và nhóm lớn nhất. Mỗi nhóm cho một số hạng AND, rồi OR các số hạng (dạng tổng các tích).</p>
+</details>
+
+<details class="card">
+ <summary data-en="Data table and CSV">Bảng số liệu và CSV</summary>
+ <div class="row" style="margin-top:10px"><button id="rec" data-en="Record">Ghi số liệu</button><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clr2" data-en="Clear">Xóa bảng</button></div>
+ <table id="log"></table>
+</details>
+
+<script>
+const $=id=>document.getElementById(id);
+let lang='vi';const t=(v,e)=>lang==='vi'?v:e;
+const V='ABCD',pop=x=>x.toString(2).split('1').length-1;
+const S={n:3,o:Array(16).fill(0)};
+const COL=['#f87171','#38bdf8','#fbbf24','#a78bfa','#4ade80','#fb923c','#f472b6','#2dd4bf'];
+const PRE={
+ maj:[3,i=>pop(i)>=2?1:0,'Đa số','Majority'],par:[3,i=>pop(i)%2,'Chẵn lẻ','Parity'],
+ cor:[4,i=>[0,2,8,10].includes(i)?1:0,'Bốn góc','Four corners'],
+ bcd:[4,i=>i<5?0:i<10?1:2,'BCD ≥ 5','BCD ≥ 5'],cmp:[4,i=>((i>>2)&3)>(i&3)?1:0,'So sánh 2 bit','2-bit compare']};
+const cov=(p,i)=>(i&~p.m)===(p.v&~p.m);
+const lits=(p,n)=>n-pop(p.m);
+function minimize(o,n){
+  const size=1<<n,care=[],all=[];
+  o.slice(0,size).forEach((x,i)=>{if(x===1)care.push(i);if(x)all.push(i);});
+  if(!care.length)return[];
+  let cur=all.map(v=>({v,m:0})),pr=[];
+  while(cur.length){
+    const used=new Set(),nx=new Map();
+    for(let a=0;a<cur.length;a++)for(let b=a+1;b<cur.length;b++){
+      const x=cur[a],y=cur[b],d=x.v^y.v;
+      if(x.m===y.m&&d&&!(d&(d-1))){used.add(a);used.add(b);const m=x.m|d,v=x.v&~d;nx.set(v+','+m,{v,m});}}
+    cur.forEach((c,i)=>{if(!used.has(i))pr.push(c);});cur=[...nx.values()];
+  }
+  const pick=new Set();
+  care.forEach(i=>{const c=pr.filter(p=>cov(p,i));if(c.length===1)pick.add(c[0]);});
+  const left=care.filter(i=>![...pick].some(p=>cov(p,i))),cand=pr.filter(p=>!pick.has(p));
+  let best=null;
+  if(left.length)for(let k=1;k<=cand.length&&!best;k++){
+    const go=(s,ch)=>{
+      if(ch.length===k){if(left.every(i=>ch.some(p=>cov(p,i)))){const c=ch.reduce((a,p)=>a+lits(p,n),0);if(!best||c<best.c)best={c,ch:[...ch]};}return;}
+      for(let j=s;j<cand.length;j++){ch.push(cand[j]);go(j+1,ch);ch.pop();}};
+    go(0,[]);
+  }
+  return[...pick,...(best?best.ch:[])];
+}
+const term=p=>{let s='';for(let i=0;i<S.n;i++){const b=S.n-1-i;if(!(p.m>>b&1))s+=V[i]+((p.v>>b&1)?'':"'");}return s||'1';};
+const exprOf=imps=>imps.length?imps.map(term).join(' + '):'0';
+
+function circuit(imps){
+  const n=S.n,T=imps.length,xT=k=>14+46*k,xC=k=>xT(k)+24,gx=196,ox=266;
+  if(!T||(T===1&&imps[0].m===(1<<n)-1)){$('sch').setAttribute('viewBox','0 0 420 70');$('sch').innerHTML=`<text x="150" y="40" style="font-size:20px">F = ${T?1:0}</text>`;return;}
+  const H=62+T*48+12;$('sch').setAttribute('viewBox',`0 -10 420 ${H+10}`);
+  const last={};let w='',g='',d='';
+  imps.forEach((p,k)=>{
+    const y0=62+k*48,L=[];
+    for(let i=0;i<n;i++)if(!(p.m>>(n-1-i)&1)){const neg=!(p.v>>(n-1-i)&1);L.push([neg?xC(i):xT(i),(neg?'c':'t')+i]);}
+    const m=L.length,xr=m>1?gx:gx+37;
+    L.forEach(([x,key],j)=>{const y=m>1?y0+(j+1)*34/(m+1):y0+17;
+      w+=`M${x} ${y}H${xr}`;d+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#e2e8f0"/>`;last[key]=Math.max(last[key]||0,y);});
+    if(m>1)g+=`<path d="M${gx} ${y0}h20a17 17 0 0 1 0 34h-20z" fill="#1a202c" stroke="#e2e8f0" stroke-width="2"/>`;
+    w+=`M${gx+37} ${y0+17}H${T>1?ox+8:380}`;
+  });
+  let inv='';
+  for(let i=0;i<n;i++){
+    const a=xT(i),c=xC(i);
+    w+=`M${a} 10V${Math.max(22,last['t'+i]||22)}M${a} 22H${a+8}M${a+23} 22H${c}V${Math.max(22,last['c'+i]||22)}`;
+    inv+=`<path d="M${a+8} 15L${a+8} 29L${a+18} 22z" fill="#1a202c" stroke="#e2e8f0" stroke-width="1.8"/><circle cx="${a+20.5}" cy="22" r="2.5" fill="#1a202c" stroke="#e2e8f0" stroke-width="1.5"/><text x="${a-4}" y="8">${V[i]}</text><text x="${c-6}" y="8">${V[i]}'</text>`;
+    if((last['t'+i]||0)>22)d+=`<circle cx="${a}" cy="22" r="3.5" fill="#e2e8f0"/>`;
+  }
+  const top=62+3,bot=62+17+(T-1)*48+14,ym=(top+bot)/2;
+  if(T>1){g+=`<path d="M${ox} ${top}Q${ox+46} ${top} ${ox+62} ${ym}Q${ox+46} ${bot} ${ox} ${bot}Q${ox+16} ${ym} ${ox} ${top}z" fill="#1a202c" stroke="#e2e8f0" stroke-width="2"/>`;w+=`M${ox+62} ${ym}H380`;}
+  const fy=T>1?ym:62+17;
+  $('sch').innerHTML=`<path d="${w}" fill="none" stroke="#94a3b8" stroke-width="2"/>${g}${inv}${d}<text x="386" y="${fy+5}">F</text>`;
+}
+function kmap(imps){
+  const n=S.n,G=[0,1,3,2],rows=n===3?[0,1]:G,cols=n===3?G:G,cs=52,x0=62,y0=40;
+  const rn=n===3?1:2,cn=2,fmt=(v,k)=>v.toString(2).padStart(k,'0');
+  let h=`<text x="6" y="26" style="font-size:12px">${n===3?'A \\ BC':'AB \\ CD'}</text>`;
+  cols.forEach((c,j)=>h+=`<text x="${x0+j*cs+cs/2-9}" y="${y0-8}">${fmt(c,cn)}</text>`);
+  rows.forEach((r,i)=>{h+=`<text x="${x0-26}" y="${y0+i*cs+cs/2+5}">${fmt(r,rn)}</text>`;
+    cols.forEach((c,j)=>{const idx=(r<<2)|c,v=S.o[idx],x=x0+j*cs,y=y0+i*cs;
+      h+=`<g class="cell" data-i="${idx}"><rect x="${x}" y="${y}" width="${cs}" height="${cs}" fill="#111723" stroke="#303c50"/><text x="${x+cs/2-6}" y="${y+cs/2+7}" style="font-size:20px;fill:${v===1?'#4ade80':v===2?'#fbbf24':'#64748b'}">${v===2?'X':v}</text><text x="${x+3}" y="${y+12}" style="font-size:10px;fill:#64748b">${idx}</text>`;
+      imps.forEach((p,g)=>{if(cov(p,idx)){const d=4+Math.min(g,7)*3;h+=`<rect x="${x+d}" y="${y+d}" width="${cs-2*d}" height="${cs-2*d}" rx="6" fill="none" stroke="${COL[g%8]}" stroke-width="2.2"/>`;}});
+      h+='</g>';});});
+  $('km').setAttribute('viewBox',`0 0 276 ${y0+rows.length*cs+8}`);$('km').innerHTML=h;
+}
+function ttable(){
+  let h='<tr>'+[...V].slice(0,S.n).map(x=>`<th>${x}</th>`).join('')+'<th>F</th></tr>';
+  for(let i=0;i<1<<S.n;i++)h+=`<tr>${i.toString(2).padStart(S.n,'0').split('').map(b=>`<td>${b}</td>`).join('')}<td><button class="c v${S.o[i]}" data-i="${i}">${S.o[i]===2?'X':S.o[i]}</button></td></tr>`;
+  $('tt').innerHTML=h;
+}
+function render(){
+  const imps=minimize(S.o,S.n),ex=exprOf(imps),size=1<<S.n;
+  ttable();kmap(imps);circuit(imps);
+  $('n3').setAttribute('aria-pressed',S.n===3);$('n4').setAttribute('aria-pressed',S.n===4);
+  $('expr').textContent='F = '+(imps.length&&imps.some(p=>term(p)==='1')?'1':ex);
+  $('legend').innerHTML=imps.map((p,g)=>`<span style="color:${COL[g%8]}">■</span> <code>${term(p)}</code>`).join(' &nbsp; ');
+  let ok=true,mt=0;
+  for(let i=0;i<size;i++){const f=imps.some(p=>cov(p,i))?1:0;if(S.o[i]===1)mt++;if((S.o[i]===1&&!f)||(S.o[i]===0&&f))ok=false;}
+  const L=imps.reduce((a,p)=>a+lits(p,S.n),0);
+  $('check').textContent=ok?t('Mạch khớp với bảng chân lý ở mọi tổ hợp.','The circuit matches the truth table for every input.'):'—';
+  $('check').style.color=ok?'#4ade80':'#f87171';
+  $('cost').textContent=t(`Dạng chính tắc: ${mt} số hạng × ${S.n} biến = ${mt*S.n} literal. Sau rút gọn: ${imps.length} số hạng, ${L} literal.`,`Canonical form: ${mt} terms × ${S.n} variables = ${mt*S.n} literals. Minimized: ${imps.length} terms, ${L} literals.`);
+  lawTable();
+}
+const cyc=e=>{const c=e.target.closest('[data-i]');if(c){S.o[+c.dataset.i]=(S.o[+c.dataset.i]+1)%3;render();}};
+$('tt').onclick=cyc;$('km').onclick=cyc;
+function setN(n){S.n=n;for(let i=1<<n;i<16;i++)S.o[i]=0;render();}
+$('n3').onclick=()=>setN(3);$('n4').onclick=()=>setN(4);
+function loadP(k,x0){const[n,f]=PRE[k];S.n=n;S.o=Array(16).fill(0);for(let i=0;i<1<<n;i++){const v=f(i);S.o[i]=x0&&v===2?0:v;}render();}
+$('pre').innerHTML=Object.keys(PRE).map(k=>`<button data-k="${k}"></button>`).join('');
+$('pre').onclick=e=>{if(e.target.dataset.k)loadP(e.target.dataset.k);};
+$('x0').onclick=()=>{S.o=S.o.map(v=>v===2?0:v);render();};
+$('clr').onclick=()=>{S.o.fill(0);render();};
+
+const LAWS=[
+ ['De Morgan 1',"(A·B)'","A' + B'",(a,b)=>1-(a&b),(a,b)=>(1-a)|(1-b)],
+ ['De Morgan 2',"(A + B)'","A'·B'",(a,b)=>1-(a|b),(a,b)=>(1-a)&(1-b)],
+ [t=>t('Hấp thụ','Absorption'),'A + A·B','A',(a,b)=>a|(a&b),(a,b)=>a],
+ [t=>t('Phân phối','Distributive'),'A + B·C','(A + B)·(A + C)',(a,b,c)=>a|(b&c),(a,b,c)=>(a|b)&(a|c)],
+ [t=>t('Đơn giản hóa','Simplification'),"A + A'·B",'A + B',(a,b)=>a|((1-a)&b),(a,b)=>a|b],
+ [t=>t('Đồng thuận','Consensus'),"A·B + A'·C + B·C","A·B + A'·C",(a,b,c)=>(a&b)|((1-a)&c)|(b&c),(a,b,c)=>(a&b)|((1-a)&c)],
+ ['XOR',"A ⊕ B","A·B' + A'·B",(a,b)=>a^b,(a,b)=>(a&(1-b))|((1-a)&b)]];
+let law=0;
+function lawTable(){
+  $('laws').innerHTML=LAWS.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===law}">${typeof l[0]==='function'?l[0](t):l[0]}</button>`).join('');
+  const l=LAWS[law];let h=`<tr><th>A</th><th>B</th><th>C</th><th>${l[1]}</th><th>${l[2]}</th><th>=</th></tr>`,all=true;
+  for(let i=0;i<8;i++){const a=i>>2,b=(i>>1)&1,c=i&1,x=l[3](a,b,c),y=l[4](a,b,c);all=all&&x===y;h+=`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td>${x}</td><td>${y}</td><td style="color:${x===y?'#4ade80':'#f87171'}">${x===y?'✓':'✗'}</td></tr>`;}
+  $('lawt').innerHTML=h+`<tr><td colspan="6" style="color:#4ade80">${all?t('Hai vế bằng nhau ở mọi tổ hợp: đẳng thức đúng.','Both sides are equal for every input: the identity holds.'):''}</td></tr>`;
+}
+$('laws').onclick=e=>{if(e.target.dataset.l){law=+e.target.dataset.l;lawTable();}};
+
+// [tên, name, nhiệm vụ, task, giải thích, explanation, mẫu so sánh]
+const X=[
+['Từ bảng chân lý đến biểu thức','From truth table to expression','Nạp mẫu “Đa số”. Xem các nhóm trên bảng Karnaugh và biểu thức rút gọn. Đếm số nhóm.','Load the “Majority” sample. Look at the groups on the K-map and the minimized expression. Count the groups.','Có 3 nhóm 2 ô, F = AB + AC + BC: F = 1 khi có ít nhất hai ngõ vào bằng 1. Mạch cần 3 cổng AND và 1 cổng OR.','Three groups of 2 cells, F = AB + AC + BC: F = 1 when at least two inputs are 1. The circuit needs 3 AND gates and 1 OR gate.',[['maj']],'maj'],
+['Nhóm vòng qua mép','Wrap-around groups','Nạp mẫu “Bốn góc”. Bốn ô ở bốn góc bảng vẫn tạo thành một nhóm. Vì sao?','Load “Four corners”. The four corner cells still form one group. Why?','Các ô ở mép đối diện là kề nhau (mã Gray chỉ đổi một bit), nên bốn góc ghép thành một nhóm 4 ô: F = B\'D\'.','Cells on opposite edges are neighbours (Gray code changes one bit), so the four corners form one group of 4: F = B\'D\'.',[['cor']],'cor'],
+['Điều kiện không quan tâm (X)','Don’t-care conditions','Nạp mẫu “BCD ≥ 5” (ô 10–15 là X). Sau đó bấm “Đổi X thành 0” và so sánh biểu thức.','Load “BCD ≥ 5” (cells 10–15 are X). Then press “Turn X into 0” and compare the expressions.','Dùng ô X làm nhóm to hơn nên biểu thức gọn hơn. Chỉ được dùng X khi tổ hợp đó không bao giờ xuất hiện (mã BCD không có 10–15).','Using X cells makes bigger groups and a shorter expression. X may only be used when that input never occurs (BCD has no 10–15).',[['bcd'],['bcd',1]],'bcd'],
+['Hàm không rút gọn được','A function that cannot be simplified','Nạp mẫu “Chẵn lẻ”. Có ô 1 nào kề với ô 1 khác không?','Load “Parity”. Is any 1 next to another 1?','Các ô 1 xếp xen kẽ như bàn cờ, không có hai ô kề nhau nên không ghép nhóm được: 4 số hạng, mỗi số hạng đủ 3 biến. Hàm này dùng cổng XOR sẽ gọn hơn nhiều.','The 1s form a checkerboard with no neighbours, so nothing can be grouped: 4 terms of 3 variables each. An XOR gate is far more compact.',[['par']],'par'],
+['Bộ so sánh 2 bit','2-bit comparator','Nạp mẫu “So sánh 2 bit” (AB > CD, với A, C là bit cao). Đọc biểu thức rút gọn.','Load “2-bit compare” (AB > CD, A and C are the high bits). Read the minimized expression.','F = AC\' + ABD\' + BC\'D\' gồm 3 số hạng: A > C, hoặc A = C và B > D. Đây là cơ sở của bộ so sánh trong CPU.','F = AC\' + ABD\' + BC\'D\' has 3 terms: A > C, or A = C and B > D. This is the basis of comparators in a CPU.',[['cmp']],'cmp']];
+let exp=0;
+function practice(){
+  const x=X[exp],i=lang==='vi'?0:1;
+  $('tabs').innerHTML=X.map((e,n)=>`<button aria-pressed="${n===exp}" data-x="${n}">${n+1}. ${e[i]}</button>`).join('');
+  $('task').textContent=x[2+i];$('why').textContent=x[4+i];
+  const keep=[S.n,S.o.slice()],rows=x[6].map(([k,z])=>{loadP(k,z);const im=minimize(S.o,S.n);return[t(PRE[k][2],PRE[k][3])+(z?t(' (X → 0)',' (X → 0)'):''),im.length?exprOf(im):'0',im.length,im.reduce((a,p)=>a+lits(p,S.n),0)];});
+  S.n=keep[0];S.o=keep[1];
+  $('ref').innerHTML=`<tr><th>${t('Mẫu','Sample')}</th><th>F</th><th>${t('Số hạng','Terms')}</th><th>Literal</th></tr>`+rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+$('tabs').onclick=e=>{const n=e.target.dataset.x;if(n!==undefined){exp=+n;$('ans').hidden=true;practice();render();}};
+$('setup').onclick=()=>loadP(X[exp][7]);
+$('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
+const APPS=[['Mạch điều khiển logic: đèn cầu thang, thang máy, máy giặt. Rút gọn hàm giúp dùng ít cổng hơn nên rẻ hơn và tiết kiệm điện.','Control logic: staircase lights, lifts, washing machines. Simplifying the function uses fewer gates, which is cheaper and saves power.'],
+['Giải mã LED 7 đoạn từ BCD: mỗi đoạn là một hàm Boole 4 biến, và các tổ hợp 10–15 là X giúp rút gọn thêm.','BCD to 7-segment decoding: each segment is a 4-variable Boolean function, and the unused codes 10–15 act as X to simplify further.'],
+['Bộ so sánh, bộ cộng, bộ chọn kênh trong CPU (các bài sau).','Comparators, adders and multiplexers inside a CPU (later lessons).'],
+['Thiết kế FPGA, CPLD và vi mạch: phần mềm tổng hợp dùng chính thuật toán Quine–McCluskey (như trong bài này) để tối ưu logic.','FPGA, CPLD and chip design: synthesis tools use the same Quine–McCluskey method as this lesson to optimize logic.'],
+['Hệ thống an toàn: biểu thức rút gọn dễ kiểm tra hơn khi xác nhận điều kiện kích hoạt còi báo, van hoặc lò hơi.','Safety systems: a minimized expression is easier to verify for the conditions that trigger alarms, valves or boilers.']];
+function apps(){$('apps').innerHTML=APPS.map(a=>`<li>${t(a[0],a[1])}</li>`).join('');}
+const rows=[],H=['n','F','Terms','Literals'];
+function table(){$('log').innerHTML=[H,...rows].map((r,n)=>'<tr>'+r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');}
+$('rec').onclick=()=>{const im=minimize(S.o,S.n);rows.push([S.n,'"'+exprOf(im)+'"',im.length,im.reduce((a,p)=>a+lits(p,S.n),0)]);table();};
+$('clr2').onclick=()=>{rows.length=0;table();};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_Digital_03.csv';a.click();};
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
+  document.querySelectorAll('#pre button').forEach(b=>b.textContent=t(PRE[b.dataset.k][2],PRE[b.dataset.k][3]));
+  document.title=document.querySelector('h1').textContent;
+  $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');practice();apps();render();
+}
+function labLanguage(){
+  // Prefer the referring catalog, including when two language tabs are open.
+  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
+    const from=new URL(document.referrer);
+    const directory=from.pathname.replace(/index[.]html$/, '');
+    if(from.origin===location.origin){
+      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
+      if(directory===new URL('./',location.href).pathname)return 'vi';
+    }
+  }
+  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+}
+for(const id of ['vi','en'])$(id).onclick=()=>{
+  try{localStorage.setItem('eiw-lang',id);}catch{}
+  setLang(id);
+};
+table();loadP('maj');setLang(labLanguage());
+</script>
+</body>
+</html>
