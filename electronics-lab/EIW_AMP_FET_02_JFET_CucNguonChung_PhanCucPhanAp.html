@@ -318,14 +318,30 @@ function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
   $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');
+  document.title=document.querySelector('h1').textContent;
   practice();update();
 }
 document.querySelectorAll('input:not([type=number])').forEach(i=>i.oninput=update);
 $('ch1').onchange=$('ch2').onchange=()=>{held=0;};
 onresize=draw;
 for(const id of ['d1','d2'])$(id).innerHTML='<option value="0" data-en="Standard">Chuẩn</option><option value="a">Auto</option>'+[.01,.02,.05,.1,.2,.5,1,2,5].map(v=>`<option value="${v}">${v} V</option>`).join('');
-$('vi').onclick=()=>setLang('vi');$('en').onclick=()=>setLang('en');
-table();load();setLang('vi');requestAnimationFrame(tick);
+function labLanguage(){
+  // Prefer the referring catalog, including when two language tabs are open.
+  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
+    const from=new URL(document.referrer);
+    const directory=from.pathname.replace(/index[.]html$/, '');
+    if(from.origin===location.origin){
+      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
+      if(directory===new URL('./',location.href).pathname)return 'vi';
+    }
+  }
+  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+}
+for(const id of ['vi','en'])$(id).onclick=()=>{
+  try{localStorage.setItem('eiw-lang',id);}catch{}
+  setLang(id);
+};
+table();load();setLang(labLanguage());requestAnimationFrame(tick);
 </script>
 </body>
 </html>
