@@ -1,5 +1,5 @@
 const PREFIX = "eiw-relaywork-store-cache-";
-const CACHE = PREFIX + "cea3ab3ca93d1ba2";
+const CACHE = PREFIX + "716808daae4db905";
 const FILES = [
   "./EIW_RelayWork_2.4.html",
   "./help/assets/ai-en/drawing.png",

@@ -97,7 +97,20 @@ section{display:flex;flex-direction:column}#schemWrap{display:grid;align-items:c
 @media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}header{gap:7px;padding:10px}#schem{min-width:540px}main.large #schem{min-width:930px;max-height:none}}
 @media(max-width:680px){#notes,.exp,.apps{grid-template-columns:minmax(0,1fr)}h1{font-size:17px}section{padding:10px}header .intro{flex-basis:75%}#params{grid-template-columns:minmax(0,1fr)}#res span{font-size:12px}#res span b{font-size:13px}#res span:nth-child(-n+2) b{font-size:14px}#plot{height:245px}h2 .tools{gap:6px}#top{font-size:13px}#state{padding:4px 6px}#schemWrap{min-height:230px}#schem{min-width:580px}#hint{font-size:12px}#scope{height:260px}.runbar{gap:5px}button{padding:5px 7px}}
 
-</style></head><body>
+</style><style id="eiw-mobile-nav">
+#eiw-return{display:none}
+@media screen and (max-width:900px),screen and (pointer:coarse) and (max-width:1100px){
+#eiw-return{display:flex;align-items:center;flex:none;grid-column:1/-1;box-sizing:border-box;min-height:48px;margin:0;padding:2px max(12px,env(safe-area-inset-left));background:#0b2943;color:white}
+#eiw-return>a{display:none}
+html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a,#eiw-pdf-home{align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:8px;color:white;background:transparent;font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#eiw-return>a::before,#eiw-pdf-home::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236df1d5' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#164669;outline:2px solid #6df1d5;outline-offset:-2px}
+}
+</style>
+</head><body>
+<div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+
 <header>
   <span class="logo">EIW</span>
   <div class="intro"><h1 id="title">OSC_03 · Dao động LC · Colpitts và Hartley</h1><p id="story"></p></div>

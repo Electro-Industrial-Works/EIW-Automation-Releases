@@ -27,12 +27,18 @@
       .header-inner nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 1rem; }
     }
   </style>
+<style id="eiw-mobile-nav">
+@media screen and (max-width:900px),screen and (pointer:coarse) and (max-width:1100px){
+#eiw-plc-home{align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:8px;color:white;display:inline-flex;background:#0b2943;font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#eiw-plc-home::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236df1d5' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+.site-header nav{align-items:center}}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/"><img class="brand-logo" src="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/eiw-community-logo.png" alt="">EIW Automation Community</a>
   <nav aria-label="Sản phẩm">
-    <a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a>
+    <a id="eiw-plc-home" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a>
     <a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/relaywork/">RelayWork</a>
     <a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/">PLCWork</a>
     <a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plclink/" aria-current="page">PLCLink</a>

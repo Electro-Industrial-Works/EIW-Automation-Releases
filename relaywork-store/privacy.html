@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quyền riêng tư / Privacy · EIW RelayWork</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quyền riêng tư / Privacy · EIW RelayWork</title><style id="eiw-mobile-nav">
+#eiw-return{display:none}
+@media screen and (max-width:900px),screen and (pointer:coarse) and (max-width:1100px){
+#eiw-return{display:flex;align-items:center;flex:none;grid-column:1/-1;box-sizing:border-box;min-height:48px;margin:0;padding:2px max(12px,env(safe-area-inset-left));background:#0b2943;color:white}
+#eiw-return>a{display:none}
+html:not(:has(#en:target)) #eiw-return>a:first-child,html:has(#en:target) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a,#eiw-pdf-home{align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:8px;color:white;background:transparent;font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#eiw-return>a::before,#eiw-pdf-home::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236df1d5' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#164669;outline:2px solid #6df1d5;outline-offset:-2px}
+}
+</style>
+</head>
 <body>
+<div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+
 <main>
 <h1>Quyền riêng tư / Privacy · EIW RelayWork</h1>
 <p><a href="#vi" lang="vi">Tiếng Việt</a> · <a href="#en" lang="en">English</a></p>

@@ -93,8 +93,21 @@ header{justify-content:center}h1{order:3;width:100%}header>b{flex:1 1 auto}#aux 
 #tabs button{flex:1 1 auto}.bits strong{min-width:43px}.bits button{min-width:29px;padding:6px}
 #sch{min-height:0}#read span{font-size:13px}th,td{padding:4px;font-size:13px}#aux svg{min-width:470px}#aux{overflow-x:auto;display:block}#aux:has(table){min-width:0}.langs button{padding:5px 7px}}
 
-#table table{height:100%;margin-top:2px}#table{padding:3px 0}#params .row>.bits{margin-right:12px}#params .row>.bits strong{min-width:1.5em}#formula{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+#table table{height:100%;margin-top:2px}#table{padding:3px 0}#params .row>.bits{margin-right:12px}#params .row>.bits strong{min-width:1.5em}#formula{white-space:pre-wrap;overflow-wrap:anywhere}</style><style id="eiw-mobile-nav">
+#eiw-return{display:none}
+@media screen and (max-width:900px),screen and (pointer:coarse) and (max-width:1100px){
+#eiw-return{display:flex;align-items:center;flex:none;grid-column:1/-1;box-sizing:border-box;min-height:48px;margin:0;padding:2px max(12px,env(safe-area-inset-left));background:#0b2943;color:white}
+#eiw-return>a{display:none}
+html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a,#eiw-pdf-home{align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:8px;color:white;background:transparent;font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+#eiw-return>a::before,#eiw-pdf-home::before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236df1d5' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#164669;outline:2px solid #6df1d5;outline-offset:-2px}
+}
+</style>
+</head>
 <body>
+<div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+
 <header><b>EIW Electronics Lab <span class="id">Digital 09</span></b><h1 id="title">Máy trạng thái hữu hạn Moore và Mealy</h1>
 <div class="langs"><button id="vi">Tiếng Việt</button><button id="en">English</button></div></header>
 <main>
