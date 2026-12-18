@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIW · Thanh ghi dịch và bộ đếm vòng</title><style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{color-scheme:dark;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--line:#303c50}
+body{margin:0;padding:14px;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.45}
+header,.layout,details{max-width:1440px;margin:0 auto 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{color:var(--blue);font-size:21px;margin:0}h2{color:#91d595;font-size:16px;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px}
+.layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:#1a202c;border:1px solid #2d3748;border-radius:12px;padding:12px 14px}
+button{cursor:pointer;background:#0f172a;border:1px solid #475569;color:#d0deef;border-radius:6px;padding:5px 10px;font-weight:600}
+button[aria-pressed=true]{border-color:var(--blue);background:#1c3941}
+svg,canvas{display:block;width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px}
+canvas{height:250px}svg text{fill:#c1cfe3;font-size:14px;font-weight:600}svg .sw{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+input[type=range]{accent-color:var(--blue)}
+summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}
+table{border-collapse:collapse;margin-top:8px}td,th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+tr.on td{background:#1c3941;color:var(--lime);font-weight:700}
+code{color:#fcd376;font-family:Consolas,monospace}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+:root{--g:clamp(10px,1vw,18px);--soft:#101a29;--red:#ff9090;--mute:#aabbd1}
+body{padding:var(--g);font-size:clamp(14px,.89vw,17px)}
+header,main,.layout,details{width:100%;max-width:1780px;margin:0 auto var(--g)}
+h1{font-size:clamp(20px,1.45vw,27px);text-align:center}
+.id{font-size:.92em;color:var(--mute);margin-left:8px;border-left:1px solid #516178;padding-left:10px}
+h2{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:1.12em}
+h2 button{font-size:12px;font-weight:500;padding:3px 9px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--g)}
+.layout>section{min-width:0;display:flex;flex-direction:column}
+#circuit{grid-area:1/1}#results{grid-area:1/2}#controls{grid-area:2/1}#observe{grid-area:2/2}
+.card{padding:clamp(10px,.9vw,18px)}
+#story{color:#d4e0f2;background:#142637;margin:0 0 var(--g);padding:7px 12px;border-left:3px solid var(--blue);border-radius:6px}
+#modes{gap:7px;margin:0 0 9px}
+#modes button{flex:1 1 auto;padding:.5em .7em;font-size:1em}
+button{font-size:.97em}
+button[aria-pressed=true]{background:#13394a;color:#8cdeff}
+button:hover{border-color:var(--blue);background:#1b3548}
+button:disabled{opacity:.48;cursor:default}
+.primary{background:#075477;color:#e8faff;border-color:#288fb7}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.scroll{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+#viewport,#aux{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-width:0}
+#viewport{background:#0d1117;border-radius:8px;border:1px solid var(--line)}
+#sch{border:0;max-height:46vh;min-height:175px}
+#hint,#caption,#status,#explain{font-size:.96em;color:#bfcede;margin-top:7px}
+#status{padding:7px 10px;background:#101927;border-radius:6px}
+#read{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+#read span{background:#0e1928;border:1px solid var(--line);padding:.39em .55em;flex:1 1 auto;text-align:center;border-radius:6px;line-height:1.35;color:var(--mute)}
+#read b{color:var(--amber);margin-left:5px;font-size:1.1em}
+#table{flex:1;display:flex;flex-direction:column;justify-content:center}
+table{font-size:.97em;width:100%;margin-top:5px;font-variant-numeric:tabular-nums}
+th,td{padding:.26em .45em;line-height:1.25}
+th{color:#a6dafa;background:#111b2a}
+td{background:#141c29}tr.on td{background:#133632}
+#table tr[data-do]{cursor:pointer}#table tr[data-do]:hover td{background:#27405b}
+#params{display:grid;align-content:space-evenly;flex:1;gap:6px}
+#params .row{margin-bottom:0}
+#params .bits{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.bits button,.binary{font:600 15px Consolas,monospace}
+.bits strong{min-width:64px}
+.bits button{padding:5px 10px;min-width:36px}
+.bits .lit{background:#103b32;color:var(--lime);border-color:#2d8c67}
+.bits small{color:var(--mute);font-size:1em;margin-left:4px}
+.adjust{display:grid;grid-template-columns:minmax(95px,1fr) minmax(64px,1.7fr) 72px 42px;gap:7px;align-items:center}
+input[type=range]{margin:0;width:100%;min-width:0;cursor:pointer}
+input[type=number],input[type=text],select{font:inherit;background:#0d1523;border:1px solid #4a627c;padding:4px 6px;border-radius:6px;color:var(--amber);min-width:0;max-width:100%}
+input[type=number]{width:100%;text-align:center;color:var(--blue);appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=text]{width:11em;font-family:Consolas,monospace;letter-spacing:.08em}
+#speed{max-width:95px}#runbar{border-top:1px solid var(--line);padding-top:9px;margin:10px 0 0}
+#rate{color:var(--mute);font-size:.9em}
+.good{color:var(--lime)}.bad{color:var(--red)}.gold{color:var(--amber)}
+svg text{font-size:16px;fill:#d3deec;font-weight:600}
+svg .wire{fill:none;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+svg .sw{cursor:pointer}svg .sw:hover rect,svg .sw:focus rect{stroke:white;stroke-width:2.5}
+#aux svg{max-height:305px}#tabs,details .row{margin-top:9px}
+#notes{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--g)}
+#notes details{min-width:0}#formula{white-space:pre-line;display:block;background:#0d1523;padding:8px 12px;border-radius:6px;margin-top:9px;line-height:1.55}
+ul,ol{margin:8px 0 0;padding-left:21px}li{margin:.25em 0}
+#ans{margin-top:9px;border-left:3px solid var(--lime);padding:7px 11px;background:#102825;border-radius:6px}
+#task{margin:8px 0}#refs a{display:inline-block;color:var(--blue);margin:6px 14px 0 0}#log td{text-align:left}
+[hidden]{display:none!important}
+@media(min-width:960px){.layout.large{grid-template-columns:1fr 1fr}.large #circuit{grid-area:1/1/2/3}.large #sch{max-height:70vh}.large #results{grid-area:2/2}.large #controls{grid-area:2/1}.large #observe{grid-area:3/1/4/3}}
+@media(max-width:959px){.layout,#notes{grid-template-columns:minmax(0,1fr)}#notes{gap:0}
+#circuit,#controls,#results,#observe{grid-area:auto}.large #sch{min-width:740px;max-height:none}#sch{max-height:none}
+header{justify-content:center}h1{order:3;width:100%}header>b{flex:1 1 auto}#aux svg{max-height:none}}
+@media(max-width:550px){body{padding:8px}.card{padding:9px}.id{display:block;border:0;margin:0;padding:0}header>b{font-size:12px}h1{font-size:18px}
+.adjust{grid-template-columns:1fr 70px 42px}.adjust input[type=range]{grid-area:2/1/3/4}
+#tabs button{flex:1 1 auto}.bits strong{min-width:43px}.bits button{min-width:29px;padding:6px}
+#sch{min-height:0}#read span{font-size:13px}th,td{padding:4px;font-size:13px}#aux svg{min-width:470px}#aux{overflow-x:auto;display:block}#aux:has(table){min-width:0}.langs button{padding:5px 7px}}
+
+#table table{height:100%;margin-top:2px}#table{padding:3px 0}#params .row>.bits{margin-right:12px}#params .row>.bits strong{min-width:1.5em}#formula{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body>
+<header><b>EIW Electronics Lab <span class="id">Digital 08</span></b><h1 id="title">Thanh ghi dịch và bộ đếm vòng</h1>
+<div class="langs"><button id="vi">Tiếng Việt</button><button id="en">English</button></div></header>
+<main>
+<div id="modes" class="row"></div>
+<div id="story"></div>
+<div class="layout">
+<section class="card" id="circuit"><h2><span id="schName" data-en="Circuit diagram">Sơ đồ nguyên lý</span><button id="zoom" data-en="Zoom">Phóng to</button></h2>
+<div class="scroll" id="viewport"><svg viewBox="0 0 640 310" id="sch" role="group" aria-labelledby="schName"></svg></div>
+<div id="hint"></div></section>
+<section id="controls" class="card"><h2><span data-en="Controls">Điều chỉnh</span><button id="reset" data-en="Reset circuit">Đặt lại mạch</button></h2>
+<div id="params"></div>
+<div class="row" id="runbar"><button id="step" class="primary"></button><button id="auto" data-en="Auto">Tự động</button><label for="speed" data-en="Speed">Tốc độ</label><input type="range" id="speed" min="1" max="8" value="2"><output id="rate"></output></div>
+<div id="status"></div></section>
+<section class="card" id="results"><h2 id="resultName"></h2><div id="read" aria-live="polite"></div><div class="scroll" id="table"></div><div id="explain"></div></section>
+<section class="card" id="observe"><h2 id="obsName"></h2><div id="aux"></div><div id="caption"></div></section>
+</div>
+<details class="card" open id="practice"><summary data-en="Practice">Thực hành</summary>
+<div id="tabs" class="row"></div><p id="task"></p><div class="row"><button class="primary" id="setup" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+<button id="show" data-en="Show / hide explanation">Xem / ẩn giải thích</button></div><div id="ans" hidden></div></details>
+<div id="notes"><details class="card" open><summary data-en="Formulas and key facts">Công thức và điểm cần nhớ</summary>
+<code id="formula"></code><ul id="facts"></ul></details>
+<details class="card" open><summary data-en="Applications">Ứng dụng</summary><ul id="apps"></ul></details></div>
+<details class="card" id="logs"><summary data-en="Data table and CSV">Bảng số liệu và CSV</summary>
+<div class="row"><button id="rec" data-en="Record">Ghi số liệu</button><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clr" data-en="Clear table">Xóa bảng</button></div>
+<div class="scroll"><table id="log"></table></div></details>
+<details class="card"><summary data-en="Quick help and references">Hướng dẫn nhanh và tài liệu</summary><ol id="help"></ol><div id="refs"></div></details>
+</main><script>'use strict';
+const $=k=>document.getElementById(k),ID='08';
+let lang='vi',S,m=0,V,task=0,logs=[],timer=null;
+try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+const B=s=>String(s).split('|')[lang==='vi'?0:1]??String(s).split('|')[0];
+const seq=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i)),html=(n,f)=>seq(n,f).join(''),bit=(x,i)=>x>>i&1,bin=(x,n=4)=>x.toString(2).padStart(n,'0'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('.',lang==='vi'?',':'.');
+const hi='#4ade80',lo='#758aa6',blue='#38bdf8',gold='#fbbf24',ink='#deebfb',red='#ff9090',purple='#c4a6ff',bg='#0d1117';
+const col=v=>v===1||v===true?hi:v===0||v===false?lo:v==='X'?red:v==='Z'?purple:'#b3c7dd';
+const text=(x,y,s,c=ink,size=16,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const path=(d,c=ink,width=2,fill='none',more='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const wire=(d,v)=>path(d,col(v),2.5);
+const box=(x,y,w,h,c=lo,fill='#162232',r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}" stroke-width="1.8"/>`;
+const circ=(x,y,r,c,fill=bg)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="2" fill="${fill}"/>`;
+const dot=(x,y,v)=>circ(x,y,3,col(v),col(v));
+const led=(x,y,name,v)=>circ(x,y,12,col(v),v===1?'#195636':'#121d2b')+text(x,y+5,v,col(v),15)+text(x,y-20,name,ink,15);
+const gnd=(x,y)=>wire(`M${x} ${y}v7m-14 0h28m-23 6h18m-12 6h6`);
+const arrow=(x,y,x2,v)=>wire(`M${x} ${y}H${x2}m-8 -5l8 5 -8 5`,v);
+const hot=(key,s,label)=>`<g class="sw" role="button" data-do="${key}" tabindex="0" aria-label="${label}">${s}</g>`;
+const sw=(x,y,label,v,key,w=79)=>hot(key,box(x,y-16,w,32,v?hi:blue,v?'#13392c':'#122037')+text(x+w/2,y+5,label+' '+v,v?hi:ink,16),label+' '+v);
+function gate(x,y,type,name=''){
+ const and=type==='AND'||type==='NAND',neg=type==='NOR'||type==='NAND';
+ const d=and?'M0 -25H31A25 25 0 0 1 31 25H0Z':'M-6 -25Q34 -25 56 0Q34 25 -6 25Q7 0 -6 -25Z';
+ return `<g transform="translate(${x} ${y})">`+path(d,ink,2,'#182b40')+(type==='XOR'?path('M-13 -25Q0 0 -13 25',ink):'')+(neg?circ(62,0,6,ink):'')+text(23,5,and?'&':type==='XOR'?'=1':'≥1',ink,15)+(name?text(27,-34,name,blue,14):'')+'</g>'
+}
+const svg=(s,h=208)=>`<svg viewBox="0 0 640 ${h}" role="img" aria-label="${B('Hình minh họa|Diagram')}">${s}</svg>`;
+const btn=(label,key,pressed)=>`<button data-do="${key}" ${pressed===undefined?'':'aria-pressed="'+!!pressed+'"'}>${B(label)}</button>`;
+const row=s=>'<div class="row">'+s+'</div>';
+const bits=(key,label,n=1,show=true)=>`<div class="bits"><strong>${B(label)}</strong>`+html(n,i=>{const b=n-1-i,v=bit(S[key],b);return `<button aria-label="${B(label)} ${b}" title="${B(label)}${b}" class="${v?'lit':''}" data-do="bit:${key}:${b}" aria-pressed="${!!v}">${v}</button>`})+(show&&n>1?' <small>= '+S[key]+'</small>':'')+'</div>';
+const range=(k,label,min,max,step=1,unit='')=>`<div class="adjust"><label for="r${k}">${B(label)}</label><input id="r${k}" type="range" min="${min}" max="${max}" step="${step}" value="${S[k]}" data-key="${k}"><input type="number" aria-label="${B(label)}" min="${min}" max="${max}" step="${step}" value="${S[k]}" data-key="${k}"><span>${unit}</span></div>`;
+const table=(heads,rows,index=-1,action='')=>'<table><thead><tr>'+heads.map(s=>'<th>'+B(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>`<tr class="${i===index?'on':''}" ${action?'data-do="'+action+':'+i+'" tabindex="0"':''}>`+a.map(v=>'<td>'+B(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const tag=(s,ok=true)=>'<span class="'+(ok?'good':'bad')+'">'+B(s)+'</span>';
+const levels=(name,val,n=4)=>html(n,j=>led(121+j*112,54,name+(n-1-j),bit(val,n-1-j)));
+function timing(lines,min,max,ticks,unit,mark=null,shade=null){
+ const L=83,R=610,D=lines.length>5?36:43,h=lines.length*D+45,X=t=>L+(R-L)*(t-min)/(max-min);
+ let out=shade?box(X(shade[0]),6,X(shade[1])-X(shade[0]),h-39,'#785436','#392c1f',0):'';
+ for(const v of ticks)out+=path(`M${X(v)} 7V${h-31}`,'#2c3c50',1)+text(X(v),h-10,fmt(v,2),ink,14);
+ lines.forEach(([name,ev],j)=>{
+ const c=[gold,blue,hi,purple,'#f4a469','#64d8de',red][j%7],y=9+j*D,Y=b=>y+(b===1?4:b===0?D-10:D/2-3);
+ out+=text(44,y+D/2+2,name,c,15);
+ for(let k=0;k<ev.length;k++){
+  const [time,v]=ev[k],to=k+1<ev.length?ev[k+1][0]:max;
+  if(to<min||time>max)continue;
+  const xx=X(Math.max(min,time)),xe=X(Math.min(to,max));
+  out+=path(`M${xx} ${Y(v)}H${xe}`,v==='X'?red:c,2.6);
+  if(v==='X'&&xe-xx>10)out+=text((xx+xe)/2,Y(v)-4,'X',red,13);
+  if(k&&time>=min)out+=path(`M${xx} ${Y(ev[k-1][1])}V${Y(v)}`,c,2.2)
+ }
+ });
+ if(mark!==null&&mark>=min&&mark<=max)out+=path(`M${X(mark)} 4V${h-28}`,'#f9fafb',1.6,'none','stroke-dasharray="4 4"');
+ return svg(out+text(43,h-10,B(unit),ink,13),h)
+}
+function trace(names,rows,active=rows.length-1,unit='Bước|Step',first=0){
+ return timing(names.map((n,j)=>[n,rows.map((a,i)=>[i+first,a[j]])]),first,first+rows.length,seq(rows.length+1,i=>first+i).filter((_,i)=>rows.length<13||i%2===0),unit,active+.5+first)
+}
+const quads=(q)=>seq(4,j=>bit(q,3-j));
+function remember(a){S.log.push(a);if(S.log.length>10)S.log.shift()}
+
+const sample=(cmd)=>perform(cmd);
+const title='Thanh ghi dịch và bộ đếm vòng|Shift registers and ring counters',modes=['Nối tiếp → song song|Serial → parallel','Song song → nối tiếp|Parallel → serial','Bộ đếm vòng|Ring counter'];
+const story='Truyền một từ 4 bit qua một dây rồi khôi phục bốn ngõ song song. Mỗi cạnh lên chuyển dữ liệu đúng một vị trí.|Send a four-bit word on one line and rebuild four parallel outputs. Each rising edge advances the data one stage.';
+const formula='Dịch phải     Q3⁺ = SI     Q2⁺ = Q3     Q1⁺ = Q2     Q0⁺ = Q1\nSO = Q0     Đếm vòng   SI = Q0     Nạp song song   Q⁺ = P|Right shift   Q3⁺ = SI     Q2⁺ = Q3     Q1⁺ = Q2     Q0⁺ = Q1\nSO = Q0     Ring   SI = Q0      Parallel load   Q⁺ = P';
+const facts=['Tất cả D-FF lấy dữ liệu cũ tại cùng cạnh lên. Bit ra của bước là Q0 ngay trước cạnh.|All D flip-flops sample the old values together. The shifted-out bit is Q0 just before the edge.',
+'Dịch phải với SI đi vào Q3. Để nạp 1011₂ qua một dây, gửi từ bit thấp, tức 1, 1, 0, 1.|Shift right into Q3. To load 1011₂ serially, send the least significant bit first, 1, 1, 0, 1.',
+'Vòng có đúng một bit 1 sẽ lặp sau bốn xung. Mẫu 0000 không tự khởi động.|A one-hot ring repeats every four clocks. The all-zero ring cannot start on its own.'];
+const apps=['Mở rộng ngõ ra điều khiển LED từ một đường dữ liệu nối tiếp.|Expand serial data into parallel LED controls.','Đọc dãy công tắc qua PISO hoặc tạo hiệu ứng đèn chạy bằng bộ đếm vòng.|Read switches through PISO or create a chase light with a ring counter.'];
+const refs=[['Shift registers','https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/']];
+const initial=j=>({q:j===2?8:0,par:j===2?8:11,si:1,load:+(j===1),sent:'',n:0,log:[]});
+const exercises=[['Thu 4 bit|Receive',0,{},'Lần lượt đặt SI = 1, 1, 0, 1. Mỗi lần bấm một xung.|Set SI to 1, 1, 0, 1 in order, clocking once per bit.','Q3…Q0 thay đổi qua 1000, 1100, 0110, 1011.|Q3…Q0 advance through 1000, 1100, 0110, 1011.'],['Phát 4 bit|Transmit',1,{},'Nạp 1011 bằng một xung khi LD = 1. Đưa LD về 0 rồi dịch 4 lần.|Load 1011 on a rising edge with LD high. Lower LD and shift four times.','Chuỗi đã phát là 1101 vì Q0 được đưa ra trước.|The serial stream is 1101 because Q0 leaves first.'],['Đèn chạy|Chaser',2,{},'Chạy tự động, sau đó thử nạp 0000.|Start Auto and then seed with 0000.','1000 quay qua 0100, 0010, 0001. Vòng 0000 bị kẹt vì không có bit 1 để quay.|1000 rotates through 0100, 0010, 0001. With 0000 there is no one to circulate.']];
+function prepare(){remember(quads(S.q))}
+function incoming(){return m===2?S.q&1:m===1?0:S.si}
+function shift(q,si){return (q>>1)|(si<<3)}
+function action(k,v){
+ if(k==='seed'){S.q=S.par=v;S.sent='';S.n=0;S.log=[];prepare();return}
+ if(k==='step'){
+ if(m===1&&S.load){S.q=S.par;S.sent=''}
+ else{S.sent=(S.sent+(S.q&1)).slice(-12);S.q=shift(S.q,incoming())}
+ S.n++;remember(quads(S.q))
+ }}
+function view(){
+ const {q,si,load,par,n,sent}=S,piso=m===1,ring=m===2,inp=incoming(),next=piso&&load?par:shift(q,inp);
+ let pic=ring?wire('M585 147V41H29V147H70',q&1)+text(313,29,'SO → SI',gold):
+ piso?text(14,137,'0',ink)+wire('M17 147H27',0):sw(6,147,'SI',si,'bit:si:0',59)+wire('M65 147H70',si);
+ for(let j=0;j<4;j++){
+ const x=70+139*j,i=3-j,b=bit(q,i),v=bit(next,i);
+ pic+=box(x,119,82,90,blue)+text(x+15,152,'D')+text(x+64,152,'Q')+text(x+42,179,'FF'+i,blue,14)+text(x+17,130,v,col(v),13)+
+ wire(`M${x} 179l11 9 -11 9M${x} 188h-12V259`)+dot(x-12,259)+
+ wire(`M${x+82} 147h${j===3?36:piso?14:57}M${x+90} 147V202`,b)+dot(x+90,147,b)+led(x+90,216,'',b)+text(x+90,245,'Q'+i);
+ if(piso){
+  pic+=sw(x-44,48,'P'+i,bit(par,i),'bit:par:'+i,72)+wire(`M${x-8} 64V98H${x-29}V124`,bit(par,i))+
+  box(x-43,124,25,45,gold)+text(x-30,141,'1',gold,13)+text(x-30,161,'0',ink,13)+wire(`M${x-18} 147H${x}`,v);
+ }
+ }
+ pic+=wire('M22 259H475')+text(67,289,'CLK ↑',gold)+text(601,132,'SO',gold)+wire('M569 147H609',q&1)+led(618,147,'',q&1);
+ if(ring)pic+=dot(585,147,q&1);
+ if(piso)pic+=text(321,289,'LD = '+load+'   ·   MUX',gold);
+ else pic+=text(319,85,B('Hướng dịch|Shift direction')+'   Q3 → Q2 → Q1 → Q0',blue);
+ const controls=piso?bits('par','P',4)+row(bits('load','LD')+'<span>'+B('1 nạp · 0 dịch|1 load · 0 shift')+'</span>'):ring?row(btn('Nạp 1000|Seed 1000','seed:8')+btn('Nạp 0000|Seed 0000','seed:0')+btn('Nạp 1010|Seed 1010','seed:10')):bits('si','SI');
+ return {svg:pic,controls,step:'↑ Một xung|↑ Clock once',hint:piso?'MUX chọn P khi LD = 1, chọn đường dịch khi LD = 0. SI nối 0.|MUX selects P at LD = 1 or the shift path at LD = 0. SI is tied low.':ring?'Dây trên đưa Q0 về đầu D của FF3.|The top wire returns Q0 to D of FF3.':'Bấm SI để chọn bit trước mỗi xung.|Choose SI before each pulse.',
+ status:ring&&!q?tag('Vòng bị kẹt ở 0000. Nạp lại 1000.|Stuck at zero. Reseed with 1000.',false):piso&&load?'Xung kế nạp song song. Sau đó tắt LD để dịch.|Next edge loads P. Clear LD to shift.':B('Đã dịch ra, cũ → mới|Shifted out, old → new')+'   '+(sent||'—'),
+ result:'Giá trị từng tầng|Stage values',values:[['Q',bin(q)],['Q⁺',bin(next)],['SO',q&1],['CLK ↑',n]],table:table(['FF','Q','D','Q⁺'],seq(4,j=>[3-j,bit(q,3-j),bit(next,3-j),bit(next,3-j)])),
+ explain:'D là bit sẽ được chốt tại cạnh lên kế tiếp.|D shows the bit captured on the next rising edge.',
+ obs:'Lịch sử sau từng xung|Output history',aux:trace(['Q3','Q2','Q1','Q0'],S.log,S.log.length-1,'n',n+1-S.log.length),caption:'n = 0 là trạng thái đầu. Bên phải là mẫu mới nhất.|n = 0 is the initial state. Latest sample on the right.',inputs:'n='+n+' SI='+inp+(piso?' LD='+load+' P='+bin(par):'')+' SO history='+sent}
+}
+
+function stop(){if(timer!==null)clearInterval(timer);timer=null;autoLabel()}
+function autoLabel(){$('auto').textContent=timer===null?B('Tự động|Auto'):B('Ⅱ Dừng|Ⅱ Pause');$('auto').setAttribute('aria-pressed',String(timer!==null));$('rate').textContent=$('speed').value+' '+B('bước/s|steps/s')}
+function play(){
+ stop();timer=setInterval(()=>{action('step');paint(false)},1000/+$('speed').value);autoLabel()
+}
+function setup(j=0,values={}){
+ stop();m=j;S=Object.assign(initial(m),values);if(typeof prepare==='function')prepare();
+ paint(true)
+}
+function perform(cmd){
+ const [key,a,b]=cmd.split(':');stop();
+ if(key==='mode'){if(m===+a)return;task=Math.max(0,exercises.findIndex(e=>e[1]===+a));setup(+a);return}
+ if(key==='bit'){S[a]^=1<<Number(b);if(typeof changed==='function')changed(a)}
+ else action(key,Number(a));
+ paint(false)
+}
+function paint(all=false,sliding=false){
+ V=view();
+ if(all){
+  $('title').textContent=B(title);document.title='EIW · Digital '+ID+' · '+B(title);
+  $('modes').innerHTML=modes.map((s,i)=>btn(s,'mode:'+i,m===i)).join('');$('modes').hidden=modes.length<=1;
+  $('story').textContent=B(story);
+  $('formula').textContent=B(formula);
+  for(const [id,arr] of [['facts',facts],['apps',apps]])$(id).innerHTML=arr.map(v=>'<li>'+B(v)+'</li>').join('');
+  $('refs').innerHTML=refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('');
+  $('help').innerHTML=['Bấm vào công tắc trên mạch hoặc nút bit trong Điều chỉnh. Bit cao nhất nằm bên trái dãy số.|Use the schematic switches or bit buttons. The most significant bit is on the left of a bit string.','Xanh lá là 1, xám là 0. X là giá trị chưa biết và Z là trở kháng cao. Tốc độ tự động chỉ thay đổi nhịp minh họa.|Green means 1, grey means 0. X is unknown, Z is high impedance. Auto speed controls playback only.','Chọn bài tập rồi nạp cấu hình. Ghi số liệu trước và sau khi thay đổi. Tải CSV để giữ dữ liệu trước khi đóng trang.|Choose an exercise and load its setup. Record before and after the change. Download CSV before closing.'].map(x=>'<li>'+B(x)+'</li>').join('');practice();logTable()
+ }
+ $('sch').setAttribute('viewBox','0 0 640 '+(V.height||310));$('sch').innerHTML=V.svg;
+ $('hint').innerHTML=B(V.hint);$('status').innerHTML=B(V.status);
+ if(!sliding)$('params').innerHTML=V.controls;
+ $('runbar').hidden=!V.step;for(const node of $('runbar').children)node.hidden=node.id!=='step'&&!!V.single;$('step').textContent=B(V.step||'');autoLabel();
+ $('resultName').textContent='1. '+B(V.result);$('obsName').textContent='2. '+B(V.obs);
+ $('read').innerHTML=V.values.map(([k,v])=>'<span>'+B(k)+' <b>'+B(v)+'</b></span>').join('');
+ $('table').innerHTML=V.table;$('explain').innerHTML=B(V.explain);$('aux').innerHTML=V.aux;$('caption').innerHTML=B(V.caption);
+}
+function practice(){
+ const x=exercises[task];
+ $('tabs').innerHTML=exercises.map((e,i)=>btn((i+1)+'. '+B(e[0]),'task:'+i,i===task)).join('');
+ $('task').textContent=B(x[3]);$('ans').textContent=B(x[4]);$('ans').hidden=true
+}
+function setLang(l){
+ lang=l;document.documentElement.lang=l;try{localStorage.setItem('eiw-lang',l)}catch{}
+ document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=n.dataset[lang]});
+ for(const id of ['vi','en'])$(id).setAttribute('aria-pressed',String(id===l));
+ $('zoom').textContent=document.querySelector('.layout').classList.contains('large')?B('Thu nhỏ|Fit'):B('Phóng to|Zoom');
+ paint(true)
+}
+function entries(){return [logs.length+1,B(modes[m]),V.inputs,V.values.map(([k,v])=>B(k)+' = '+B(v)).join(' · ')]}
+const head=()=>['#',B('Mạch|Circuit'),B('Đầu vào và thiết lập|Inputs and settings'),B('Kết quả|Results')];
+function logTable(){
+ $('log').innerHTML=[head(),...logs].map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('');
+ $('csv').disabled=$('clr').disabled=!logs.length
+}
+function csvText(){return '\ufeff'+[head(),...logs].map(a=>a.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')}
+$('rec').onclick=()=>{logs.push(entries());logTable()};
+$('clr').onclick=()=>{logs=[];logTable()};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));a.download='EIW_Digital_'+ID+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
+$('vi').onclick=()=>setLang('vi');$('en').onclick=()=>setLang('en');
+$('setup').onclick=()=>{const x=exercises[task];setup(x[1],x[2]);$('modes').parentElement.scrollIntoView({block:'start'})};
+$('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
+$('zoom').onclick=()=>{const a=document.querySelector('.layout').classList.toggle('large');$('zoom').textContent=a?B('Thu nhỏ|Fit'):B('Phóng to|Zoom')};
+$('step').onclick=()=>perform('step');$('auto').onclick=()=>timer===null?play():stop();
+$('speed').oninput=()=>{if(timer!==null)play();autoLabel()};
+$('reset').onclick=()=>setup(m);
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]');if(!el)return;
+ const cmd=el.dataset.do;if(cmd.startsWith('task:')){task=+cmd.slice(5);practice();return}
+ perform(cmd)
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('input')){e.target.blur();return}
+ const a=e.target.closest('g[data-do],tr[data-do]');if(a&&['Enter',' '].includes(e.key)){e.preventDefault();perform(a.dataset.do)}
+});
+function edit(e){
+ const x=e.target,k=x.dataset.key;if(!k||x.type==='text')return;
+ stop();const min=+x.min,max=+x.max,step=+x.step;S[k]=x.value===''?S[k]:+clamp(min+step*Math.round((+x.value-min)/step),min,max).toFixed(7);
+ if(typeof changed==='function')changed(k);
+ for(const el of document.querySelectorAll('[data-key="'+k+'"]'))el.value=S[k];
+ paint(false,true)
+}
+$('params').oninput=e=>{if(e.target.type==='range')edit(e)};
+$('params').onchange=e=>{if(e.target.type==='text'){stop();action('entry',e.target.value);paint()}else edit(e)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+setup();setLang(lang);
+</script></body></html>
