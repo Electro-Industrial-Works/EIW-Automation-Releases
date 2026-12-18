@@ -205,3 +205,28 @@ footer .ic{color:var(--teal)}
   .card a{padding:13px}.title .tile{display:none}#fields{grid-template-columns:1fr}
   .switch button{width:26px}.heading h2{font-size:1.04rem}
 }
+
+@media screen{
+  html{scroll-padding-top:82px}
+  #app>header{position:sticky;top:0;z-index:20;box-shadow:0 2px 8px #1233540d}
+  .eiw-home{display:inline-flex;align-items:center;gap:7px;padding:0 14px;min-height:44px;border-radius:10px;background:var(--teal);color:white;font-size:.94rem;font-weight:700;white-space:nowrap}
+  .eiw-home:hover,.eiw-home:active{background:#005d55}
+}
+@media screen and (max-width:820px){
+  .bar{flex-direction:column;gap:0;padding:0 0 6px}
+  .bar .brand{height:48px;font-size:1.08rem;gap:8px}
+  .bar .brand img{width:32px;height:32px}
+  .bar nav{width:100%;justify-content:space-between;gap:4px}
+  .bar .nav span{display:inline}
+  .bar .nav{gap:4px;min-height:44px;font-size:.88rem}
+  .bar .lang{padding:0;border:0}
+  .bar .lang .ic{display:none}
+  .bar .lang button{min-height:40px}
+  .eiw-home{padding:0 10px;font-size:.9rem}
+  #app>header{top:-48px}
+  html{scroll-padding-top:58px}
+}
+@media screen and (max-width:359px){
+  .bar .nav .ic{display:none}
+  .eiw-home{padding:0 7px;gap:4px}
+}
