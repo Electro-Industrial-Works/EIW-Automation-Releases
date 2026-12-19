@@ -132,14 +132,97 @@ function diagram(res){
       </g>
     </svg>`;
   }
-  if(tool.id==='ET08'){
-    return `<svg viewBox="0 0 340 108" class="diagram" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M46 27h42m0-9h50v18H88zM138 27h125M180 27v18m-9 0h18v30h-18zM180 75v15m-80 0h180"/>
-      <circle cx="180" cy="27" r="3" fill="currentColor"/>
-      <g fill="currentColor" stroke="none" font-size="15"><text x="12" y="32">Uᵢ</text><text x="104" y="32">R₁</text><text x="143" y="66">R₂</text><text x="275" y="32">Uₒ</text><text x="286" y="94">0 V</text></g>
-      ${state.mode==='load'?'<path d="M245 27v18m-9 0h18v30h-18zM245 75v15"/><text x="261" y="65" fill="currentColor" stroke="none">Rʟ</text>':''}</svg>`;
-  }
+  if(tool.id==='ET10')return rcCurve();
   return '';
+}
+// Draw only validated values. Numerical outputs come directly from the calculator.
+const hasCircuit=['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
+let charging=true;
+function componentCircuit(res){
+  const path=d=>'<path d="'+d+'"/>';
+  const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3.6" class="junction"/>';
+  const text=(x,y,label,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(label)+'</text>';
+  const ground=(x,y)=>path('M'+x+' '+y+'v8m-15 0h30m-24 6h18m-12 6h6');
+  const part=(x,y,vertical,capacitor=false)=>'<g class="component" transform="translate('+x+' '+y+') rotate('+(vertical?90:0)+')">'+
+    (capacitor?path('M-22 0H-5M5 0H22M-5 -16V16M5 -16V16'):'<rect x="-22" y="-8" width="44" height="16"/>')+'</g>';
+  const number=id=>EIW.parse(state[id],tool.fields.find(f=>f.id===id));
+  const fmt=(id,unit)=>print(number(id))+' '+unit;
+  const out=i=>print(res.rows[i][1])+' '+res.rows[i][2];
+  const source=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="20"/>'+path('M'+x+' '+(y-13)+'v10m-5 -5h10m-10 16h10');
+  let title,drawing,parts,help,buttons='',width=400,height=210;
+  if(tool.id==='ET07'){
+    const parallel=state.mode==='parallel', cap=state.kind==='c', sym=cap?'C':'R';
+    const items=state.list.split(';').map(v=>EIW.parse(v,EIW.pos('list')));
+    const step=Math.max(112,Math.ceil(336/items.length),...items.map(v=>10*(print(v).length+state.unit.length+1)+16));
+    width=step*items.length+64;
+    height=parallel?174:132;
+    title=tr(parallel?'Song song|Parallel':'Nối tiếp|Series');
+    drawing=parallel?path('M32 47H'+(width-32)+'M32 129H'+(width-32))+dot(32,47)+dot(32,129)+text(15,52,'A')+text(15,134,'B'):
+      dot(32,65)+dot(width-32,65)+text(15,70,'A')+text(width-15,70,'B');
+    items.forEach((value,i)=>{
+      const x=32+(i+.5)*step;
+      drawing+=text(x,25,sym+(i+1))+text(x,height-15,print(value)+' '+state.unit);
+      if(parallel)drawing+=path('M'+x+' 47v19m0 44v19')+dot(x,47)+dot(x,129)+part(x,88,true,cap);
+      else drawing+=path('M'+(x-step/2)+' 65H'+(x-22)+'M'+(x+22)+' 65H'+(x+step/2))+part(x,65,false,cap);
+    });
+    const sum=cap===parallel;
+    parts=[sym+' ('+tr('tương đương|equivalent')+') = '+out(0),items.length+' '+tr(cap?'tụ điện|capacitors':'điện trở|resistors')];
+    help=tr(parallel?'Mỗi nhánh nối giữa hai điểm A và B nên có cùng điện áp. |All branches share the voltage between A and B. ':'Các linh kiện nối liền thành một đường từ A đến B. |The components form a single path from A to B. ')+
+      tr(sum?'Cộng trực tiếp các giá trị.|Add the values directly.':'Lấy nghịch đảo của tổng các nghịch đảo.|Take the reciprocal of the sum of the reciprocals.');
+  }else if(tool.id==='ET08'){
+    const load=state.mode==='load';
+    title=tr(load?'Có tải|Loaded':'Không tải|Unloaded');
+    drawing=source(54,108)+text(78,67,'Uᵢ')+path('M54 88V19H182V36M182 80V109H364M182 109V120M182 164V181H54V128')+
+      part(182,58,true)+text(206,63,'R₁','start')+part(182,142,true)+text(206,147,'R₂','start')+
+      dot(182,109)+dot(182,181)+ground(182,181)+dot(364,109)+text(355,95,'Uₒ');
+    if(load)drawing+=path('M295 109V120M295 164V181H182')+part(295,142,true)+dot(295,109)+text(318,147,'Rʟ','start');
+    parts=['Uᵢ = '+fmt('v','V'),'R₁ = '+fmt('r1','kΩ'),'R₂ = '+fmt('r2','kΩ')];
+    if(load)parts.push('Rʟ = '+fmt('rl','kΩ'));
+    parts.push('Uₒ = '+out(0));
+    help=tr(load?'Tải Rʟ mắc song song với R₂. Điện trở tương đương của nhánh dưới giảm nên điện áp ra giảm.|Rʟ is in parallel with R₂. This lowers the resistance of the bottom branch and reduces the output voltage.':'Đo điện áp ra giữa điểm nối R₁, R₂ và mass. Khi không tải, dòng qua hai điện trở bằng nhau.|Measure the output from the R₁–R₂ junction to ground. With no load, both resistors carry the same current.');
+  }else if(tool.id==='ET09'){
+    const n=number('count');
+    title=tr('Chuỗi LED|LED string');
+    height=178;
+    drawing=source(42,99)+path('M42 79V60H82M126 60H150M344 60H367V144H42V119')+part(104,60,false)+text(104,36,'R')+
+      text(42,48,'U')+ground(196,144)+dot(196,144)+path('M88 100h38m-7 -5 7 5-7 5')+text(105,121,'I');
+    const leds=n===1?[245]:n===3?[174,247,320]:[186,306];
+    let last=150;
+    leds.forEach((x,i)=>{
+      if(i&&n>3)drawing+=path('M'+last+' 60H220M272 60H'+(x-12))+text(246,63,'⋯');
+      else drawing+=path('M'+last+' 60H'+(x-12));
+      drawing+='<g transform="translate('+x+' 60)"><path class="component" d="M-12 -13V13L11 0Z"/>'+
+        path('M11 -14V14')+'<path stroke="#b66b09" d="M-4 -18l12 -12m-7 0h7v7M8 -13l12 -12m-7 0h7v7"/></g>'+
+        text(x,96,'LED '+(i===leds.length-1?n:i+1));
+      last=x+11;
+    });
+    drawing+=path('M'+last+' 60H344');
+    parts=['U = '+fmt('v','V'),n+' × '+fmt('vf','V'),'R (E12) = '+out(1),'I (E12) = '+out(2)];
+    help=tr('Điện trở R hạn dòng cho cả chuỗi. Vạch đứng trên mỗi ký hiệu LED đánh dấu cực K (catốt), hướng về cực âm nguồn.|R limits the current through the string. The bar on each diode symbol marks the cathode (K), facing the negative supply terminal.');
+    if(n>3)help+=' '+tr('Dấu ⋯ thay cho các LED ở giữa.|The dots stand for the intervening LEDs.');
+  }else{
+    title='RC';
+    buttons='<div class="rc-switch">'+['Nạp|Charge','Xả|Discharge'].map((name,i)=>'<button type="button" data-charge="'+(1-i)+'" aria-pressed="'+(charging===!i)+'">'+tr(name)+'</button>').join('')+'</div>';
+    drawing=source(46,104)+text(68,64,'U')+path('M46 84V32H121M46 124V175H288M121 119V175M172 76H208M252 76H354M288 76V106M288 150V175')+
+      part(230,76,false)+part(288,128,true,true)+text(230,54,'R')+text(319,133,'C')+ground(121,175)+text(354,60,'U꜀')+
+      dot(288,76)+dot(354,76)+dot(121,175)+dot(121,32)+dot(121,119)+dot(172,76)+
+      '<path stroke="#007968" stroke-width="4" d="M172 76L121 '+(charging?32:119)+'"/>';
+    parts=['R = '+fmt('r','kΩ'),'C = '+fmt('c','µF'),'τ = '+out(0)];
+    help=tr(charging?'Tụ ban đầu chưa tích điện. Khi nối với nguồn qua R, điện áp trên tụ đạt khoảng 63,2% điện áp nguồn sau một τ.|The capacitor starts uncharged. After one τ through R, it reaches about 63.2% of the supply voltage.':'Nguồn được tách ra. Tụ xả qua R xuống mass. Sau một τ, điện áp trên tụ còn khoảng 36,8% giá trị ban đầu.|The source is disconnected. C discharges through R to ground. After one τ the voltage is about 36.8% of its initial value.');
+  }
+  const heading=tr('Sơ đồ nguyên lý|Circuit diagram')+' · '+title;
+  return '<h2>'+icon(tool.id)+heading+'</h2>'+buttons+
+    '<div class="circuit-scroll" '+(width>400?'tabindex="0"':'')+'><svg class="wiring" role="img" aria-label="'+esc(tr(tool.title)+' · '+heading)+'" viewBox="0 0 '+width+' '+height+'" style="min-width:'+(width>400?width:0)+'px">'+drawing+'</svg></div>'+
+    (width>400?'<small>'+tr('Cuộn ngang để xem toàn bộ mạch.|Scroll sideways to view the full circuit.')+'</small>':'')+
+    '<div class="parts">'+parts.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><p>'+help+'</p>';
+}
+function rcCurve(){
+  const y=t=>22+90*(charging?Math.exp(-t):1-Math.exp(-t));
+  const points=Array.from({length:101},(_,i)=>(58+i*2.7)+','+y(i/20)).join(' ');
+  return '<svg class="diagram" viewBox="0 0 350 144" role="img" aria-label="'+tr(charging?'Đường nạp tụ|Charging curve':'Đường xả tụ|Discharging curve')+'">'+
+    '<path d="M58 16V112H334" stroke="currentColor" fill="none"/><path d="M58 22H328M112 22V112M58 '+y(1)+'H112" stroke="currentColor" stroke-dasharray="4 3" opacity=".5"/>'+
+    '<polyline points="'+points+'" stroke="currentColor" fill="none" stroke-width="2.5"/><circle cx="112" cy="'+y(1)+'" r="4" fill="currentColor"/>'+
+    '<g font-size="13" fill="currentColor" text-anchor="middle"><text x="29" y="26">100%</text><text x="29" y="'+(y(1)+4)+'">'+print(charging?63.2:36.8)+'%</text><text x="58" y="130">0</text><text x="112" y="130">τ</text><text x="328" y="130">5τ</text></g></svg>';
 }
 function timerCircuit(){
   const ast=state.mode==='ast';
@@ -198,7 +281,7 @@ function detail(){
       <section><h2>${tr('Ví dụ thực tế|Worked example')}</h2><p>${tr(tool.example)}</p></section>
     </div>
   </div>`;
-  if(tool.id==='ET11'||tool.id==='ET27'){
+  if(hasCircuit||tool.id==='ET27'){
     const work=document.querySelector('.work');
     const input=work.querySelector('.inputs');
     const learn=document.querySelector('.learn');
@@ -208,14 +291,14 @@ function detail(){
     side.className='work-side';
     work.prepend(side);
     side.append(input);
-    if(tool.id==='ET11'){
+    if(hasCircuit){
       side.insertAdjacentHTML('beforeend','<section class="panel timer-circuit" id="timer-circuit"></section>');
       output.append(learn);
     }else{
       side.append(output.querySelector('.note'),learn);
     }
   }
-  $('reset').onclick=()=>{state=defaults(tool);fields()};
+  $('reset').onclick=()=>{charging=true;state=defaults(tool);fields()};
   fields();
 }
 function fields(){
@@ -289,7 +372,14 @@ function calculate(){
     box.innerHTML=`<div class="error" id="error"><h2>${icon('info')}${tr('Kiểm tra thông số|Check inputs')}</h2><p>${name?'<b>'+esc(tr(name))+'</b> · ':''}${esc(tr(e.message))}</p></div>`;
     return;
   }
-  if(circuit)circuit.innerHTML=timerCircuit();
+  if(circuit){
+    circuit.innerHTML=tool.id==='ET11'?timerCircuit():componentCircuit(res);
+    circuit.querySelectorAll('[data-charge]').forEach(button=>button.onclick=()=>{
+      charging=button.dataset.charge==='1';
+      calculate();
+      circuit.querySelector('[data-charge="'+button.dataset.charge+'"]').focus({preventScroll:true});
+    });
+  }
   if(res.word!==undefined){
     $('bits').innerHTML=`<div class="bitset">${res.rows[2][1].split('').map((v,i)=>{
       const bit=+state.bits-1-i;

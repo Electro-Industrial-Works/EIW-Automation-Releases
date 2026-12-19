@@ -307,3 +307,18 @@ footer .ic{color:var(--teal)}
   .compact-work .learn{order:5}
   .compact-work :is(.note,.timer-circuit,.learn){margin:0}
 }
+
+.circuit-scroll{overflow-x:auto;margin:12px auto;max-width:100%}
+.wiring{display:block;width:100%;max-width:460px;margin:auto;stroke:#22465b;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wiring .component{stroke:#007968;fill:#dcf5ed}
+.wiring .junction{stroke:none;fill:#22465b}
+.wiring text{font:650 16px system-ui,sans-serif;fill:#153951;stroke:none}
+[data-id="ET07"] .wiring text{font-size:14px}
+.timer-circuit small{display:block;color:var(--muted);margin:0 0 10px}
+.rc-switch{display:flex;margin-top:12px;gap:4px;background:#edf4f7;padding:4px;border-radius:10px}
+.rc-switch button{flex:1;padding:9px;border-radius:7px;font-weight:650;min-height:44px}
+.rc-switch button[aria-pressed=true]{background:#07695f;color:white}
+@media(max-width:540px){
+  [data-id="ET07"] #fields .field,[data-id="ET08"] #fields .field:first-child{grid-column:1/-1}
+  [data-id="ET08"] #fields .field:has(#f-rl){grid-column:1/-1}
+}
