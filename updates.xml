@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T16:06:22+07:00</updated>
+  <updated>2026-12-19T16:10:52+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
@@ -11,35 +11,35 @@
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/</id>
     <title>EIW ET40 - Tính CRC Modbus RTU</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
+    <updated>2026-12-19T16:10:52+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/" rel="alternate" />
     <summary>Tính và kiểm tra CRC-16 Modbus RTU, LRC Modbus ASCII và tạo khung yêu cầu đọc/ghi.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/</id>
     <title>EIW ET39 - Bảng đối chiếu địa chỉ I/O theo hãng</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
+    <updated>2026-12-19T16:10:52+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/" rel="alternate" />
     <summary>Đối chiếu và đổi địa chỉ ngõ vào/ra giữa Siemens, Mitsubishi, Omron, Schneider, LS, Allen-Bradley, Panasonic, CODESYS.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/</id>
     <title>EIW ET38 - Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
+    <updated>2026-12-19T16:10:52+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/" rel="alternate" />
     <summary>Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/</id>
     <title>EIW ET37 - Tính thời gian, tần số encoder và tốc độ</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
+    <updated>2026-12-19T16:10:52+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/" rel="alternate" />
     <summary>Quy đổi xung/vòng sang vòng/phút, mm/s, tần số và độ phân giải encoder; kiểm tra giới hạn HSC của PLC.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/</id>
     <title>EIW ET36 - Tính PID cơ bản (Ziegler-Nichols)</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
+    <updated>2026-12-19T16:10:52+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/" rel="alternate" />
     <summary>Nhập Ku, Pu để tính Kp, Ti, Td theo Ziegler-Nichols và các luật liên quan.</summary>
   </entry>
