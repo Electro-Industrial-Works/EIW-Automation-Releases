@@ -276,3 +276,8 @@ footer .ic{color:var(--teal)}
  .bar .brand span{display:none}
  .head-row .brand{font-size:0;gap:0}
 }
+.et-guide,.et-guide strong,.et-guide span{display:flex;align-items:center;gap:.55rem}
+.et-guide{flex-wrap:wrap;justify-content:space-between;margin:14px 0 18px;padding:12px 16px;border:1px solid #b7dcd5;border-radius:12px;background:#eaf7f4;font-size:.94rem}
+.et-guide strong{min-width:0}.et-guide .ic{width:19px;height:19px;flex:none;color:var(--teal)}
+.et-guide a{display:inline-block;padding:8px 13px;border:1px solid #92c9bd;border-radius:8px;color:#005e55;background:white;font-weight:700;text-decoration:none}
+.et-guide a:hover,.et-guide a:focus-visible{background:#d8f1ea;text-decoration:underline}

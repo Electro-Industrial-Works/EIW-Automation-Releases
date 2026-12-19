@@ -1,0 +1,20 @@
+#webVoiceGuide{max-width:min(32rem,calc(100vw - 2rem));max-height:88vh;background:var(--bar);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:1.3rem;line-height:1.55;font-size:1rem}
+#webVoiceGuide::backdrop{background:#10223d73}
+#webVoiceGuide h2{font-size:1.25rem;margin:0 0 .6rem}
+#webVoiceGuide p{margin:.8rem 0}
+#webVoiceGuide code{overflow-wrap:anywhere;display:block;padding:.6rem .8rem;background:var(--bg);border-radius:.4rem}
+#webVoiceGuide form{display:flex;justify-content:space-between;gap:.85rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem}
+#webVoiceGuide a{color:var(--ac);font-weight:600}
+#webVoiceGuide button{background:var(--st);color:white;border:0;padding:.7rem 1rem;border-radius:.4rem;cursor:pointer;font:inherit}
+@media screen and (max-width:740px){
+ header{gap:5px;padding:6px 8px;font-size:13px}
+ header button{padding:5px 7px;min-height:32px}
+ header #title{min-width:106px;max-width:none}
+ header .md-brand{font-size:14px;gap:5px}
+ header .md-brand img{width:25px;height:25px}
+ #tb{flex-wrap:nowrap;overflow-x:auto;flex:none;scrollbar-width:thin}
+ #tb .g{flex:none;flex-wrap:nowrap}
+ #tb button{white-space:nowrap}
+ #dlg>div{max-width:calc(100vw - 1rem);overflow:auto;max-height:88vh}
+ #dlg input,#dlg select{min-width:0;max-width:100%}
+}
