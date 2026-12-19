@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW ET37 - Tính thời gian, tần số encoder và tốc độ</title>
+<meta name="description" content="Quy đổi xung/vòng sang vòng/phút, mm/s, tần số và độ phân giải encoder; kiểm tra giới hạn HSC của PLC.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/">
+<style>:root{--accent:#0d9488}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:18px}
+.code{background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;flex:1;min-width:220px}
+.lang button{border:1px solid #b9c3d1;background:#fff;padding:5px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{font-family:ui-monospace,Consolas,monospace;min-height:84px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 14px;color:#5b6676;font-size:13px}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+body.en .vi{display:none}body:not(.en) .en{display:none}
+header{position:sticky;top:0;z-index:10;gap:9px}
+header .home{order:4;background:#087468;color:white;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:650}
+header .lang button{min-height:42px}
+.back{display:inline-block;padding:10px;color:#075985;font-weight:600}
+.tile,.card,main,input,select,textarea{min-width:0;max-width:100%}
+.tile span,.err,.warn{overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
+@media(min-width:761px){.mobile-title{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="EIW" id="eiw-logo"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg><span>EIW</span></div>
+<span class="code">ET37</span>
+<h1><span class="vi">Tính thời gian, tần số encoder và tốc độ</span><span class="en">Encoder time, frequency and speed calculator</span></h1>
+<div class="lang"><button data-l="vi" onclick="setLang('vi')">VI</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
+<a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Tính thời gian, tần số encoder và tốc độ</span><span class="en">Encoder time, frequency and speed calculator</span></div>
+<main>
+<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Nhập số xung/vòng (PPR) in trên nhãn encoder và chọn hệ số đếm: x1, x2 hoặc x4 (x4 là đếm cả cạnh lên và cạnh xuống của hai kênh A, B).</span><span class="en">Enter the encoder pulses per revolution (PPR) from its label and pick the counting multiplier: x1, x2 or x4 (x4 counts every edge of both channels A and B).</span></li><li><span class="vi">Nếu có hộp số, nhập tỉ số truyền = số vòng encoder trên 1 vòng tải. Nếu muốn ra mm/s, chọn cơ cấu (vít me: bước vít; puly/bánh xe: đường kính).</span><span class="en">If there is a gearbox, enter the ratio = encoder turns per 1 load turn. For mm/s, choose the mechanism (lead screw: lead; pulley/wheel: diameter).</span></li><li><span class="vi">Chọn đại lượng đã biết (vòng/phút, tần số, mm/s hoặc số xung đếm trong một khoảng thời gian), nhập giá trị.</span><span class="en">Choose the known quantity (rpm, frequency, mm/s or pulses counted over a time window) and enter the value.</span></li><li><span class="vi">Đọc các giá trị còn lại. Nhập tần số tối đa của ngõ vào đếm tốc độ cao (HSC) để kiểm tra PLC có đọc kịp không.</span><span class="en">Read the remaining values. Enter the maximum frequency of the high-speed counter (HSC) input to check whether the PLC can keep up.</span></li></ol></details></section>
+
+<section class="card"><h2><span class="vi">Thông số encoder và cơ cấu</span><span class="en">Encoder and mechanism</span></h2>
+<div class="grid">
+<div><label>PPR (<span class="vi">xung/vòng mỗi kênh</span><span class="en">pulses/rev per channel</span>)</label><input id="ppr" type="number" step="any" min="0" value="1000" oninput="render()"></div>
+<div><label><span class="vi">Hệ số đếm</span><span class="en">Counting multiplier</span></label><select id="mult" onchange="render()"><option value="1">x1</option><option value="2">x2</option><option value="4" selected>x4</option></select></div>
+<div><label><span class="vi">Tỉ số truyền (vòng encoder / 1 vòng tải)</span><span class="en">Gear ratio (encoder turns / 1 load turn)</span></label><input id="gear" type="number" step="any" min="0" value="1" oninput="render()"></div>
+<div><label><span class="vi">Cơ cấu tải</span><span class="en">Load mechanism</span></label><select id="mech" onchange="render()"><option value="none" data-vi="Không tính mm" data-en="No linear distance">Không tính mm</option><option value="screw" data-vi="Vít me (bước vít)" data-en="Lead screw (lead)">Vít me (bước vít)</option><option value="wheel" data-vi="Puly / bánh xe (đường kính)" data-en="Pulley / wheel (diameter)">Puly / bánh xe (đường kính)</option></select></div>
+<div id="w_mv"><label id="l_mv"></label><input id="mv" type="number" step="any" min="0" value="10" oninput="render()"></div>
+<div><label><span class="vi">Giới hạn HSC theo kênh A (kHz)</span><span class="en">HSC limit per channel A (kHz)</span></label><input id="hsc" type="number" step="any" min="0" value="100" oninput="render()"></div>
+</div></section>
+<section class="card"><h2><span class="vi">Đại lượng đã biết</span><span class="en">Known quantity</span></h2>
+<div class="grid">
+<div><label><span class="vi">Tôi biết</span><span class="en">I know</span></label><select id="known" onchange="render()"><option value="enc_rpm" data-vi="Tốc độ trục encoder (vòng/phút)" data-en="Encoder shaft speed (rpm)">Tốc độ trục encoder (vòng/phút)</option><option value="freq" data-vi="Tần số xung kênh A (Hz)" data-en="Channel A pulse frequency (Hz)">Tần số xung kênh A (Hz)</option><option value="load_rpm" data-vi="Tốc độ trục tải (vòng/phút)" data-en="Load shaft speed (rpm)">Tốc độ trục tải (vòng/phút)</option><option value="mm_s" data-vi="Tốc độ dài (mm/s)" data-en="Linear speed (mm/s)">Tốc độ dài (mm/s)</option><option value="count" data-vi="Số xung đếm trong một khoảng thời gian" data-en="Pulses counted over a time window">Số xung đếm trong một khoảng thời gian</option></select></div>
+<div id="w_kv"><label id="l_kv"></label><input id="kv" type="number" step="any" value="1500" oninput="render()"></div>
+<div id="w_cnt" class="hide"><label><span class="vi">Số xung kênh A đếm được</span><span class="en">Channel A pulses counted</span></label><input id="cnt" type="number" step="any" value="5000" oninput="render()"></div>
+<div id="w_win" class="hide"><label><span class="vi">Khoảng thời gian đếm (ms)</span><span class="en">Counting window (ms)</span></label><input id="win" type="number" step="any" value="100" oninput="render()"></div>
+</div></section>
+<section class="card"><h2><span class="vi">Kết quả</span><span class="en">Results</span></h2><div id="msg"></div><div class="tiles" id="tiles"></div></section>
+<section class="card"><h2><span class="vi">Dạng sóng A/B và các cạnh đếm</span><span class="en">A/B waveform and counted edges</span></h2>
+<canvas id="cv" width="760" height="230"></canvas>
+<p class="note"><span class="vi">Kênh B lệch pha 90&deg; so với A. Hàng x1 đếm cạnh lên của A, x2 đếm mọi cạnh của A, x4 đếm mọi cạnh của A và B. Chiều quay quyết định B nhanh hay chậm pha hơn A.</span><span class="en">Channel B is shifted 90&deg; from A. The x1 row counts A rising edges, x2 counts every A edge, x4 counts every edge of A and B. Direction decides whether B leads or lags A.</span></p></section>
+<section class="card"><h2><span class="vi">Công thức</span><span class="en">Formulas</span></h2><ul class="note">
+<li><span class="vi">Số xung đếm/vòng CPR = PPR &times; hệ số đếm. Tần số kênh A: f = (vòng/phút &divide; 60) &times; PPR.</span><span class="en">Counts per revolution CPR = PPR &times; multiplier. Channel A frequency: f = (rpm &divide; 60) &times; PPR.</span></li><li><span class="vi">Vòng/phút trục tải = vòng/phút encoder &divide; tỉ số truyền. Tốc độ dài (mm/s) = (vòng/phút tải &divide; 60) &times; quãng đường mỗi vòng (bước vít, hoặc &pi;&times;D).</span><span class="en">Load rpm = encoder rpm &divide; gear ratio. Linear speed (mm/s) = (load rpm &divide; 60) &times; travel per turn (lead, or &pi;&times;D).</span></li><li><span class="vi">Độ phân giải = 360&deg;/CPR (góc) hoặc quãng đường/(CPR &times; tỉ số truyền) (mm/xung).</span><span class="en">Resolution = 360&deg;/CPR (angle) or travel/(CPR &times; ratio) (mm/count).</span></li><li><span class="vi">Thông số HSC của từng PLC ghi theo cách khác nhau (theo tần số xung vào hay theo tần số đếm sau nhân). Công cụ so với tần số kênh A; hãy đọc kỹ datasheet và chừa dư 20-30%.</span><span class="en">HSC specs are quoted differently by each PLC (input pulse rate vs. count rate after multiplying). This tool compares against the channel A frequency; read the datasheet and keep a 20-30% margin.</span></li></ul></section>
+
+</main>
+<footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
+<script>
+var LANG='vi';
+const requested=new URLSearchParams(location.search).get('lang');
+try{LANG=localStorage.getItem('eiw-et1-lang')||LANG}catch(e){}
+LANG=(requested||LANG)==='en'?'en':'vi';
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){const x=g(id).value.trim().replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e100?+x:NaN}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+function copyText(t,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent=T('Đã chép','Copied');setTimeout(function(){btn.textContent=o},1200)}};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}catch(e){fallbackCopy(t);done()}}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+function applyLang(){
+  document.querySelector('.home').href=LANG==='en'?'../../en/':'../../';
+  document.querySelector('.back').href='../index.html?lang='+LANG;
+  document.title='EIW ET37 · '+document.querySelector('h1 .'+LANG).textContent;
+  document.body.classList.toggle('en',LANG==='en');document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-vi]');
+  for(var i=0;i<els.length;i++)els[i].textContent=LANG==='en'?els[i].getAttribute('data-en'):els[i].getAttribute('data-vi');
+  var bs=document.querySelectorAll('.lang button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===LANG);
+  if(window.render)render();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('eiw-et1-lang',l);history.replaceState(null,'','?lang='+l)}catch(e){}applyLang()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+function fq(f){if(!isFinite(f))return '\u2014';if(f>=1e6)return fmt(f/1e6)+' MHz';if(f>=1e3)return fmt(f/1e3)+' kHz';return fmt(f)+' Hz'}
+function tm(s){if(!isFinite(s))return '\u2014';if(s<1e-3)return fmt(s*1e6)+' \u00b5s';if(s<1)return fmt(s*1e3)+' ms';return fmt(s)+' s'}
+function render(){
+  var ppr=num('ppr'),mult=+g('mult').value,G=num('gear'),mech=g('mech').value,mv=num('mv');
+  var known=g('known').value,kv=num('kv'),msg=g('msg'),cpr=ppr*mult;
+  // labels / visibility
+  g('w_mv').classList.toggle('hide',mech==='none');
+  g('l_mv').textContent=mech==='screw'?T('Bước vít (mm/vòng)','Lead (mm/turn)'):T('Đường kính (mm)','Diameter (mm)');
+  g('w_kv').classList.toggle('hide',known==='count');
+  g('w_cnt').classList.toggle('hide',known!=='count');g('w_win').classList.toggle('hide',known!=='count');
+  g('l_kv').textContent={enc_rpm:T('Vòng/phút encoder','Encoder rpm'),freq:T('Tần số (Hz)','Frequency (Hz)'),load_rpm:T('Vòng/phút tải','Load rpm'),mm_s:T('Tốc độ (mm/s)','Speed (mm/s)')}[known]||'';
+  var lead=mech==='screw'?mv:(mech==='wheel'?Math.PI*mv:NaN);
+  var errs=[];
+  if(mech!=='none'&&!(mv>0))errs.push(T('Bước vít hoặc đường kính phải dương.','Lead or diameter must be positive.'));
+  if(known!=='count'&&!(kv>=0))errs.push(T('Nhập tốc độ hoặc tần số không âm.','Enter a nonnegative speed or frequency.'));
+  if(g('hsc').validity.badInput||(g('hsc').value!==''&&!(num('hsc')>=0)))errs.push(T('Giới hạn HSC không hợp lệ.','Invalid HSC limit.'));
+  if(!Number.isSafeInteger(cpr)||!Number.isInteger(ppr)||!(ppr>0))errs.push(T('PPR phải là số nguyên dương hợp lệ.','PPR must be a valid positive integer.'));
+  if(!(G>0))errs.push(T('Tỉ số truyền phải lớn hơn 0.','Gear ratio must be greater than 0.'));
+  if(known==='mm_s'&&!(lead>0))errs.push(T('Cần chọn cơ cấu tải và nhập bước vít/đường kính để dùng tốc độ mm/s.','Select a load mechanism and enter lead/diameter to use mm/s.'));
+  var re=NaN; // encoder rev/s
+  if(!errs.length){
+    if(known==='enc_rpm')re=kv/60;
+    else if(known==='freq')re=kv/ppr;
+    else if(known==='load_rpm')re=kv/60*G;
+    else if(known==='mm_s')re=kv/lead*G;
+    else if(known==='count'){var c=num('cnt'),w=num('win');if(!(w>0)||!Number.isSafeInteger(c)||c<0)errs.push(T('Số xung phải nguyên không âm và thời gian đếm phải dương.','Enter a nonnegative integer count and a positive window.'));else re=(c/(w/1000))/ppr}
+    if(!errs.length&&isNaN(re))errs.push(T('Hãy nhập một giá trị số hợp lệ.','Please enter a valid number.'));
+  }
+  if(errs.length){msg.innerHTML='<div class="err">'+errs.join('<br>')+'</div>';g('tiles').innerHTML='';drawQuad();return}
+  msg.innerHTML='';
+  var fA=re*ppr,fc=re*cpr,rpmE=re*60,rpmL=rpmE/G,mms=isFinite(lead)?re/G*lead:NaN;
+  var t=[];
+  t.push(tile(T('Tần số kênh A','Channel A frequency'),fq(fA),true));
+  t.push(tile(T('Tần số đếm (sau nhân x'+mult+')','Count rate (after x'+mult+')'),fq(fc)));
+  t.push(tile(T('Chu kỳ xung kênh A','Channel A period'),fA>0?tm(1/fA):'\u2014'));
+  t.push(tile(T('Thời gian giữa 2 lần đếm','Time between counts'),fc>0?tm(1/fc):'\u2014'));
+  t.push(tile(T('Vòng/phút trục encoder','Encoder rpm'),fmt(rpmE),true));
+  t.push(tile(T('Vòng/phút trục tải','Load rpm'),fmt(rpmL)));
+  if(isFinite(mms)){t.push(tile('mm/s',fmt(mms),true));t.push(tile('m/min',fmt(mms*60/1000)));t.push(tile('mm/min',fmt(mms*60)))}
+  t.push(tile(T('Xung đếm/vòng (CPR)','Counts/rev (CPR)'),fmt(cpr)));
+  t.push(tile(T('Độ phân giải góc (trục encoder)','Angular resolution (encoder shaft)'),fmt(360/cpr)+'\u00b0/'+T('xung','count')));
+  if(isFinite(lead))t.push(tile(T('Độ phân giải dài','Linear resolution'),fmt(lead/(cpr*G))+' mm/'+T('xung','count')));
+  g('tiles').innerHTML=t.join('');
+  var lim=num('hsc');
+  if(lim>0){var use=fA/(lim*1000)*100,maxrpm=lim*1000/ppr*60,cls=use>100?'err':(use>80?'warn':'ok');
+    var txt=use>100?T('VƯỢT giới hạn HSC','EXCEEDS the HSC limit'):(use>80?T('Gần giới hạn HSC, nên chừa dư thêm','Close to the HSC limit, keep more margin'):T('Nằm trong giới hạn HSC','Within the HSC limit'));
+    msg.innerHTML='<div class="'+cls+'">'+txt+': '+fmt(use,3)+'% '+T('của','of')+' '+fmt(lim)+' kHz. '+T('Vòng/phút encoder tối đa theo giới hạn này: ','Max encoder rpm at this limit: ')+fmt(maxrpm)+'.</div>';}
+  drawQuad();
+}
+var qDone=false;
+function drawQuad(){
+  if(qDone)return;
+  var c=g('cv'),x=c.getContext&&c.getContext('2d');if(!x)return;qDone=true;var W=c.width,H=c.height,L=70,R=W-10,U=(R-L)/16;
+  x.clearRect(0,0,W,H);x.font='13px system-ui,sans-serif';x.lineWidth=2;
+  function sig(y0,off,col,name){x.strokeStyle=col;x.fillStyle='#1b2430';x.fillText(name,10,y0+6);x.beginPath();
+    var prev=null;for(var t=0;t<=16;t+=0.02){var v=(((t-off)%8+8)%8)<4?1:0;var px=L+t*U,py=y0+(v?-14:14);
+      if(prev===null)x.moveTo(px,py);else{if(v!==prev)x.lineTo(px,y0+(prev?-14:14));x.lineTo(px,py)}prev=v}
+    x.stroke()}
+  sig(30,0,'#2563eb','A');sig(80,2,'#dc2626','B');
+  x.strokeStyle='#e3e8f0';x.lineWidth=1;for(var k=0;k<=16;k+=2){x.beginPath();x.moveTo(L+k*U,10);x.lineTo(L+k*U,H-6);x.stroke()}
+  function dots(y,list,col,name){x.fillStyle='#1b2430';x.fillText(name,10,y+4);x.fillStyle=col;list.forEach(function(t){x.beginPath();x.arc(L+t*U,y,5,0,7);x.fill()})}
+  dots(130,[8,16],'#0d9488','x1');dots(165,[4,8,12,16],'#7c3aed','x2');dots(200,[2,4,6,8,10,12,14,16],'#ea580c','x4');
+}
+</script>
+</body></html>

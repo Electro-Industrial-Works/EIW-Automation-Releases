@@ -385,6 +385,104 @@
       },
       "file": "et26/index.html",
       "published": true
+    },
+    {
+      "id": "ET27",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Mã lỗi biến tần",
+        "en": "Inverter fault codes"
+      },
+      "description": {
+        "vi": "Tra nguyên nhân, cách kiểm tra và mã tương ứng của các lỗi biến tần thường gặp.",
+        "en": "Look up causes, checks and typical codes for common drive faults."
+      },
+      "file": "et27/index.html",
+      "published": true
+    },
+    {
+      "id": "ET28",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Dây nối đất PE và trung tính N",
+        "en": "PE and neutral conductor size"
+      },
+      "description": {
+        "vi": "Chọn tiết diện dây PE và N theo dây pha và kiểm tra bằng dòng sự cố.",
+        "en": "Size PE and N conductors from the phase conductor and check against fault current."
+      },
+      "file": "et28/index.html",
+      "published": true
+    },
+    {
+      "id": "ET36",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Tính PID cơ bản (Ziegler-Nichols)",
+        "en": "Basic PID tuning (Ziegler-Nichols)"
+      },
+      "description": {
+        "vi": "Nhập Ku, Pu để tính Kp, Ti, Td theo Ziegler-Nichols và các luật liên quan.",
+        "en": "Calculate PID parameters from ultimate gain and oscillation period and compare tuning rules."
+      },
+      "file": "et36/index.html",
+      "published": true
+    },
+    {
+      "id": "ET37",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Tính thời gian, tần số encoder và tốc độ",
+        "en": "Encoder time, frequency and speed calculator"
+      },
+      "description": {
+        "vi": "Quy đổi xung/vòng sang vòng/phút, mm/s, tần số và độ phân giải encoder; kiểm tra giới hạn HSC của PLC.",
+        "en": "Convert encoder pulses to frequency, shaft speed, linear speed and resolution."
+      },
+      "file": "et37/index.html",
+      "published": true
+    },
+    {
+      "id": "ET38",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)",
+        "en": "PLC data type converter (INT, DINT, REAL, WORD)"
+      },
+      "description": {
+        "vi": "Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.",
+        "en": "Interpret PLC integer and floating-point bit patterns and Modbus byte order."
+      },
+      "file": "et38/index.html",
+      "published": true
+    },
+    {
+      "id": "ET39",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Bảng đối chiếu địa chỉ I/O theo hãng",
+        "en": "I/O address cross-reference by vendor"
+      },
+      "description": {
+        "vi": "Đối chiếu và đổi địa chỉ ngõ vào/ra giữa Siemens, Mitsubishi, Omron, Schneider, LS, Allen-Bradley, Panasonic, CODESYS.",
+        "en": "Compare illustrative PLC input and output addresses by point number across vendors."
+      },
+      "file": "et39/index.html",
+      "published": true
+    },
+    {
+      "id": "ET40",
+      "topic": "plc-automation",
+      "title": {
+        "vi": "Tính CRC Modbus RTU",
+        "en": "Modbus RTU CRC calculator"
+      },
+      "description": {
+        "vi": "Tính và kiểm tra CRC-16 Modbus RTU, LRC Modbus ASCII và tạo khung yêu cầu đọc/ghi.",
+        "en": "Calculate and verify Modbus RTU CRC, calculate ASCII LRC and build example request frames."
+      },
+      "file": "et40/index.html",
+      "published": true
     }
   ]
 }

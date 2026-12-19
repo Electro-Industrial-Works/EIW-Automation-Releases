@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW ET38 - Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</title>
+<meta name="description" content="Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/">
+<style>:root{--accent:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:18px}
+.code{background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;flex:1;min-width:220px}
+.lang button{border:1px solid #b9c3d1;background:#fff;padding:5px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{font-family:ui-monospace,Consolas,monospace;min-height:84px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 14px;color:#5b6676;font-size:13px}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+body.en .vi{display:none}body:not(.en) .en{display:none}
+header{position:sticky;top:0;z-index:10;gap:9px}
+header .home{order:4;background:#087468;color:white;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:650}
+header .lang button{min-height:42px}
+.back{display:inline-block;padding:10px;color:#075985;font-weight:600}
+.tile,.card,main,input,select,textarea{min-width:0;max-width:100%}
+.tile span,.err,.warn{overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
+@media(min-width:761px){.mobile-title{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="EIW" id="eiw-logo"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg><span>EIW</span></div>
+<span class="code">ET38</span>
+<h1><span class="vi">Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</span><span class="en">PLC data type converter (INT, DINT, REAL, WORD)</span></h1>
+<div class="lang"><button data-l="vi" onclick="setLang('vi')">VI</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
+<a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</span><span class="en">PLC data type converter (INT, DINT, REAL, WORD)</span></div>
+<main>
+<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Chọn kiểu dữ liệu của giá trị đang có (INT, DINT, REAL, WORD...) và nhập giá trị. WORD/DWORD nhập hệ 16 (có thể gõ tiền tố 2# cho nhị phân).</span><span class="en">Pick the data type of the value you have (INT, DINT, REAL, WORD...) and enter it. WORD/DWORD are entered in hex (you may use the 2# prefix for binary).</span></li><li><span class="vi">Xem cùng một chuỗi bit được hiểu thế nào ở các kiểu khác (ví dụ REAL 1.0 chính là DWORD 16#3F800000).</span><span class="en">See how the same bit pattern reads as other types (for example REAL 1.0 is DWORD 16#3F800000).</span></li><li><span class="vi">Xem cách số được lưu trong thanh ghi của Siemens, Mitsubishi, Omron và các thứ tự thanh ghi thường gặp trên Modbus khi đọc số 32 bit.</span><span class="en">See how the value sits in the registers of Siemens, Mitsubishi and Omron, plus the usual Modbus register orders when reading 32-bit values.</span></li></ol></details></section>
+
+<section class="card"><h2><span class="vi">Nhập giá trị</span><span class="en">Enter a value</span></h2>
+<div class="grid">
+<div><label><span class="vi">Kiểu dữ liệu</span><span class="en">Data type</span></label><select id="typ" onchange="render()">
+<option value="INT">INT (16 bit, <span class="vi">có dấu</span><span class="en">signed</span>)</option><option value="UINT">UINT (16 bit)</option><option value="WORD">WORD (16 bit, hex)</option>
+<option value="DINT" selected>DINT (32 bit, <span class="vi">có dấu</span><span class="en">signed</span>)</option><option value="UDINT">UDINT (32 bit)</option><option value="DWORD">DWORD (32 bit, hex)</option>
+<option value="REAL">REAL (32 bit, float)</option></select></div>
+<div><label><span class="vi">Giá trị</span><span class="en">Value</span></label><input id="val" value="100000" oninput="render()" autocomplete="off"></div>
+</div>
+<div id="msg"></div></section>
+<section class="card"><h2><span class="vi">Cùng một chuỗi bit, các cách đọc khác nhau</span><span class="en">The same bits, read in different ways</span></h2><div class="tiles" id="tiles"></div></section>
+<section class="card"><h2><span class="vi">Cách lưu trong thanh ghi của từng hãng</span><span class="en">How each brand stores it in registers</span></h2><div class="tw"><table id="reg"></table></div><p class="note" id="regnote"></p></section>
+<section class="card hide" id="modcard"><h2><span class="vi">Thứ tự thanh ghi Modbus cho số 32 bit (A = byte cao nhất)</span><span class="en">Modbus register order for 32-bit values (A = most significant byte)</span></h2><div class="tw"><table id="mod"></table></div><p class="note"><span class="vi">Nếu giá trị đọc qua Modbus ra sai, thử đổi sang thứ tự khác trong bảng: thiết bị khác nhau dùng thứ tự khác nhau. CDAB (đổi chỗ hai word) rất phổ biến ở PLC Mitsubishi/Omron/Delta; ABCD ở thiết bị lấy chuẩn big-endian.</span><span class="en">If a Modbus value reads wrong, try another order from the table: devices differ. CDAB (word-swapped) is common on Mitsubishi/Omron/Delta; ABCD on strictly big-endian devices.</span></p></section>
+<section class="card"><h2><span class="vi">Bảng kiểu dữ liệu theo hãng</span><span class="en">Data types by vendor</span></h2><div class="tw"><table>
+<tr><th><span class="vi">Kiểu</span><span class="en">Type</span></th><th><span class="vi">Bit</span><span class="en">Bits</span></th><th><span class="vi">Phạm vi</span><span class="en">Range</span></th><th>Siemens (TIA/S7)</th><th>Omron (CX-Programmer, Sysmac)</th><th>Mitsubishi (GX Works)</th></tr>
+<tr><td>BOOL</td><td>1</td><td>0 / 1</td><td>BOOL</td><td>BOOL (BIT)</td><td>Bit</td></tr>
+<tr><td>BYTE</td><td>8</td><td>16#00..16#FF</td><td>BYTE</td><td>BYTE (Sysmac)</td><td>-</td></tr>
+<tr><td>INT</td><td>16</td><td>-32768..32767</td><td>INT</td><td>INT</td><td>Word [Signed]</td></tr>
+<tr><td>UINT</td><td>16</td><td>0..65535</td><td>UINT</td><td>UINT</td><td>Word [Unsigned]</td></tr>
+<tr><td>WORD</td><td>16</td><td>16#0000..16#FFFF</td><td>WORD</td><td>WORD (CHANNEL)</td><td>Word [Unsigned] / Bit String [16-bit]</td></tr>
+<tr><td>DINT</td><td>32</td><td>-2147483648..2147483647</td><td>DINT</td><td>DINT</td><td>Double Word [Signed]</td></tr>
+<tr><td>UDINT</td><td>32</td><td>0..4294967295</td><td>UDINT</td><td>UDINT</td><td>Double Word [Unsigned]</td></tr>
+<tr><td>DWORD</td><td>32</td><td>16#0 ..16#FFFFFFFF</td><td>DWORD</td><td>DWORD</td><td>Double Word [Unsigned] / Bit String [32-bit]</td></tr>
+<tr><td>REAL</td><td>32</td><td>IEEE 754 single (&plusmn;3.4&times;10<sup>38</sup>)</td><td>REAL</td><td>REAL</td><td>FLOAT (Single Precision)</td></tr>
+<tr><td>LREAL</td><td>64</td><td>IEEE 754 double</td><td>LREAL</td><td>LREAL</td><td>FLOAT (Double Precision)</td></tr>
+<tr><td>BCD</td><td>16</td><td>0000..9999</td><td>BCD16 (<span class="vi">lệnh CONVERT</span><span class="en">CONVERT instruction</span>)</td><td>BCD (<span class="vi">lệnh BIN/BCD</span><span class="en">BIN/BCD instructions</span>)</td><td>BCD (<span class="vi">lệnh BCD/BIN</span><span class="en">BCD/BIN instructions</span>)</td></tr>
+</table></div>
+<p class="note"><span class="vi">Tên kiểu có thể khác nhau tùy dòng PLC và phiên bản phần mềm (ví dụ Omron CJ/CP cổ điển chỉ làm việc theo word và định dạng hiển thị; Sysmac NJ/NX có đủ kiểu IEC). Hãy đối chiếu với phần mềm đang dùng.</span><span class="en">Names vary with PLC family and software version (classic Omron CJ/CP works mostly with words and display formats; Sysmac NJ/NX has the full IEC types). Check against the software you use.</span></p></section>
+<section class="card"><h2><span class="vi">Lưu ý khi chuyển đổi</span><span class="en">Conversion tips</span></h2><ul class="note"><li><span class="vi">INT &times; INT có thể tràn 16 bit. Hãy đổi sang DINT trước khi nhân, ví dụ INT_TO_DINT rồi mới nhân.</span><span class="en">INT &times; INT can overflow 16 bits. Convert to DINT before multiplying (e.g. INT_TO_DINT first).</span></li><li><span class="vi">REAL 32 bit chỉ có khoảng 7 chữ số có nghĩa: số nguyên lớn hơn 16 777 216 (2<sup>24</sup>) không biểu diễn chính xác từng đơn vị. Dùng DINT cho bộ đếm.</span><span class="en">A 32-bit REAL only has about 7 significant digits: integers above 16,777,216 (2<sup>24</sup>) cannot be represented exactly. Use DINT for counters.</span></li><li><span class="vi">Chuyển REAL sang INT thường làm tròn (Siemens) hoặc cắt phần thập phân (tùy lệnh). Hãy kiểm tra lệnh dùng: ROUND, TRUNC, FIX, FIXL...</span><span class="en">REAL to INT conversion may round (Siemens) or truncate depending on the instruction. Check which one you use: ROUND, TRUNC, FIX, FIXL...</span></li></ul></section>
+
+</main>
+<footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
+<script>
+var LANG='vi';
+const requested=new URLSearchParams(location.search).get('lang');
+try{LANG=localStorage.getItem('eiw-et1-lang')||LANG}catch(e){}
+LANG=(requested||LANG)==='en'?'en':'vi';
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){const x=g(id).value.trim().replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e100?+x:NaN}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+function copyText(t,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent=T('Đã chép','Copied');setTimeout(function(){btn.textContent=o},1200)}};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}catch(e){fallbackCopy(t);done()}}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+function applyLang(){
+  document.querySelector('.home').href=LANG==='en'?'../../en/':'../../';
+  document.querySelector('.back').href='../index.html?lang='+LANG;
+  document.title='EIW ET38 · '+document.querySelector('h1 .'+LANG).textContent;
+  document.body.classList.toggle('en',LANG==='en');document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-vi]');
+  for(var i=0;i<els.length;i++)els[i].textContent=LANG==='en'?els[i].getAttribute('data-en'):els[i].getAttribute('data-vi');
+  var bs=document.querySelectorAll('.lang button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===LANG);
+  if(window.render)render();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('eiw-et1-lang',l);history.replaceState(null,'','?lang='+l)}catch(e){}applyLang()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+var TY={INT:{b:16,base:10,min:-32768,max:32767},UINT:{b:16,base:10,min:0,max:65535},WORD:{b:16,base:16,min:0,max:65535},
+ DINT:{b:32,base:10,min:-2147483648,max:2147483647},UDINT:{b:32,base:10,min:0,max:4294967295},DWORD:{b:32,base:16,min:0,max:4294967295},REAL:{b:32,real:true}};
+function parseI(s,base){
+  s=String(s).trim().replace(/[_\s]/g,'');var neg=false;
+  if(s.charAt(0)==='-'){neg=true;s=s.slice(1)}else if(s.charAt(0)==='+')s=s.slice(1);
+  var m;if(m=/^(0x|16#)(.*)$/i.exec(s)){base=16;s=m[2]}else if(m=/^(2#|0b)(.*)$/i.exec(s)){base=2;s=m[2]}else if(m=/^10#(.*)$/i.exec(s)){base=10;s=m[1]}
+  var re=base===16?/^[0-9a-f]+$/i:(base===2?/^[01]+$/:/^[0-9]+$/);
+  if(!re.test(s))return NaN;var n=parseInt(s,base);return neg?-n:n}
+function hexp(n,d){var s=(n>>>0).toString(16).toUpperCase();while(s.length<d)s='0'+s;return s}
+function bin(n,b){var s=(b===32?(n>>>0):(n&0xFFFF)).toString(2);while(s.length<b)s='0'+s;return s.replace(/(.{4})(?=.)/g,'$1 ')}
+function f32(raw){var dv=new DataView(new ArrayBuffer(4));dv.setUint32(0,raw>>>0);return dv.getFloat32(0)}
+function fshow(v){if(isNaN(v))return 'NaN';if(v===Infinity)return '+Inf';if(v===-Infinity)return '-Inf';
+  if(v===0)return (1/v<0)?'-0':'0';var a=Math.abs(v);return (a>=1e9||a<1e-4)?v.toExponential(9):String(+v.toPrecision(9))}
+function bcd(n){var s='';for(var i=12;i>=0;i-=4){var d=(n>>i)&15;if(d>9)return '\u2014 ('+T('không phải BCD hợp lệ','not valid BCD')+')';s+=d}return s}
+function render(){
+  var ty=g('typ').value,d=TY[ty],s=g('val').value,msg=g('msg'),tiles=g('tiles');
+  function fail(t){msg.innerHTML='<div class="err">'+t+'</div>';tiles.innerHTML='';g('reg').innerHTML='';g('regnote').textContent='';g('modcard').classList.add('hide')}
+  if(!String(s).trim())return fail(T('Hãy nhập một giá trị.','Please enter a value.'));
+  var raw;
+  if(d.real){var v=num('val');
+    if(isNaN(v)||!/^[+-]?(\d|\.\d)/.test(String(s).trim()))return fail(T('Giá trị REAL không hợp lệ.','Invalid REAL value.'));
+    var dv=new DataView(new ArrayBuffer(4));dv.setFloat32(0,v);raw=dv.getUint32(0);
+    if(dv.getFloat32(0)===0&&(v!==0||/[1-9]/.test(s.split(/[eE]/)[0])))return fail(T('Giá trị quá nhỏ cho REAL.','Value underflows REAL.'));
+    if(!isFinite(dv.getFloat32(0)))return fail(T('Vượt phạm vi REAL 32 bit (\u00b13.4\u00d710^38).','Out of 32-bit REAL range (\u00b13.4\u00d710^38).'));
+  }else{
+    var n=parseI(s,d.base);
+    if(isNaN(n))return fail(T('Giá trị không hợp lệ cho kiểu '+ty+'.','Invalid value for type '+ty+'.'));
+    if(n<d.min||n>d.max)return fail(T('Ngoài phạm vi của '+ty+': '+d.min+' .. '+d.max+'.','Out of range for '+ty+': '+d.min+' .. '+d.max+'.'));
+    raw=d.b===16?(n&0xFFFF):(n>>>0);
+  }
+  msg.innerHTML='';
+  var t=[],b=d.b,H=hexp(raw,b/4);
+  t.push(tile('HEX',H,true));t.push(tile('BIN',bin(raw,b)));
+  if(b===16){
+    t.push(tile('INT',(raw<<16>>16)));t.push(tile('UINT',raw));t.push(tile('WORD','16#'+H));t.push(tile('BCD',bcd(raw)));
+    t.push(tile(T('Byte cao / byte thấp','High / low byte'),'16#'+hexp(raw>>8,2)+' / 16#'+hexp(raw&255,2)));
+  }else{
+    t.push(tile('DINT',raw|0));t.push(tile('UDINT',raw>>>0));t.push(tile('DWORD','16#'+H));
+    t.push(tile('REAL (IEEE 754)',fshow(f32(raw)),true));
+    t.push(tile(T('Word cao / word thấp','High / low word'),'16#'+hexp(raw>>>16,4)+' / 16#'+hexp(raw&0xFFFF,4)));
+    t.push(tile(T('Dấu | mũ | phần định trị','Sign | exponent | mantissa'),(raw>>>31)+' | '+((raw>>>23)&255)+' | 16#'+hexp(raw&0x7FFFFF,6)));
+  }
+  tiles.innerHTML=t.join('');
+  var rg='<tr><th>'+T('Hãng','Vendor')+'</th><th>'+T('Thanh ghi','Register')+'</th><th>'+T('Nội dung','Content')+'</th></tr>';
+  if(b===16){
+    rg+='<tr><td>Siemens</td><td>MW0 (MB0, MB1)</td><td class="mono">16#'+H+' &nbsp; MB0=16#'+hexp(raw>>8,2)+', MB1=16#'+hexp(raw&255,2)+'</td></tr>';
+    rg+='<tr><td>Mitsubishi</td><td>D0</td><td class="mono">H'+H+'</td></tr>';
+    rg+='<tr><td>Omron</td><td>D0</td><td class="mono">#'+H+'</td></tr>';
+    g('regnote').textContent=T('Siemens lưu theo big-endian: byte cao nằm ở địa chỉ byte nhỏ hơn.','Siemens is big-endian: the high byte sits at the lower byte address.');
+    g('modcard').classList.add('hide');
+  }else{
+    var hi=hexp(raw>>>16,4),lo=hexp(raw&0xFFFF,4),by=[hexp(raw>>>24,2),hexp((raw>>>16)&255,2),hexp((raw>>>8)&255,2),hexp(raw&255,2)];
+    rg+='<tr><td>Siemens</td><td>MD0 = MW0 + MW2</td><td class="mono">MW0=16#'+hi+', MW2=16#'+lo+' &nbsp; (MB0..MB3 = '+by.join(' ')+')</td></tr>';
+    rg+='<tr><td>Mitsubishi</td><td>D0, D1 (DMOV)</td><td class="mono">D0=H'+lo+' (word thấp/low), D1=H'+hi+' (word cao/high)</td></tr>';
+    rg+='<tr><td>Omron</td><td>D0, D1</td><td class="mono">D0=#'+lo+' (word thấp/low), D1=#'+hi+' (word cao/high)</td></tr>';
+    g('regnote').textContent=T('Siemens: word cao ở địa chỉ nhỏ. Mitsubishi và Omron: word thấp ở địa chỉ nhỏ. Kiểm tra cấu hình truyền thông trước khi đổi thứ tự word.','Siemens: high word at the lower address. Mitsubishi and Omron: low word at the lower address. Check the communication mapping before swapping words.');
+    var A=by[0],B=by[1],C=by[2],D=by[3];
+    var md='<tr><th>'+T('Thứ tự','Order')+'</th><th>Thanh ghi 1 / Register 1</th><th>Thanh ghi 2 / Register 2</th><th>'+T('Đọc ra REAL','Read as REAL')+'</th></tr>';
+    [['ABCD',A+B,C+D,[A,B,C,D]],['CDAB',C+D,A+B,[C,D,A,B]],['BADC',B+A,D+C,[B,A,D,C]],['DCBA',D+C,B+A,[D,C,B,A]]].forEach(function(o){
+      md+='<tr><td><b>'+o[0]+'</b></td><td class="mono">16#'+o[1]+'</td><td class="mono">16#'+o[2]+'</td><td class="mono">'+fshow(f32(parseInt(o[3].join(''),16)))+'</td></tr>'});
+    g('mod').innerHTML=md;g('modcard').classList.remove('hide');
+  }
+  g('reg').innerHTML=rg;
+}
+</script>
+</body></html>

@@ -41,7 +41,14 @@ const paths={
   ET23:'M12 2 2 21h20ZM12 12V2m0 10L2 21m10-9 10 9',
   ET24:'M14 2 4 14h7l-1 8 10-12h-7Z',
   ET25:'M2 13h3l2-5 3 10 4-10 3 10 2-5h3M8 5V2m4 3V2m4 3V2',
-  ET26:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4m-9 7h3m4 0h3M7 17h3m4 0h3'
+  ET26:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4m-9 7h3m4 0h3M7 17h3m4 0h3',
+  ET27:'M12 2 2 21h20ZM12 9v5m0 3v1',
+  ET28:'M12 2v12M3 14h18M6 18h12M9 22h6',
+  ET36:'M2 20V3m0 17h20M3 18C6-9 9 20 12 11S16 10 22 9',
+  ET37:'M12 2a10 10 0 1 0 .1 0M12 12l6-5M5 12h2m5-7v2',
+  ET38:'M3 4h18v16H3zM7 8h3v8H7zM14 9l2-1v8',
+  ET39:'M2 4h7v6H2zM15 14h7v6h-7zM9 7h9v7M15 17H6v-7',
+  ET40:'M12 2 3 6v6q1 7 9 10 8-3 9-10V6ZM7 12l4 4 6-8'
 };
 EIW.icon=key=>`<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`;
 })();

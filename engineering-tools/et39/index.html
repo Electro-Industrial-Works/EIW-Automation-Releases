@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW ET39 - Bảng đối chiếu địa chỉ I/O theo hãng</title>
+<meta name="description" content="Đối chiếu và đổi địa chỉ ngõ vào/ra giữa Siemens, Mitsubishi, Omron, Schneider, LS, Allen-Bradley, Panasonic, CODESYS.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/">
+<style>:root{--accent:#ea580c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:18px}
+.code{background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;flex:1;min-width:220px}
+.lang button{border:1px solid #b9c3d1;background:#fff;padding:5px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{font-family:ui-monospace,Consolas,monospace;min-height:84px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 14px;color:#5b6676;font-size:13px}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+body.en .vi{display:none}body:not(.en) .en{display:none}
+header{position:sticky;top:0;z-index:10;gap:9px}
+header .home{order:4;background:#087468;color:white;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:650}
+header .lang button{min-height:42px}
+.back{display:inline-block;padding:10px;color:#075985;font-weight:600}
+.tile,.card,main,input,select,textarea{min-width:0;max-width:100%}
+.tile span,.err,.warn{overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
+@media(min-width:761px){.mobile-title{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="EIW" id="eiw-logo"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg><span>EIW</span></div>
+<span class="code">ET39</span>
+<h1><span class="vi">Bảng đối chiếu địa chỉ I/O theo hãng</span><span class="en">I/O address cross-reference by vendor</span></h1>
+<div class="lang"><button data-l="vi" onclick="setLang('vi')">VI</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
+<a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Bảng đối chiếu địa chỉ I/O theo hãng</span><span class="en">I/O address cross-reference by vendor</span></div>
+<main>
+<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Để đổi địa chỉ: chọn hãng, gõ một địa chỉ (ví dụ I0.3, X10, 0.05, %I0.2), công cụ cho ra địa chỉ tương ứng ở mọi hãng khác.</span><span class="en">To convert an address: choose the vendor, type an address (e.g. I0.3, X10, 0.05, %I0.2) and the tool shows the equivalent on every other vendor.</span></li><li><span class="vi">Để xem bảng: chọn Ngõ vào hoặc Ngõ ra, điểm bắt đầu và số dòng, rồi in hoặc chụp bảng đối chiếu.</span><span class="en">For a table: choose Inputs or Outputs, the starting point and the number of rows, then print or screenshot the cross-reference.</span></li><li><span class="vi">Việc đối chiếu theo thứ tự điểm vào/ra thứ n của CPU. Địa chỉ thật còn phụ thuộc cấu hình phần cứng (khe, module mở rộng), nên luôn kiểm tra lại trong phần mềm.</span><span class="en">The mapping follows the n-th I/O point. Real addresses also depend on hardware configuration (slot, expansion modules), so always verify in the software.</span></li></ol></details></section>
+
+<section class="card"><h2><span class="vi">Đổi địa chỉ I/O giữa các hãng</span><span class="en">Convert an I/O address between vendors</span></h2>
+<div class="grid">
+<div><label><span class="vi">Hãng của địa chỉ bạn nhập</span><span class="en">Vendor of the address you type</span></label><select id="vendor" onchange="render()"></select></div>
+<div><label><span class="vi">Địa chỉ</span><span class="en">Address</span></label><input id="addr" value="I0.3" oninput="render()" autocomplete="off"></div>
+</div>
+<div id="msg"></div><div class="tw" id="conv"></div></section>
+<section class="card"><h2><span class="vi">Bảng đối chiếu theo thứ tự điểm</span><span class="en">Cross-reference table by point number</span></h2>
+<div class="grid">
+<div><label><span class="vi">Loại</span><span class="en">Type</span></label><select id="typ" onchange="render()"><option value="I" data-vi="Ngõ vào (Input)" data-en="Inputs">Ngõ vào (Input)</option><option value="Q" data-vi="Ngõ ra (Output)" data-en="Outputs">Ngõ ra (Output)</option></select></div>
+<div><label><span class="vi">Điểm bắt đầu (số thứ tự n, bắt đầu từ 0)</span><span class="en">Start point (index n, starting at 0)</span></label><input id="start" type="number" min="0" max="2000" value="0" oninput="render()"></div>
+<div><label><span class="vi">Số dòng</span><span class="en">Rows</span></label><select id="rows" onchange="render()"><option>16</option><option selected>32</option><option>64</option></select></div>
+</div>
+<div class="tw" style="margin-top:10px"><table id="tab"></table></div>
+<div class="row"><button class="btn alt" onclick="window.print()"><span class="vi">In bảng</span><span class="en">Print</span></button></div></section>
+<section class="card"><h2><span class="vi">Quy ước đánh số của từng hãng</span><span class="en">Numbering conventions by vendor</span></h2><div class="tw"><table id="notes"></table></div></section>
+<section class="card"><h2><span class="vi">Bộ nhớ trong thường dùng</span><span class="en">Common internal memory areas</span></h2><div class="tw"><table>
+<tr><th><span class="vi">Hãng</span><span class="en">Vendor</span></th><th><span class="vi">Rơ le nội bộ (bit)</span><span class="en">Internal relay (bit)</span></th><th><span class="vi">Thanh ghi dữ liệu (word)</span><span class="en">Data register (word)</span></th><th><span class="vi">Bộ định thời</span><span class="en">Timer</span></th><th><span class="vi">Bộ đếm</span><span class="en">Counter</span></th></tr>
+<tr><td>Siemens S7</td><td>M0.0</td><td>MW0 / DB1.DBW0</td><td>T0 (IEC: TON)</td><td>C0 (IEC: CTU)</td></tr>
+<tr><td>Mitsubishi FX / iQ</td><td>M0</td><td>D0</td><td>T0</td><td>C0</td></tr>
+<tr><td>Omron CP/CJ</td><td>W0.00, H0.00</td><td>D0</td><td>T0000</td><td>C0000</td></tr>
+<tr><td>Schneider M221/M241</td><td>%M0</td><td>%MW0</td><td>%TM0</td><td>%C0</td></tr>
+<tr><td>LS XGB/XGI</td><td>%MX0</td><td>%MW0 / D0</td><td>T0 / TON</td><td>C0 / CTU</td></tr>
+<tr><td>Allen-Bradley MicroLogix</td><td>B3:0/0</td><td>N7:0</td><td>T4:0</td><td>C5:0</td></tr>
+<tr><td>Delta DVP</td><td>M0</td><td>D0</td><td>T0</td><td>C0</td></tr>
+<tr><td>Panasonic FP</td><td>R0</td><td>DT0</td><td>T0</td><td>C0</td></tr>
+</table></div></section>
+
+</main>
+<footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
+<script>
+var LANG='vi';
+const requested=new URLSearchParams(location.search).get('lang');
+try{LANG=localStorage.getItem('eiw-et1-lang')||LANG}catch(e){}
+LANG=(requested||LANG)==='en'?'en':'vi';
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){const x=g(id).value.trim().replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e100?+x:NaN}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+function copyText(t,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent=T('Đã chép','Copied');setTimeout(function(){btn.textContent=o},1200)}};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}catch(e){fallbackCopy(t);done()}}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+function applyLang(){
+  document.querySelector('.home').href=LANG==='en'?'../../en/':'../../';
+  document.querySelector('.back').href='../index.html?lang='+LANG;
+  document.title='EIW ET39 · '+document.querySelector('h1 .'+LANG).textContent;
+  document.body.classList.toggle('en',LANG==='en');document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-vi]');
+  for(var i=0;i<els.length;i++)els[i].textContent=LANG==='en'?els[i].getAttribute('data-en'):els[i].getAttribute('data-vi');
+  var bs=document.querySelectorAll('.lang button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===LANG);
+  if(window.render)render();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('eiw-et1-lang',l);history.replaceState(null,'','?lang='+l)}catch(e){}applyLang()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+function p2(n){return n<10?'0'+n:''+n}
+function E(vi,en){throw new Error(T(vi,en))}
+var BR=[
+ {id:'s7',name:'Siemens S7-300/1200/1500',
+  fmt:function(n,t){var a=Math.floor(n/8)+'.'+(n%8);return t+a+'  \u00b7  %'+t+a+'  \u00b7  '+(t==='I'?'E':'A')+a},
+  parse:function(s){var m=/^%?([IQEA])(\d+)\.(\d+)$/i.exec(s);if(!m)return null;if(+m[3]>7)E('Số bit chỉ từ 0 đến 7.','Bit number must be 0 to 7.');
+    return {n:+m[2]*8+ +m[3],t:/[IE]/i.test(m[1])?'I':'Q'}},
+  vi:'Byte.bit, bit 0-7 (thập phân). IEC: I/Q hoặc %I/%Q; ký hiệu Đức: E/A.',en:'Byte.bit, bit 0-7 (decimal). IEC: I/Q or %I/%Q; German mnemonic: E/A.',ex:'I0.3'},
+ {id:'fx',name:'Mitsubishi FX / Delta DVP',
+  fmt:function(n,t){return (t==='I'?'X':'Y')+n.toString(8)},
+  parse:function(s){var m=/^([XY])([0-9]+)$/i.exec(s);if(!m)return null;if(/[89]/.test(m[2]))E('Hệ bát phân: không có chữ số 8 và 9 (sau X7 là X10).','Octal numbering: digits 8 and 9 do not exist (X10 follows X7).');
+    return {n:parseInt(m[2],8),t:/x/i.test(m[1])?'I':'Q'}},
+  vi:'X/Y đánh số BÁT phân: X0-X7, X10-X17, X20...',en:'X/Y numbered in OCTAL: X0-X7, X10-X17, X20...',ex:'X10'},
+ {id:'q',name:'Mitsubishi iQ-R / Q / L',
+  fmt:function(n,t){return (t==='I'?'X':'Y')+n.toString(16).toUpperCase()},
+  parse:function(s){var m=/^([XY])([0-9A-F]+)$/i.exec(s);if(!m)return null;return {n:parseInt(m[2],16),t:/x/i.test(m[1])?'I':'Q'}},
+  vi:'X/Y đánh số THẬP LỤC phân: X0-X9, XA-XF, X10...',en:'X/Y numbered in HEX: X0-X9, XA-XF, X10...',ex:'X1F'},
+ {id:'omron',name:'Omron CP1 / CJ (CIO)',
+  fmt:function(n,t){if(n>=1600)return '—';return (Math.floor(n/16)+(t==='I'?0:100))+'.'+p2(n%16)},
+  parse:function(s){var m=/^(?:CIO\s*)?(\d+)\.(\d{1,2})$/i.exec(s);if(!m)return null;if(+m[2]>15)E('Số bit chỉ từ 00 đến 15.','Bit number must be 00 to 15.');
+    var w=+m[1],q=w>=100;if(w>=200)E('Ngoài mô hình CIO 0–199.','Outside the example CIO range 0–199.');return {n:(q?w-100:w)*16+ +m[2],t:q?'Q':'I'}},
+  vi:'Word.bit, bit 00-15. CP1: vào từ 0.00, ra từ 100.00. CJ: tùy khe/rack.',en:'Word.bit, bit 00-15. CP1: inputs from 0.00, outputs from 100.00. CJ: depends on rack/slot.',ex:'0.05'},
+ {id:'schneider',name:'Schneider M221 / M241',
+  fmt:function(n,t){return '%'+t+'0.'+n},
+  parse:function(s){var m=/^%([IQ])0\.(\d+)$/i.exec(s);if(!m)return null;return {n:+m[2],t:m[1].toUpperCase()}},
+  vi:'%I0.n / %Q0.n, n thập phân liên tục. Module mở rộng: %I1.n...',en:'%I0.n / %Q0.n with continuous decimal n. Expansion: %I1.n...',ex:'%I0.2'},
+ {id:'ls',name:'LS XGB / XGI',
+  fmt:function(n,t){return '%'+t+'X0.'+Math.floor(n/16)+'.'+(n%16)},
+  parse:function(s){var m=/^%([IQ])X0\.(\d+)\.(\d+)$/i.exec(s);if(!m)return null;if(+m[3]>15)E('Số bit chỉ từ 0 đến 15.','Bit number must be 0 to 15.');return {n:+m[2]*16+ +m[3],t:m[1].toUpperCase()}},
+  vi:'%IX base.slot.bit, bit 0-15 trong mỗi khe. (XGK dùng kiểu P000.)',en:'%IX base.slot.bit, bits 0-15 per slot. (XGK uses P000 style.)',ex:'%IX0.0.3'},
+ {id:'ab',name:'Allen-Bradley MicroLogix',
+  fmt:function(n,t){return (t==='I'?'I':'O')+':'+Math.floor(n/16)+'/'+(n%16)},
+  parse:function(s){var m=/^([IO]):(\d+)\/(\d+)$/i.exec(s);if(!m)return null;if(+m[3]>15)E('Số bit chỉ từ 0 đến 15.','Bit number must be 0 to 15.');return {n:+m[2]*16+ +m[3],t:/i/i.test(m[1])?'I':'Q'}},
+  vi:'I:slot/bit và O:slot/bit. Ở đây giả sử mỗi khe 16 điểm; thực tế phụ thuộc module.',en:'I:slot/bit and O:slot/bit. 16 points per slot assumed here; real modules vary.',ex:'I:0/3'},
+ {id:'fp',name:'Panasonic FP',
+  fmt:function(n,t){return (t==='I'?'X':'Y')+(n>=16?Math.floor(n/16):'')+(n%16).toString(16).toUpperCase()},
+  parse:function(s){var m=/^([XY])(\d*)([0-9A-F])$/i.exec(s);if(!m)return null;return {n:(m[2]===''?0:+m[2])*16+parseInt(m[3],16),t:/x/i.test(m[1])?'I':'Q'}},
+  vi:'X/Y = số word (thập phân) + bit (hex): X0-XF, X10-X1F, X20...',en:'X/Y = word number (decimal) + bit (hex): X0-XF, X10-X1F, X20...',ex:'X1F'},
+ {id:'codesys',name:'CODESYS / Beckhoff TwinCAT',
+  fmt:function(n,t){return '%'+t+'X'+Math.floor(n/8)+'.'+(n%8)},
+  parse:function(s){var m=/^%([IQ])X(\d+)\.(\d+)$/i.exec(s);if(!m)return null;if(+m[3]>7)E('Số bit chỉ từ 0 đến 7.','Bit number must be 0 to 7.');return {n:+m[2]*8+ +m[3],t:m[1].toUpperCase()}},
+  vi:'%IX byte.bit theo chuẩn IEC 61131-3, địa chỉ thật thường gán bằng biến.',en:'%IX byte.bit per IEC 61131-3; real addresses are normally mapped to variables.',ex:'%IX0.3'}
+];
+var lastLang=null;
+function fillVendor(){var s=g('vendor'),cur=s.value||'s7';s.innerHTML='';
+  BR.forEach(function(b){var o=document.createElement('option');o.value=b.id;o.textContent=b.name;s.appendChild(o)});s.value=cur;lastLang=LANG}
+function tName(t){return t==='I'?T('Ngõ vào','Input'):T('Ngõ ra','Output')}
+function render(){
+  if(lastLang!==LANG)fillVendor();
+  var vid=g('vendor').value,br=BR.filter(function(b){return b.id===vid})[0],s=g('addr').value.trim(),msg=g('msg'),conv=g('conv');
+  conv.innerHTML='';msg.innerHTML='';
+  if(!s){msg.innerHTML='<div class="warn">'+T('Gõ một địa chỉ, ví dụ: ','Type an address, e.g. ')+esc(br.ex)+'</div>'}
+  else{try{
+    var r=br.parse(s);
+    if(r&&!Number.isSafeInteger(r.n))E('Địa chỉ quá lớn.','Address too large.');
+    if(!r)msg.innerHTML='<div class="err">'+T('Không nhận ra định dạng. Ví dụ đúng cho hãng này: ','Unrecognised format. Valid example for this vendor: ')+esc(br.ex)+'</div>';
+    else{var h='<table><tr><th>'+T('Hãng','Vendor')+'</th><th>'+tName(r.t)+' #'+r.n+'</th></tr>';
+      BR.forEach(function(b){h+='<tr'+(b.id===vid?' class="sel"':'')+'><td>'+b.name+'</td><td class="mono">'+esc(b.fmt(r.n,r.t))+'</td></tr>'});
+      conv.innerHTML='<p>'+T('Số thứ tự lý thuyết, không phải ánh xạ đấu dây. Kiểm tra model, khe và cấu hình I/O.','Illustrative numbering only. Check model, slot and I/O mapping before use.')+'</p>'+h+'</table>'}
+  }catch(e){msg.innerHTML='<div class="err">'+esc(e.message)+'</div>'}}
+  var t=g('typ').value,st=num('start'),rows=+g('rows').value;
+  var th='<tr><th>n</th>'+BR.map(function(b){return '<th>'+b.name+'</th>'}).join('')+'</tr>';
+  if(!(st>=0&&Number.isSafeInteger(st+rows))){rows=0;msg.innerHTML+='<div class="err">'+T('Điểm đầu phải là số nguyên không âm hợp lệ.','Enter a valid nonnegative integer start.')+'</div>'}
+  for(var i=0;i<rows;i++){var n=st+i;th+='<tr><td>'+n+'</td>'+BR.map(function(b){return '<td class="mono">'+esc(b.fmt(n,t).split('  \u00b7  ')[0])+'</td>'}).join('')+'</tr>'}
+  g('tab').innerHTML=th;
+  g('notes').innerHTML='<tr><th>'+T('Hãng','Vendor')+'</th><th>'+T('Quy ước','Convention')+'</th></tr>'+BR.map(function(b){return '<tr><td>'+b.name+'</td><td>'+(LANG==='en'?b.en:b.vi)+'</td></tr>'}).join('');
+}
+</script>
+</body></html>

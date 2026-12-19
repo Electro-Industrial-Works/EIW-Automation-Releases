@@ -3,7 +3,7 @@
    QUAN TRỌNG: ID công cụ (ETxx) được gán tự động theo thứ tự add().
    Tệp này phải được nạp SAU mechanics.js để không làm lệch ID ET01-ET20 hiện có. */
 (() => {
-const {add,pos,num,select,check,result,positiveSeries}=EIW;
+const {add,pos,num,select,check,result,positiveSeries,local}=EIW;
 const phase=()=>select('ph','Nguồn AC|AC supply',3,{1:'1 pha|Single phase',3:'3 pha cân bằng|Balanced three-phase'});
 const k=ph=>ph==='3'?Math.sqrt(3):1;
 const tan=pf=>Math.sqrt(Math.max(0,1-pf*pf))/pf;
@@ -110,4 +110,146 @@ add(0,'Tiền điện theo tháng và năm|Monthly & annual electricity cost','�
     const day=p*lf/100*hd, month=day*d;
     return result([['Điện năng mỗi ngày|Energy per day',day,'kWh'],['Điện năng mỗi tháng|Energy per month',month,'kWh'],['Tiền điện mỗi tháng|Cost per month',month*price,'VND'],['Tiền điện mỗi năm|Cost per year',day*Math.min(365,d*12)*price,'VND']]);
   });
+/* ---- 7. Mã lỗi biến tần ---- */
+const isEn=()=>typeof document!=='undefined'&&/^en/i.test(document.documentElement.lang||'');
+const T=s=>local(s,isEn()?'en':'vi');
+const brands={mit:'Mitsubishi (FR-D700/E700/A700)',sie:'Siemens (MM4/V20/G120)',abb:'ABB (ACS355/ACS550)',del:'Delta (VFD-E/EL)',sch:'Schneider (ATV312)'};
+const SIE_OC='MM4: F0001 · V20: F1 · G120: F30001';
+const faults={
+ oca:{n:'Quá dòng khi tăng tốc|Overcurrent during acceleration',
+  c:'Thời gian tăng tốc quá ngắn; tải quán tính lớn hoặc kẹt cơ khí; biến tần nhỏ hơn động cơ; tăng mô-men (boost) quá cao; cáp ra hoặc cuộn dây động cơ bị chạm hoặc ngắn mạch.|Acceleration time too short; high inertia or mechanical jam; drive smaller than the motor; torque boost too high; shorted or grounded output cable or motor winding.',
+  k:'Đối chiếu thời gian tăng tốc, tải khởi động và dòng định mức.|Review ramp time, starting load and rated current.',
+  m:{mit:'E.OC1',sie:SIE_OC,abb:'1 (OVERCURRENT)',del:'ocA',sch:'OCF'}},
+ ocn:{n:'Quá dòng khi chạy ổn định|Overcurrent at constant speed',
+  c:'Tải tăng đột ngột hoặc kẹt cơ khí; bơm, hộp số, dây đai hỏng; nguồn sụt áp; thông số động cơ nhập sai.|Sudden load increase or mechanical jam; failing pump, gearbox or belt; supply sag; wrong motor data entered.',
+  k:'Đối chiếu lịch sử dòng tải, dữ liệu nhãn máy và cảnh báo cơ khí.|Compare load current history, nameplate data and mechanical alarms.',
+  m:{mit:'E.OC2',sie:SIE_OC,abb:'1 (OVERCURRENT)',del:'ocn',sch:'OCF'}},
+ ocd:{n:'Quá dòng khi giảm tốc|Overcurrent during deceleration',
+  c:'Thời gian giảm tốc quá ngắn so với quán tính của tải; tải kéo ngược động cơ.|Deceleration time too short for the load inertia; load driving the motor.',
+  k:'Xem thời gian giảm tốc và quán tính tải theo hồ sơ máy.|Review deceleration time and documented inertia.',
+  m:{mit:'E.OC3',sie:SIE_OC,abb:'1 (OVERCURRENT)',del:'ocd',sch:'OCF'}},
+ ov:{n:'Quá áp DC bus|DC bus overvoltage',
+  c:'Giảm tốc quá nhanh sinh năng lượng tái sinh; tải quán tính lớn hoặc kéo ngược (cẩu, quạt tự quay); điện áp nguồn cao; thiếu hoặc hỏng điện trở hãm.|Fast deceleration regenerates energy; high inertia or overhauling load (hoist, windmilling fan); high supply voltage; missing or failed braking resistor.',
+  k:'Xem nhật ký điện áp, chu kỳ giảm tốc và thông số bộ hãm.|Review voltage logs, deceleration cycles and brake specifications.',
+  m:{mit:'E.OV1 / E.OV2 / E.OV3',sie:'MM4: F0002 · V20: F2 · G120: F30002',abb:'2 (DC OVERVOLT)',del:'ov',sch:'ObF / OSF'}},
+ uv:{n:'Thấp áp DC bus|DC bus undervoltage',
+  c:'Nguồn thấp hoặc sụt áp khi tải khác khởi động; mất pha thoáng qua; tiếp xúc kém ở CB, contactor, cầu đấu; tụ DC lão hóa.|Low supply or sag when other loads start; momentary phase loss; poor contact at breaker, contactor or terminals; aged DC capacitors.',
+  k:'Đối chiếu thời điểm lỗi với lịch sử mất nguồn hoặc sụt áp.|Compare fault times with recorded outages or voltage dips.',
+  m:{mit:'D700: UV · A700: E.UVT',sie:'MM4: F0003 · V20: F3 · G120: F30003',abb:'6 (DC UNDERVOLT)',del:'Lv',sch:'USF'}},
+ inv_ot:{n:'Quá nhiệt biến tần|Drive overtemperature',
+  c:'Quạt làm mát hỏng hoặc bám bụi; tủ kín thiếu thông gió; nhiệt độ môi trường cao; tần số đóng cắt (carrier) cao; quá tải kéo dài.|Failed or dusty cooling fan; poor cabinet ventilation; high ambient temperature; high carrier frequency; prolonged overload.',
+  k:'Xem cảnh báo quạt, nhiệt độ tủ và yêu cầu thông gió của hãng.|Review fan alarms, cabinet temperature and ventilation requirements.',
+  m:{mit:'E.FIN',sie:'MM4: F0004 · V20: F4 · G120: F30004',abb:'3 (DEV OVERTEMP)',del:'oH1',sch:'OHF'}},
+ inv_ol:{n:'Quá tải biến tần|Drive overload',
+  c:'Tải vượt dòng định mức kéo dài; biến tần chọn nhỏ; tăng giảm tốc quá thường xuyên.|Sustained load above rated current; undersized drive; frequent acceleration and deceleration.',
+  k:'So sánh lịch sử tải với đường đặc tính quá tải của biến tần.|Compare load history with the drive overload curve.',
+  m:{mit:'E.THT',sie:'MM4: F0005 · V20: F5 · G120: F30005',abb:'—',del:'oL',sch:'—'}},
+ mot_ol:{n:'Quá tải hoặc quá nhiệt động cơ|Motor overload or overtemperature',
+  c:'Tải nặng; chạy tốc độ thấp lâu khi quạt tự làm mát yếu; cài dòng bảo vệ nhiệt điện tử sai; cảm biến nhiệt PTC báo; mất cân bằng dòng ba pha.|Heavy load; long low-speed running with weak self-cooling; wrong electronic thermal setting; PTC sensor trip; unbalanced phase currents.',
+  k:'Đối chiếu dòng bảo vệ với nhãn động cơ và xem lịch sử nhiệt độ.|Review motor protection settings against nameplate data and temperature logs.',
+  m:{mit:'E.THM',sie:'MM4: F0011 · V20: F11 · G120: F07011',abb:'9 (MOT OVERTEMP)',del:'oL1',sch:'OLF'}},
+ gnd:{n:'Chạm đất đầu ra|Output ground fault',
+  c:'Cách điện cuộn dây hoặc cáp ra suy giảm, ẩm; cáp quá dài tạo dòng rò điện dung; hỏng IGBT.|Degraded or damp winding or cable insulation; very long cable causing capacitive leakage; failed IGBT.',
+  k:'Ngừng sử dụng và chuyển cho kỹ thuật viên kiểm tra cách điện theo sổ tay hãng.|Stop use and refer insulation checks to a qualified technician using the drive manual.',
+  m:{mit:'E.GF',sie:'G120: F30021',abb:'16 (EARTH FAULT)',del:'GFF',sch:'SCF'}},
+ short:{n:'Ngắn mạch đầu ra|Output short circuit',
+  c:'Ngắn mạch giữa các pha ở cáp hoặc động cơ; đấu nối U-V-W sai hoặc chạm nhau; hỏng IGBT.|Phase-to-phase short in the cable or motor; U-V-W wired wrong or touching; failed IGBT.',
+  k:'Không khởi động lại trước khi kỹ thuật viên xác định và xử lý nguyên nhân.|Do not restart until a qualified technician identifies and clears the cause.',
+  m:{mit:'E.OC1 / E.OC2 / E.OC3',sie:'—',abb:'4 (SHORT CIRC)',del:'—',sch:'SCF'}},
+ inph:{n:'Mất pha đầu vào|Input phase loss',
+  c:'Đứt cầu chì; CB hoặc contactor hỏng tiếp điểm; lỏng đầu nối; nguồn mất cân bằng.|Blown fuse; failed breaker or contactor contact; loose terminal; unbalanced supply.',
+  k:'Xem lịch sử cảnh báo nguồn ba pha và tình trạng bảo vệ đầu vào.|Review three-phase supply alarms and input protection status.',
+  m:{mit:'E.ILF',sie:'G120: F30011',abb:'22 (SUPPLY PHASE)',del:'—',sch:'PHF'}},
+ outph:{n:'Mất pha đầu ra|Output phase loss',
+  c:'Cáp ra đứt hoặc lỏng; cuộn dây động cơ hở mạch; contactor đầu ra mở khi đang chạy.|Broken or loose output cable; open motor winding; output contactor opened while running.',
+  k:'Đối chiếu cảnh báo đầu ra với nhật ký tải và cấu hình động cơ.|Review output alarms against load logs and motor configuration.',
+  m:{mit:'E.LF',sie:'—',abb:'—',del:'—',sch:'OPF'}}
+};
+const faultOpts=Object.fromEntries(Object.entries(faults).map(([id,f])=>[id,f.n]));
+add(0,'Mã lỗi biến tần|Inverter fault codes','Tra nguyên nhân, cách kiểm tra và mã tương ứng của các lỗi biến tần thường gặp.|Look up causes, checks and typical codes for common drive faults.','ma loi bien tan inverter fault code vfd mitsubishi siemens abb delta schneider ocf ocA E.OC1 F0001 xu ly su co',
+  [select('fault','Loại lỗi|Fault type','oca',faultOpts,{wide:true}),
+   select('brand','Hãng|Brand','all',{all:'Tất cả hãng|All brands',...brands})],
+  'Loại lỗi → nguyên nhân thường gặp → cách kiểm tra → mã theo hãng|Fault type → likely causes → checks → brand code',
+  'Chọn loại lỗi theo hiện tượng, công cụ trả về nguyên nhân thường gặp, cách kiểm tra và mã tương ứng của một số dòng biến tần phổ biến. Dấu — nghĩa là chưa có mã riêng đã xác nhận, hãy tra sổ tay.|Pick the fault type and the tool returns likely causes, checks and the matching code on several common drive families. A dash means no confirmed dedicated code, so use the manual.',
+  'Chọn "Quá dòng khi tăng tốc" cho Mitsubishi sẽ ra mã E.OC1 cùng các bước kiểm tra thời gian tăng tốc, cáp ra và cách điện động cơ.|Choosing "Overcurrent during acceleration" for Mitsubishi returns E.OC1 with checks on ramp time, output cable and motor insulation.',
+  'Mã có thể khác theo model và firmware. Tra sổ tay đúng model. Chỉ nhân viên đủ chuyên môn mới được can thiệp sau khi cô lập nguồn, khóa nguồn và xác nhận hết điện áp nguy hiểm theo hướng dẫn hãng.|Codes vary by model and firmware. Consult the exact manual. Only qualified personnel may service equipment after isolation, lockout and verification of absence of hazardous voltage per manufacturer instructions.',
+  ({fault,brand})=>{
+    const f=faults[fault];
+    const rows=[['Tên lỗi|Fault',T(f.n),''],['Nguyên nhân thường gặp|Likely causes',T(f.c),''],['Cách kiểm tra|What to check',T(f.k),'']];
+    for(const [id,name] of Object.entries(brands)) if(brand==='all'||brand===id) rows.push([name,f.m[id],'']);
+    return result(rows,'Mã tham khảo theo dòng máy. Đối chiếu sổ tay đúng model trước khi xử lý.|Example codes by family. Verify the exact model manual before troubleshooting.');
+  });
+
+/* ---- 8. Dây nối đất PE và trung tính N ---- */
+const sizes=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400,500,630];
+const kfac={CuPVC:143,CuXLPE:176,AlPVC:95,AlXLPE:116};
+add(0,'Dây nối đất PE và trung tính N|PE and neutral conductor size','Chọn tiết diện dây PE và N theo dây pha và kiểm tra bằng dòng sự cố.|Size PE and N conductors from the phase conductor and check against fault current.','day noi dat pe trung tinh neutral earth protective conductor tiet dien iec 60364 adiabatic',
+  [select('ph','Hệ thống|System','3',{1:'1 pha (pha và trung tính)|Single phase (phase and neutral)',3:'3 pha 4 dây|Three-phase four-wire'}),
+   pos('s','Tiết diện dây pha S|Phase conductor area S','mm²',50),
+   select('metal','Vật liệu|Conductor','Cu',{Cu:'Đồng (Cu)|Copper (Cu)',Al:'Nhôm (Al)|Aluminium (Al)'}),
+   select('ins','Cách điện|Insulation','PVC',{PVC:'PVC|PVC',XLPE:'XLPE|XLPE'}),
+   select('harm','Hài bậc 3 trong dòng pha|Third harmonic in phase current','low',{low:'Dưới 15% (tải cân bằng, ít hài)|Below 15% (balanced, low harmonics)',mid:'15% đến 33%|15% to 33%',high:'Trên 33%|Above 33%'},{when:d=>d.ph==='3',wide:true}),
+   pos('ik','Dòng sự cố chạm đất Ik|Earth-fault current Ik','kA',5,0,1000),pos('t','Thời gian cắt của bảo vệ t|Protective device clearing time t','s',0.4,0,5)],
+  'S_PE ≥ Iₖ × √t / k   (Iₖ in A)   ·   S ≤ 16 → S · 16 < S ≤ 35 → 16 · S > 35 → S/2',
+  'PE riêng cùng vật liệu với pha, không bó chung, nhiệt độ đầu 30 °C. So sánh tiết diện theo bảng, theo nhiệt và mốc cơ học tham khảo 4 mm² Cu hoặc 16 mm² Al. Dùng N bằng pha làm mốc, không tự giảm N. Kiểm tra dòng cho phép và bảo vệ theo cách lắp.|Separate unbundled PE of the phase material, initially at 30 °C. Compare tabulated, thermal and reference mechanical areas of 4 mm² Cu or 16 mm² Al. Use a full-size neutral as a baseline. Verify ampacity and protection for the installation.',
+  'Dây pha 50 mm² đồng, 3 pha, hài thấp: PE theo bảng 25 mm², N tham khảo 50 mm². Với Ik = 5 kA, 0,4 s, PVC cần tối thiểu 22,1 mm² nên chọn PE 25 mm².|A 50 mm² copper phase conductor, three-phase, low harmonics: table PE is 25 mm² and the neutral baseline is 50 mm². With Ik = 5 kA, 0.4 s and PVC the minimum is 22.1 mm², so choose PE 25 mm².',
+  'Chỉ áp dụng khi PE cùng vật liệu với dây pha và là dây riêng (không nằm trong cáp nhiều lõi). Sóng hài bậc 3 trên 33% có thể cần N lớn hơn pha. Chưa xét tổng trở vòng sự cố, hệ thống TT/IT, nối đẳng thế, ăn mòn và quy định địa phương.|Valid for PE of the same material as the phase conductor, as a separate conductor. Third harmonics above 33% may require N larger than the phase. Fault-loop impedance, TT/IT systems, equipotential bonding, corrosion and local rules are excluded.',
+  ({ph,s,metal,ins,harm='low',ik,t})=>{
+    const peTable=s<=16?s:(s<=35?16:s/2);
+    const peCalc=Math.sqrt(ik*ik*1e6*t)/kfac[metal+ins];
+    const pe=positiveSeries(Math.max(peTable,peCalc,metal==="Cu"?4:16),sizes);
+    const n=ph==='3'&&harm==='high'?null:positiveSeries(s,sizes);
+    const rows=[['PE tối thiểu theo bảng|PE minimum by table',peTable,'mm²'],['PE tối thiểu theo dòng sự cố|PE minimum by fault current',peCalc,'mm²']];
+    if(pe) rows.push(['PE tham khảo|Reference PE area',pe,'mm²']);
+    if(n) rows.push(['N tham khảo, chưa kiểm tra tải|Neutral baseline, ampacity unchecked',n,'mm²']);
+    const w=[];
+    if(!pe||s>630) w.push('Vượt dãy tiết diện tham khảo, cần tính riêng.|Beyond the reference sizes, calculate separately.');
+    if(ph==='3'&&harm==='mid') w.push('Kiểm tra giảm tải cáp do dòng trung tính.|Check cable derating for neutral current.');
+    if(ph==='3'&&harm==='high') w.push('Sóng hài trên 33%: N có thể phải lớn hơn dây pha, tra tiêu chuẩn.|Harmonics above 33%: N may need to exceed the phase conductor, check the standard.');
+    return result(rows,w.length?w.map(x=>x.split('|')[0]).join(' ')+'|'+w.map(x=>x.split('|')[1]).join(' '):'');
+  });
 })();
+
+// Standalone HTML tools keep their published IDs independently of add() order.
+EIW.catalog.push(...[
+  {
+    "id": "ET36",
+    "group": 2,
+    "title": "Tính PID cơ bản (Ziegler-Nichols)|Basic PID tuning (Ziegler-Nichols)",
+    "desc": "Nhập Ku, Pu để tính Kp, Ti, Td theo Ziegler-Nichols và các luật liên quan.|Calculate PID parameters from ultimate gain and oscillation period and compare tuning rules.",
+    "keywords": "PID Ku Pu Tyreus Luyben",
+    "fields": []
+  },
+  {
+    "id": "ET37",
+    "group": 2,
+    "title": "Tính thời gian, tần số encoder và tốc độ|Encoder time, frequency and speed calculator",
+    "desc": "Quy đổi xung/vòng sang vòng/phút, mm/s, tần số và độ phân giải encoder; kiểm tra giới hạn HSC của PLC.|Convert encoder pulses to frequency, shaft speed, linear speed and resolution.",
+    "keywords": "PPR CPR HSC rpm",
+    "fields": []
+  },
+  {
+    "id": "ET38",
+    "group": 2,
+    "title": "Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)|PLC data type converter (INT, DINT, REAL, WORD)",
+    "desc": "Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.|Interpret PLC integer and floating-point bit patterns and Modbus byte order.",
+    "keywords": "IEEE754 BCD byte Modbus",
+    "fields": []
+  },
+  {
+    "id": "ET39",
+    "group": 2,
+    "title": "Bảng đối chiếu địa chỉ I/O theo hãng|I/O address cross-reference by vendor",
+    "desc": "Đối chiếu và đổi địa chỉ ngõ vào/ra giữa Siemens, Mitsubishi, Omron, Schneider, LS, Allen-Bradley, Panasonic, CODESYS.|Compare illustrative PLC input and output addresses by point number across vendors.",
+    "keywords": "I/O FX S7 PLC CIO",
+    "fields": []
+  },
+  {
+    "id": "ET40",
+    "group": 2,
+    "title": "Tính CRC Modbus RTU|Modbus RTU CRC calculator",
+    "desc": "Tính và kiểm tra CRC-16 Modbus RTU, LRC Modbus ASCII và tạo khung yêu cầu đọc/ghi.|Calculate and verify Modbus RTU CRC, calculate ASCII LRC and build example request frames.",
+    "keywords": "CRC16 LRC Modbus ASCII RTU",
+    "fields": []
+  }
+]);

@@ -136,7 +136,7 @@ function detail(){
       <section class="note"><h2>${icon('info')}${tr('Điều kiện và giới hạn|Conditions & limits')}</h2><p>${tr(tool.limits)}</p></section>
     </div></div>
     <div class="panel learn">
-      <section><h2>${icon('book')}${tr('Công thức|Formula')}</h2><div class="formula">${esc(tool.formula)}</div><p>${tr(tool.guide)}</p></section>
+      <section><h2>${icon('book')}${tr('Công thức|Formula')}</h2><div class="formula">${esc(tr(tool.formula))}</div><p>${tr(tool.guide)}</p></section>
       <section><h2>${tr('Ví dụ thực tế|Worked example')}</h2><p>${tr(tool.example)}</p></section>
     </div>
   </div>`;

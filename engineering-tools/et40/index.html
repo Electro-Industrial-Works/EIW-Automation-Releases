@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW ET40 - Tính CRC Modbus RTU</title>
+<meta name="description" content="Tính và kiểm tra CRC-16 Modbus RTU, LRC Modbus ASCII và tạo khung yêu cầu đọc/ghi.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/">
+<style>:root{--accent:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:18px}
+.code{background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;flex:1;min-width:220px}
+.lang button{border:1px solid #b9c3d1;background:#fff;padding:5px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{font-family:ui-monospace,Consolas,monospace;min-height:84px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 14px;color:#5b6676;font-size:13px}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+body.en .vi{display:none}body:not(.en) .en{display:none}
+header{position:sticky;top:0;z-index:10;gap:9px}
+header .home{order:4;background:#087468;color:white;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:650}
+header .lang button{min-height:42px}
+.back{display:inline-block;padding:10px;color:#075985;font-weight:600}
+.tile,.card,main,input,select,textarea{min-width:0;max-width:100%}
+.tile span,.err,.warn{overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
+@media(min-width:761px){.mobile-title{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="EIW" id="eiw-logo"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg><span>EIW</span></div>
+<span class="code">ET40</span>
+<h1><span class="vi">Tính CRC Modbus RTU</span><span class="en">Modbus RTU CRC calculator</span></h1>
+<div class="lang"><button data-l="vi" onclick="setLang('vi')">VI</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
+<a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Tính CRC Modbus RTU</span><span class="en">Modbus RTU CRC calculator</span></div>
+<main>
+<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Dán các byte hex của khung truyền (không gồm CRC), ví dụ <code>01 03 00 00 00 0A</code>. Chấp nhận dấu cách, dấu phẩy và tiền tố 0x.</span><span class="en">Paste the frame bytes in hex (without CRC), e.g. <code>01 03 00 00 00 0A</code>. Spaces, commas and the 0x prefix are accepted.</span></li><li><span class="vi">Công cụ tính CRC-16 Modbus RTU (đa thức 0xA001, giá trị đầu 0xFFFF). CRC được gửi byte thấp trước, byte cao sau. Nếu khung đã có sẵn 2 byte CRC ở cuối, bật ô kiểm tra để xác minh.</span><span class="en">The tool computes Modbus RTU CRC-16 (polynomial 0xA001, init 0xFFFF). The CRC is sent low byte first, then high byte. If the frame already ends with 2 CRC bytes, tick the check box to verify.</span></li><li><span class="vi">Chưa có khung? Dùng phần "Tạo khung yêu cầu" để lập khung đọc/ghi và tự gắn CRC. Cũng có kèm LRC cho Modbus ASCII.</span><span class="en">No frame yet? Use "Build a request frame" to create a read/write frame with CRC appended. LRC for Modbus ASCII is shown as well.</span></li></ol></details></section>
+
+<section class="card"><h2><span class="vi">Tính và kiểm tra CRC</span><span class="en">Calculate and verify CRC</span></h2>
+<label><span class="vi">Các byte hex</span><span class="en">Hex bytes</span></label>
+<textarea id="hex" spellcheck="false" oninput="render()">01 03 00 00 00 0A</textarea>
+<div class="row"><label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="chk" style="width:auto" onchange="render()"><span class="vi">Khung đã có 2 byte CRC ở cuối: kiểm tra</span><span class="en">Frame already ends with 2 CRC bytes: verify</span></label></div>
+<div id="msg"></div><div class="tiles" id="tiles"></div>
+<div class="row" id="btns"></div></section>
+<section class="card"><h2><span class="vi">Giải mã nhanh khung</span><span class="en">Quick frame decode</span></h2><div id="dec"></div></section>
+<section class="card"><h2><span class="vi">Tạo khung yêu cầu</span><span class="en">Build a request frame</span></h2>
+<div class="grid">
+<div><label><span class="vi">Địa chỉ trạm (1-247)</span><span class="en">Slave address (1-247)</span></label><input id="sid" type="number" min="0" max="247" value="1" oninput="build()"></div>
+<div><label><span class="vi">Mã chức năng</span><span class="en">Function code</span></label><select id="fc" onchange="build()">
+<option value="1">01 - Read Coils</option><option value="2">02 - Read Discrete Inputs</option><option value="3" selected>03 - Read Holding Registers</option>
+<option value="4">04 - Read Input Registers</option><option value="5">05 - Write Single Coil</option><option value="6">06 - Write Single Register</option><option value="16">16 (0x10) - Write Multiple Registers</option></select></div>
+<div><label><span class="vi">Cách nhập địa chỉ</span><span class="en">Address input mode</span></label><select id="am" onchange="build()"><option value="proto" data-vi="Địa chỉ giao thức (bắt đầu từ 0)" data-en="Protocol address (zero-based)">Địa chỉ giao thức (bắt đầu từ 0)</option><option value="ref" data-vi="Số thanh ghi kiểu 40001 / 30001 / 00001" data-en="Register number style 40001 / 30001 / 00001">Số thanh ghi kiểu 40001 / 30001 / 00001</option></select></div>
+<div><label id="l_addr"></label><input id="addr" value="0" oninput="build()"></div>
+<div id="w_qty"><label><span class="vi">Số lượng (coil hoặc thanh ghi)</span><span class="en">Quantity (coils or registers)</span></label><input id="qty" type="number" min="1" value="10" oninput="build()"></div>
+<div id="w_val" class="hide"><label id="l_val"></label><input id="val" value="1" oninput="build()"></div>
+</div>
+<div id="bmsg"></div><div class="tiles" id="btiles"></div>
+<div class="row"><button class="btn" onclick="useFrame()"><span class="vi">Đưa khung này lên ô tính CRC</span><span class="en">Send this frame to the CRC box above</span></button></div></section>
+<section class="card"><details><summary><span class="vi">Xem từng bước tính CRC (để học)</span><span class="en">Show CRC step by step (for learning)</span></summary><div class="tw" id="steps"></div></details></section>
+<section class="card"><h2><span class="vi">Ghi chú</span><span class="en">Notes</span></h2><ul class="note"><li><span class="vi">Khung RTU = địa chỉ trạm + mã chức năng + dữ liệu + CRC (2 byte, thấp trước). Thời gian nghỉ giữa các khung tối thiểu 3,5 ký tự.</span><span class="en">RTU frame = slave address + function code + data + CRC (2 bytes, low first). The idle gap between frames is at least 3.5 character times.</span></li><li><span class="vi">Ví dụ chuẩn để kiểm tra: <code>01 03 00 00 00 0A</code> có CRC là <code>C5 CD</code>.</span><span class="en">A standard check vector: <code>01 03 00 00 00 0A</code> has CRC <code>C5 CD</code>.</span></li><li><span class="vi">Số thanh ghi kiểu 40001 là cách đánh số bắt đầu từ 1 của nhiều phần mềm; trong khung truyền địa chỉ là 0 (40001 &rarr; 0, 40101 &rarr; 100).</span><span class="en">Register number 40001 is the one-based numbering many tools use; on the wire the address is 0 (40001 &rarr; 0, 40101 &rarr; 100).</span></li></ul></section>
+
+</main>
+<footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
+<script>
+var LANG='vi';
+const requested=new URLSearchParams(location.search).get('lang');
+try{LANG=localStorage.getItem('eiw-et1-lang')||LANG}catch(e){}
+LANG=(requested||LANG)==='en'?'en':'vi';
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){const x=g(id).value.trim().replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e100?+x:NaN}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+function copyText(t,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent=T('Đã chép','Copied');setTimeout(function(){btn.textContent=o},1200)}};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}catch(e){fallbackCopy(t);done()}}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+function applyLang(){
+  document.querySelector('.home').href=LANG==='en'?'../../en/':'../../';
+  document.querySelector('.back').href='../index.html?lang='+LANG;
+  document.title='EIW ET40 · '+document.querySelector('h1 .'+LANG).textContent;
+  document.body.classList.toggle('en',LANG==='en');document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-vi]');
+  for(var i=0;i<els.length;i++)els[i].textContent=LANG==='en'?els[i].getAttribute('data-en'):els[i].getAttribute('data-vi');
+  var bs=document.querySelectorAll('.lang button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===LANG);
+  if(window.render)render();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('eiw-et1-lang',l);history.replaceState(null,'','?lang='+l)}catch(e){}applyLang()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+function crc16(b){var c=0xFFFF;for(var i=0;i<b.length;i++){c^=b[i];for(var k=0;k<8;k++){c=(c&1)?((c>>1)^0xA001):(c>>1)}}return c&0xFFFF}
+function lrc(b){var s=0;for(var i=0;i<b.length;i++)s=(s+b[i])&255;return ((~s)+1)&255}
+function h2(n){return (n<16?'0':'')+n.toString(16).toUpperCase()}
+function h4(n){return h2(n>>8)+h2(n&255)}
+function parseHex(s){
+  if(/^\s*-|0x(?![0-9a-f])/i.test(s))return {err:T('Dữ liệu HEX không hợp lệ.','Invalid hex input.')};
+  var t=String(s).replace(/\b0x/gi,' ').replace(/[,;:\-]/g,' ').trim();
+  if(!t)return {err:T('Chưa có dữ liệu.','No data yet.')};
+  var toks=t.split(/\s+/),out=[];
+  for(var i=0;i<toks.length;i++){var k=toks[i];
+    if(!/^[0-9a-fA-F]+$/.test(k))return {err:T('Ký tự không hợp lệ: "'+k+'". Chỉ dùng 0-9 và A-F.','Invalid characters: "'+k+'". Use only 0-9 and A-F.')};
+    if(toks.length===1&&k.length%2===0){for(var j=0;j<k.length;j+=2)out.push(parseInt(k.substr(j,2),16))}
+    else{if(k.length>2)return {err:T('Mỗi byte tối đa 2 chữ số hex: "'+k+'".','Each byte has at most 2 hex digits: "'+k+'".')};out.push(parseInt(k,16))}}
+  if(toks.length===1&&toks[0].length%2)return {err:T('Số chữ số hex phải chẵn.','The number of hex digits must be even.')};
+  return {bytes:out}}
+var FCN={1:'Read Coils',2:'Read Discrete Inputs',3:'Read Holding Registers',4:'Read Input Registers',5:'Write Single Coil',6:'Write Single Register',15:'Write Multiple Coils',16:'Write Multiple Registers'};
+var EXC={1:'Illegal Function',2:'Illegal Data Address',3:'Illegal Data Value',4:'Slave Device Failure',5:'Acknowledge',6:'Slave Device Busy',8:'Memory Parity Error',10:'Gateway Path Unavailable',11:'Gateway Target Failed to Respond'};
+function decode(b){
+  if(b.length<2)return '';
+  var id=b[0],fc=b[1],h='<table><tr><th>'+T('Trường','Field')+'</th><th>'+T('Giá trị','Value')+'</th></tr>';
+  h+='<tr><td>'+T('Địa chỉ trạm','Slave address')+'</td><td>'+id+(id===0?' ('+T('quảng bá','broadcast')+')':'')+'</td></tr>';
+  var base=fc&0x7F;
+  h+='<tr><td>'+T('Mã chức năng','Function code')+'</td><td>0x'+h2(fc)+' - '+(fc&0x80?T('PHẢN HỒI LỖI cho ','EXCEPTION response to ')+(FCN[base]||base):(FCN[fc]||T('không rõ','unknown')))+'</td></tr>';
+  var d=b.slice(2);
+  if(fc&0x80&&d.length>=1)h+='<tr><td>'+T('Mã lỗi','Exception code')+'</td><td>'+d[0]+' - '+(EXC[d[0]]||'?')+'</td></tr>';
+  else if((fc===1||fc===2)&&d.length===4&&d[0]===3)h+='<tr><td>'+T('Dữ liệu','Data')+'</td><td>'+d.map(h2).join(' ')+T(' (có thể là yêu cầu hoặc phản hồi)',' (request or response)')+'</td></tr>';
+  else if(d.length===4&&(fc>=1&&fc<=6)){
+    var a=(d[0]<<8)|d[1],v=(d[2]<<8)|d[3];
+    h+='<tr><td>'+T('Địa chỉ bắt đầu','Start address')+'</td><td>'+a+' (0x'+h4(a)+')'+(fc>=1&&fc<=4?' &rarr; '+refNo(fc,a):'')+'</td></tr>';
+    if(fc<=4)h+='<tr><td>'+T('Số lượng','Quantity')+'</td><td>'+v+'</td></tr>';
+    else if(fc===5)h+='<tr><td>'+T('Giá trị coil','Coil value')+'</td><td>0x'+h4(v)+' = '+(v===0xFF00?'ON':(v===0?'OFF':T('không hợp lệ','invalid')))+'</td></tr>';
+    else h+='<tr><td>'+T('Giá trị','Value')+'</td><td>'+v+' (0x'+h4(v)+')</td></tr>';
+  }else if(d.length)h+='<tr><td>'+T('Dữ liệu','Data')+'</td><td class="mono">'+d.map(h2).join(' ')+'</td></tr>';
+  return h+'</table>'}
+function refNo(fc,a){return T('tham chiếu ','reference ')+({1:'0',2:'1',3:'4',4:'3'})[fc]+String(a+1).padStart(a>=9999?5:4,'0')}
+var lastFrame='';
+function render(){
+  var r=parseHex(g('hex').value),msg=g('msg'),tiles=g('tiles'),btns=g('btns'),dec=g('dec'),steps=g('steps');
+  msg.innerHTML='';tiles.innerHTML='';btns.innerHTML='';dec.innerHTML='';steps.innerHTML='';
+  if(r.err){msg.innerHTML='<div class="warn">'+esc(r.err)+'</div>';build();return}
+  var b=r.bytes,verify=g('chk').checked,data=b;
+  if(b.length>(verify?256:254)){msg.textContent=T('Khung RTU tối đa 256 byte kể cả CRC.','RTU frames allow at most 256 bytes including CRC.');build();return}
+  if(verify){
+    if(b.length<4){msg.innerHTML='<div class="err">'+T('Cần ít nhất 4 byte (địa chỉ, chức năng, 2 byte CRC).','At least 4 bytes are needed (address, function, 2 CRC bytes).')+'</div>';build();return}
+    data=b.slice(0,-2);var got=b[b.length-2]|(b[b.length-1]<<8),exp=crc16(data);
+    msg.innerHTML=got===exp?'<div class="ok">'+T('CRC ĐÚNG','CRC is VALID')+' (0x'+h4(exp)+')</div>':
+      '<div class="err">'+T('CRC SAI. Nhận ','CRC MISMATCH. Received ')+h2(b[b.length-2])+' '+h2(b[b.length-1])+T(', phải là ',', expected ')+h2(exp&255)+' '+h2(exp>>8)+'</div>';
+  }
+  var c=crc16(data),lo=c&255,hi=c>>8;
+  var full=data.map(h2).join(' ')+' '+h2(lo)+' '+h2(hi);lastFrame=full;
+  tiles.innerHTML=tile(T('CRC gửi đi (thấp, cao)','CRC on the wire (Lo, Hi)'),h2(lo)+' '+h2(hi),true)+
+    tile(T('Giá trị thanh ghi 16 bit','16-bit register value'),'0x'+h4(c))+
+    tile(T('Khung đầy đủ','Full frame'),full)+
+    tile('LRC (Modbus ASCII)',h2(lrc(data)))+
+    tile(T('Khung ASCII','ASCII frame'),':'+data.map(h2).join('')+h2(lrc(data))+'\\r\\n');
+  btns.innerHTML='<button class="btn" onclick="copyText(lastFrame,this)">'+T('Chép khung đầy đủ','Copy full frame')+'</button>'+
+    '<button class="btn alt" onclick="copyText(\''+h2(lo)+' '+h2(hi)+'\',this)">'+T('Chép CRC','Copy CRC')+'</button>';
+  dec.innerHTML=decode(data);
+  var sh='<table><tr><th>#</th><th>'+T('Byte','Byte')+'</th><th>CRC '+T('sau byte này','after this byte')+'</th></tr><tr><td>-</td><td>init</td><td class="mono">FFFF</td></tr>',cc=0xFFFF;
+  for(var i=0;i<data.length;i++){cc^=data[i];for(var k=0;k<8;k++)cc=(cc&1)?((cc>>1)^0xA001):(cc>>1);sh+='<tr><td>'+(i+1)+'</td><td class="mono">'+h2(data[i])+'</td><td class="mono">'+h4(cc&0xFFFF)+'</td></tr>'}
+  steps.innerHTML=sh+'</table>';
+  build();
+}
+var builtFrame=null;
+function build(){
+  var fc=+g('fc').value,am=g('am').value,bm=g('bmsg'),bt=g('btiles');
+  g('w_qty').classList.toggle('hide',fc>=5);
+  g('w_val').classList.toggle('hide',fc<5);
+  g('l_addr').textContent=am==='proto'?T('Địa chỉ bắt đầu (0-65535)','Start address (0-65535)'):T('Số thanh ghi (vd 40001)','Register number (e.g. 40001)');
+  g('l_val').textContent=fc===5?T('Giá trị coil: 1 = ON, 0 = OFF','Coil value: 1 = ON, 0 = OFF'):(fc===6?T('Giá trị thanh ghi (0-65535)','Register value (0-65535)'):T('Các giá trị, cách nhau dấu phẩy (0-65535)','Values separated by commas (0-65535)'));
+  bm.innerHTML='';bt.innerHTML='';builtFrame=null;
+  function bad(t){bm.innerHTML='<div class="err">'+esc(t)+'</div>'}
+  var sid=num('sid');if(!(sid>=0&&sid<=247)||sid!==Math.floor(sid))return bad(T('Địa chỉ trạm phải là số nguyên 0-247.','Slave address must be an integer 0-247.'));
+  if(sid===0&&fc<=4)return bad(T('Không hỗ trợ đọc quảng bá.','Broadcast reads are invalid.'));
+  const addr=g('addr').value.trim();
+  var a=/^\d{1,6}$/.test(addr)?Number(addr):NaN;
+  if(am==='ref'){var ref=a;if(!(ref>=1)||ref!==Math.floor(ref))return bad(T('Số thanh ghi không hợp lệ.','Invalid register number.'));
+    var scale=addr.length===6?100000:10000,group=({1:0,2:1,3:4,4:3,5:0,6:4,16:4})[fc];
+    if(Math.floor(ref/scale)!==group)return bad(T('Số tham chiếu không khớp mã chức năng.','Reference does not match function code.'));
+    a=ref-group*scale-1}
+  if(!(a>=0&&a<=65535)||a!==Math.floor(a))return bad(T('Địa chỉ phải là số nguyên 0-65535.','Address must be an integer 0-65535.'));
+  var f=[sid,fc,a>>8,a&255];
+  if(fc<=4){var q=num('qty'),mx=fc<=2?2000:125;if(!(q>=1&&q<=mx)||q!==Math.floor(q))return bad(T('Số lượng phải từ 1 đến '+mx+'.','Quantity must be 1 to '+mx+'.'));if(a+q>65536)return bad(T("Vượt địa chỉ 65535.","Address exceeds 65535."));f.push(q>>8,q&255)}
+  else if(fc===5){var v=g('val').value.trim();if(v!=='0'&&v!=='1')return bad(T('Giá trị coil chỉ là 0 hoặc 1.','Coil value must be 0 or 1.'));f.push(v==='1'?0xFF:0,0)}
+  else if(fc===6){var w=/^\d+$/.test(g('val').value.trim())?Number(g('val').value):NaN;if(!(w>=0&&w<=65535)||w!==Math.floor(w))return bad(T('Giá trị phải là số nguyên 0-65535.','Value must be an integer 0-65535.'));f.push(w>>8,w&255)}
+  else{var vs=g('val').value.split(',').map(function(x){return x.trim()});
+    if(vs.length<1||vs.length>123)return bad(T('Cần 1 đến 123 giá trị.','1 to 123 values are required.'));
+    if(a+vs.length>65536)return bad(T('Vượt địa chỉ 65535.','Address exceeds 65535.'));var ws=[];for(var i=0;i<vs.length;i++){var n=/^\d+$/.test(vs[i])?Number(vs[i]):NaN;if(!(n>=0&&n<=65535)||n!==Math.floor(n))return bad(T('Giá trị "'+vs[i]+'" không hợp lệ (0-65535).','Value "'+vs[i]+'" is invalid (0-65535).'));ws.push(n)}
+    f.push(0,vs.length,vs.length*2);ws.forEach(function(n){f.push(n>>8,n&255)})}
+  var c=crc16(f);builtFrame=f.map(h2).join(' ')+' '+h2(c&255)+' '+h2(c>>8);
+  bt.innerHTML=tile(T('Khung đầy đủ (đã gắn CRC)','Full frame (CRC appended)'),builtFrame,true)+tile('CRC (Lo, Hi)',h2(c&255)+' '+h2(c>>8))+tile(T('Địa chỉ giao thức','Protocol address'),a+' (0x'+h4(a)+')');
+}
+function useFrame(){if(!builtFrame)return;var t=builtFrame.split(' ');g('hex').value=builtFrame;g('chk').checked=true;render();window.scrollTo(0,0)}
+</script>
+</body></html>

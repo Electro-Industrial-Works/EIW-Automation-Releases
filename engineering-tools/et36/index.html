@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW ET36 - Tính PID cơ bản (Ziegler-Nichols)</title>
+<meta name="description" content="Nhập Ku, Pu để tính Kp, Ti, Td theo Ziegler-Nichols và các luật liên quan.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/">
+<style>:root{--accent:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:18px}
+.code{background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;flex:1;min-width:220px}
+.lang button{border:1px solid #b9c3d1;background:#fff;padding:5px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{font-family:ui-monospace,Consolas,monospace;min-height:84px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 14px;color:#5b6676;font-size:13px}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+body.en .vi{display:none}body:not(.en) .en{display:none}
+header{position:sticky;top:0;z-index:10;gap:9px}
+header .home{order:4;background:#087468;color:white;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:650}
+header .lang button{min-height:42px}
+.back{display:inline-block;padding:10px;color:#075985;font-weight:600}
+.tile,.card,main,input,select,textarea{min-width:0;max-width:100%}
+.tile span,.err,.warn{overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
+@media(min-width:761px){.mobile-title{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="EIW" id="eiw-logo"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg><span>EIW</span></div>
+<span class="code">ET36</span>
+<h1><span class="vi">Tính PID cơ bản (Ziegler-Nichols)</span><span class="en">Basic PID tuning (Ziegler-Nichols)</span></h1>
+<div class="lang"><button data-l="vi" onclick="setLang('vi')">VI</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
+<a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Tính PID cơ bản (Ziegler-Nichols)</span><span class="en">Basic PID tuning (Ziegler-Nichols)</span></div>
+<main>
+<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol>
+<li><span class="vi">Chỉ thử trên mô hình mô phỏng. Không gây dao động trên hệ thống đang vận hành. Đặt bộ điều khiển ở chế độ chỉ P (tắt I và D), tăng dần Kp cho tới khi vòng điều khiển dao động đều, biên độ không tăng không giảm. Giá trị Kp đó là <b>Ku</b>.</span><span class="en">Use a simulation only. Do not induce oscillation on operating equipment. Set the controller to P-only (I and D off) and raise Kp until the loop oscillates steadily, with constant amplitude. That Kp is <b>Ku</b>.</span></li><li><span class="vi">Đo chu kỳ một dao động (từ đỉnh này sang đỉnh kế tiếp). Đó là <b>Pu</b>.</span><span class="en">Measure the period of one oscillation (peak to next peak). That is <b>Pu</b>.</span></li><li><span class="vi">Nhập Ku, Pu và chọn đơn vị thời gian, chọn kiểu luật chỉnh (P, PI, PID...).</span><span class="en">Enter Ku and Pu, pick the time unit and a tuning rule (P, PI, PID...).</span></li><li><span class="vi">Lấy Kp, Ti, Td nhập vào khối PID. Nên thử với sai lệch nhỏ trước, rồi tinh chỉnh tay. Bảng so sánh cho thấy mọi luật cùng lúc; bấm vào dòng để chọn.</span><span class="en">Copy Kp, Ti, Td into the PID block. Try a small setpoint change first, then fine-tune by hand. The table shows all rules at once; click a row to select it.</span></li></ol></details></section>
+
+<section class="card"><h2><span class="vi">Nhập dữ liệu</span><span class="en">Inputs</span></h2>
+<div class="grid">
+<div><label>Ku (<span class="vi">độ lợi tới hạn</span><span class="en">ultimate gain</span>)</label><input id="ku" type="number" step="any" min="0" value="8" oninput="render()"></div>
+<div><label>Pu (<span class="vi">chu kỳ tới hạn</span><span class="en">ultimate period</span>)</label><input id="pu" type="number" step="any" min="0" value="2.5" oninput="render()"></div>
+<div><label><span class="vi">Đơn vị của Pu</span><span class="en">Unit of Pu</span></label><select id="pun" onchange="render()"><option value="1" data-vi="giây (s)" data-en="seconds (s)">giây (s)</option><option value="0.001" data-vi="mili giây (ms)" data-en="milliseconds (ms)">mili giây (ms)</option><option value="60" data-vi="phút (min)" data-en="minutes (min)">phút (min)</option></select></div>
+<div><label><span class="vi">Đơn vị hiển thị Ti, Td</span><span class="en">Display unit for Ti, Td</span></label><select id="outn" onchange="render()"><option value="1" data-vi="giây (s)" data-en="seconds (s)">giây (s)</option><option value="0.001" data-vi="mili giây (ms)" data-en="milliseconds (ms)">mili giây (ms)</option><option value="60" data-vi="phút (min)" data-en="minutes (min)">phút (min)</option></select></div>
+<div><label><span class="vi">Luật chỉnh</span><span class="en">Tuning rule</span></label><select id="meth" onchange="render()"></select></div>
+</div></section>
+<section class="card"><h2><span class="vi">Kết quả</span><span class="en">Result</span></h2><div id="msg"></div><div class="tiles" id="tiles"></div>
+<p class="note" id="formnote"></p></section>
+<section class="card"><h2><span class="vi">So sánh các luật chỉnh</span><span class="en">Comparison of tuning rules</span></h2><div class="tw"><table id="cmp"></table></div>
+<p class="note"><span class="vi">Bấm vào một dòng để chọn luật đó.</span><span class="en">Click a row to select that rule.</span></p></section>
+<section class="card"><h2><span class="vi">Công thức và lưu ý</span><span class="en">Formulas and notes</span></h2>
+<ul class="note">
+<li><span class="vi">Dạng chuẩn (lý tưởng): u = Kp&middot;(e + (1/Ti)&int;e dt + Td&middot;de/dt). Dạng song song: Ki = Kp/Ti, Kd = Kp&middot;Td.</span><span class="en">Standard (ideal) form: u = Kp&middot;(e + (1/Ti)&int;e dt + Td&middot;de/dt). Parallel form: Ki = Kp/Ti, Kd = Kp&middot;Td.</span></li><li><span class="vi">Dải tỉ lệ PB(%) = 100/Kp. Nhiều bộ điều khiển nhiệt độ nhập PB thay vì Kp.</span><span class="en">Proportional band PB(%) = 100/Kp. Many temperature controllers take PB instead of Kp.</span></li><li><span class="vi">Ziegler-Nichols cho đáp ứng khá nhanh nhưng thường vọt lố 25-40%; hãy chọn luật "ít vọt lố" hoặc Tyreus-Luyben nếu quá trình không cho phép.</span><span class="en">Ziegler-Nichols gives a fast response but often 25-40% overshoot; choose a "some/no overshoot" rule or Tyreus-Luyben if the process cannot tolerate it.</span></li><li><span class="vi">Chu kỳ lấy mẫu của PID trong PLC nên nhỏ hơn hoặc bằng khoảng Pu/10. Cần chỉnh Ku đúng, không đẩy hệ thống dao động quá mạnh khi thử. Chú ý: phương pháp này không dùng được cho quá trình không thể dao động ổn định (ví dụ tích phân thuần).</span><span class="en">The PLC PID sample time should be about Pu/10 or smaller. Be careful when finding Ku: do not push the plant into violent oscillation. This method does not work for processes that cannot sustain oscillation (e.g. a pure integrator).</span></li>
+</ul></section>
+
+</main>
+<footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
+<script>
+var LANG='vi';
+const requested=new URLSearchParams(location.search).get('lang');
+try{LANG=localStorage.getItem('eiw-et1-lang')||LANG}catch(e){}
+LANG=(requested||LANG)==='en'?'en':'vi';
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){const x=g(id).value.trim().replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e100?+x:NaN}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+function copyText(t,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent=T('Đã chép','Copied');setTimeout(function(){btn.textContent=o},1200)}};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}catch(e){fallbackCopy(t);done()}}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+function applyLang(){
+  document.querySelector('.home').href=LANG==='en'?'../../en/':'../../';
+  document.querySelector('.back').href='../index.html?lang='+LANG;
+  document.title='EIW ET36 · '+document.querySelector('h1 .'+LANG).textContent;
+  document.body.classList.toggle('en',LANG==='en');document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-vi]');
+  for(var i=0;i<els.length;i++)els[i].textContent=LANG==='en'?els[i].getAttribute('data-en'):els[i].getAttribute('data-vi');
+  var bs=document.querySelectorAll('.lang button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===LANG);
+  if(window.render)render();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('eiw-et1-lang',l);history.replaceState(null,'','?lang='+l)}catch(e){}applyLang()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+var METHODS=[
+ {vi:'P (Ziegler-Nichols)',en:'P (Ziegler-Nichols)',kp:0.5,ti:null,td:0},
+ {vi:'PI (Ziegler-Nichols)',en:'PI (Ziegler-Nichols)',kp:0.45,ti:1/1.2,td:0},
+ {vi:'PID cổ điển (Ziegler-Nichols)',en:'Classic PID (Ziegler-Nichols)',kp:0.6,ti:0.5,td:0.125},
+ {vi:'PID Pessen (tăng tích phân)',en:'Pessen Integral Rule PID',kp:0.7,ti:0.4,td:0.15},
+ {vi:'PID ít vọt lố',en:'Some-overshoot PID',kp:1/3,ti:0.5,td:1/3},
+ {vi:'PID không vọt lố',en:'No-overshoot PID',kp:0.2,ti:0.5,td:1/3},
+ {vi:'PI (Tyreus-Luyben)',en:'PI (Tyreus-Luyben)',kp:1/3.2,ti:2.2,td:0},
+ {vi:'PID (Tyreus-Luyben)',en:'PID (Tyreus-Luyben)',kp:1/2.2,ti:2.2,td:1/6.3}
+];
+var selM=2,lastLang=null;
+function fillMeth(){var s=g('meth');s.innerHTML='';
+  METHODS.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=LANG==='en'?m.en:m.vi;s.appendChild(o)});
+  s.value=selM;lastLang=LANG}
+function pick(i){selM=i;g('meth').value=i;render()}
+function render(){
+  if(lastLang!==LANG)fillMeth();
+  selM=+g('meth').value;
+  var ku=num('ku'),pu=num('pu'),pf=+g('pun').value,of=+g('outn').value;
+  var msg=g('msg'),tiles=g('tiles'),cmp=g('cmp');
+  g('formnote').textContent='';if(!(ku>=1e-100)||!(pu>=1e-100)){msg.innerHTML='<div class="err">'+T('Ku và Pu phải là số lớn hơn 0.','Ku and Pu must be numbers greater than 0.')+'</div>';tiles.innerHTML='';cmp.innerHTML='';return}
+  msg.innerHTML='';
+  var puS=pu*pf, u=g('outn').options[g('outn').selectedIndex].text.replace(/.*\(/,'').replace(')','');
+  function calc(m){var kp=m.kp*ku,ti=m.ti===null?Infinity:m.ti*puS/of,td=m.td*puS/of;
+    return {kp:kp,ti:ti,td:td,ki:isFinite(ti)?kp/ti:0,kd:kp*td,pb:100/kp}}
+  var r=calc(METHODS[selM]);
+  tiles.innerHTML=
+    tile('Kp',fmt(r.kp),true)+
+    tile('Ti ('+u+')',isFinite(r.ti)?fmt(r.ti):T('\u221e (tắt I)','\u221e (I off)'),true)+
+    tile('Td ('+u+')',r.td>0?fmt(r.td):T('0 (tắt D)','0 (D off)'),true)+
+    tile(T('PB (%) · Kp chuẩn hóa','PB (%) · normalized Kp'),fmt(r.pb))+
+    tile('Ki = Kp/Ti (1/'+u+')',fmt(r.ki))+
+    tile('Kd = Kp\u00b7Td ('+u+')',fmt(r.kd));
+  g('formnote').textContent=T('Ti và Td tính theo Pu = '+fmt(puS)+' s.','Ti and Td are derived from Pu = '+fmt(puS)+' s.');
+  var h='<tr><th>'+T('Luật chỉnh','Rule')+'</th><th>Kp</th><th>Ti ('+u+')</th><th>Td ('+u+')</th><th>Ki</th><th>Kd</th></tr>';
+  METHODS.forEach(function(m,i){var c=calc(m);
+    h+='<tr class="click'+(i===selM?' sel':'')+'" onclick="pick('+i+')"><td>'+(LANG==='en'?m.en:m.vi)+'</td><td>'+fmt(c.kp)+'</td><td>'+(isFinite(c.ti)?fmt(c.ti):'\u221e')+'</td><td>'+fmt(c.td)+'</td><td>'+fmt(c.ki)+'</td><td>'+fmt(c.kd)+'</td></tr>'});
+  cmp.innerHTML=h;
+}
+</script>
+</body></html>
