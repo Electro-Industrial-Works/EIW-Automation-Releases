@@ -43,7 +43,7 @@ function render(){
 function home(){
   $('main').innerHTML=`<section class="hero">
     <div class="intro"><h1>${tr('Công cụ tính toán kỹ thuật|Engineering calculators')}</h1>
-    <p>${tr('20 công cụ miễn phí cho điện, điện tử, tự động hóa và cơ khí.|20 free tools for electrical, electronics, automation and mechanics.')}</p>
+    <p>${catalog.length} ${tr('công cụ miễn phí cho điện, điện tử, tự động hóa và cơ khí.|free tools for electrical, electronics, automation and mechanics.')}</p>
     <div class="search">${icon('search')}<input id="search" type="search" autocomplete="off" value="${esc(query)}" placeholder="${tr('Tìm theo tên, chức năng hoặc mã...|Search by name, function or ID...')}" aria-label="${tr('Tìm công cụ|Search tools')}">
     <kbd id="short">/</kbd><button id="clear" aria-label="${tr('Xóa tìm kiếm|Clear search')}">${icon('clear')}</button></div></div>
     ${EIW.motor()}</section>

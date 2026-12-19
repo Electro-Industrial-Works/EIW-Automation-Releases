@@ -301,6 +301,90 @@
       },
       "file": "et20/index.html",
       "published": true
+    },
+    {
+      "id": "ET21",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Bù công suất phản kháng",
+        "en": "Power factor correction"
+      },
+      "description": {
+        "vi": "Tính dung lượng tụ bù kVAr để nâng cos φ lên giá trị mục tiêu.",
+        "en": "Find the capacitor kVAr needed to raise power factor to a target."
+      },
+      "file": "et21/index.html",
+      "published": true
+    },
+    {
+      "id": "ET22",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Công suất biến áp",
+        "en": "Transformer sizing"
+      },
+      "description": {
+        "vi": "Ước tính kVA biến áp từ tổng tải, hệ số sử dụng, đồng thời và dự phòng.",
+        "en": "Estimate transformer kVA from connected load, utilisation, coincidence and growth."
+      },
+      "file": "et22/index.html",
+      "published": true
+    },
+    {
+      "id": "ET23",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Khởi động sao-tam giác",
+        "en": "Star-delta starting"
+      },
+      "description": {
+        "vi": "So sánh dòng và mô-men lúc khởi động trực tiếp và khởi động ở sao.",
+        "en": "Compare line current and torque for direct-on-line and star starting."
+      },
+      "file": "et23/index.html",
+      "published": true
+    },
+    {
+      "id": "ET24",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Dòng ngắn mạch ước tính",
+        "en": "Short-circuit current"
+      },
+      "description": {
+        "vi": "Ước tính dòng ngắn mạch 3 pha tại thứ cấp biến áp và tại tải cuối cáp.",
+        "en": "Estimate three-phase fault current at the transformer secondary and at the cable end."
+      },
+      "file": "et24/index.html",
+      "published": true
+    },
+    {
+      "id": "ET25",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Tổn thất công suất đường dây",
+        "en": "Line power loss"
+      },
+      "description": {
+        "vi": "Ước tính công suất, điện năng và chi phí tổn thất trên dây dẫn.",
+        "en": "Estimate conductor power loss, annual energy and cost."
+      },
+      "file": "et25/index.html",
+      "published": true
+    },
+    {
+      "id": "ET26",
+      "topic": "industrial-electrical",
+      "title": {
+        "vi": "Tiền điện theo tháng và năm",
+        "en": "Monthly & annual electricity cost"
+      },
+      "description": {
+        "vi": "Ước tính kWh và chi phí điện của thiết bị theo giờ chạy.",
+        "en": "Estimate a load’s kWh consumption and electricity cost."
+      },
+      "file": "et26/index.html",
+      "published": true
     }
   ]
 }
