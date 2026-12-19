@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIGITAL-19 · Ghi và đọc bộ nhớ SRAM 32K × 8 | EIW Electronics Lab</title>
+<meta name="description" content="AS6C62256-55PCN · Đặt địa chỉ, phát một xung ghi và phân biệt bus thả nổi với dữ liệu 00.">
+<style>*{box-sizing:border-box}html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#aebed1;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}body{margin:0 auto;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",sans-serif;max-width:1570px;padding:0 clamp(10px,1.8vw,30px) 30px}button,input,select{font:inherit;color:inherit}a{color:var(--blue);text-decoration:none}button,select,input[type=text]{border:1px solid #435771;border-radius:7px;background:#101b2b;min-height:32px;padding:4px 10px}button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}button:hover,a:hover{color:white;border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}button.active,button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:#183550}button.primary{background:#67d4ff;border-color:#67d4ff;color:#082336;font-weight:700}button.primary:hover{background:#b6ecff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold)}header,.flex,.row,nav,.tops{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:12px 0;border-bottom:1px solid var(--line);gap:15px}header b{font-size:16px}header small{font:bold 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}.push{margin-left:auto}nav{gap:4px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:5px 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,1.75vw,28px);letter-spacing:-.02em}h2,summary{font-size:16px;font-weight:650;color:var(--green)}.intro{margin:13px 0 15px}.intro p,p.sub,.mute{color:var(--mute)}.intro p{margin-top:3px}.pill{font-size:13px;font-weight:600;border:1px solid #35516c;border-radius:6px;padding:3px 8px;color:var(--blue);background:#112337}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,30vw,430px);gap:12px;align-items:start}.card{padding:14px 16px;background:var(--panel);border:1px solid #2b394c;border-radius:12px;min-width:0}.tops{justify-content:space-between;margin-bottom:10px}.tops button{min-height:27px;padding:2px 9px;font-size:13px}.board{background:var(--dark);overflow:auto;border-radius:8px;border:1px solid var(--line)}svg{display:block;width:100%;font-family:'Segoe UI',sans-serif;user-select:none}.board svg{min-width:670px}svg text{fill:#dce8f6;font-size:15px;font-weight:530}svg .wire{stroke:#9ab1c8;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.board svg text.lbl{fill:var(--mute);font-size:13px}.board svg text.hot{fill:var(--blue);font-weight:650}.board svg text.gold{fill:var(--gold);font-weight:650}.board svg text.ok{fill:var(--green);font-weight:650}svg .part{stroke:#d9e6f7;stroke-width:2.1;fill:#172234;stroke-linejoin:round}.board.zoom svg{width:145%;min-width:1000px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 9px}.metric{padding:7px 10px;background:#101a28;border:1px solid #2c4058;border-radius:7px}.metric span{font-size:12px;color:var(--mute);display:block}.metric b{color:var(--blue);font:600 clamp(16px,1.28vw,20px) Consolas,monospace}.metric:nth-child(even) b{color:var(--gold)}.metric b.long{font-size:15px}.status{color:var(--green);padding:7px 10px;background:#122d2d;border-radius:6px;border-left:3px solid currentColor;font-size:13px}.status.warn{color:var(--gold);background:#312a21}.row{gap:6px;min-height:37px}.row label{flex:0 0 29%;font-weight:500;font-size:13px}.row input[type=range]{min-width:46px;flex:1;width:70px}.row input[type=text]{width:68px;text-align:right;padding:3px 7px;font:600 14px Consolas,monospace;color:var(--blue);min-height:28px}.row small{width:29px;color:var(--mute)}input{accent-color:var(--blue)}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.check{display:block;margin:6px 0}.note{font-size:13px;color:var(--mute);margin:8px 0 0}details{margin:12px 0}details p{margin-top:10px}.formula,code{color:var(--gold);font-family:Consolas,monospace}.formula{border-radius:6px;background:var(--dark);padding:10px;line-height:1.65}.ex h3{font-size:16px;margin:9px 0 5px}.ex .flex{margin-top:12px}.answer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;color:#c3ecda}.bits{display:flex;gap:3px;margin:3px 0}.bits button{padding:3px 0;font:600 14px Consolas,monospace;flex:1;min-width:0;border-radius:4px}.bits button.on{background:#164438;color:var(--green);border-color:#279f82}.bits i{font:11px 'Segoe UI';display:block;color:#bfd0de}.bits button b{font-size:15px}.bits.addr button{font-size:12px}.ctrlbits{font-size:13px;justify-content:space-between;margin-top:6px;gap:5px}.ctrlbits button{flex:1;padding:4px 3px}.stack{display:flex;flex-direction:column;gap:12px;min-width:0}.scope{overflow:auto;background:var(--dark);border-radius:8px}.scope svg{min-width:590px}.scope svg text{font-size:13px}.scope svg[data-plot]{touch-action:pan-y;cursor:crosshair}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:center;border-bottom:1px solid var(--line);padding:5px 6px;white-space:nowrap}th{font-size:12px;color:var(--mute)}td{font:14px Consolas,monospace}tr.sel td{color:var(--gold);background:#2a2a27}#log{overflow:auto}.memcell{font:13px Consolas,monospace;min-width:54px;flex:1;min-height:40px;padding:3px}.memcell i{display:block;color:var(--mute);font:11px Consolas,monospace}.mgrid{display:grid;grid-template-columns:repeat(8,minmax(43px,1fr));gap:5px}.tools{margin-top:9px;gap:5px}.tools button{font-size:13px;flex:auto}.error{color:var(--red);font-size:12px}.foot{font-size:12px;color:#92a5bc;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.scopeRead{font:13px/1.5 Consolas,monospace;color:var(--mute);margin-top:7px}.logiccard{overflow:auto}.schem{padding-bottom:12px}.ex select{max-width:100%;width:100%}#details a{display:inline-block;margin:10px 14px 0 0}#tools{padding-top:6px}#panel{min-width:0}#log{max-height:225px}.sr{font-weight:600;color:var(--gold)}.memrow{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}.memrow input{text-transform:uppercase;width:68px;font:600 15px Consolas,monospace;color:var(--blue)}@media(min-width:1150px){.board:not(.zoom) svg{max-height:43vh;min-height:290px}.memory .board:not(.zoom) svg{max-height:none}.scope svg{max-height:274px}}@media(max-width:1040px){main{grid-template-columns:minmax(0,1fr) 330px}.card{padding:11px}.board svg{min-width:590px}header{gap:9px}}@media(max-width:900px){main{display:flex;flex-direction:column}.stack{display:contents}.card{width:100%}.schem{order:1}.tune{order:2}.chart{order:3}.ex{order:4}header b{font-size:14px}.intro{margin:9px 0}.row{min-height:42px}}@media(max-width:520px){header a.push{display:none}nav{margin-left:auto}.intro p{font-size:13px}header{gap:7px}.board svg{min-width:680px}.memory .board svg{min-width:805px}.mgrid{grid-template-columns:repeat(4,1fr)}.bits.addr{display:grid;grid-template-columns:repeat(8,1fr)}.mgrid button{min-width:0}h1{font-size:20px}.tops{gap:6px}}</style></head><body><script>
+(function run(d){
+'use strict';
+const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
+let en=false;try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(a,b)=>b!==undefined?(en?b:a):(String(a).split('~')[+en]??String(a).split('~')[0]);
+const fmt=(x,n=2)=>Number.isFinite(x)?String(+x.toFixed(n)).replace('.',en?'.':',').replace('-','−'):'—';
+const f=(v,u,n=2)=>fmt(v,n)+' '+u,volt=v=>f(v,'V',3),mv=v=>f(1000*v,'mV',2),ma=v=>f(v*1000,'mA',3),hz=v=>f(v,'Hz',2);
+const {PI,sin,cos,exp,atan,log,log10,abs,sqrt,hypot,max,min,round,floor}=Math, tau=2*PI,clamp=(x,l,h)=>max(l,min(h,x)),par=(a,b)=>a*b/(a+b);
+const hex=(a,n=2)=>a===undefined?'X'.repeat(n):a.toString(16).toUpperCase().padStart(n,'0');
+const fresh=()=>mem?{addr:rom?5:18,data:165,ce:0,oe:rom?0:1,pow:1}:Object.fromEntries(d.controls.map(c=>[c[0],c[6]]));
+let p=fresh(),ex=0,show=false,zoom=false,held=false,cur=.42,chartType=0,ref=null,hist=[],ram=new Map(),phase=0;
+const refText=()=>d.refs.map(([k,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${k} ↗</a>`).join(' ');
+function skeleton(){
+ const opened=$('details')?.open;
+ document.documentElement.lang=en?'en':'vi';document.title='EIW · '+id+' · '+T(d.title);
+ document.body.className=mem?'memory':'';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>${id}</small><a class="push" href="${location.pathname.includes('/electronics-lab/')?(en?'../en/electronics-lab/index.html':'./index.html'):'https://eiwtools.com/'+(en?'en/':'')+'electronics-lab/'}">${T('Danh mục','All labs')}</a><nav><button id="vi" aria-pressed="${!en}">VI</button><button id="en" aria-pressed="${en}">EN</button></nav><button id="reset">↺ ${T('Đặt lại','Reset')}</button></header>
+ <div class="intro"><div class="flex"><h1>${T(d.title)}</h1><span class="pill">${d.part}</span></div><p>${T(d.goal)}</p></div>
+ <main><div class="stack"><section class="card schem"><div class="tops"><h2>${T('Sơ đồ nguyên lý','Circuit schematic')}</h2><button id="zoom"></button></div><div class="board" id="board"></div><p id="schemNote" class="note"></p></section>
+ <section class="card chart"><div class="tops"><h2 id="graphTitle"></h2><div class="flex" id="gbtn"></div></div><div id="plot"></div></section></div>
+ <div class="stack"><section class="card tune"><div class="tops"><h2>${T(mem?'Bảng điều khiển':'Thông số mạch',mem?'Control panel':'Circuit settings')}</h2><span class="mute">${mem?'5 V · PDIP-28':T('Nhập số hoặc kéo','Type or drag')}</span></div><div id="panel"></div><div role="alert" class="error" id="error"></div><div class="metrics" id="readings"></div><div role="status" id="state" class="status"></div></section>
+ <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
+ <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
+ <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
+ for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
+ $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
+ $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
+ $('ex').value=ex;$('ex').onchange=e=>{ex=+e.target.value;show=false;practice()};
+ $('load').onclick=()=>{resetData();for(let pair of d.ex[ex][0].split(',')){let [key,v]=pair.split('=');p[key]=Number(v)}show=false;held=false;ref=null;chartType=0;cur=.42;skeleton()};
+ $('explain').onclick=()=>{show=!show;practice()};practice();zoomUi();
+ if(mem)memoryUI();else settings();refresh()
+}
+function resetData(){p=fresh();ram.clear();phase=0;hist=[]}
+function practice(){let a=d.ex[ex];$('task').textContent=T(a[2]);$('answer').textContent=T(a[3]);$('answer').hidden=!show;$('explain').textContent=show?T('Ẩn giải thích','Hide answer'):T('Xem giải thích','Explain');$('explain').setAttribute('aria-expanded',show);$('xcount').textContent=(ex+1)+' / '+d.ex.length}
+function zoomUi(){$('board').classList.toggle('zoom',zoom);$('zoom').textContent=zoom?T('Thu nhỏ','Fit'):T('Phóng to','Zoom in')}
+function metrics(items,status,bad=false){$('readings').innerHTML=items.map(([n,x])=>`<div class="metric"><span>${T(n)}</span><b class="${String(x).length>13?'long':''}">${x}</b></div>`).join('');$('state').textContent=status;$('state').className='status'+(bad?' warn':'')}
+function settings(){
+ $('panel').innerHTML=d.controls.map(([k,l,u,a,b,h])=>u==='!'?`<label class="check"><input id="p_${k}" type="checkbox" ${p[k]?'checked':''}> ${T(l)}</label>`:`<div class="row"><label for="n_${k}">${T(l)}</label><input id="p_${k}" aria-label="${T(l)}" type="range" min="${a}" max="${b}" step="${h}" value="${p[k]}"><input id="n_${k}" title="${a} … ${b} ${u}" inputmode="decimal" type="text" value="${fmt(p[k],5)}"><small>${u}</small></div>`).join('');
+ for(let [k,l,u,a,b,h] of d.controls){
+  let r=$('p_'+k),n=$('n_'+k);
+  if(!n){r.onchange=()=>{p[k]=+r.checked;refresh()};continue}
+  function update(val){$('error').textContent='';p[k]=+val;r.value=val;n.value=fmt(+val,5);refresh()}
+  r.oninput=()=>update(r.value);
+  n.onfocus=()=>n.select();
+  n.onblur=()=>{let s=n.value.trim().replace('−','-').replace(',','.'),v=Number(s);if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)||v<a||v>b||abs((v-a)/h-round((v-a)/h))>1e-6){n.value=fmt(p[k],5);$('error').textContent=T(l)+' · '+fmt(a)+' … '+fmt(b)+' '+u+T(' · bước ',' · step ')+fmt(h);return}update(+v.toFixed(6))};
+  n.onkeydown=e=>{if(e.key==='Escape')n.value=fmt(p[k],5);if(e.key==='Enter'||e.key==='Escape')n.blur()}
+ }
+}
+function svg(body,h=330){$('board').innerHTML=`<svg viewBox="0 0 900 ${h}" role="img" aria-label="${T(d.title)}"><defs><marker id="arr" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#cfe4f7"/></marker></defs>${body}</svg>`}
+const tx=(x,y,t,c='',anchor='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${anchor}">${t}</text>`;
+const path=(s,cls='wire',attr='')=>`<path d="${s}" class="${cls}" ${attr}/>`;
+const dot=(x,y,col='#bdcfdf',r=3.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const rect=(x,y,w,h,c='part')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="${c}"/>`;
+const gnd=(x,y)=>path(`M${x} ${y}v8m-12 0h24m-19 5h14m-10 5h6`);
+const tp=(x,y,label,dx=0,dy=-12)=>dot(x,y,'#ffca69',5)+dot(x,y,'#101620',2.3)+tx(x+dx,y+dy,label,'gold');
+const line=(x,y,X,Y)=>path(`M${x} ${y}L${X} ${Y}`);
+const arr=(x,y,X,Y)=>path(`M${x} ${y}L${X} ${Y}`,'wire','marker-end="url(#arr)"');
+const pair=(x,y,s,c='')=>tx(x,y,s,c,'start');
+
+const cap=rom?8192:32768,ad=rom?13:15,font=[63,6,91,79,102,109,125,7,127,111,119,124,57,94,121,113],dq=[11,12,13,15,16,17,18,19],ap=[10,9,8,7,6,5,4,3,25,24,21,23,2,26,1];
+const bit=(v,i)=>(v>>i)&1,get=a=>rom?(a<32?font[a%16]+(a>=16?128:0):0):ram.get(a),reading=()=>p.pow&&!p.ce&&!p.oe;
+const driving=()=>phase>=2,phaseName=['END','Z','SET','WR','HOLD'];
+function advance(silent=false){
+ if(!p.pow||p.ce)return;
+ p.oe=1;phase=(phase+1)%5;
+ if(phase===4)ram.set(p.addr,p.data);
+ step(phaseName[phase],phase===3?0:1,driving()?0:1,silent)
+}
+function memoryUI(){
+ $('extra').innerHTML=`<p>A0…A${ad-1} → ${ap.slice(0,ad).join(', ')} · D0…D7 → ${dq.join(', ')}. /CE 20 · /OE 22 · /WE 27 · VCC 28 · GND 14.</p><p>${T('Mỗi công tắc địa chỉ','Each address switch')}${rom?'':T(' và dữ liệu',' and data switch')} ${T('chọn 0 V hoặc +5 V. Tụ gốm 100 nF sát mỗi IC. Dấu / chỉ chân tác động mức thấp.','selects 0 V or +5 V. Allow a 100 nF ceramic at each IC. A slash marks an active-low pin.')}</p>`+
+ (rom?`<p>${T('U2 nhận D0…7 ở chân 2…9. Chân 18…11 qua 8 điện trở riêng 1 kΩ tới a…dp.','U2 receives D0…7 at pins 2…9. Pins 18…11 each feed a…dp through a separate 1 kΩ resistor.')}</p>`:
+ `<p>${T('Bộ phát xung mô phỏng điều khiển /WE và /OE của U2. Mỗi pha dài 1 µs. U2 chỉ lái bus khi chuẩn bị, ghi và giữ dữ liệu. Không có cạnh đồng hồ đồng bộ.','A simulated pulse generator drives /WE and U2 /OE. Each phase lasts 1 µs. U2 drives the bus during setup, write and hold only. No synchronous clock is involved.')}</p>`);
+ let bank=(k,n,label)=>`<div class="memrow"><label for="${k}">${label} · HEX</label><input id="${k}" type="text" maxlength="${k==='addr'?6:4}" spellcheck="false"></div><div class="bits ${k}">${Array.from({length:n},(_,i)=>`<button data-k="${k}" data-i="${n-1-i}"></button>`).join('')}</div>`;
+ $('panel').innerHTML=bank('addr',ad,T('Địa chỉ','Address'))+(rom?'':bank('data',8,T('Dữ liệu ghi','Write byte')))+`<div class="flex ctrlbits"><button id="pow"></button><button id="ce"></button><button id="oe"></button></div><div class="flex tools"><button class="primary" id="readBtn">${T('Đọc','Read')}</button>${rom?`<button id="prev">− A</button><button id="next">+ A</button><button id="page">A4 ↕</button>`:`<button id="write">${T('Ghi 1 byte','Write one byte')}</button><button id="cycle"></button><button id="off">${T('Nhả bus','Release bus')}</button>`}</div>`;
+ $('panel').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{p[b.dataset.k]^=1<<+b.dataset.i;step('SW')});
+ for(let k of (rom?['addr']:['addr','data'])){
+  let el=$(k),n=k==='addr'?cap:256;
+  el.onfocus=()=>el.select();el.onblur=()=>{let s=el.value.trim().replace(/^0x/i,'');let v=parseInt(s,16);if(!/^[a-f0-9]+$/i.test(s)||v>=n){el.value=hex(p[k],k==='addr'?4:2);$('error').textContent='HEX 0 … '+hex(n-1);return}if(p[k]!==v){p[k]=v;step('SW')}else el.value=hex(v,k==='addr'?4:2)};
+  el.onkeydown=e=>{if(e.key==='Escape')el.value=hex(p[k],k==='addr'?4:2);if(e.key==='Enter'||e.key==='Escape')el.blur()}
+ }
+ $('pow').onclick=()=>{phase=0;p.pow^=1;if(!p.pow)ram.clear();step(p.pow?'ON':'OFF')};
+ $('ce').onclick=()=>{p.ce^=1;step('/CE')};$('oe').onclick=()=>{p.oe^=1;step('/OE')};
+ $('readBtn').onclick=()=>{p.ce=0;p.oe=0;step('RD')};
+ if(rom){
+  $('next').onclick=()=>{p.addr=(p.addr+1)%cap;step('A+')};$('prev').onclick=()=>{p.addr=(p.addr+cap-1)%cap;step('A−')};$('page').onclick=()=>{p.addr^=16;step('A4')}
+ }else{
+  $('off').onclick=()=>{p.oe=1;step('Z')};
+  $('write').onclick=()=>{
+   if(!p.pow||p.ce||phase)return;
+   for(let n=0;n<5;n++)advance(n!==4)
+  };
+  $('cycle').onclick=()=>advance()
+ }
+}
+function step(k,w=1,buf=1,silent=false){
+ $('error').textContent='';let bus=!p.pow?'—':!buf?hex(p.data):reading()?hex(get(p.addr)):'ZZ';hist.push([k,hex(p.addr,4),p.ce,p.oe,w,buf,bus]);if(hist.length>8)hist.shift();if(!silent)refresh()
+}
+function chipView(){
+ let v=get(p.addr),read=reading()||driving(),z=!read,byte=driving()?p.data:z?0:v,known=byte!==undefined,hi='#64e4bd',low='#536781',unk='#ffc968',off='#39465b';
+ const ledcol=m=>!p.pow?off:m?hi:low;
+ let s=rect(213,57,206,327)+tx(316,78,rom?'AT28C64B':'AS6C62256','ok')+tx(316,101,'U1','lbl')+tx(315,170,rom?'8K × 8':'32K × 8','lbl')+tx(315,198,hex(p.addr,4)+'h','hot')+tx(315,222,p.pow?driving()?phaseName[phase]:read?hex(v)+'h':'Z':'—','gold')+
+ line(316,57,316,27)+line(316,27,506,27)+line(506,27,506,39)+path('M494 39h24M494 46h24')+gnd(506,46)+tx(296,32,'28','lbl')+tx(399,20,'+5 V','hot')+tx(458,53,'100 nF','lbl')+dot(316,27)+line(316,384,316,394)+gnd(316,394)+tx(337,399,'14','lbl')+tx(111,30,'SW1 · A'+(ad-1)+'…0','hot')+tx(114,54,'0 V        +5 V','lbl')+tx(490,88,'DQ7…0','gold');
+ for(let i=0;i<ad;i++){
+  let y=91+i*15.4,k=ad-i-1,m=bit(p.addr,k);
+  s+=`<g data-a="${k}" style="cursor:pointer"><rect x="10" y="${y-8}" width="197" height="15" fill="transparent"/>`+tx(44,y+5,'A'+k,'lbl')+dot(82,y,low,3)+dot(131,y,hi,3)+line(106,y+5,m?131:82,y)+path(`M106 ${y+5}H168V${y}H213`,'wire',`style="stroke:${ledcol(m)}"`)+dot(182,y,ledcol(m),4)+pair(222,y+5,ap[k]+' · A'+k,'lbl')+'</g>'
+ }
+ if(rom)s+=tx(317,309,'1, 26 · NC','lbl');
+ for(let [j,[l,val,pin]] of [['/CE',p.ce,20],['/OE',p.oe,22],['/WE',phase===3?0:1,27]].entries()){
+  let y=331+20*j;s+=pair(222,y+4,pin+'  '+l)+line(115,y,213,y)+dot(154,y,ledcol(val),4)+tx(98,y+4,!p.pow?'—':j===2?(rom?'+5 V':'/WR = '+val):l+' = '+val,j===2?'lbl':'hot','end')
+ }
+ s+=rect(574,76,145,220)+tx(646,97,'U2 · HCT245','ok')+tx(646,191,rom?'A → B':'B ← A','gold')+tx(646,215,'1 = 5 V','lbl')+tx(646,283,rom?'19 = 0 V':'19 · /EN = '+(+!driving()),'lbl')+tx(647,22,'+5 V · 20','hot')+line(645,28,645,76)+dot(645,42)+path('M645 42H738V48M728 48H748M728 55H748')+gnd(738,55)+tx(695,36,'100 nF','lbl')+line(646,296,646,313)+tx(626,316,'10','lbl')+gnd(646,313);
+ if(rom){s+=rect(799,83,89,192)+tx(842,59,'DS1','hot')+tx(842,258,'3, 8','lbl')+line(843,275,843,298)+gnd(843,298)+tx(806,327,'8 × 1 kΩ','gold')}
+ else s+=tx(807,79,'SW2 · D7…0','hot')+tx(812,99,'0 V    +5 V','lbl');
+ for(let i=0;i<8;i++){
+  let y=114+21*i,k=7-i,m=(byte>>k)&1,color=z?(p.pow?'#8394ad':off):known?ledcol(m):unk;
+  s+=tx(410,y+5,`D${k} · ${dq[k]}`,'lbl','end')+path(`M419 ${y}H574`,'wire',`style="stroke:${color}"`)+dot(489,y,color,6)+tx(531,y-3,!p.pow?'—':z?'Z':known?m:'X',read?'gold':'lbl')+pair(580,y+5,rom?k+2:18-k,'lbl')+tx(711,y+5,rom?18-k:k+2,'lbl','end');
+  if(rom)s+=line(719,y,743,y)+path(`M743 ${y-4}h25v8h-25Z`,'part')+line(768,y,799,y)+tx(786,y-3,'abcdefg·'[k],'lbl');
+  else s+='<g data-d="'+k+'" style="cursor:pointer"><rect x="723" y="'+(y-12)+'" width="166" height="21" fill="transparent"/>'+line(719,y,799,y)+dot(792,y,ledcol(bit(p.data,k)),5)+line(799,y,bit(p.data,k)?852:819,y-6)+dot(819,y-6,low,3)+dot(852,y-6,hi,3)+tx(875,y+4,k,'lbl')+'</g>'
+ }
+ if(rom){
+  let segs=[[820,123,859,123],[863,128,863,166],[863,176,863,215],[820,220,859,220],[816,176,816,215],[816,128,816,166],[820,171,859,171]];
+  segs.forEach(([x,y,X,Y],i)=>s+=`<path d="M${x} ${y}L${X} ${Y}" stroke="${bit(byte,i)?'#ff8468':'#364154'}" stroke-width="7.5" stroke-linecap="round"/>`);
+  s+=dot(876,222,bit(byte,7)?'#ff8468':'#364154',4)+tx(646,370,'RN1 · A1…8 → 8 × 47 kΩ → GND','lbl')+tx(646,395,'a 7   b 6   c 4   d 2   e 1   f 9   g 10   dp 5','lbl')
+ }else s+=tx(654,365,'/WE 27  ←  /WR      ·      /OE 19  ←  /EN','hot')+tx(653,391,'SET → WR → HOLD → Z    ·    1 µs / '+T('pha','phase'),'lbl')
+ svg(s,420);$('board').querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{p.data^=1<<Number(el.dataset.d);step('SW')});$('board').querySelectorAll('[data-a]').forEach(el=>el.onclick=()=>{p.addr^=1<<Number(el.dataset.a);step('SW')})
+}
+function refresh(){
+ const read=reading()||driving(),v=driving()?p.data:get(p.addr),h=read?hex(v):p.pow?'ZZ':'—',text=!p.pow?T('Mất nguồn','Power off'):p.ce?T('U1 không được chọn · Z','U1 deselected · Z'):p.oe?T('Ngõ ra U1 đang nhả bus · Z','U1 outputs released · Z'):v===undefined?T('X · Ô chưa ghi sau khi cấp nguồn.','X · Unwritten after power-up.'):rom?T('Đọc ROM · /WE cố định ở 1','ROM read · /WE tied high'):T('Đọc SRAM · U2 nhả bus','SRAM read · U2 released');
+ chipView();
+ for(let k of rom?['addr']:['addr','data'])$(k).value=hex(p[k],k==='addr'?4:2);
+ document.querySelectorAll('.bits button').forEach(b=>{let i=+b.dataset.i,k=b.dataset.k,n=bit(p[k],i);b.innerHTML=`<i>${k==='addr'?'A':'D'}${i}</i><b>${n}</b>`;b.className=n?'on':'';b.setAttribute('aria-pressed',!!n)});
+ for(let k of ['pow','ce','oe']){$(k).textContent=k==='pow'?T('Nguồn ','Power ')+(p.pow?'ON':'OFF'):'/'+k.toUpperCase()+' = '+p[k];$(k).setAttribute('aria-pressed',!!(k==='pow'?p.pow:!p[k]))}
+ $('readBtn').disabled=!p.pow||!!phase;
+ if(!rom){
+ $('cycle').textContent=phase?T('Tiếp','Next')+' → '+phaseName[(phase+1)%5]:T('Từng pha','Step write');
+ $('cycle').disabled=!p.pow||!!p.ce;
+ $('write').disabled=!p.pow||!!p.ce||!!phase;$('off').disabled=!p.pow||!!phase;
+ $('panel').querySelectorAll('.bits button, input, #ce, #oe').forEach(el=>el.disabled=!!phase);
+ if(phase)$('board').querySelectorAll('[data-a],[data-d]').forEach(el=>{el.onclick=null;el.style.cursor='default'})
+}
+ let bits=read&&v!==undefined?v.toString(2).padStart(8,'0'):(p.pow?read?'XXXXXXXX':'ZZZZZZZZ':'—');
+ metrics([[T('Địa chỉ','Address'),hex(p.addr,4)+'h'],['DQ · HEX',h],['D7…D0',bits],rom?['DS1',read&&v?hex(p.addr%16,1)+(v>=128?'.':''):T('Tắt','Off')]:[T('Số ô đã ghi','Written cells'),ram.size+' / 32768']],phase?[null,T('1/5 · Z · Cả hai IC nhả bus.','1/5 · Z · Both ICs release the bus.'),T('2/5 · SET · U2 đặt dữ liệu lên bus.','2/5 · SET · U2 drives the data bus.'),T('3/5 · WR · /WE xuống 0. Giữ địa chỉ và dữ liệu.','3/5 · WR · /WE low. Hold address and data.'),T('4/5 · HOLD · /WE lên 1. Đã chốt byte, U2 vẫn lái bus.','4/5 · HOLD · /WE rises. Byte stored, U2 still drives.')][phase]:hist.at(-1)?.[0]==='END'?T('Đã ghi ','Wrote ')+hex(v)+'h → '+hex(p.addr,4)+'h · '+T('Bấm Đọc để kiểm tra.','Press Read to verify.'):text,!phase&&(!p.pow||(!read&&hist.at(-1)?.[0]!=='END')||v===undefined));
+ $('schemNote').textContent=rom?T('Chọn A0…A12 trên sơ đồ hoặc bảng điều khiển. D0 → a, D7 → dp. Z tại U1, U2 được kéo về 0.','Select A0…A12 on the diagram or panel. D0 → a, D7 → dp. When U1 releases, U2 inputs are pulled low.'):T('Bấm Từng pha 5 lần để theo dõi một chu kỳ ghi, hoặc Ghi 1 byte để chạy liền. Nạp cấu hình sẽ xóa SRAM.','Press Step write five times to trace a cycle or Write one byte for the full cycle. Loading a setup clears SRAM.');
+ $('graphTitle').textContent=T('Cửa sổ bộ nhớ','Memory window')+' · '+hex(p.addr&~15,4)+'h';
+ $('gbtn').innerHTML='<span class="mute">'+(rom?'AT28C64B · 8 KiB':'AS6C62256 · 32 KiB')+'</span>';
+ $('plot').innerHTML=`<div class="mgrid">${Array.from({length:16},(_,i)=>{let a=(p.addr&~15)+i;return `<button data-loc="${a}" class="memcell ${a===p.addr?'active':''}"><i>${hex(a,4)}</i>${p.pow?hex(get(a)):'—'}</button>`}).join('')}</div><p class="note">${T('Nội dung bên trong U1. Bấm ô để chọn địa chỉ.','Contents inside U1. Select a cell to set the address.')}</p><div id="log"></div>`;
+ $('plot').querySelectorAll('[data-loc]').forEach(b=>{b.disabled=!!phase;b.onclick=()=>{p.addr=+b.dataset.loc;step('A')}});
+ let rows=hist.length?hist:[[p.pow?'RD/Z':'OFF',hex(p.addr,4),p.ce,p.oe,1,rom?0:1,h]];
+ $('log').innerHTML=`<table><thead><tr>${[T('Bước','Step'),'A (HEX)','/CE','/OE','/WE',...(rom?[]:['/EN']),'DQ'].map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===rows.length-1?'sel':''}">${r.map((x,j)=>rom&&j===5?'':'<td>'+((r.at(-1)==='—'&&j>1)?'—':x)+'</td>').join('')}</tr>`).join('')}</tbody></table>`
+}
+
+skeleton()
+})({
+ "id": "DIGITAL-19",
+ "file": "EIW_Digital_19_SRAM_AS6C62256.html",
+ "part": "AS6C62256-55PCN",
+ "title": "Ghi và đọc bộ nhớ SRAM 32K × 8~Writing and reading 32K × 8 SRAM",
+ "topic": "digital",
+ "group": "group-digital-applications",
+ "goal": "Đặt địa chỉ, phát một xung ghi và phân biệt bus thả nổi với dữ liệu 00.~Select an address, issue a write pulse and distinguish a released bus from byte 00.",
+ "pins": "U1 · Alliance Memory AS6C62256-55PCN · PDIP-28. U2 · TI SN74HCT245N, DIR 1 = 5 V, A1…A8 2…9, B1…B8 18…11, /OE 19, GND 10, VCC 20.",
+ "formula": "32 768 × 8 bit · A14…A0 · 0000–7FFFh · /CE = 0, /OE = 0, /WE = 1 → DQ = M[A]",
+ "lim": "SRAM bất đồng bộ. Xung ghi lý tưởng 1 µs, /CE thấp và /OE cao. Bộ điều khiển giữ địa chỉ và dữ liệu ổn định. Bus được nhả trước khi đổi chiều. X là dữ liệu chưa biết. Z là ngõ ra trở kháng cao. Tắt nguồn làm mất mọi byte. Không mô phỏng trễ ns và dội công tắc.~Asynchronous SRAM. Ideal 1 µs write pulse with /CE low and /OE high. The controller holds address and data stable and releases the bus before changing direction. X is unknown data. Z means high impedance. Power off loses all bytes. Nanosecond delays and contact bounce are omitted.",
+ "refs": [
+  [
+   "AS6C62256",
+   "https://www.triopak.fi/files/product/Alliance/AS6C62256-55PCN.pdf"
+  ],
+  [
+   "SN74HCT245",
+   "https://www.ti.com/lit/ds/symlink/sn74hct245.pdf"
+  ]
+ ],
+ "controls": [],
+ "ex": [
+  [
+   "addr=18,data=165",
+   "Ghi A5h~Write A5h",
+   "Bấm Từng pha 5 lần, quan sát /WE, /EN rồi bấm Đọc. Đổi dữ liệu vào thành 00 mà không ghi lại.~Press Step write five times. Watch /WE and /EN, then press Read. Set the input to 00 without writing again.",
+   "Ô 0012h vẫn chứa A5h. Cạnh lên của /WE chốt dữ liệu trước khi U2 nhả bus.~0012h still holds A5h. The rising edge of /WE stores data before U2 releases the bus."
+  ],
+  [
+   "addr=16,data=60",
+   "Hai địa chỉ~Two addresses",
+   "Ghi 3C vào 0010, ghi C3 vào 0011. Bật đọc rồi đảo A0.~Write 3C at 0010 and C3 at 0011. Enable read and toggle A0.",
+   "Đảo A0 chọn hai ô kề nhau. Mỗi ô giữ một byte riêng.~A0 selects adjacent locations. Each holds its own byte."
+  ],
+  [
+   "addr=32767,data=0",
+   "00, Z và X~00, Z and X",
+   "Ghi 00 ở 7FFF, đọc, tắt /OE bằng mức 1 rồi ngắt và bật nguồn. Đọc lại.~Write 00 at 7FFF, read, set /OE high, cycle power and read again.",
+   "00 là dữ liệu xác định. Z cho phép nguồn khác lái bus. Sau mất nguồn nội dung là X.~00 is known data. Z allows another driver. After power loss contents are unknown."
+  ]
+ ]
+});
+</script></body></html>

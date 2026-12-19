@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMP-16 · Ghép tầng tiền khuếch đại với loa | EIW Electronics Lab</title>
+<meta name="description" content="2N3904 + LM386N-1 · Thử tụ ghép và trở vào giữa tầng transistor và IC công suất.">
+<style>*{box-sizing:border-box}html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#aebed1;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}body{margin:0 auto;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",sans-serif;max-width:1570px;padding:0 clamp(10px,1.8vw,30px) 30px}button,input,select{font:inherit;color:inherit}a{color:var(--blue);text-decoration:none}button,select,input[type=text]{border:1px solid #435771;border-radius:7px;background:#101b2b;min-height:32px;padding:4px 10px}button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}button:hover,a:hover{color:white;border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}button.active,button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:#183550}button.primary{background:#67d4ff;border-color:#67d4ff;color:#082336;font-weight:700}button.primary:hover{background:#b6ecff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold)}header,.flex,.row,nav,.tops{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:12px 0;border-bottom:1px solid var(--line);gap:15px}header b{font-size:16px}header small{font:bold 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}.push{margin-left:auto}nav{gap:4px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:5px 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,1.75vw,28px);letter-spacing:-.02em}h2,summary{font-size:16px;font-weight:650;color:var(--green)}.intro{margin:13px 0 15px}.intro p,p.sub,.mute{color:var(--mute)}.intro p{margin-top:3px}.pill{font-size:13px;font-weight:600;border:1px solid #35516c;border-radius:6px;padding:3px 8px;color:var(--blue);background:#112337}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,30vw,430px);gap:12px;align-items:start}.card{padding:14px 16px;background:var(--panel);border:1px solid #2b394c;border-radius:12px;min-width:0}.tops{justify-content:space-between;margin-bottom:10px}.tops button{min-height:27px;padding:2px 9px;font-size:13px}.board{background:var(--dark);overflow:auto;border-radius:8px;border:1px solid var(--line)}svg{display:block;width:100%;font-family:'Segoe UI',sans-serif;user-select:none}.board svg{min-width:670px}svg text{fill:#dce8f6;font-size:15px;font-weight:530}svg .wire{stroke:#9ab1c8;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.board svg text.lbl{fill:var(--mute);font-size:13px}.board svg text.hot{fill:var(--blue);font-weight:650}.board svg text.gold{fill:var(--gold);font-weight:650}.board svg text.ok{fill:var(--green);font-weight:650}svg .part{stroke:#d9e6f7;stroke-width:2.1;fill:#172234;stroke-linejoin:round}.board.zoom svg{width:145%;min-width:1000px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 9px}.metric{padding:7px 10px;background:#101a28;border:1px solid #2c4058;border-radius:7px}.metric span{font-size:12px;color:var(--mute);display:block}.metric b{color:var(--blue);font:600 clamp(16px,1.28vw,20px) Consolas,monospace}.metric:nth-child(even) b{color:var(--gold)}.metric b.long{font-size:15px}.status{color:var(--green);padding:7px 10px;background:#122d2d;border-radius:6px;border-left:3px solid currentColor;font-size:13px}.status.warn{color:var(--gold);background:#312a21}.row{gap:6px;min-height:37px}.row label{flex:0 0 29%;font-weight:500;font-size:13px}.row input[type=range]{min-width:46px;flex:1;width:70px}.row input[type=text]{width:68px;text-align:right;padding:3px 7px;font:600 14px Consolas,monospace;color:var(--blue);min-height:28px}.row small{width:29px;color:var(--mute)}input{accent-color:var(--blue)}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.check{display:block;margin:6px 0}.note{font-size:13px;color:var(--mute);margin:8px 0 0}details{margin:12px 0}details p{margin-top:10px}.formula,code{color:var(--gold);font-family:Consolas,monospace}.formula{border-radius:6px;background:var(--dark);padding:10px;line-height:1.65}.ex h3{font-size:16px;margin:9px 0 5px}.ex .flex{margin-top:12px}.answer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;color:#c3ecda}.bits{display:flex;gap:3px;margin:3px 0}.bits button{padding:3px 0;font:600 14px Consolas,monospace;flex:1;min-width:0;border-radius:4px}.bits button.on{background:#164438;color:var(--green);border-color:#279f82}.bits i{font:11px 'Segoe UI';display:block;color:#bfd0de}.bits button b{font-size:15px}.bits.addr button{font-size:12px}.ctrlbits{font-size:13px;justify-content:space-between;margin-top:6px;gap:5px}.ctrlbits button{flex:1;padding:4px 3px}.stack{display:flex;flex-direction:column;gap:12px;min-width:0}.scope{overflow:auto;background:var(--dark);border-radius:8px}.scope svg{min-width:590px}.scope svg text{font-size:13px}.scope svg[data-plot]{touch-action:pan-y;cursor:crosshair}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:center;border-bottom:1px solid var(--line);padding:5px 6px;white-space:nowrap}th{font-size:12px;color:var(--mute)}td{font:14px Consolas,monospace}tr.sel td{color:var(--gold);background:#2a2a27}#log{overflow:auto}.memcell{font:13px Consolas,monospace;min-width:54px;flex:1;min-height:40px;padding:3px}.memcell i{display:block;color:var(--mute);font:11px Consolas,monospace}.mgrid{display:grid;grid-template-columns:repeat(8,minmax(43px,1fr));gap:5px}.tools{margin-top:9px;gap:5px}.tools button{font-size:13px;flex:auto}.error{color:var(--red);font-size:12px}.foot{font-size:12px;color:#92a5bc;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.scopeRead{font:13px/1.5 Consolas,monospace;color:var(--mute);margin-top:7px}.logiccard{overflow:auto}.schem{padding-bottom:12px}.ex select{max-width:100%;width:100%}#details a{display:inline-block;margin:10px 14px 0 0}#tools{padding-top:6px}#panel{min-width:0}#log{max-height:225px}.sr{font-weight:600;color:var(--gold)}.memrow{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}.memrow input{text-transform:uppercase;width:68px;font:600 15px Consolas,monospace;color:var(--blue)}@media(min-width:1150px){.board:not(.zoom) svg{max-height:43vh;min-height:290px}.memory .board:not(.zoom) svg{max-height:none}.scope svg{max-height:274px}}@media(max-width:1040px){main{grid-template-columns:minmax(0,1fr) 330px}.card{padding:11px}.board svg{min-width:590px}header{gap:9px}}@media(max-width:900px){main{display:flex;flex-direction:column}.stack{display:contents}.card{width:100%}.schem{order:1}.tune{order:2}.chart{order:3}.ex{order:4}header b{font-size:14px}.intro{margin:9px 0}.row{min-height:42px}}@media(max-width:520px){header a.push{display:none}nav{margin-left:auto}.intro p{font-size:13px}header{gap:7px}.board svg{min-width:680px}.memory .board svg{min-width:805px}.mgrid{grid-template-columns:repeat(4,1fr)}.bits.addr{display:grid;grid-template-columns:repeat(8,1fr)}.mgrid button{min-width:0}h1{font-size:20px}.tops{gap:6px}}</style></head><body><script>
+(function run(d){
+'use strict';
+const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
+let en=false;try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(a,b)=>b!==undefined?(en?b:a):(String(a).split('~')[+en]??String(a).split('~')[0]);
+const fmt=(x,n=2)=>Number.isFinite(x)?String(+x.toFixed(n)).replace('.',en?'.':',').replace('-','−'):'—';
+const f=(v,u,n=2)=>fmt(v,n)+' '+u,volt=v=>f(v,'V',3),mv=v=>f(1000*v,'mV',2),ma=v=>f(v*1000,'mA',3),hz=v=>f(v,'Hz',2);
+const {PI,sin,cos,exp,atan,log,log10,abs,sqrt,hypot,max,min,round,floor}=Math, tau=2*PI,clamp=(x,l,h)=>max(l,min(h,x)),par=(a,b)=>a*b/(a+b);
+const hex=(a,n=2)=>a===undefined?'X'.repeat(n):a.toString(16).toUpperCase().padStart(n,'0');
+const fresh=()=>mem?{addr:rom?5:18,data:165,ce:0,oe:rom?0:1,pow:1}:Object.fromEntries(d.controls.map(c=>[c[0],c[6]]));
+let p=fresh(),ex=0,show=false,zoom=false,held=false,cur=.42,chartType=0,ref=null,hist=[],ram=new Map(),phase=0;
+const refText=()=>d.refs.map(([k,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${k} ↗</a>`).join(' ');
+function skeleton(){
+ const opened=$('details')?.open;
+ document.documentElement.lang=en?'en':'vi';document.title='EIW · '+id+' · '+T(d.title);
+ document.body.className=mem?'memory':'';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>${id}</small><a class="push" href="${location.pathname.includes('/electronics-lab/')?(en?'../en/electronics-lab/index.html':'./index.html'):'https://eiwtools.com/'+(en?'en/':'')+'electronics-lab/'}">${T('Danh mục','All labs')}</a><nav><button id="vi" aria-pressed="${!en}">VI</button><button id="en" aria-pressed="${en}">EN</button></nav><button id="reset">↺ ${T('Đặt lại','Reset')}</button></header>
+ <div class="intro"><div class="flex"><h1>${T(d.title)}</h1><span class="pill">${d.part}</span></div><p>${T(d.goal)}</p></div>
+ <main><div class="stack"><section class="card schem"><div class="tops"><h2>${T('Sơ đồ nguyên lý','Circuit schematic')}</h2><button id="zoom"></button></div><div class="board" id="board"></div><p id="schemNote" class="note"></p></section>
+ <section class="card chart"><div class="tops"><h2 id="graphTitle"></h2><div class="flex" id="gbtn"></div></div><div id="plot"></div></section></div>
+ <div class="stack"><section class="card tune"><div class="tops"><h2>${T(mem?'Bảng điều khiển':'Thông số mạch',mem?'Control panel':'Circuit settings')}</h2><span class="mute">${mem?'5 V · PDIP-28':T('Nhập số hoặc kéo','Type or drag')}</span></div><div id="panel"></div><div role="alert" class="error" id="error"></div><div class="metrics" id="readings"></div><div role="status" id="state" class="status"></div></section>
+ <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
+ <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
+ <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
+ for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
+ $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
+ $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
+ $('ex').value=ex;$('ex').onchange=e=>{ex=+e.target.value;show=false;practice()};
+ $('load').onclick=()=>{resetData();for(let pair of d.ex[ex][0].split(',')){let [key,v]=pair.split('=');p[key]=Number(v)}show=false;held=false;ref=null;chartType=0;cur=.42;skeleton()};
+ $('explain').onclick=()=>{show=!show;practice()};practice();zoomUi();
+ if(mem)memoryUI();else settings();refresh()
+}
+function resetData(){p=fresh();ram.clear();phase=0;hist=[]}
+function practice(){let a=d.ex[ex];$('task').textContent=T(a[2]);$('answer').textContent=T(a[3]);$('answer').hidden=!show;$('explain').textContent=show?T('Ẩn giải thích','Hide answer'):T('Xem giải thích','Explain');$('explain').setAttribute('aria-expanded',show);$('xcount').textContent=(ex+1)+' / '+d.ex.length}
+function zoomUi(){$('board').classList.toggle('zoom',zoom);$('zoom').textContent=zoom?T('Thu nhỏ','Fit'):T('Phóng to','Zoom in')}
+function metrics(items,status,bad=false){$('readings').innerHTML=items.map(([n,x])=>`<div class="metric"><span>${T(n)}</span><b class="${String(x).length>13?'long':''}">${x}</b></div>`).join('');$('state').textContent=status;$('state').className='status'+(bad?' warn':'')}
+function settings(){
+ $('panel').innerHTML=d.controls.map(([k,l,u,a,b,h])=>u==='!'?`<label class="check"><input id="p_${k}" type="checkbox" ${p[k]?'checked':''}> ${T(l)}</label>`:`<div class="row"><label for="n_${k}">${T(l)}</label><input id="p_${k}" aria-label="${T(l)}" type="range" min="${a}" max="${b}" step="${h}" value="${p[k]}"><input id="n_${k}" title="${a} … ${b} ${u}" inputmode="decimal" type="text" value="${fmt(p[k],5)}"><small>${u}</small></div>`).join('');
+ for(let [k,l,u,a,b,h] of d.controls){
+  let r=$('p_'+k),n=$('n_'+k);
+  if(!n){r.onchange=()=>{p[k]=+r.checked;refresh()};continue}
+  function update(val){$('error').textContent='';p[k]=+val;r.value=val;n.value=fmt(+val,5);refresh()}
+  r.oninput=()=>update(r.value);
+  n.onfocus=()=>n.select();
+  n.onblur=()=>{let s=n.value.trim().replace('−','-').replace(',','.'),v=Number(s);if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)||v<a||v>b||abs((v-a)/h-round((v-a)/h))>1e-6){n.value=fmt(p[k],5);$('error').textContent=T(l)+' · '+fmt(a)+' … '+fmt(b)+' '+u+T(' · bước ',' · step ')+fmt(h);return}update(+v.toFixed(6))};
+  n.onkeydown=e=>{if(e.key==='Escape')n.value=fmt(p[k],5);if(e.key==='Enter'||e.key==='Escape')n.blur()}
+ }
+}
+function svg(body,h=330){$('board').innerHTML=`<svg viewBox="0 0 900 ${h}" role="img" aria-label="${T(d.title)}"><defs><marker id="arr" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#cfe4f7"/></marker></defs>${body}</svg>`}
+const tx=(x,y,t,c='',anchor='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${anchor}">${t}</text>`;
+const path=(s,cls='wire',attr='')=>`<path d="${s}" class="${cls}" ${attr}/>`;
+const dot=(x,y,col='#bdcfdf',r=3.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const rect=(x,y,w,h,c='part')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="${c}"/>`;
+const gnd=(x,y)=>path(`M${x} ${y}v8m-12 0h24m-19 5h14m-10 5h6`);
+const tp=(x,y,label,dx=0,dy=-12)=>dot(x,y,'#ffca69',5)+dot(x,y,'#101620',2.3)+tx(x+dx,y+dy,label,'gold');
+const line=(x,y,X,Y)=>path(`M${x} ${y}L${X} ${Y}`);
+const arr=(x,y,X,Y)=>path(`M${x} ${y}L${X} ${Y}`,'wire','marker-end="url(#arr)"');
+const pair=(x,y,s,c='')=>tx(x,y,s,c,'start');
+
+function R(x,y,X,Y,label,offset=0,kind='r'){
+ let vr=x===X,mid=vr?(y+Y)/2:(x+X)/2,xx=vr?x:mid,yy=vr?mid:y;
+ let shape=kind==='r'?'<rect class="part" x="-19" y="-6" width="38" height="12"/>':path('M-19 0H-4M4 0H19M-4 -13V13M4 -13V13','part');
+ return (vr?path(`M${x} ${min(y,Y)}V${yy-19}M${x} ${yy+19}V${max(y,Y)}`):path(`M${min(x,X)} ${y}H${xx-19}M${xx+19} ${y}H${max(x,X)}`))+`<g transform="translate(${xx},${yy}) rotate(${vr?90:0})">${shape}</g>`+tx(xx+(vr?(offset||16):0),yy+(vr?5:offset||-14),label,'',vr?(offset<0?'end':'start'):'middle')
+}
+const C=(x,y,X,Y,l,o)=>R(x,y,X,Y,l,o,'c');
+const V=(x,y,val)=>line(x,y,x,y-9)+line(x-10,y-9,x+10,y-9)+tx(x,y-16,val,'hot');
+function source(x,y,l){return `<circle cx="${x}" cy="${y+19}" r="19" class="part"/>`+path(`M${x-12} ${y+19}q6 -17 12 0t12 0`)+gnd(x,y+38)+tx(x,y-14,l,'hot')}
+function npn(x,y){return path(`M${x-45} ${y}h26M${x-19} ${y-26}v52M${x-19} ${y-12}l34 -25v-13M${x+15} ${y+37}v13`)+arr(x-19,y+12,x+15,y+37)+tx(x+33,y-24,'C3','lbl')+tx(x-36,y-9,'B2','lbl')+tx(x+33,y+37,'E1','lbl')+pair(x+28,y+6,'Q1','ok')}
+function op(x,y,name='A',rev=false){
+ let first=name==='A';return path(`M${x} ${y-56}v112l109 -56Z`,'part')+tx(x+15,y-16,rev?'−':'+')+tx(x+15,y+26,rev?'+':'−')+tx(x+48,y+5,'U1'+name,'ok')+tx(x-10,y-26,first?(rev?2:3):5,'lbl')+tx(x-10,y+38,first?(rev?3:2):6,'lbl')+tx(x+115,y-8,first?1:7,'lbl')
+}
+function bypass(x,y,val){return V(x,y,val)+C(x,y,x,y+64,'100 nF',-16)+gnd(x,y+64)}
+function led(x,y,on){return path(`M${x-12} ${y-10}h24l-12 20Z`,'wire',`style="fill:${on?'#ff745e':'#394155'}"`)+line(x-13,y+11,x+13,y+11)+arr(x+14,y-6,x+26,y-18)+arr(x+19,y+1,x+31,y-11)}
+const signal=(a,b,func,from,to,unit='ms',sel=null,logx=false)=>({a,b,func,from,to,unit,sel,logx});
+const AC=(names,fun,freq,cycles=2)=>signal(names[0],names[1],t=>fun(t*tau*freq/1000),0,cycles*1000/freq);
+
+function plot(z){
+ let {a,b,from,to,unit,func,sel,logx}=z;
+ function at(v){return logx?from*(to/from)**v:from+v*(to-from)}
+ let N=2400,pts=Array.from({length:N+1},(_,i)=>func(at(i/N)));
+ let s='',yy=[0,1].map((j)=>{
+  const all=pts.map(v=>v[j]),lo=min(...all,0),hi=max(...all,0),spread=(hi-lo)||1;
+  const yt=u=>23+105*j+70*(hi===lo?.5:(hi-u)/spread);
+  let color=j?'#ffca69':'#60cfff',Y=23+105*j;
+  s+=`<text x="8" y="${Y-7}" style="fill:${color};font-weight:bold">${[a,b][j]}</text>`;
+  for(let i=0;i<=4;i++){let y=Y+70*i/4;s+=`<path d="M84 ${y}H878" stroke="#213043"/>`}
+  for(let i=0;i<=8;i++){let x=84+794*i/8;s+=`<path d="M${x} ${Y}v70" stroke="#233549"/>`}
+  s+=tx(76,Y+5,hi===lo?"":fmt(hi,3),'','end')+tx(76,Y+(hi===lo?40:74),fmt(lo,3),'','end')+`<path d="M84 ${yt(0)}H878" stroke="#66819f" stroke-dasharray="4 4"/><polyline points="${all.map((u,i)=>(84+794*i/N).toFixed(2)+','+yt(u).toFixed(2)).join(' ')}" stroke="${color}" stroke-width="1.85" stroke-linejoin="round" fill="none"/>`;
+  return yt
+ });
+ for(let i=0;i<=4;i++)s+=tx(i===4?880:84+794*i/4,222,fmt(at(i/4),3)+(i===4?' '+unit:''),'',i===4?'end':'middle');
+ if(sel!==null){cur=logx?log(sel/from)/log(to/from):(sel-from)/(to-from);cur=clamp(cur,0,1)}
+ $('plot').innerHTML=`<div class="scope"><svg id="traces" data-plot viewBox="0 0 900 230">${s}<g id="cursor"></g></svg></div><div class="scopeRead" id="read"></div>`;
+ function move(u){cur=clamp(u,0,1);let x=84+794*cur,v=func(at(cur));if(id==="PULSE-05"&&!held){let t=at(cur);$("d1").style.opacity=v[1]>1?1:.22;$("sw1").innerHTML=line(65,209,t>=0&&t<p.tw?65:41,239)}$('cursor').innerHTML=`<path d="M${x} 21V199" stroke="#e3edf8" stroke-dasharray="3 3"/>`+dot(x,yy[0](v[0]),'#60cfff',4)+dot(x,yy[1](v[1]),'#ffca69',4);
+ $('read').textContent='↳ '+fmt(at(cur),4)+' '+unit+'     ·     '+a+' = '+fmt(v[0],4)+'     ·     '+b+' = '+fmt(v[1],4)}
+ $('traces').setAttribute('tabindex','0');$('traces').setAttribute('aria-label',T('Đầu đo, dùng phím mũi tên','Cursor, use arrow keys'));
+ $('traces').onpointerdown=e=>move((new DOMPoint(e.clientX,e.clientY).matrixTransform($('traces').getScreenCTM().inverse()).x-84)/794);
+ $('traces').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(cur+(e.key==='ArrowLeft'?-1:1)/200)}};
+ $('traces')._point=move;move(cur)
+}
+function refresh(){
+ let {s,h=330,items,bad=false,msg,note,graphs}=simulate();
+ svg(s,h);if($('ceTap'))$('ceTap').onclick=()=>$('p_ce').click();if($('sTap'))$('sTap').onclick=()=>$('press').click();metrics(items,msg,bad);$('schemNote').textContent=note||T(d.pins);
+ if(!graphs.length){$('graphTitle').textContent=T('Dao động ký','Oscilloscope');$('plot').textContent=msg;$('gbtn').innerHTML='';held=false;return}
+ $('graphTitle').textContent=T(graphs[chartType][0]);$('gbtn').innerHTML=(graphs.length>1?`<button id="swap">${T(graphs[1-chartType][0])} ⇄</button>`:'')+`<button id="freeze" aria-pressed="${held}">${held?T('Cập nhật','Resume'):T('Giữ hình','Freeze')}</button>`;
+ if(id==='PULSE-05'){
+   $('gbtn').insertAdjacentHTML('afterbegin','<button id="press">'+T('Nhấn S1','Press S1')+'</button>');
+   $('press').onclick=()=>{held=false;cur=0.0741;refresh();let a=$('traces'),begin=performance.now(),length=2200;
+    requestAnimationFrame(function tick(now){if(a!==$('traces'))return;let x=0.0741+.9259*min(1,(now-begin)/length);a._point(x);if(x<1)requestAnimationFrame(tick)})}
+ }
+ if(!held){ref=graphs[chartType][1];plot(ref)}else{plot(ref);$('graphTitle').textContent+=' · '+T('đã giữ','frozen')}
+ $('freeze').onclick=()=>{held=!held;refresh()};if($('swap'))$('swap').onclick=()=>{held=false;chartType=1-chartType;refresh()}
+}
+function speaker(vpk,ph,freq,co,rl,boost){
+ let x=tau*freq*rl*co*1e-6, gain=boost?200:20,lim=2.1,hot=gain*vpk>lim;
+ const N=2048,arr=[],low=[],drive=t=>clamp(gain*vpk*sin(t+ph),-lim,lim);
+ let decay=exp(-tau/N/x),k=0;
+ for(let j=0;j<N;j++){let v=drive(j*tau/N);arr.push(v);k=decay*k+(1-decay)*v}
+ k/=1-decay**N;
+ let ss=0;
+ for(let i=0;i<N;i++){let l=k;k=decay*k+(1-decay)*arr[i];let y=arr[i]-(l+k)/2;low.push(y);ss+=y*y}
+ return {hot,out:t=>low[round((t%tau)*N/tau)%N],drive,vr:sqrt(ss/N),pw:ss/N/rl,fc:1/(tau*rl*co*1e-6)}
+}
+function audioChip(x,boost,co,rl,small=false){
+ let y=154;
+ return `<g transform="translate(${x},0)">`+rect(0,94,126,116)+tx(63,157,'LM386','ok')+pair(6,174,'3 +')+pair(6,198,'2 −')+tx(111,145,'5')+tx(60,111,'6')+tx(57,202,'4')+tx(99,202,'7')+tx(19,111,'1')+tx(96,111,'8')+line(60,94,60,67)+tx(60,60,'+6 V','hot')+path('M0 193H-15V224')+gnd(-15,224)+line(57,210,57,226)+gnd(57,226)+
+ (boost?path('M19 94V28H28M96 94V28H87')+C(28,28,87,28,'Cg',-11)+tx(38,45,'+','lbl'):'')+
+ (!small?C(99,210,99,271,'Cb',16)+gnd(99,271):'')+line(126,y,174,y)+dot(157,y)+
+ R(157,154,157,218,'10 Ω',16)+C(157,218,157,275,'47 nF',16)+gnd(157,275)+C(174,y,296,y,co+' µF')+
+ tx(212,177,'+','lbl')+tp(157,y,'5',0,-14)+tp(296,y,'VL')+path('M296 154V196M296 227V266')+path('M284 196H300V227H284ZM300 196L321 183V240L300 227Z','part')+tx(272,217,rl+' Ω','','end')+gnd(296,266)+tx(296,303,'LS1','ok')+`</g>`
+}
+function simulate(){
+ const scope=T('Dao động ký','Oscilloscope'),bode=T('Đáp ứng tần số','Frequency response');
+ 
+ const {vin,f:freq,c,rin,open}=p,ri=par(50,rin),rc=2.2,ic=100*(6*10/43-.7)/(par(33,10)+101),av=-rc/(.026/ic+1.01),voc=av*vin/1000,X=1e6/(tau*freq*c),h=open?0:ri/hypot(rc+ri,X),phase=atan(X/(rc+ri)),mag=-voc*h,u=speaker(mag,phase+PI,freq,470,8,0);
+ let v2=t=>voc*h*sin(t+phase),v1=t=>voc*sin(t)-v2(t)*rc/ri,pk=abs(voc)*hypot(1-h*cos(phase)*rc/ri,h*sin(phase)*rc/ri);
+ let s=V(147,51,'+6 V')+line(147,51,298,51)+R(147,51,147,170,'33 kΩ',-13)+R(147,170,147,268,'10 kΩ',-13)+gnd(147,268)+R(298,51,298,120,'2.2 kΩ')+npn(283,170)+dot(147,170)+line(147,170,238,170)+R(298,220,298,268,'1 kΩ',-15)+gnd(298,268)+source(32,170,'Vin')+C(32,170,147,170,'C1')+tp(298,120,'TP1',-40,-8)+C(298,120,445,120,'C2 '+c+' nF',26)+line(445,120,445,170)+
+ (open?path('M445 170h12l21 -16M486 170H540')+tx(474,147,'×','gold'):line(445,170,540,170))+dot(498,170)+R(498,170,498,270,'R3 '+rin+' kΩ',-16)+gnd(498,270)+tp(498,170,'TP2',1,-14)+audioChip(540,false,470,8,true)+bypass(816,40,'+6 V')+tx(154,310,'C1 = 100 µF · β = 100','lbl');
+ return {s,items:[['TP1 · pk',mv(pk)],['TP2 · pk',mv(mag)],['fc · C2',open?'—':hz(1e6/(tau*c*(rc+ri)))],['PL',f(u.pw*1000,'mW',3)]],bad:!!open||u.hot,msg:open?T('C2 hở · mất tín hiệu tại chân 3.','C2 open · no signal at pin 3.'):u.hot?T('LM386 chạm biên.','LM386 clipping.'):T('Tín hiệu qua cả hai tầng.','Both stages pass the signal.'),graphs:[[scope,AC(['TP1 (mV)','TP2 (mV)'],t=>[v1(t)*1000,v2(t)*1000],freq)],[T('Đo loa','Speaker'),AC(['TP2 (mV)','VL (V)'],t=>[1000*v2(t),u.out(t)],freq)]]}
+
+}
+
+skeleton()
+})({
+ "id": "AMP-16",
+ "file": "EIW_AMP-16_GhepTang_2N3904_LM386.html",
+ "part": "2N3904 + LM386N-1",
+ "title": "Ghép tầng tiền khuếch đại với loa~Coupling a preamp to a speaker amplifier",
+ "topic": "coupling",
+ "group": "group-matching",
+ "goal": "Thử tụ ghép và trở vào giữa tầng transistor và IC công suất.~Test coupling capacitance and input loading between a transistor and a power IC.",
+ "pins": "Q1 · 2N3904 · E1 B2 C3. U1 · LM386N-1 · IN+ 3, IN− 2, OUT 5, Vs 6, GND 4. 1, 7, 8 hở. R3 song song Rin của IC. Loa 8 Ω.~Q1 · 2N3904 · E1 B2 C3. U1 · LM386N-1 · IN+ 3, IN− 2, OUT 5, Vs 6, GND 4. Pins 1, 7, 8 open. R3 parallels IC input resistance. 8 Ω speaker.",
+ "formula": "Ri = R3 ∥ 50 kΩ · H = Ri/(RC + Ri + 1/jωC2) · Av₁,oc = −RC/(1/gm + 1.01 RE) · Av₂ ≈ 20",
+ "lim": "Nguồn chung 6 V. β = 100. Tín hiệu lý tưởng ghép vào B qua C1 lớn. RC = 2,2 kΩ, RE = 1 kΩ. LM386 giới hạn ±2,1 V quanh 3 V. Loa thuần trở. Đồ thị đo AC.~Shared 6 V supply. β = 100. Ideal AC drive through large C1. RC = 2.2 kΩ, RE = 1 kΩ. LM386 assumptions follow AMP-15. Traces show AC.",
+ "refs": [
+  [
+   "2N3904",
+   "https://www.onsemi.com/download/data-sheet/pdf/2n3904-d.pdf"
+  ],
+  [
+   "LM386",
+   "https://www.ti.com/lit/ds/symlink/lm386.pdf"
+  ]
+ ],
+ "controls": [
+  [
+   "vin",
+   "Vin · đỉnh~Vin · peak",
+   "mV",
+   0,
+   100,
+   1,
+   20
+  ],
+  [
+   "f",
+   "f",
+   "Hz",
+   20,
+   3000,
+   10,
+   100
+  ],
+  [
+   "c",
+   "C2",
+   "nF",
+   10,
+   470,
+   5,
+   100
+  ],
+  [
+   "rin",
+   "R3",
+   "kΩ",
+   2,
+   100,
+   1,
+   22
+  ],
+  [
+   "open",
+   "Đứt C2~C2 open",
+   "!",
+   0,
+   1,
+   1,
+   0
+  ]
+ ],
+ "ex": [
+  [
+   "c=10",
+   "Mất tiếng trầm~Bass loss",
+   "Tăng f từ 100 đến 1 000 Hz. So TP1 và TP2.~Raise f from 100 to 1,000 Hz. Compare TP1 and TP2.",
+   "Dung kháng giảm nên tỉ số TP2/TP1 tăng.~Falling reactance raises the TP2/TP1 ratio."
+  ],
+  [
+   "f=1000",
+   "Tải tầng sau~Next-stage load",
+   "Giảm R3 từ 22 kΩ còn 2 kΩ. Quan sát cả hai đầu C2.~Reduce R3 from 22 to 2 kΩ. Watch both ends of C2.",
+   "Trở vào thấp hơn tải nặng lên cực C và làm giảm biên độ.~A lower input resistance loads the collector and reduces swing."
+  ],
+  [
+   "open=1",
+   "Dò mất tín hiệu~Trace a lost signal",
+   "Tìm điểm còn tín hiệu rồi nối lại C2.~Locate the last live node and reconnect C2.",
+   "Tầng Q1 vẫn làm việc. C2 hở ngắt đường AC đến chân 3 của U1.~Q1 still operates. Open C2 breaks the AC path to pin 3 of U1."
+  ]
+ ]
+});
+</script></body></html>
