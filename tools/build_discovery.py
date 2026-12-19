@@ -139,18 +139,30 @@ def catalog(entries, dates, language):
     options = "".join(f'<option value="{key}">{escape(name)}</option>' for key, name in groups.items())
     urls = {key: BASE + directory for key, directory in CATALOGS.items()}
 
-    def row(entry, searchable=False):
+    def row(entry, searchable=False, terms=None):
         href = root + entry.url.removeprefix(BASE)
         date = dates[entry.source].date().isoformat()
         attrs = (f' data-language="{entry.language}" data-category="{entry.category}"'
-                 f' data-terms="{escape(" ".join(CATEGORIES[entry.category]))}"') if searchable else ""
+                 f' data-terms="{escape(terms or " ".join(CATEGORIES[entry.category]))}"') if searchable else ""
         summary = f'<p lang="{entry.language}">{escape(entry.description)}</p>' if searchable and entry.description else ""
         return (f'<li{attrs}><a href="{escape(href)}" hreflang="{entry.language}" lang="{entry.language}">{escape(entry.title)}</a>'
                 f'<p class="catalog-meta">{escape(groups[entry.category])} · {entry.language.upper()} · <time datetime="{date}">{date}</time></p>{summary}</li>')
 
     recent = "\n".join(row(entry) for entry in entries[:8])
-    ordered = sorted(entries, key=lambda entry: (entry.language == language, dates[entry.source]), reverse=True)
-    results = "\n".join(row(entry, True) for entry in ordered)
+    ordered = list(entries)
+    # Engineering Tools PDFs have custom search terms and are not standalone sitemap entries.
+    guides = [
+        ('vi', 'engineering-tools/docs/EIW-INDUSTRIAL-VI.pdf', 'Điện công nghiệp · Engineering Tools (PDF)', 'Engineering Tools ET01 ET02 ET03 ET04 ET05 ET21 ET22 ET23 ET24 ET25 ET26 Tài liệu PDF PDF guides'),
+        ('vi', 'engineering-tools/docs/EIW-ELECTRONICS-VI.pdf', 'Điện tử · Engineering Tools (PDF)', 'Engineering Tools ET06 ET07 ET08 ET09 ET10 ET11 ET12 Tài liệu PDF PDF guides'),
+        ('vi', 'engineering-tools/docs/EIW-PLC-VI.pdf', 'PLC và Tự động hóa · Engineering Tools (PDF)', 'Engineering Tools PLC Modbus PID encoder ET13 ET14 ET15 ET16 ET36 ET37 ET38 ET39 ET40 Tài liệu PDF PDF guides'),
+        ('en', 'engineering-tools/docs/EIW-INDUSTRIAL-EN.pdf', 'Industrial electrical · Engineering Tools (PDF)', 'Engineering Tools ET01 ET02 ET03 ET04 ET05 ET21 ET22 ET23 ET24 ET25 ET26 Tài liệu PDF PDF guides'),
+        ('en', 'engineering-tools/docs/EIW-ELECTRONICS-EN.pdf', 'Electronics · Engineering Tools (PDF)', 'Engineering Tools ET06 ET07 ET08 ET09 ET10 ET11 ET12 Tài liệu PDF PDF guides'),
+        ('en', 'engineering-tools/docs/EIW-PLC-EN.pdf', 'PLC and Automation · Engineering Tools (PDF)', 'Engineering Tools PLC Modbus PID encoder ET13 ET14 ET15 ET16 ET36 ET37 ET38 ET39 ET40 Tài liệu PDF PDF guides'),
+    ]
+    keywords = {path: terms for _, path, _, terms in guides}
+    ordered.extend(Entry(BASE + path, path, code, "docs", name) for code, path, name, _ in guides)
+    ordered.sort(key=lambda entry: (entry.language == language, dates[entry.source]), reverse=True)
+    results = "\n".join(row(entry, True, keywords.get(entry.source)) for entry in ordered)
     vi_current = ' aria-current="page"' if not english else ""
     en_current = ' aria-current="page"' if english else ""
     return f"""<!doctype html>
