@@ -103,7 +103,13 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/word-pdf/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/ocr/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/image/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/split/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/split/

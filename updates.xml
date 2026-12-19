@@ -2,12 +2,54 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T22:16:32+07:00</updated>
+  <updated>2026-12-19T22:31:40+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/</id>
+    <title>Chuyển đổi Word ↔ PDF · EIW Tools</title>
+    <updated>2026-12-19T22:31:40+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/" rel="alternate" />
+    <summary>Trích văn bản PDF thành DOCX hoặc tạo PDF từ tài liệu Word (.docx).</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/</id>
+    <title>Nhận dạng chữ từ ảnh và PDF (OCR) · EIW Tools</title>
+    <updated>2026-12-19T22:31:40+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/" rel="alternate" />
+    <summary>Trích xuất văn bản tiếng Việt và tiếng Anh từ ảnh hoặc tài liệu quét.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/</id>
+    <title>Xử lý ảnh và xóa nền · EIW Tools</title>
+    <updated>2026-12-19T22:31:40+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/" rel="alternate" />
+    <summary>Nén, đổi kích thước, chuyển định dạng JPG, PNG, WebP và tách nền ảnh.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/word-pdf/</id>
+    <title>Word ↔ PDF converter · EIW Tools</title>
+    <updated>2026-12-19T22:31:40+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/word-pdf/" rel="alternate" />
+    <summary>Extract PDF text into DOCX or create a PDF from a Word document (.docx).</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/ocr/</id>
+    <title>Image &amp; PDF OCR · EIW Tools</title>
+    <updated>2026-12-19T22:31:40+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/ocr/" rel="alternate" />
+    <summary>Extract Vietnamese and English text from images and scanned documents.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/image/</id>
+    <title>Image tools &amp; background removal · EIW Tools</title>
+    <updated>2026-12-19T22:31:40+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/image/" rel="alternate" />
+    <summary>Compress, resize, convert JPG, PNG and WebP files and remove backgrounds.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et35/</id>
     <title>Điện trở cho nhiều nhánh LED · EIW Engineering Tools</title>
@@ -165,47 +207,5 @@
     <updated>2026-12-19T21:44:48+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html" rel="alternate" />
     <summary>LM358P · Đo hai ngưỡng và thời gian nạp xả khi op-amp có biên ra bất đối xứng.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_09_PWM_2N7000.html</id>
-    <title>FET-09 · Điều chỉnh độ sáng LED bằng PWM | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_09_PWM_2N7000.html" rel="alternate" />
-    <summary>2N7000 · Đo dòng xung qua LED và phân biệt điện áp ngưỡng với điện áp mở mạnh.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-14_TienKhuechDai_2N3904.html</id>
-    <title>AMP-14 · Tiền khuếch đại âm tần | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-14_TienKhuechDai_2N3904.html" rel="alternate" />
-    <summary>2N3904 · Theo dõi điểm Q và biên độ ra khi nối tụ thoát emitter.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
-    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:41:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
-    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-20_GhepTang_TrucTiep.html</id>
-    <title>AMP-20 · Hai tầng khuếch đại ghép trực tiếp | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:41:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-20_GhepTang_TrucTiep.html" rel="alternate" />
-    <summary>2 × 2N3904 · Một cảm biến thay đổi rất chậm. Làm sao truyền cả mức một chiều đến tải và nhận ra khi phân cực tầng đầu bị lệch?</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-19_GhepTang_BienAp.html</id>
-    <title>AMP-19 · Hai tầng khuếch đại ghép biến áp | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:41:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-19_GhepTang_BienAp.html" rel="alternate" />
-    <summary>2 × 2N3904 · T1 · Cần truyền âm thanh giữa hai tầng có trở kháng khác nhau. Đổi tỉ số vòng dây có luôn làm điện áp ra tăng?</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-18_Darlington_2N3904.html</id>
-    <title>AMP-18 · Mạch đệm Darlington | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:41:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-18_Darlington_2N3904.html" rel="alternate" />
-    <summary>2 × 2N3904 · Một cảm biến có trở nguồn lớn bị sụt áp khi cấp dòng cho tải. Ghép thêm một transistor có giúp giữ điện áp trên tải không?</summary>
   </entry>
 </feed>
