@@ -415,6 +415,76 @@
       "published": true
     },
     {
+      "id": "ET30",
+      "topic": "electronics",
+      "title": {
+        "vi": "Bộ lọc RC và LC",
+        "en": "RC & LC filters"
+      },
+      "description": {
+        "vi": "Tính tần số cắt, độ suy hao và góc pha của bộ lọc RC hoặc LC.",
+        "en": "Find cut-off frequency, attenuation and phase of RC or LC filters."
+      },
+      "file": "et30/index.html",
+      "published": true
+    },
+    {
+      "id": "ET31",
+      "topic": "electronics",
+      "title": {
+        "vi": "Khuếch đại Op-amp",
+        "en": "Op-amp amplifier"
+      },
+      "description": {
+        "vi": "Chọn điện trở cho mạch khuếch đại đảo, không đảo hoặc cộng đảo theo độ lợi mong muốn.",
+        "en": "Choose resistors for inverting, non-inverting or summing amplifiers from the target gain."
+      },
+      "file": "et31/index.html",
+      "published": true
+    },
+    {
+      "id": "ET33",
+      "topic": "electronics",
+      "title": {
+        "vi": "Tụ lọc nguồn và gợn sóng",
+        "en": "Smoothing capacitor & ripple"
+      },
+      "description": {
+        "vi": "Tính điện dung tụ lọc sau chỉnh lưu hoặc gợn sóng khi biết tụ.",
+        "en": "Size the smoothing capacitor after a rectifier, or find the ripple for a given capacitor."
+      },
+      "file": "et33/index.html",
+      "published": true
+    },
+    {
+      "id": "ET34",
+      "topic": "electronics",
+      "title": {
+        "vi": "Nguồn xung buck và boost",
+        "en": "Buck & boost converter"
+      },
+      "description": {
+        "vi": "Tính duty, cuộn cảm và tụ ra cho mạch buck hoặc boost cơ bản.",
+        "en": "Find duty cycle, inductor and output capacitor for a basic buck or boost converter."
+      },
+      "file": "et34/index.html",
+      "published": true
+    },
+    {
+      "id": "ET35",
+      "topic": "electronics",
+      "title": {
+        "vi": "Điện trở cho nhiều nhánh LED",
+        "en": "Parallel LED strings"
+      },
+      "description": {
+        "vi": "Tính điện trở E24 cho từng nhánh LED, tổng dòng và công suất nguồn.",
+        "en": "Calculate an E24 resistor for each LED string, total current and supply power."
+      },
+      "file": "et35/index.html",
+      "published": true
+    },
+    {
       "id": "ET36",
       "topic": "plc-automation",
       "title": {

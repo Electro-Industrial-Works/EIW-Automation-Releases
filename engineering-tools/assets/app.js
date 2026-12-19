@@ -1,6 +1,7 @@
 'use strict';
 (() => {
 const {catalog,groups,local,icon,defaults,run,choices,shown,formatBase}=EIW;
+if(EIW.extraElectronics)catalog.push(...EIW.extraElectronics);
 const $=id=>document.getElementById(id), root=$('app');
 const params=new URLSearchParams(location.search);
 const tool=catalog.find(t=>t.id===document.body.dataset.id);
@@ -311,7 +312,55 @@ function plcDiagram(res){
   }
   return '<h2>'+icon(tool.id)+esc(title)+'</h2>'+body+'<p>'+esc(guide)+'</p>';
 }
-const hasCircuit=plcView||industrialView||['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
+const extraView=['ET30','ET31','ET33','ET34','ET35'].includes(tool?.id);
+function extraDiagram(res){
+  const title=tr('Sơ đồ nguyên lý|Circuit diagram');
+  const path=d=>'<path d="'+d+'"/>', label=(x,y,t)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+esc(t)+'</text>';
+  const dot=(x,y)=>'<circle class="junction" cx="'+x+'" cy="'+y+'" r="3"/>';
+  const block=(x,y,w,h)=>'<rect class="component" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2"/>';
+  const R=(x,y)=>block(x-24,y-8,48,16);
+  const cap=x=>path('M'+x+' 55v50m-16 0h32m0 10h-32m16 0v50')+label(x+30,117,'C')+dot(x,55)+dot(x,165);
+  const diode=x=>path('M'+(x-12)+' 43v24l24-12zM'+(x+12)+' 42v26');
+  const coil=x=>path('M'+x+' 55q8-27 16 0q8-27 16 0q8-27 16 0q8-27 16 0')+label(x+32,26,'L');
+  const parts=res.rows.slice(0,2).map(([name,v,u])=>tr(name)+' · '+(typeof v==='number'?print(v,u):v)+' '+u);
+  let svg='',note='';
+  const ports=label(31,41,'Vin')+label(360,41,'Vout')+label(32,188,'0 V');
+  if(tool.id==='ET30'){
+    const high=state.type==='hpf',lc=state.type==='lc';
+    svg=ports+path('M22 55H88M152 55H371M22 165H371');
+    svg+=lc?coil(88):high?path('M88 55h27m0-16v32m10 0V39m0 16h27')+label(120,29,'C'):R(120,55)+path('M88 55h8m48 0h8')+label(120,30,'R');
+    if(!high)svg+=cap(212);
+    if(high||lc)svg+=dot(302,55)+dot(302,165)+path('M302 55v31m0 48v31')+block(294,86,16,48)+label(327,116,'R');
+    note=lc?'R là tải song song với tụ C.|R is the load in parallel with C.':high?'Lấy điện áp ra trên R.|Measure the output across R.':'Lấy điện áp ra trên C.|Measure the output across C.';
+  }else if(tool.id==='ET31'){
+    const plus=state.cfg==='noninv',sum=state.cfg==='sum',buf=plus&&Number(String(state.g).replace(',','.'))===1;
+    svg=path('M205 54V166L300 110Z M300 110H378M205 84H155V29H325V110M205 136H171')+dot(325,110)+label(221,90,'−')+label(221,142,'+')+label(358,99,'Vout')+label(145,142,plus?'Vin':'0 V');
+    if(!buf){
+      svg+=R(240,29)+label(240,17,'Rf')+path('M155 84H54')+dot(155,84)+R(100,84)+label(100,67,plus?'Rg':sum?'R₁':'Rin')+label(32,90,plus?'0 V':sum?'V₁':'Vin');
+      if(sum)svg+=path('M155 84V164H54')+R(100,164)+label(100,148,'R₂')+label(32,170,'V₂');
+    }
+    note=buf?'Mạch đệm nối trực tiếp ngõ ra về ngõ đảo, bỏ Rg.|For unity gain, connect the output directly to the inverting input and omit Rg.':'Nguồn đối xứng ±V không vẽ trên sơ đồ. Rf là điện trở hồi tiếp.|Dual supply rails are omitted. Rf sets feedback.';
+  }else if(tool.id==='ET33'){
+    const bridge=state.rect==='bridge';
+    svg=label(31,115,'AC ~')+path('M22 55H68M22 165H68M158 55H371M158 165H371M310 55V86M310 134V165')+cap(217)+block(302,86,16,48)+dot(310,55)+dot(310,165)+label(344,116,'RL')+label(355,40,'+V')+label(355,188,'0 V');
+    svg+=bridge?block(68,40,90,140)+label(112,116,tr('Cầu|Bridge'))+label(81,62,'~')+label(81,171,'~')+label(144,62,'+')+label(144,171,'−'):path('M68 55H101M125 55H158M68 165H158')+diode(113)+label(113,30,'D');
+    note=bridge?'Mỗi nửa chu kỳ có hai diode dẫn. Tần số gợn bằng 2f.|Two diodes conduct per half-cycle. Ripple frequency is 2f.':'Tụ nạp một lần mỗi chu kỳ. Tần số gợn bằng f.|The capacitor charges once per cycle. Ripple frequency is f.';
+  }else if(tool.id==='ET34'){
+    svg=ports+cap(300)+path('M22 165H371M22 55H64M128 55H180M244 55H371')+dot(156,55)+dot(156,165);
+    svg+=state.topo==='buck'?path('M64 55H76L116 34M116 55H128M156 55V98M143 98H169M156 98L144 122H168ZM156 122V165')+label(83,26,'S')+label(187,116,'D')+coil(180):coil(64)+path('M156 55V88L132 132M156 132V165M180 55H200M224 55H244')+diode(212)+label(212,30,'D')+label(177,115,'S');
+    note='S là khóa đóng cắt. Sơ đồ giản lược, chưa thể hiện mạch điều khiển và tải.|S is the switch. Controller and load are omitted.';
+  }else{
+    svg=path('M44 36V176M356 36V176')+label(44,24,'Vs')+label(356,24,'0 V');
+    const count=Number(state.np);
+    for(const y of count===1?[107]:[67,153]){
+      svg+=path('M44 '+y+'H356')+R(112,y)+label(112,y-17,'R')+block(182,y-21,134,42)+label(249,y+6,state.ns+' × LED')+dot(44,y)+dot(356,y);
+    }
+    if(count>2)svg+=label(200,115,'⋮');
+    note=tr('Mỗi nhánh dùng một điện trở riêng. Số nhánh song song|Use one resistor per string. Parallel strings')+' · '+state.np;
+  }
+  return '<h2>'+icon(tool.id)+esc(title)+'</h2><div class="circuit-scroll"><svg class="wiring" role="img" aria-label="'+esc(title)+'" viewBox="0 0 400 204">'+svg+'</svg></div><div class="parts">'+parts.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div><p>'+esc(tr(note))+'</p>';
+}
+const hasCircuit=extraView||plcView||industrialView||['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
 let charging=true;
 function componentCircuit(res){
   const path=d=>'<path d="'+d+'"/>';
@@ -509,6 +558,10 @@ function fields(){
         const list=Object.keys(choices(tool.fields[2],state));
         [state.from,state.to]=list;
       }
+      if(tool.id==='ET34'&&f.id==='topo'){
+        const a=Number(String(state.vin).replace(',','.')),b=Number(String(state.vout).replace(',','.'));
+        if((el.value==='boost'&&a===12&&b===5)||(el.value==='buck'&&a===5&&b===12))[state.vin,state.vout]=[state.vout,state.vin];
+      }
       if(tool.id==='ET07'&&f.id==='kind')state.unit=state.kind==='c'?'µF':'Ω';
       fields();
       $('f-'+f.id).focus({preventScroll:true});
@@ -548,7 +601,7 @@ function calculate(){
     return;
   }
   if(circuit){
-    circuit.innerHTML=plcView?plcDiagram(res):industrialView?industrialDiagram(res):tool.id==='ET11'?timerCircuit():componentCircuit(res);
+    circuit.innerHTML=extraView?extraDiagram(res):plcView?plcDiagram(res):industrialView?industrialDiagram(res):tool.id==='ET11'?timerCircuit():componentCircuit(res);
     circuit.querySelectorAll('[data-charge]').forEach(button=>button.onclick=()=>{
       charging=button.dataset.charge==='1';
       calculate();
