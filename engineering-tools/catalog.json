@@ -483,6 +483,20 @@
       },
       "file": "et40/index.html",
       "published": true
+    },
+    {
+      "id": "ET42",
+      "topic": "mechanics-conversions",
+      "title": {
+        "vi": "Băng tải: tốc độ, công suất, năng suất",
+        "en": "Conveyor: speed, power, capacity"
+      },
+      "description": {
+        "vi": "Tính tốc độ băng tải, năng suất (t/h), lực kéo, công suất động cơ và lực căng băng.",
+        "en": "Estimate conveyor speed, capacity, effective pull, motor power and belt tension."
+      },
+      "file": "et42/index.html",
+      "published": true
     }
   ]
 }

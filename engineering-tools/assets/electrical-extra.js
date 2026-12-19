@@ -253,3 +253,11 @@ EIW.catalog.push(...[
     "fields": []
   }
 ]);
+EIW.catalog.push({
+  "id": "ET42",
+  "group": 3,
+  "title": "Băng tải: tốc độ, công suất, năng suất|Conveyor: speed, power, capacity",
+  "desc": "Tính tốc độ băng tải, năng suất (t/h), lực kéo, công suất động cơ và lực căng băng.|Estimate conveyor speed, capacity, effective pull, motor power and belt tension.",
+  "keywords": "belt conveyor bang tai pulley drum motor torque",
+  "fields": []
+});

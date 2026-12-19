@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW ET42 - Băng tải: tốc độ, công suất, năng suất</title>
+<meta name="description" content="Tính tốc độ băng tải, năng suất (t/h), lực kéo, công suất động cơ và lực căng băng.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjExIiBmaWxsPSIjMGIyYjQzIi8+CjxwYXRoIGQ9Ik0xMiAxMGgyNGwtNCA1SDh6bTAgOWgxN2wtNCA1SDh6bTAgOWgxOWwtNCA1SDh6IiBmaWxsPSIjNjdmMGNmIi8+CjxwYXRoIGQ9Im0yOCAxOS01IDhoNWwtMyA5IDEyLTE0aC02bDMtM3oiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et42/">
+<style>:root{--accent:#0369a1}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--accent);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;font-size:18px}
+.code{background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;flex:1;min-width:220px}
+.lang button{border:1px solid #b9c3d1;background:#fff;padding:5px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{font-family:ui-monospace,Consolas,monospace;min-height:84px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 14px;color:#5b6676;font-size:13px}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+body.en .vi{display:none}body:not(.en) .en{display:none}
+header{position:sticky;top:0;z-index:10;gap:9px}
+header .home{order:4;background:#087468;color:white;border-radius:8px;padding:10px 12px;text-decoration:none;font-weight:650}
+header .lang button{min-height:42px}
+.back{display:inline-block;padding:10px;color:#075985;font-weight:600}
+.tile,.card,main,input,select,textarea{min-width:0;max-width:100%}
+.tile span,.err,.warn{overflow-wrap:anywhere}
+@media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
+@media(min-width:761px){.mobile-title{display:none}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="EIW" id="eiw-logo"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg><span>EIW</span></div>
+<span class="code">ET42</span>
+<h1><span class="vi">Băng tải: tốc độ, công suất, năng suất</span><span class="en">Conveyor: speed, power, capacity</span></h1>
+<div class="lang"><button data-l="vi" onclick="setLang('vi')">VI</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+<a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
+<a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Băng tải: tốc độ, công suất, năng suất</span><span class="en">Conveyor: speed, power, capacity</span></div>
+<main>
+<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi"><b>Tốc độ:</b> nhập thẳng tốc độ băng (m/s) hoặc tính từ động cơ: vòng/phút, tỉ số truyền hộp số, đường kính tang, và tần số biến tần.</span><span class="en"><b>Speed:</b> enter the belt speed (m/s) directly, or derive it from the drive: motor rpm, gearbox ratio, drum diameter and VFD frequency.</span></li><li><span class="vi"><b>Tải và năng suất:</b> chọn cách mô tả tải: kg trên mỗi mét băng, hàng rời (tiết diện &times; khối lượng riêng), hoặc hàng rời rạc (khối lượng mỗi kiện và bước đặt). Hoặc nhập năng suất yêu cầu (tấn/giờ) để suy ra tải trên mét băng.</span><span class="en"><b>Load and capacity:</b> choose how the load is described: kg per metre of belt, bulk (cross-section &times; density), or piece goods (mass per piece and pitch). Or enter the required capacity (t/h) to derive the load per metre.</span></li><li><span class="vi"><b>Công suất:</b> nhập chiều dài, góc nghiêng, khối lượng băng và con lăn trên mỗi mét, hệ số ma sát. Công cụ tính lực kéo, công suất trục, công suất động cơ và gợi ý cỡ động cơ chuẩn kế tiếp.</span><span class="en"><b>Power:</b> enter length, incline angle, belt and idler mass per metre and friction factor. The tool gives pull force, shaft power, motor power and suggests the next standard motor size.</span></li><li><span class="vi">Công thức đơn giản hóa theo cách làm của DIN 22101/ISO 5048 cho băng ngắn và trung bình, dùng để ước tính nhanh. Băng dài, tải nặng hoặc dốc lớn cần tính thiết kế đầy đủ.</span><span class="en">Simplified formulas in the spirit of DIN 22101 / ISO 5048 for short and medium conveyors, for quick estimates. Long, heavy or steep conveyors need a full design calculation.</span></li></ol></details></section>
+
+<section class="card"><h2><span class="vi">1. Tốc độ băng tải</span><span class="en">1. Belt speed</span></h2>
+<div class="grid">
+<div><label><span class="vi">Cách xác định tốc độ</span><span class="en">How to determine speed</span></label><select id="sm" onchange="render()"><option value="direct" data-vi="Nhập trực tiếp (m/s)" data-en="Enter directly (m/s)">Nhập trực tiếp (m/s)</option><option value="drive" data-vi="Tính từ động cơ, hộp số, tang" data-en="Derive from motor, gearbox, drum">Tính từ động cơ, hộp số, tang</option></select></div>
+<div class="sp1"><label><span class="vi">Tốc độ băng (m/s)</span><span class="en">Belt speed (m/s)</span></label><input id="v" type="number" step="any" min="0" value="1.0" oninput="render()"></div>
+<div class="sp2"><label><span class="vi">Vòng/phút động cơ ở tần số định mức</span><span class="en">Motor rpm at rated frequency</span></label><input id="mr" type="number" step="any" min="0" value="1450" oninput="render()"></div>
+<div class="sp2"><label><span class="vi">Tỉ số truyền hộp số (i)</span><span class="en">Gearbox ratio (i)</span></label><input id="ir" type="number" step="any" min="0" value="30" oninput="render()"></div>
+<div><label><span class="vi">Đường kính tang chủ động (mm)</span><span class="en">Drive drum diameter (mm)</span></label><input id="dd" type="number" step="any" min="0" value="250" oninput="render()"></div>
+<div class="sp2"><label><span class="vi">Tần số biến tần chạy (Hz)</span><span class="en">VFD running frequency (Hz)</span></label><input id="fo" type="number" step="any" min="0" value="50" oninput="render()"></div>
+<div class="sp2"><label><span class="vi">Tần số định mức động cơ (Hz)</span><span class="en">Motor rated frequency (Hz)</span></label><input id="fr" type="number" step="any" min="0" value="50" oninput="render()"></div>
+</div></section>
+<section class="card"><h2><span class="vi">2. Tải và năng suất</span><span class="en">2. Load and capacity</span></h2>
+<div class="grid">
+<div><label><span class="vi">Cách mô tả tải</span><span class="en">How the load is described</span></label><select id="lm" onchange="render()"><option value="direct" data-vi="Biết kg trên mỗi mét băng" data-en="Known kg per metre of belt">Biết kg trên mỗi mét băng</option><option value="bulk" data-vi="Hàng rời: tiết diện &times; khối lượng riêng" data-en="Bulk: cross-section &times; density">Hàng rời: tiết diện &times; khối lượng riêng</option><option value="piece" data-vi="Hàng rời rạc: khối lượng kiện và bước đặt" data-en="Piece goods: piece mass and pitch">Hàng rời rạc: khối lượng kiện và bước đặt</option><option value="cap" data-vi="Biết năng suất yêu cầu (t/h)" data-en="Known required capacity (t/h)">Biết năng suất yêu cầu (t/h)</option></select></div>
+<div class="lm_direct"><label><span class="vi">Tải trên mét băng q (kg/m)</span><span class="en">Line load q (kg/m)</span></label><input id="q" type="number" step="any" min="0" value="50" oninput="render()"></div>
+<div class="lm_bulk"><label><span class="vi">Tiết diện hàng trên băng (m&sup2;)</span><span class="en">Material cross-section on belt (m&sup2;)</span></label><input id="ar" type="number" step="any" min="0" value="0.05" oninput="render()"></div>
+<div class="lm_bulk"><label><span class="vi">Khối lượng riêng (t/m&sup3;)</span><span class="en">Bulk density (t/m&sup3;)</span></label><input id="rho" type="number" step="any" min="0" value="1.0" oninput="render()"></div>
+<div class="lm_piece"><label><span class="vi">Khối lượng mỗi kiện (kg)</span><span class="en">Mass per piece (kg)</span></label><input id="pm" type="number" step="any" min="0" value="25" oninput="render()"></div>
+<div class="lm_piece"><label><span class="vi">Bước đặt giữa 2 kiện, tâm đến tâm (mm)</span><span class="en">Pitch between pieces, centre to centre (mm)</span></label><input id="pp" type="number" step="any" min="0" value="500" oninput="render()"></div>
+<div class="lm_cap"><label><span class="vi">Năng suất yêu cầu (tấn/giờ)</span><span class="en">Required capacity (t/h)</span></label><input id="qc" type="number" step="any" min="0" value="120" oninput="render()"></div>
+</div></section>
+<section class="card"><h2><span class="vi">3. Công suất</span><span class="en">3. Power</span></h2>
+<div class="grid">
+<div><label><span class="vi">Chiều dài băng dọc theo mặt nghiêng L (m)</span><span class="en">Conveyor length along the slope L (m)</span></label><input id="L" type="number" step="any" min="0" value="20" oninput="render()"></div>
+<div><label><span class="vi">Góc nghiêng &delta; (&deg;), âm nếu xuống dốc</span><span class="en">Incline &delta; (&deg;), negative if downhill</span></label><input id="dg" type="number" step="any" value="0" oninput="render()"></div>
+<div><label><span class="vi">Khối lượng băng qb (kg/m)</span><span class="en">Belt mass qb (kg/m)</span></label><input id="qb" type="number" step="any" min="0" value="10" oninput="render()"></div>
+<div><label><span class="vi">Khối lượng phần quay của con lăn, nhánh tải + nhánh về, qr (kg/m)</span><span class="en">Idler rotating mass, carry + return, qr (kg/m)</span></label><input id="qr" type="number" step="any" min="0" value="15" oninput="render()"></div>
+<div><label><span class="vi">Hệ số ma sát f (thường 0,02-0,03)</span><span class="en">Friction factor f (typically 0.02-0.03)</span></label><input id="fk" type="number" step="any" min="0" value="0.022" oninput="render()"></div>
+<div><label><span class="vi">Hệ số lực cản phụ C (1,05-1,9; băng ngắn lớn hơn)</span><span class="en">Secondary resistance factor C (1.05-1.9; larger for short belts)</span></label><input id="C" type="number" step="any" min="1" value="1.5" oninput="render()"></div>
+<div><label><span class="vi">Lực cản đặc biệt Fs (N): gạt, máng, chắn bụi</span><span class="en">Special resistances Fs (N): scrapers, skirts, ploughs</span></label><input id="fs" type="number" step="any" min="0" value="0" oninput="render()"></div>
+<div><label><span class="vi">Hiệu suất truyền động &eta; (0,8-0,92)</span><span class="en">Drive efficiency &eta; (0.8-0.92)</span></label><input id="et" type="number" step="any" min="0" max="1" value="0.85" oninput="render()"></div>
+<div><label><span class="vi">Hệ số dự trữ công suất</span><span class="en">Power service factor</span></label><input id="sf" type="number" step="any" min="1" value="1.25" oninput="render()"></div>
+<div><label><span class="vi">Hệ số ma sát tang-băng &mu;</span><span class="en">Drum-belt friction &mu;</span></label><input id="mu" type="number" step="any" min="0" value="0.35" oninput="render()"></div>
+<div><label><span class="vi">Góc ôm tang chủ động (&deg;)</span><span class="en">Wrap angle on drive drum (&deg;)</span></label><input id="wr" type="number" step="any" min="0" max="360" value="210" oninput="render()"></div>
+<div><label><span class="vi">Bề rộng băng (mm)</span><span class="en">Belt width (mm)</span></label><input id="bw" type="number" step="any" min="0" value="500" oninput="render()"></div>
+<div><label><span class="vi">Công suất động cơ đang có (kW), để so sánh</span><span class="en">Installed motor power (kW), to compare</span></label><input id="mk" type="number" step="any" min="0" value="" placeholder="" oninput="render()"></div>
+</div></section>
+<section class="card"><h2><span class="vi">Kết quả</span><span class="en">Results</span></h2><div id="msg"></div><div class="tiles" id="tiles"></div></section>
+<section class="card"><h2><span class="vi">Công thức</span><span class="en">Formulas</span></h2><ul class="note">
+<li><span class="vi">Tốc độ: v = &pi;&middot;D&middot;n/60, với n = vòng/phút động cơ &divide; i &times; (f/f<sub>định mức</sub>).</span><span class="en">Speed: v = &pi;&middot;D&middot;n/60, with n = motor rpm &divide; i &times; (f/f<sub>rated</sub>).</span></li><li><span class="vi">Năng suất: Q(t/h) = 3,6 &times; q &times; v; hàng rời q = A&times;&rho;&times;1000; kiện q = m &divide; bước (m).</span><span class="en">Capacity: Q(t/h) = 3.6 &times; q &times; v; bulk q = A&times;&rho;&times;1000; pieces q = m &divide; pitch (m).</span></li><li><span class="vi">Lực cản chính: F<sub>c</sub> = f&middot;L&middot;g&middot;[qr + (2&middot;qb + q)&middot;cos&delta;]. Lực nâng: F<sub>n</sub> = q&middot;g&middot;L&middot;sin&delta;.</span><span class="en">Main resistance: F<sub>m</sub> = f&middot;L&middot;g&middot;[qr + (2&middot;qb + q)&middot;cos&delta;]. Lift force: F<sub>l</sub> = q&middot;g&middot;L&middot;sin&delta;.</span></li><li><span class="vi">Lực kéo tổng: F<sub>e</sub> = C&middot;F<sub>c</sub> + F<sub>n</sub> + F<sub>s</sub>. Công suất trục P = F<sub>e</sub>&middot;v/1000 (kW); động cơ = P &times; hệ số dự trữ &divide; &eta;.</span><span class="en">Effective pull: F<sub>e</sub> = C&middot;F<sub>m</sub> + F<sub>l</sub> + F<sub>s</sub>. Shaft power P = F<sub>e</sub>&middot;v/1000 (kW); motor = P &times; service factor &divide; &eta;.</span></li><li><span class="vi">Lực căng: T1 = F<sub>e</sub>&middot;e<sup>&mu;&alpha;</sup>/(e<sup>&mu;&alpha;</sup> &minus; 1), T2 = F<sub>e</sub>/(e<sup>&mu;&alpha;</sup> &minus; 1) (Euler-Eytelwein, &alpha; tính bằng rad). Mômen tang = F<sub>e</sub>&middot;D/2.</span><span class="en">Tensions: T1 = F<sub>e</sub>&middot;e<sup>&mu;&alpha;</sup>/(e<sup>&mu;&alpha;</sup> &minus; 1), T2 = F<sub>e</sub>/(e<sup>&mu;&alpha;</sup> &minus; 1) (Euler-Eytelwein, &alpha; in rad). Drum torque = F<sub>e</sub>&middot;D/2.</span></li><li><span class="vi">Nếu F<sub>e</sub> &lt; 0 (xuống dốc, tải kéo ngược), băng sẽ chạy quá tốc và động cơ làm việc ở chế độ hãm: cần phanh hoặc biến tần hãm tái sinh, không chọn công suất theo kết quả này.</span><span class="en">If F<sub>e</sub> &lt; 0 (downhill, load drives the belt) the belt will overspeed and the motor works as a brake: you need a brake or regenerative drive; do not size the motor from this result.</span></li></ul></section>
+
+</main>
+<footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
+<script>
+var LANG='vi';
+const requested=new URLSearchParams(location.search).get('lang');
+try{LANG=localStorage.getItem('eiw-et1-lang')||LANG}catch(e){}
+LANG=(requested||LANG)==='en'?'en':'vi';
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){const x=g(id).value.trim().replace(',','.');return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&Math.abs(+x)<=1e100?+x:NaN}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+function copyText(t,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent=T('Đã chép','Copied');setTimeout(function(){btn.textContent=o},1200)}};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}catch(e){fallbackCopy(t);done()}}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+function applyLang(){
+  g('mk').placeholder=T('Tùy chọn','Optional');
+  document.querySelector('.home').href=LANG==='en'?'../../en/':'../../';
+  document.querySelector('.back').href='../index.html?lang='+LANG;
+  document.title='EIW ET42 · '+document.querySelector('h1 .'+LANG).textContent;
+  document.body.classList.toggle('en',LANG==='en');document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-vi]');
+  for(var i=0;i<els.length;i++)els[i].textContent=LANG==='en'?els[i].getAttribute('data-en'):els[i].getAttribute('data-vi');
+  var bs=document.querySelectorAll('.lang button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===LANG);
+  if(window.render)render();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('eiw-et1-lang',l);history.replaceState(null,'','?lang='+l)}catch(e){}applyLang()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+var STD=[0.18,0.25,0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315];
+function setv(cls,show){var e=document.getElementsByClassName(cls);for(var i=0;i<e.length;i++)e[i].classList.toggle('hide',!show)}
+function render(){
+  var sm=g('sm').value,lm=g('lm').value,msg=g('msg'),tiles=g('tiles'),errs=[],warn=[];
+  setv('sp1',sm==='direct');setv('sp2',sm==='drive');
+  setv('lm_direct',lm==='direct');setv('lm_bulk',lm==='bulk');setv('lm_piece',lm==='piece');setv('lm_cap',lm==='cap');
+  var D=num('dd')/1000,v,nd=NaN;
+  if(sm==='direct'){v=num('v');if(!(v>0))errs.push(T('Tốc độ băng phải lớn hơn 0.','Belt speed must be greater than 0.'))}
+  else{var mr=num('mr'),ir=num('ir'),fo=num('fo'),fr=num('fr');
+    if(!(mr>0&&ir>0&&D>0&&fo>0&&fr>0))errs.push(T('Vòng/phút, tỉ số truyền, đường kính tang và tần số phải lớn hơn 0.','Rpm, ratio, drum diameter and frequencies must be greater than 0.'));
+    else{nd=mr/ir*(fo/fr);v=Math.PI*D*nd/60}}
+  if(isNaN(v)&&!errs.length)errs.push(T('Hãy nhập tốc độ hợp lệ.','Enter a valid speed.'));
+  var q=NaN,L=num('L'),dg=num('dg'),qb=num('qb'),qr=num('qr'),fk=num('fk'),C=num('C'),fs=num('fs'),et=num('et'),sf=num('sf'),mu=num('mu'),wr=num('wr'),bw=num('bw');
+  if(sm==='direct'&&!(D>0))errs.push(T('Đường kính tang phải dương.','Drum diameter must be positive.'));
+  if(!(mu>0&&wr>0&&wr<=360&&bw>0))errs.push(T('Cần μ và bề rộng dương, góc ôm trên 0° đến 360°.','Use positive friction and width, and a wrap angle above 0° up to 360°.'));
+  if(g('mk').validity.badInput||(g('mk').value!==''&&!(num('mk')>0)))errs.push(T('Công suất động cơ phải dương.','Motor power must be positive.'));
+  if(lm==='piece'&&!(num('pm')>0&&num('pp')>0))errs.push(T('Khối lượng kiện và bước đặt phải dương.','Piece mass and pitch must be positive.'));
+  if(lm==='bulk'&&!(num('ar')>0&&num('rho')>0))errs.push(T('Tiết diện và khối lượng riêng phải dương.','Area and density must be positive.'));
+  if(!errs.length){
+    if(lm==='direct')q=num('q');
+    else if(lm==='bulk')q=num('ar')*num('rho')*1000;
+    else if(lm==='piece')q=num('pm')/(num('pp')/1000);
+    else q=num('qc')/(3.6*v);
+    if(!(q>=0)||!isFinite(q))errs.push(T('Thông số tải chưa hợp lệ (tải phải không âm).','Load inputs are not valid (load must be nonnegative).'));
+  }
+  if(!(L>0))errs.push(T('Chiều dài băng phải lớn hơn 0.','Conveyor length must be greater than 0.'));
+  if(isNaN(dg)||Math.abs(dg)>35)errs.push(T('Góc nghiêng phải trong khoảng -35&deg; đến 35&deg;.','Incline must be between -35&deg; and 35&deg;.'));
+  if(!(qb>=0&&qr>=0&&fk>=0&&C>=1&&fs>=0))errs.push(T('Kiểm tra khối lượng băng/con lăn, f, C (C &ge; 1), Fs.','Check belt/idler mass, f, C (C &ge; 1), Fs.'));
+  if(!(et>0&&et<=1&&sf>=1))errs.push(T('&eta; phải trong (0; 1] và hệ số dự trữ &ge; 1.','&eta; must be in (0, 1] and the service factor &ge; 1.'));
+  if(errs.length){msg.innerHTML='<div class="err">'+errs.join('<br>')+'</div>';tiles.innerHTML='';return}
+  msg.innerHTML='';
+  var G=9.81,d=dg*Math.PI/180,H=L*Math.sin(d);
+  var Fm=fk*L*G*(qr+(2*qb+q)*Math.cos(d)),Fl=q*G*L*Math.sin(d),Fe=C*Fm+Fl+fs;
+  var P=Fe*v/1000,Pm=P*sf/et;
+  if(![Fe,P,Pm,q*v*3.6,Fe*D,v/D,v*60,mu*wr].every(Number.isFinite)){
+    msg.innerHTML='<div class="err">'+T('Vượt phạm vi tính toán.','Result out of range.')+'</div>';tiles.innerHTML='';return
+  }
+  var Q=3.6*q*v,t=[];
+  t.push(tile(T('Tốc độ băng','Belt speed'),fmt(v,4)+' m/s',true));
+  t.push(tile(T('Tốc độ băng','Belt speed')+' (m/min)',fmt(v*60)));
+  if(!isNaN(nd))t.push(tile(T('Vòng/phút tang','Drum rpm'),fmt(nd)));
+  else if(D>0)t.push(tile(T('Vòng/phút tang','Drum rpm'),fmt(v*60/(Math.PI*D))));
+  t.push(tile(T('Năng suất','Capacity'),fmt(Q)+' t/h',true));
+  t.push(tile(T('Tải trên mét băng q','Line load q'),fmt(q)+' kg/m'));
+  if(lm==='bulk'&&num('rho')>0)t.push(tile(T('Năng suất thể tích','Volumetric capacity'),fmt(Q/num('rho'))+' m\u00b3/h'));
+  var pitchM=lm==='piece'?num('pp')/1000:NaN;
+  if(lm==='piece')t.push(tile(T('Số kiện mỗi giờ','Pieces per hour'),fmt(v/pitchM*3600)));
+  t.push(tile(T('Chiều cao nâng H','Lift height H'),fmt(H)+' m'));
+  t.push(tile(T('Lực cản chính','Main resistance'),fmt(Fm)+' N'));
+  t.push(tile(T('Lực nâng','Lift force'),fmt(Fl)+' N'));
+  t.push(tile(T('Lực kéo tổng Fe','Effective pull Fe'),fmt(Fe)+' N',true));
+  if(Fe>0){
+    t.push(tile(T('Công suất trục','Shaft power'),fmt(P,3)+' kW'));
+    t.push(tile(T('Công suất động cơ gồm dự trữ','Motor power with reserve'),fmt(Pm,3)+' kW',true));
+    var std=STD.filter(function(x){return x>=Pm*(1-4*Number.EPSILON)})[0];
+    t.push(tile(T('Động cơ chuẩn kế tiếp','Next standard motor'),std?std+' kW':T('> 315 kW','> 315 kW'),true));
+    if(D>0)t.push(tile(T('Mômen tại tang','Drum torque'),fmt(Fe*D/2)+' N\u00b7m'));
+    var a=wr*Math.PI/180,ex=Math.expm1(mu*a);
+    if(mu>0&&a>0){var T2=Fe/ex,T1=Fe+T2;
+      if(!Number.isFinite(T1)||!Number.isFinite(T1/bw)){tiles.innerHTML='';msg.textContent=T('Vượt phạm vi lực căng.','Tension out of range.');return}
+      t.push(tile(T('T1 tối thiểu chống trượt','Minimum tight-side tension T1'),fmt(T1)+' N'));
+      t.push(tile(T('T2 tối thiểu chống trượt','Minimum slack-side tension T2'),fmt(T2)+' N'));
+      if(bw>0)t.push(tile(T('T1 trên bề rộng băng','T1 per belt width'),fmt(T1/bw)+' N/mm'))}
+    t.push(tile(T('Công suất động cơ chưa dự trữ','Motor power before reserve'),fmt(P/et,4)+' kW'));
+    var mk=num('mk');
+    if(mk>0){var u=Pm/mk*100;msg.innerHTML='<div class="'+(u>100?'err':(u>85?'warn':'ok'))+'">'+T('Động cơ '+fmt(mk)+' kW: yêu cầu gồm dự trữ ','Motor '+fmt(mk)+' kW: demand including reserve ')+fmt(u,3)+'%'+(u>100?T(' - KHÔNG đủ công suất.',' - NOT sufficient.'):(u>85?T(' - gần đầy tải, nên chừa thêm.',' - close to full load, keep more margin.'):T(' - đạt yêu cầu công suất tĩnh.',' - meets steady-state power estimate.')))+'</div>'}
+  }else{
+    if(Fe<0)t.push(tile(T('Công suất hãm cơ tại tang','Mechanical braking power at drum'),fmt(-P,4)+' kW'));
+    if(Fe===0)msg.innerHTML='<div class="warn">'+T('Fe = 0. Lực cân bằng ở tốc độ ổn định. Cần kiểm tra khởi động riêng.','Fe = 0. Forces balance at steady speed. Check starting separately.')+'</div>';
+    else msg.innerHTML='<div class="warn">'+T('Fe &lt; 0: tải kéo băng xuống dốc, động cơ làm việc ở chế độ hãm. Cần phanh hoặc hãm tái sinh; bỏ qua công suất động cơ bên dưới.','Fe &lt; 0: the load drives the belt downhill and the motor acts as a brake. A brake or regenerative drive is needed; ignore motor power sizing.')+'</div>';
+  }
+  tiles.innerHTML=t.join('');
+}
+</script>
+</body></html>
