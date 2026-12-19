@@ -2,12 +2,56 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T12:37:02+07:00</updated>
+  <updated>2026-12-19T14:28:07+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
+    <title>EIW Electronics Lab — Interactive electronics experiments</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
+    <summary>Browse electronics experiments by topic, change component values and observe waveforms. Run simulations online or download individual HTML files to study offline.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html</id>
+    <title>EIW · Đèn giao thông mô hình dùng CD4017B</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html</id>
+    <title>EIW · Báo cửa mở có nhớ bằng cổng NAND</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html</id>
+    <title>EIW · Đếm sản phẩm bằng LED 7 đoạn</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html</id>
+    <title>EIW · Một nút nhấn bật và tắt đèn</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html</id>
+    <title>EIW · Đèn báo nhấp nháy dùng cổng Schmitt</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>EIW Electronics Lab — Phòng thực hành điện tử</title>
+    <updated>2026-12-19T14:28:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Tìm bài thực hành theo chủ đề, thay đổi linh kiện và quan sát dạng sóng. Mở mô phỏng trực tuyến hoặc tải từng bài HTML để học ngoại tuyến.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf</id>
     <title>Ghép tầng (PDF)</title>
@@ -20,26 +64,12 @@
     <updated>2026-12-19T12:37:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-EN.pdf" rel="alternate" />
   </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
-    <title>EIW Electronics Lab — Interactive electronics experiments</title>
-    <updated>2026-12-19T12:25:31+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
-    <summary>Browse electronics experiments by topic, change component values and observe waveforms. Run simulations online or download individual HTML files to study offline.</summary>
-  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-13_PhoiHopTroKhang_BJT_v1.html</id>
     <title>AMP-13 · Phối hợp trở kháng trong mạch BJT | EIW Electronics Lab</title>
     <updated>2026-12-19T12:25:31+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-13_PhoiHopTroKhang_BJT_v1.html" rel="alternate" />
     <summary>Đo điện áp và công suất trên tải khi ghép qua tụ, dùng tầng đệm Q2 hoặc biến áp T1. Impedance matching in a BJT circuit. Measure load voltage and power with capacitor coupling, a Q2 emitter follower or a T1 transformer.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>EIW Electronics Lab — Phòng thực hành điện tử</title>
-    <updated>2026-12-19T12:25:31+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Tìm bài thực hành theo chủ đề, thay đổi linh kiện và quan sát dạng sóng. Mở mô phỏng trực tuyến hoặc tải từng bài HTML để học ngoại tuyến.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
@@ -160,35 +190,5 @@
     <title>BJT (PDF)</title>
     <updated>2026-12-19T11:06:25+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_16_Nguon_xung_cach_ly_Forward_220VAC_12VDC.html</id>
-    <title>EIW · Power_16 · Nguồn xung cách ly Forward · 220 VAC → 12 VDC</title>
-    <updated>2026-12-19T10:26:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_16_Nguon_xung_cach_ly_Forward_220VAC_12VDC.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_15_Nguon_xung_cach_ly_Flyback_220VAC_12VDC.html</id>
-    <title>EIW · Power_15 · Nguồn xung cách ly Flyback · 220 VAC → 12 VDC</title>
-    <updated>2026-12-19T10:26:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_15_Nguon_xung_cach_ly_Flyback_220VAC_12VDC.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_14_Nguon_xung_thuc_te_LM2596_ADJ.html</id>
-    <title>EIW · Power_14 · Nguồn xung thực tế dùng LM2596-ADJ</title>
-    <updated>2026-12-19T10:26:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_14_Nguon_xung_thuc_te_LM2596_ADJ.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_13_Nguon_xung_cach_ly_Full_Bridge.html</id>
-    <title>EIW · Power_13 · Nguồn xung cách ly Full-Bridge (cầu toàn phần)</title>
-    <updated>2026-12-18T21:06:00+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_13_Nguon_xung_cach_ly_Full_Bridge.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_12_Nguon_xung_cach_ly_Half_Bridge.html</id>
-    <title>EIW · Power_12 · Nguồn xung cách ly Half-Bridge (bán cầu)</title>
-    <updated>2026-12-18T20:56:05+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_12_Nguon_xung_cach_ly_Half_Bridge.html" rel="alternate" />
   </entry>
 </feed>

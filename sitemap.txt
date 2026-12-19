@@ -180,3 +180,8 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/catalog/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-13_PhoiHopTroKhang_BJT_v1.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html
