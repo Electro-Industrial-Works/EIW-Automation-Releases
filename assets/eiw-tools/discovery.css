@@ -1,0 +1,22 @@
+.catalog-head {background:var(--dark);color:white}
+.catalog-head .wrap {display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4rem;flex-wrap:wrap;padding-block:.7rem}
+.catalog-head a {color:white;font-weight:650}
+.catalog-head nav {display:flex;gap:1rem;align-items:center}
+.catalog-head [aria-current] {text-decoration:underline;text-underline-offset:.25em}
+.catalog-main {max-width:62rem;padding-block:2rem 4rem}
+.catalog-main h1 {font-size:clamp(2.25rem,5vw,3.4rem)}
+.catalog-main h2 {margin-block:1.75rem .65rem}
+.catalog-main a:hover {text-decoration:underline}
+.catalog-panel {background:white;border:1px solid var(--line);border-radius:1rem;margin-top:1.25rem;padding:clamp(1rem,3vw,1.5rem)}
+.catalog-filter {display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+.catalog-filter label {display:grid;gap:.35rem;flex:1;min-width:9rem;font-weight:600}
+.catalog-filter label:first-child {flex:3;min-width:min(100%,17rem)}
+.catalog-filter :is(input,select,button) {min-height:2.75rem;border:1px solid #aebfcb;border-radius:.5rem;padding:.48rem .7rem;background:white;width:100%}
+.catalog-filter button {background:var(--teal);color:white;font-weight:700;width:auto}
+.catalog-status {margin-block:.6rem;color:var(--muted)}
+.catalog-list {list-style:none;padding:0}
+.catalog-list li {border-top:1px solid var(--line);padding:.85rem 0;overflow-wrap:anywhere}
+.catalog-list a {font-size:1.08rem;font-weight:680}
+.catalog-list p {margin-top:.25rem}
+.catalog-meta {color:var(--muted);font-size:.88rem}
+.catalog-feed {font-size:.95rem}
