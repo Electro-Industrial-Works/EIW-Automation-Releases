@@ -204,7 +204,7 @@ function componentCircuit(res){
     title='RC';
     buttons='<div class="rc-switch">'+['Nạp|Charge','Xả|Discharge'].map((name,i)=>'<button type="button" data-charge="'+(1-i)+'" aria-pressed="'+(charging===!i)+'">'+tr(name)+'</button>').join('')+'</div>';
     drawing=source(46,104)+text(68,64,'U')+path('M46 84V32H121M46 124V175H288M121 119V175M172 76H208M252 76H354M288 76V106M288 150V175')+
-      part(230,76,false)+part(288,128,true,true)+text(230,54,'R')+text(319,133,'C')+ground(121,175)+text(354,60,'U꜀')+
+      part(230,76,false)+part(288,128,true,true)+text(230,54,'R')+text(319,133,'C')+ground(121,175)+text(354,60,'Uc')+
       dot(288,76)+dot(354,76)+dot(121,175)+dot(121,32)+dot(121,119)+dot(172,76)+
       '<path stroke="#007968" stroke-width="4" d="M172 76L121 '+(charging?32:119)+'"/>';
     parts=['R = '+fmt('r','kΩ'),'C = '+fmt('c','µF'),'τ = '+out(0)];
