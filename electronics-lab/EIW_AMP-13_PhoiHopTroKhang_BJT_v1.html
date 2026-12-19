@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMP-13 · Phối hợp trở kháng trong mạch BJT | EIW Electronics Lab</title>
+<style>
+:root{color-scheme:light;--bg:#eff3f8;--card:white;--ink:#162844;--mut:#50637b;--line:#d7e1ed;--blue:#185bcb;--tint:#eaf2ff;--green:#007960;--gold:#aa5200;--red:#b23a21;--pale:#fff1da;--wire:#233c56;--sub:#f6f9fd;--dot:#dce4f0;--shade:0 2px 5px #10295406}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1320;--card:#152135;--ink:#edf4ff;--mut:#abc0dc;--line:#334661;--blue:#86b9ff;--tint:#203959;--green:#50deb6;--gold:#ffba73;--red:#ffb090;--pale:#442c1e;--wire:#d9e6f7;--sub:#112035;--dot:#293a50;--shade:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.43 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button,select,.num{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 10px;min-height:32px}
+button,select,summary,input[type=range],input[type=checkbox],label:has(input[type=checkbox]){cursor:pointer}
+button{font-weight:600;line-height:1.3}button:hover,select:hover,.num:focus,button:focus-visible{border-color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.primary,.seg button[aria-pressed=true]{background:#185bcb;color:white;border-color:#185bcb}button.primary:hover{background:#114ba9}button:disabled{opacity:.5;cursor:default}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top,main{width:min(100%,1650px);margin:auto;padding:0 clamp(10px,1.55vw,28px)}
+.top,.row,.line,.seg,.inline,.mark{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.top{min-height:72px;padding-block:10px;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;border-right:1px solid var(--line);padding-right:18px;line-height:1.1}
+.logo{display:inline-grid;place-items:center;background:#185bcb;color:white;font-weight:900;font-size:20px;letter-spacing:-.6px;border-radius:9px;width:59px;height:40px}.brand span:last-child{font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(18px,1.45vw,24px);line-height:1.25;letter-spacing:-.4px}
+.kicker{color:var(--blue);font-size:11px;letter-spacing:1.25px;font-weight:800;margin-bottom:2px}.tools{margin-left:auto}
+.seg{gap:2px;background:var(--sub);border:1px solid var(--line);padding:3px;border-radius:9px;flex-wrap:nowrap}
+.seg button{background:transparent;border:1px solid transparent;color:var(--mut);font-size:13px;padding:5px 10px;min-height:28px;border-radius:6px}.seg button:hover{color:var(--blue);border-color:var(--blue)}.seg button[aria-pressed=true]:hover{color:white}
+main{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(406px,1fr);gap:13px;padding-block:14px 38px;align-items:stretch}
+section,details.panel,dialog{min-width:0;border-radius:13px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shade);padding:14px 16px}
+.wide{grid-column:1/-1}.row{justify-content:space-between;gap:8px}.line{gap:14px}h2{font-size:16px;letter-spacing:-.22px}h3{font-size:14px}.minor,small{font-size:12px;color:var(--mut)}.hint{font-size:13px;color:var(--mut)}
+#circuit,#controls{display:flex;flex-direction:column;gap:10px}
+.scroll{overflow:auto;min-width:0}#sheet{border:1px solid var(--line);background:radial-gradient(var(--dot) .8px,transparent 1px) 0 0/16px 16px;border-radius:9px;flex:1;display:grid;align-items:center;position:relative}
+#schem{display:block;min-width:740px;width:100%;font-size:16px;font-weight:600;overflow:visible}
+#schem text{fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+#schem .value{fill:var(--blue);font-size:15px;font-weight:650}#schem .small{font-size:14px;fill:var(--mut)}
+#schem .w,#schem .ac,#schem .rail{stroke:var(--wire);stroke-width:2.25;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#schem .ac{stroke:var(--blue);stroke-width:2.6}#schem .rail{stroke:var(--red)}#schem .j{fill:var(--wire)}#schem .plus{fill:var(--red);font-size:16px}#schem .solid{fill:var(--card);stroke:var(--wire);stroke-width:1.8}
+#schem .hit{fill:transparent;stroke:transparent;stroke-width:1.3}
+#schem g[role=button]{cursor:pointer;outline:none}#schem g[role=button]:is(:focus-visible,:hover) .hit{stroke:var(--blue);stroke-dasharray:4 3;fill:var(--tint);fill-opacity:.5}
+#schem .tp text{font-size:14px;stroke:none;fill:var(--probe);font-weight:750}#schem .tp{--probe:var(--green)}#schem .chosen{--probe:var(--gold)}
+#schem .chosen text{fill:white}#schem .tp:focus-visible rect,#schem .tp:hover rect{stroke-width:2.7}
+#dc{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;font-size:13px}#dc b{color:var(--green)}.led{display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#controls{gap:8px}.adjust{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;flex:1;align-content:space-evenly}.ctl{min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 5px;border-radius:5px}
+.ctl>label{font-size:13px;font-weight:600;line-height:1.22}.unit{font-size:12px;color:var(--mut);padding-right:1px}
+.num{width:70px;min-height:28px;padding:3px 6px;text-align:right;color:var(--blue);font-weight:700;font-size:13px}
+.ctl input[type=range]{width:100%;grid-column:1/-1;margin:0;height:16px;accent-color:#2166d8}.ctl:focus-within{background:var(--tint);outline:4px solid var(--tint)}.ctl i{font-size:12px;color:var(--mut);font-style:normal}
+.editval{display:flex;align-items:center;gap:4px}
+.ctrlfoot{background:var(--sub);padding:9px 11px;border-radius:8px;font-size:13px;line-height:1.5;color:var(--mut)}.ctrlfoot b{color:var(--ink)}#editnote:empty{display:none}#editnote{color:var(--red);font-size:12px}#match{font-size:12px;padding:4px 7px;min-height:28px;color:var(--blue);white-space:nowrap}
+#summary{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sub);border-radius:9px;border:1px solid var(--line);padding:9px 0}
+#summary>div{padding:0 11px;border-left:1px solid var(--line)}#summary>div:first-child{border:0}
+#summary strong{display:block;font-size:clamp(16px,1.44vw,22px);letter-spacing:-.35px;white-space:nowrap;line-height:1.27}
+#summary div:nth-child(2) strong{color:var(--green)}#summary small{display:block;font-weight:500}
+.scopeRow{font-size:13px}.scopeRow select{padding:4px 6px;min-height:30px;font-size:13px;max-width:172px}
+label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:5px}input[type=checkbox]{margin:0;accent-color:#185bcb}
+canvas{display:block;width:100%}#scope{height:clamp(176px,14vw,224px);cursor:crosshair}#screen{background:#0b192a;border-radius:9px;overflow:hidden;color:#dae6f5;margin-top:10px}
+#legend,#read{display:flex;gap:6px 17px;align-items:center;flex-wrap:wrap;padding:7px 12px;font-size:12px;font-weight:600}
+#read{justify-content:space-between;color:#c2d4eb;font-size:12px;font-weight:400}#legend .a{color:#55e5c1}#legend .b{color:#ffbf64}
+#run{min-width:81px}#warning,#meaning{padding:8px 10px;background:var(--tint);border-radius:7px;margin-top:9px;font-size:13px}
+#warning.warn,.warn{background:var(--pale)!important;color:var(--red)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}th{color:var(--mut);font-weight:600;font-size:12px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}tr.active{background:var(--tint);color:var(--blue);font-weight:700}td button{background:none;min-height:24px;border:none;color:var(--blue);padding:1px 0}td button:hover{text-decoration:underline}
+#compare{margin-top:9px}#compare td{font-size:13px}#compare td:nth-child(4){font-weight:700}.bar{height:4px;margin-top:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar div{background:var(--green);height:100%;border-radius:3px}
+#plot{height:204px;margin:7px 0}#graph{padding-top:10px}.textbtn{font-size:13px;color:var(--blue);min-height:28px;padding:4px 8px}.tiny{font-size:12px}
+summary{font-size:15px;font-weight:650;color:var(--ink)}summary::marker{color:var(--blue)}
+details[open]>summary{margin-bottom:11px}#labs .seg{flex-wrap:wrap;width:fit-content;margin:6px 0 12px}#labs .seg button{font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+ol,ul{padding-left:21px;margin:7px 0}li{margin:4px 0}.exercise{background:var(--sub);border-radius:10px;padding:13px 16px}#labs h3,dialog h3,.two h3{color:var(--blue);margin:3px 0 6px}
+#answer{margin-top:12px}#answer summary{font-size:14px;color:var(--blue)}.math{font-family:Consolas,monospace;font-size:13px;background:var(--sub);padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:6px 0}
+#record{max-height:275px}#record table{font-size:12px}#notes{line-height:1.6}dialog{max-height:88vh;max-width:min(650px,94vw);padding:20px;color:var(--ink)}dialog::backdrop{background:#071a356e}dialog h3{margin-top:16px}dialog p{margin:6px 0}
+[hidden]{display:none!important}#footnote{padding-top:2px}
+@media(min-width:1450px){#schem{max-height:410px}.ctl>label,.num{font-size:14px}#compare td{font-size:14px}}
+@media(max-width:1220px){main{grid-template-columns:minmax(0,1.6fr) minmax(368px,1fr);gap:10px}section,details.panel{padding:11px}.adjust{gap:10px}.num{width:63px}.seg button{padding:5px 7px}.top{gap:10px}.brand{padding-right:10px}#schem{min-width:650px}#summary>div{padding:0 7px}.scopeRow{gap:6px}td,th{padding:7px 4px}.tools{gap:6px}}
+@media(max-width:1040px){main{grid-template-columns:minmax(0,1fr)}.brand span:last-child{display:none}.adjust{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px}.top{gap:9px}#schem{min-width:720px}.tools{margin-left:0}.ctrlfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#screen canvas{height:200px}}
+@media(max-width:730px){.two{grid-template-columns:1fr}.top{display:grid;grid-template-columns:auto 1fr;gap:8px}.brand{border:0;padding:0}.tools{grid-column:1/-1;justify-content:space-between}.tools button{font-size:12px;padding:5px 7px}.adjust{grid-template-columns:1fr 1fr;gap:10px}.num{width:59px}.ctl>label{font-size:12px}#circuit .seg{width:100%}#circuit .seg button{flex:1;padding-inline:3px;font-size:12px}#summary{grid-template-columns:1fr 1fr;gap:8px}#summary>div:nth-child(3){border:0}h1{font-size:17px}main{padding-top:10px}#dc{gap:4px 9px;font-size:12px}#schem{min-width:700px}.scopeRow{gap:7px}.row{gap:6px}#legend,#read{gap:4px 9px;padding:6px 9px}.line{gap:7px}}
+@media(max-width:405px){.ctl>label{grid-column:1/-1}.ctl .editval{grid-column:1/-1}.ctl .num{width:77px}.logo{width:47px;font-size:17px}.seg button{white-space:normal}.tools button{font-size:11px;padding:5px}.top{padding-inline:8px}#summary strong{font-size:16px}}
+.ctl:has(#v_n) .num{width:80px}#schem text.fixed{fill:var(--mut);font-size:15px}
+@media(min-width:1041px) and (max-height:930px){
+.top{min-height:57px;padding-block:7px}main{gap:9px;padding-top:9px}section,details.panel{padding:9px 12px}
+#circuit,#controls{gap:6px}#summary{padding:6px 0}#scope{height:clamp(125px,calc(46vh - 228px),185px)}
+#screen{margin-top:6px}#legend,#read{padding:4px 10px}#warning,#meaning{margin-top:6px;padding:6px 10px}
+#schem{max-height:38vh;min-height:258px}#sheet{min-height:260px}#dc{font-size:12px}
+#compare{margin-top:4px}#compare td,#compare th{padding-block:5px}#footnote{padding-top:3px}
+.adjust{gap:6px 16px}.ctrlfoot{padding:6px 9px;font-size:12px}.ctl{row-gap:1px}.ctl input[type=range]{height:15px}}
+@media(max-width:480px){#matchPanel{font-size:12px}#summary>div{padding-left:7px}.row h2{font-size:15px}}
+#zoom{display:none}
+@media(max-width:780px),(min-width:1041px) and (max-width:1160px){
+#zoom{display:inline-block;font-size:12px;color:var(--blue);padding:4px 7px;min-height:28px}
+#sheet.fit #schem{width:100%;min-width:0;min-height:0}#sheet.fit{min-height:0}
+}
+</style>
+<meta name="description" content="Đo điện áp và công suất trên tải khi ghép qua tụ, dùng tầng đệm Q2 hoặc biến áp T1. Impedance matching in a BJT circuit. Measure load voltage and power with capacitor coupling, a Q2 emitter follower or a T1 transformer.">
+<link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-13_PhoiHopTroKhang_BJT_v1.html">
+<style id="eiw-mobile-nav">
+#eiw-return{display:none}
+@media screen{
+html{scroll-padding-top:62px}
+#eiw-return{display:flex;position:sticky;top:0;z-index:25;box-sizing:border-box;align-items:center;flex:none;grid-column:1/-1;height:52px;margin:0;padding:4px max(12px,env(safe-area-inset-left),calc((100% - 1200px)/2));background:#fff;box-shadow:0 1px 0 #dce5ec,0 2px 8px #1233540d}
+#eiw-return>a{display:none;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;padding:0 14px;border:0;border-radius:10px;color:white;background:#00796e;font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a::before{content:"";width:19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#005d55}
+#eiw-return>a:focus-visible{outline:3px solid #009887;outline-offset:2px}
+}
+@media screen{
+html{scroll-padding-top:86px}
+body>header{position:sticky;top:0;z-index:25;box-shadow:0 2px 8px #1233540d}
+.eiw-line{gap:12px}
+#eiw-return{position:static;padding:0;height:auto;background:none;box-shadow:none;margin:0}
+#eiw-return>a{font-size:14px;min-height:39px;padding:0 12px;gap:6px;border-radius:8px}
+@media(max-width:1150px){.eiw-line{display:flex;flex-wrap:wrap;gap:7px 12px}
+.eiw-line>.brand{order:0}.eiw-line>.tools{display:contents}
+.eiw-line .seg{order:1;margin-left:auto}#eiw-return{order:2}
+.eiw-line>div:nth-child(2){order:3;flex:1 0 100%;display:flex;align-items:center;gap:8px}
+.eiw-line>div .kicker{font-size:10px;letter-spacing:0;white-space:nowrap;margin:0}
+.eiw-line h1{font-size:16px}
+.eiw-line .tools>button{order:4;flex:auto;min-height:30px;padding:4px}
+.eiw-line .brand{padding:0;border:0}.eiw-line .brand span:last-child{display:none}
+html{scroll-padding-top:156px}
+}
+@media(max-width:730px){.eiw-line{padding-block:6px;gap:5px 8px}.eiw-line .logo{height:33px}
+.eiw-line h1{font-size:14px}.eiw-line>div .kicker{display:none}
+#eiw-return>a{font-size:13px;min-height:35px;padding:0 9px}
+}
+@media(max-height:520px){body>header{position:static}html{scroll-padding-top:12px}}
+}
+</style>
+</head>
+<body>
+<header><div class="top eiw-line">
+<div class="brand"><span class="logo">EIW</span><span>Electronics<br>Lab</span></div>
+<div><div class="kicker">AMP-13 · BJT</div><h1 data-en="Impedance matching in a BJT circuit">Phối hợp trở kháng trong mạch BJT</h1></div>
+<div class="inline tools"><div class="seg" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
+<button id="guideBtn" data-en="Guide">Hướng dẫn</button><button id="jump" data-en="Experiments ↓">Thực hành ↓</button>
+<button id="reset" data-en="↺ Reset">↺ Đặt lại</button><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
+</div></header>
+<main>
+<section id="circuit">
+<div class="row"><h2 data-en="Circuit schematic">Sơ đồ nguyên lý</h2><button id="zoom" aria-pressed="false" aria-controls="sheet">Xem toàn mạch</button>
+<div class="seg" id="ways" role="group" aria-label="Cách ghép / Coupling"><button data-way="direct" data-en="Capacitor">Qua tụ</button><button data-way="buffer" data-en="Q2 follower">Tầng đệm Q2</button><button data-way="trafo" data-en="Transformer T1">Biến áp T1</button></div></div>
+<div class="scroll" id="sheet"><svg id="schem" viewBox="0 0 940 354" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="BJT"></svg></div>
+<div id="dc"></div>
+<div id="summary"></div>
+</section>
+<section id="controls">
+<div class="row"><h2 data-en="Circuit parameters">Thông số mạch</h2><span class="minor" data-en="Peak AC values">Biên độ AC theo đỉnh</span></div>
+<div id="params" class="adjust"></div>
+<div id="editnote" role="status"></div>
+<div class="row" id="matchPanel" hidden><span id="target"></span><button id="match" data-en="Set optimal n">Đặt n tối ưu</button></div>
+<div class="ctrlfoot" id="hints"></div>
+</section>
+<section id="osc">
+<div class="row scopeRow"><h2 data-en="Oscilloscope">Dao động ký</h2>
+<div class="inline"><label>CH2 <select id="pick" aria-label="CH2"></select></label>
+<label><input type="checkbox" id="hold"><span data-en="Hold scale">Giữ thang</span></label>
+<button id="run"></button></div></div>
+<div id="screen"><div id="legend"></div><canvas id="scope"></canvas><div id="read"></div></div>
+<div id="warning" role="status"></div>
+</section>
+<section id="comparePanel">
+<div class="row"><h2 data-en="Compare connections">So sánh cách ghép</h2><button class="textbtn" id="rec" data-en="＋ Record">＋ Ghi số đo</button></div>
+<div class="scroll" id="compare"></div>
+<div id="meaning"></div>
+<div class="minor" id="footnote"></div>
+</section>
+<details class="wide panel" id="labs" open>
+<summary data-en="Guided experiments">Thực hành có hướng dẫn</summary>
+<div class="seg" id="tabs" role="group" aria-label="Chọn thí nghiệm / Choose experiment"></div><div class="two" id="activity"></div>
+</details>
+<section id="graph">
+<div class="row"><h2 data-en="Matching curves">Đường đặc tính phối hợp</h2>
+<div class="seg" id="plots"><button data-chart="load" data-en="Load RL">Tải RL</button><button data-chart="turns" data-en="Turns ratio n">Tỉ số n</button><button data-chart="freq" data-en="Frequency">Tần số</button></div></div>
+<canvas id="plot"></canvas><div class="hint" id="plotInfo"></div></section>
+<section id="bias"><h2 data-en="DC operating points">Điểm làm việc DC</h2><div id="qtable"></div>
+<p id="zout" class="ctrlfoot"></p></section>
+<details class="wide panel" id="build"><summary data-en="Components, wiring and test points">Linh kiện, cách đấu dây và điểm đo</summary><div class="two" id="nets"></div></details>
+<details class="wide panel" id="formulas"><summary data-en="Calculations and model limits">Cách tính và giới hạn mô hình</summary><div class="two" id="notes"></div></details>
+<details class="wide panel" id="log"><summary id="logTitle"></summary><div class="row"><span class="hint" data-en="Measurements stay in this tab until you clear or reload it.">Số đo chỉ giữ trong thẻ này đến khi bạn xóa hoặc tải lại trang.</span><span class="inline"><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clear" data-en="Clear table">Xóa bảng</button></span></div><div class="scroll" id="record"></div></details>
+</main>
+<dialog id="guide" aria-labelledby="guideH"><div class="row"><h2 id="guideH" data-en="Using the lab">Hướng dẫn sử dụng</h2><button id="close" data-en="Close ×">Đóng ×</button></div><div id="guideText"></div></dialog>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s));
+let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+const t=(v,e)=>lang==='en'?e:v;
+const fmt=(v,n=4)=>Number(v.toPrecision(n)).toString().replace('-', '−');
+function eng(v,u,n=3){
+ if(Math.abs(v)<1e-16)return '0 '+u;
+ const [m,p]=[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p'],[1e-15,'f']].find(([x])=>Math.abs(v)>=.9995*x)||[1e-15,'f'];
+ return fmt(v/m,n)+' '+p+u
+}
+const V=v=>eng(v,'V'),Z=z=>eng(z,'Ω'),W=p=>eng(p,'W'),I=i=>eng(i,'A');
+const ways=['direct','buffer','trafo'];
+const nameOf=m=>({direct:t('Qua tụ','Capacitor'),buffer:t('Đệm Q2','Follower Q2'),trafo:t('Biến áp T1','Transformer T1')})[m];
+const defaults={vs:100,f:1000,rs:600,rl:330,rc:3300,c2:10,re:1000,beta:100,c3:100,n:3.1623,c1:2.2};
+let p={...defaults},way='buffer',probe='out',chart='load',exp=0,results,R,records=[];
+const pars={
+ vs:['Vs đỉnh','Vs peak','mV',0,400,1],f:['Tần số','Frequency','Hz',10,20000,1,1],
+ rs:['Nội trở Rs','Source Rs','Ω',0,10000,1],rl:['Tải RL','Load RL','Ω',8,47000,1,1],
+ rc:['RC1','RC1','Ω',1500,5600,10],c2:['Tụ C2','Cap C2','µF',.1,100,.1,1],
+ re:['RE2','RE2','Ω',680,3300,10],beta:['β của Q2','Q2 β','',60,250,1],
+ c1:['Tụ C1','Cap C1','µF',.1,100,.1,1],c3:['Tụ C3','Cap C3','µF',1,1000,1,1],n:['n = Np/Ns','n = Np/Ns','',.1,150,.0001,1]
+};
+const keys=m=>['vs','f','rs','rl','rc','c2',...(m==='buffer'?['re','beta','c3']:m==='trafo'?['n']:[]),'c1'];
+// All phasors are peak values. The two-element arrays hold real and imaginary parts.
+const {PI,abs,log10,hypot}=Math,mag=a=>hypot(a[0],a[1]),real=x=>[x,0];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const scale=(a,k)=>[a[0]*k,a[1]*k],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const div=(a,b)=>scale(mul(a,[b[0],-b[1]]),1/(b[0]**2+b[1]**2)),par=(a,b)=>div(mul(a,b),add(a,b)),rp=(a,b)=>a*b/(a+b);
+const VCC=12,VBE=.7,VT=.026,Vsat=.2;
+function bias(rt,rb,rc,re,b){
+ const th=VCC*rb/(rt+rb),r=rp(rt,rb),ib=(th-VBE)/(r+(b+1)*re);
+ const ic=b*ib,ie=ib+ic,ve=ie*re,vc=VCC-rc*ic;
+ return {b,ib,ic,ie,vc,ve,vb:ve+VBE,vce:vc-ve,r,rpi:b*VT/ic}
+}
+// Dividers, emitter resistors and permitted RC1 ensure forward-active DC bias.
+function solve(s,m){
+ const {rs,rl,rc,re,beta,n,f}=s,w=2*PI*f,cap=u=>[0,-1e6/(w*u)];
+ const q1=bias(47000,10000,rc,1000,100),q2=m==='buffer'?bias(47000,47000,0,re,beta):null;
+ const c1=cap(s.c1),c2=cap(s.c2),c3=cap(s.c3),rbe1=q1.rpi+(q1.b+1)*1000,rin=rp(q1.r,rbe1);
+ const hB=div(real(rin),add(real(rs+rin),c1)),hi1=scale(hB,q1.b/rbe1),h0=scale(hi1,-rc);
+ const branch=add(real(rl),c3);
+ let zin=real(rl),zout=add(real(rc),c2),k=real(1),ze,zb;
+ if(q2){
+   ze=par(real(re),branch);zb=add(real(q2.rpi),scale(ze,beta+1));
+   zin=par(real(q2.r),zb);
+   k=mul(div(scale(ze,beta+1),zb),div(real(rl),branch));
+   const drive=par(real(q2.r),zout);
+   zout=add(c3,par(real(re),scale(add(real(q2.rpi),drive),1/(beta+1))));
+ }else if(m==='trafo'){
+   zin=real(n*n*rl);zout=scale(zout,1/(n*n));k=real(1/n);
+ }
+ const zseen=add(c2,zin),hI=div(h0,add(real(rc),zseen));
+ const h1=mul(hI,zseen),h2=mul(hI,zin),hout=mul(h2,k),hE1=scale(hi1,1010);
+ const peak=s.vs/1000,pk=h=>scale(h,peak);
+ const sig={src:real(peak),open:pk(h0),tp1:pk(h1),tp2:pk(h2),out:pk(hout)};
+ const hB2=q2?div(h2,zb):real(0),hE2=q2?mul(scale(hB2,beta+1),ze):real(0);
+ const margins=[q1.ic/mag(hi1),(q1.vce-Vsat)/mag(sub(h1,hE1))];
+ if(q2)margins.push(q2.ic/(beta*mag(hB2)),(q2.vce-Vsat)/mag(hE2));
+ const limit=Math.min(...margins),invalid=peak>=limit,large=Math.max(peak*mag(hi1)/q1.ic,q2?peak*beta*mag(hB2)/q2.ic:0)>.35;
+ const vo=mag(sig.out),gain=mag(hout),phase=Math.atan2(hout[1],hout[0])*180/PI;
+ const power=vo**2/(2*rl),available=mag(sig.open)**2/(8*rc);
+ const nopt=Math.sqrt(mag(add(real(rc),c2))/rl);
+ return {m,q1,q2,rin,zin,zseen,zout,nopt,limit,large,invalid,sig,vo,gain,phase,power,available,ratio:gain/mag(h0),iLoad:vo/rl,h0,hi1,hI,h1,h2,hout,hB2,hE2,ze,zb,c1,c2,c3}
+}
+const label=k=>pars[k][lang==='vi'?0:1],clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function snap(k,x){
+ const [,,,lo,hi,step]=pars[k];
+ return +clamp(lo+Math.round((x-lo)/step)*step,lo,hi).toFixed(6);
+}
+function sync(){
+ for(const k of keys(way)){
+   const [,,,lo,hi,step,log]=pars[k],v=p[k];
+   $('v_'+k).value=v;$('s_'+k).value=log?Math.round(10000*log10(v/lo)/log10(hi/lo)):v;
+   $('s_'+k).setAttribute('aria-valuetext',v+' '+pars[k][2]);
+ }
+}
+function makeControls(){
+ $('editnote').textContent='';
+ $('params').innerHTML=keys(way).map(k=>{
+  const [,,u,lo,hi,step,log]=pars[k],a=label(k);
+  return `<div class="ctl"><label for="v_${k}">${a}</label><div class="editval"><input class="num" type="text" inputmode="decimal" id="v_${k}" aria-label="${a} (${u||'1'})" title="${lo} – ${hi} ${u}"><span class="unit">${u}</span></div><input type="range" aria-label="${a}" id="s_${k}" min="${log?0:lo}" max="${log?10000:hi}" step="${log?1:step}"></div>`
+ }).join('');
+ for(const k of keys(way)){
+  const [,,,lo,hi,step,log]=pars[k],v=$('v_'+k),r=$('s_'+k);
+  r.oninput=()=>{p[k]=snap(k,log?lo*(hi/lo)**(+r.value/10000):+r.value);$('editnote').textContent='';sync();refresh()};
+  v.onfocus=()=>v.select();
+  v.onkeydown=e=>{if(e.key==='Enter')v.blur();if(e.key==='Escape'){v.value=p[k];v.blur()}};
+  v.onblur=()=>{
+   const raw=v.value.trim().replace(',','.'),x=Number(raw);
+   if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)||!Number.isFinite(x)){
+     $('editnote').textContent=t('Dữ liệu không hợp lệ. Đã giữ giá trị cũ.','Invalid entry. Previous value retained.');v.value=p[k];return
+   }
+   const val=snap(k,x);
+   if(val!==x)$('editnote').textContent=label(k)+' · '+t('Đã chỉnh về ','Adjusted to ')+val+' ('+lo+' – '+hi+', '+t('bước ','step ')+step+')';
+   else if(p[k]!==val)$('editnote').textContent='';
+   if(p[k]!==val){p[k]=val;sync();refresh()}else v.value=val
+  };
+ }
+ $('matchPanel').hidden=way!=='trafo';sync()
+}
+// The signal route is drawn as wires and discrete parts. All ground symbols share 0 V.
+function drawCircuit(){
+ const text=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`,
+ path=(d,c='w')=>`<path d="${d}" class="${c}"/>`,dot=(x,y,c='j')=>`<circle cx="${x}" cy="${y}" class="${c}" r="4"/>`,
+ gnd=x=>path(`M${x-14} 320h28m-23 6h18m-13 6h8`),
+ hit=(k,x,y,a,b,g)=>`<g role="button" data-part="${k}" tabindex="0" aria-label="${t('Chỉnh ','Edit ')+label(k)}"><title>${t('Chỉnh ','Edit ')+label(k)}</title><rect x="${x}" y="${y}" width="${a}" height="${b}" rx="6" class="hit"/>${g}</g>`;
+ function rv(x,y,id,val,side=1,k=''){
+   const a=side>0?'start':'end',tx=x+side*18;
+   const shape=path(`M${x} ${y-31}v6l-8 5 16 10 -16 10 16 10 -16 10 8 5v6`)+text(tx,y-3,id,'',a)+text(tx,y+16,eng(val,'Ω',5),k?'value':'fixed',a);
+   return k?hit(k,side>0?x-14:x-96,y-32,110,64,shape):shape
+ }
+ function npn(x,y,id){
+   const g=`<g transform="translate(${x} ${y})"><circle class="solid" cx="17" r="38"/><path class="w" d="M-21 0H0 M0 -22V22 M0 -12L43 -40V-48 M0 12L43 40V48"/><path class="j" d="M43 40L27 37L34 26Z"/><path d="M0 -23V23" stroke="var(--wire)" stroke-width="4"/>${text(-30,-9,'B','small')}${text(56,-22,'C','small')}${text(55,32,'E','small')}${text(65,0,id,'','start')}${text(65,17,'NPN','small','start')}</g>`;
+   return id==='Q2'?hit('beta',x-22,y-43,138,86,g):g
+ }
+ function cap(x,y,id,u,pos=0,k=''){
+   const g=path(`M${x-5} ${y-17}v34m10 -34v34`)+text(x,y-45,id)+text(x,y-26,u+' µF','value')+(pos?text(x+16*pos,y-7,'+','plus'):'');
+   return k?hit(k,x-36,y-61,72,83,g):g
+ }
+ function tap(x,y,by,id){
+   const active=probe===id,txt={tp1:'TP1',tp2:'TP2',out:'TP3'}[id];
+   return `<g role="button" aria-label="${txt} → CH2" aria-pressed="${active}" class="tp ${active?'chosen':''}" tabindex="0" data-test="${id}"><title>${txt} → CH2</title><path d="M${x} ${y}V${by}" stroke="var(--probe)" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--probe)"/><rect x="${x-23}" y="${by-13}" width="46" height="26" rx="7" stroke="var(--probe)" stroke-width="1.6" fill="${active?'#984a00':'var(--card)'}"/>${text(x,by+5,txt)}</g>`
+ }
+ let s=text(30,30,'+12 V','plus','start')+path('M91 24H'+(way==='buffer'?708:353),'rail');
+ s+=path('M226 24V64 M226 126V223 M226 285V320 M353 24V39 M353 101V116 M353 212V223 M353 285V320')+dot(226,24)+dot(353,24);
+ s+=rv(226,95,'R1',47000)+rv(226,254,'R2',10000,-1)+rv(353,70,'RC1',p.rc,1,'rc')+rv(353,254,'RE1',1000);
+ s+=gnd(226)+gnd(353)+gnd(40);
+ s+=path('M40 202V164H65 M127 164H161 M171 164H289 M353 116H457 M467 116H525','ac')+path('M40 246V320');
+ s+=hit('vs',9,193,98,85,`<circle class="solid" cx="40" cy="224" r="22"/>`+path('M25 224q7 -19 15 0t15 0','ac')+text(71,220,'Vs','','start')+text(71,240,p.vs+' mV','value','start'));
+ s+=hit('f',53,247,97,30,text(71,267,eng(p.f,'Hz',5),'value','start'));
+ s+=hit('rs',63,103,67,77,path('M65 164h6l5 -8 10 16 10 -16 10 16 10 -16 5 8h6')+text(96,119,'Rs')+text(96,138,eng(p.rs,'Ω',4),'value'));
+ s+=cap(166,164,'C1',p.c1,1,'c1')+npn(310,164,'Q1')+dot(226,164)+dot(353,116)+cap(462,116,'C2',p.c2,0,'c2');
+ if(way==='buffer'){
+   s+=path('M576 24V39 M576 101V223 M576 285V320 M708 24V68 M708 164V223 M708 285V320')+dot(576,24)+dot(708,24);
+   s+=path('M525 116H644 M708 184H790 M800 184H886','ac');
+   s+=rv(576,70,'R3',47000)+rv(576,254,'R4',47000,-1)+rv(708,254,'RE2',p.re,1,'re')+npn(665,116,'Q2');
+   s+=dot(576,116)+dot(708,184)+gnd(576)+gnd(708)+cap(795,184,'C3',p.c3,-1,'c3')
+ }else if(way==='trafo'){
+   s+=path('M525 116H653V164 M705 164V116H810V184H886','ac')+path('M653 244V320 M705 244V320 M675 160V248 M683 160V248');
+   for(let i=0;i<4;i++)s+=path(`M653 ${164+20*i}a11 10 0 0 1 0 20 M705 ${164+20*i}a11 10 0 0 0 0 20`);
+   s+=dot(638,165)+dot(720,165)+gnd(653)+gnd(705)+hit('n',606,45,146,57,text(679,66,'T1')+text(679,89,'Np/Ns = '+p.n,'value'));
+   s+=text(629,210,'Np','small','end')+text(729,210,'Ns','small','start');
+   s+=text(633,290,'0 V','small','end')+text(727,290,'0 V','small','start')
+ }else{
+   s+=path('M525 116H735V184H886','ac')+text(674,75,t('C2 chặn DC','C2 blocks DC'),'small');
+   s+=text(640,231,'TP2 = TP3','fixed')+text(640,256,t('RL nối trực tiếp sau C2','RL connects directly after C2'),'small')
+ }
+ s+=path('M886 184V223 M886 285V320')+rv(886,254,'RL',p.rl,-1,'rl')+gnd(886);
+ s+=tap(438,116,161,'tp1')+tap(521,116,161,'tp2')+tap(854,184,128,'out');
+ $('schem').innerHTML=s;
+ $('schem').setAttribute('aria-label',t('Mạch Q1 E chung, ','Common-emitter Q1, ')+nameOf(way)+', RL '+Z(p.rl)+'. '+t('Chọn TP1, TP2 hoặc TP3 để đo.','Select TP1, TP2 or TP3 to probe.'));
+}
+function selectPart(el){
+ if(!el)return;
+ if(el.dataset.test){probe=el.dataset.test;$('pick').value=probe;drawCircuit();drawScope()}
+ else{const v=$('v_'+el.dataset.part);v.focus();v.select()}
+}
+$('schem').onclick=e=>selectPart(e.target.closest('[data-test],[data-part]'));
+$('schem').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPart(e.target.closest('[data-test],[data-part]'))}};
+function showResults(){
+ const {q1,q2,invalid,large,vo,power,ratio}=R;
+ const dcQ=(q,i)=>`<span><b><span class="led"></span>Q${i}</b>　IC ${I(q.ic)}　VCE ${V(q.vce)}</span>`;
+ $('dc').innerHTML=dcQ(q1,1)+(q2?dcQ(q2,2):'')+`<span class="minor">${t('DC · Tích cực','DC · Forward active')}</span>`;
+ const tile=(a,b)=>`<div><small>${a}</small><strong>${b}</strong></div>`;
+ $('summary').innerHTML=tile(t('Q1 hở tải · đỉnh','Q1 open · peak'),V(mag(R.sig.open)))+tile(t('Trên RL · đỉnh','Across RL · peak'),invalid?'—':V(vo))+tile(t('Dòng tải · đỉnh','Load I · peak'),invalid?'—':I(R.iLoad))+tile(t('Công suất tải','Load power'),invalid?'—':W(power));
+ $('target').textContent='n* ≈ '+fmt(R.nopt,5);
+ const tip=way==='buffer'?t('Q2 lấy dòng từ nguồn 12 V để cấp cho tải.','Q2 draws current from the 12 V supply to drive the load.'):way==='direct'?t('Tải càng nhỏ, điện áp tại cực C của Q1 càng giảm.','A lower load resistance pulls down the AC voltage at the collector of Q1.'):t('Tải quy đổi về sơ cấp','Load reflected to primary')+'　n²RL = '+Z(p.n*p.n*p.rl)+'.';
+ $('hints').innerHTML=`<b>${t('Điểm đo','Test points')}</b> · ${t('Bấm TP1, TP2 hoặc TP3 để chuyển CH2. Bấm linh kiện có giá trị màu xanh để sửa.','Click TP1, TP2 or TP3 to move CH2. Click a component with an adjustable value to edit it.')}<br>${tip}`;
+ const high=Math.max(1e-25,...results.filter(a=>!a.invalid).map(a=>a.vo));
+ $('compare').innerHTML=`<table><thead><tr><th>${t('Cách ghép','Connection')}</th><th>|Z${t(' nhìn vào',' seen')}|</th><th>${t('V tải đỉnh','Load peak')}</th><th>P<sub>L</sub></th></tr></thead><tbody>`+results.map(a=>`<tr class="${way===a.m?'active':''}"><td><button data-way="${a.m}" aria-pressed="${way===a.m}">${nameOf(a.m)}</button></td><td>${Z(mag(a.zseen))}</td><td>${a.invalid?'—':V(a.vo)}<div class="bar"><div style="width:${a.invalid?0:100*a.vo/high}%"></div></div></td><td>${a.invalid?'—':W(a.power)+(a.large?' *':'')}</td></tr>`).join('')+'</tbody></table>';
+ $('meaning').innerHTML=invalid?t('Dự báo quá biên. Hãy giảm Vs hoặc tăng RL.','Beyond the linear range. Reduce Vs or increase RL.'):
+ way==='buffer'?t('So với ghép qua tụ, điện áp tải khi thêm Q2 bằng ','With Q2, load voltage relative to capacitive coupling is ')+`<b>${fmt(R.gain/results[0].gain,3)}×</b>. `+t('Tỉ số này tính từ độ lợi AC.','This ratio uses the AC gains.'):
+ way==='direct'?t('Tải nhận ','The load receives ')+`<b>${fmt(100*ratio,3)}%</b> `+t('biên độ hở mạch. Khi RL lớn, điện áp tăng nhưng công suất có thể giảm.','of the open-circuit amplitude. At high RL, voltage rises while power can fall.'):
+ t('Công suất trên RL so với ghép qua tụ là ','Power delivered relative to capacitive coupling is ')+`<b>${fmt((R.gain/results[0].gain)**2,3)}×</b>`+t(' với cùng Vs khác 0.',' at the same nonzero Vs.');
+ $('footnote').textContent=t('Chọn một hàng để đổi mạch. |Z nhìn vào| tính từ TP1 tới tải, kể cả C2.','Select a row to change the circuit. |Z seen| includes C2 and the network to its right.')+'　n = '+p.n+(results.some(x=>x.invalid)?t('　— Ngoài miền tuyến tính','　— Outside linear range'):'')+(results.some(x=>x.large&&!x.invalid)?t('　* Biên độ lớn, chỉ tham khảo.','　* Large signal, estimate only.'):'');
+ $('qtable').innerHTML=`<table><thead><tr><th>${t('Đại lượng','Quantity')}</th><th>Q1</th><th>${q2?'Q2':t('Q2 tháo','Q2 absent')}</th></tr></thead><tbody>${[['VB','vb'],['VE','ve'],['VC','vc'],['VCE','vce'],['IB','ib'],['IC','ic'],['IE','ie']].map(([k,v])=>{const f=k[0]==='V'?V:I;return `<tr><td>${k}</td><td>${f(q1[v])}</td><td>${q2?f(q2[v]):'—'}</td></tr>`}).join('')}</tbody></table>`;
+ $('zout').innerHTML=`<b>|Zout| = ${Z(mag(R.zout))}</b> · ${t('Nhìn ngược từ RL, bỏ tải và đặt Vs = 0.','Seen from RL with the load removed and Vs set to zero.')}`;
+ $('rec').disabled=invalid;
+}
+let running=true,offset=0,cursor=null,held=null,last=0;
+const probes=()=>({out:t('TP3 · Tải RL','TP3 · Load RL'),tp1:t('TP1 · Cực C Q1','TP1 · Q1 collector'),tp2:t('TP2 · Sau C2','TP2 · After C2'),src:t('Vs · Nguồn','Vs · Source')});
+function surface(id){
+ const c=$(id),dpr=Math.min(window.devicePixelRatio||1,3),w=c.clientWidth,h=c.clientHeight;
+ const g=c.getContext('2d');
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.font='12px "Segoe UI", sans-serif';g.lineJoin='round';
+ const line=(x,y,b,d,color,thick=1)=>{g.strokeStyle=color;g.lineWidth=thick;g.beginPath();g.moveTo(x,y);g.lineTo(b,d);g.stroke()};
+ const txt=(s,x,y,c,align='left')=>{g.fillStyle=c;g.textAlign=align;g.fillText(s,x,y)};
+ return {g,w,h,line,txt}
+}
+function autoScale(){
+ const max=Math.max(mag(R.sig.open),R.invalid?0:mag(R.sig[probe]));
+ if(!max)return .1;
+ const step=10**Math.floor(log10(max/2.65));return step*[1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*step>=max/2.65-1e-15)
+}
+function probeInfo(){
+ const bad=R.invalid;
+ const dv=held||autoScale(),overflow=mag(R.sig.open)>3*dv+1e-12||(!bad&&mag(R.sig[probe])>3*dv+1e-12);
+ $('run').textContent=running?t('Ⅱ  Dừng','Ⅱ  Pause'):t('▶  Chạy','▶  Run');
+ $('legend').innerHTML=`<span class="a">┄ CH1 · ${t('Q1 hở tải','Q1 open')}　${V(2*mag(R.sig.open))} pp</span><span class="b">━ CH2 · ${probes()[probe]}　${bad?'—':V(2*mag(R.sig[probe]))+' pp'}</span>`;
+ let s=bad?t('Dự báo ngắt hoặc bão hòa. Ẩn CH2 và số đo tải vì mô hình tín hiệu nhỏ đã vượt giới hạn. Giảm Vs xuống dưới ','Cutoff or saturation predicted. CH2 and load measurements are hidden outside the small-signal range. Reduce Vs below ')+V(R.limit)+'.':
+ R.large?t('Biên độ dòng AC vượt 35% dòng tĩnh. Dạng sóng tuyến tính chỉ để tham khảo.','AC current swing exceeds 35% of bias current. Linear waveforms are estimates.'):
+ t('CH1 là điện áp AC giả định khi tháo tải khỏi Q1. CH2 đo tại điểm đã chọn.','CH1 is the AC reference with Q1 unloaded. CH2 measures the selected node.');
+ if(overflow)s=t('Vượt thang hiển thị. Bỏ Giữ thang để xem toàn bộ sóng. ','Off screen. Release Hold scale to see the entire waveform. ')+s;
+ $('warning').classList.toggle('warn',bad||R.large||overflow);$('warning').textContent=s;
+ $('scope').setAttribute('aria-label',$('legend').textContent);
+ $('read').innerHTML=`<span>${V(dv)}/div　·　${eng(.25/p.f,'s')}/div</span><span id="readVal"></span>`;
+ paintScope()
+}
+function paintScope(){
+ const {g,w,h,line,txt}=surface('scope'),dx=9,ww=w-18,mid=h/2,hh=h-10,dv=held||autoScale();
+ for(let i=0;i<=10;i++)line(dx+ww*i/10,5,dx+ww*i/10,h-5,'#243a51');
+ for(let j=-3;j<=3;j++)line(dx,mid+j*hh/6,w-dx,mid+j*hh/6,j?'#243a51':'#618099',j?1:1.4);
+ const at=(a,x)=>a[0]*Math.sin(5*PI*x+offset)+a[1]*Math.cos(5*PI*x+offset);
+ g.save();g.beginPath();g.rect(dx,5,ww,hh);g.clip();
+ for(let i=0;i<2;i++){
+   if(i&&R.invalid)break;
+   const a=R.sig[i?probe:'open'];g.strokeStyle=i?'#ffbf64':'#55e5c1';g.lineWidth=2;g.setLineDash(i?[]:[6,4]);
+   g.beginPath();for(let j=0;j<=ww;j++){const y=mid-at(a,j/ww)*hh/(6*dv);if(!j)g.moveTo(dx,y);else g.lineTo(dx+j,y)}g.stroke()
+ }
+ g.restore();txt('0 V',13,mid-5,'#c6d8ec');
+ if(cursor!==null){
+  const x=dx+ww*cursor;line(x,5,x,h-5,'#e6f3ff');
+  $('readVal').textContent='CH1 '+V(at(R.sig.open,cursor))+'　CH2 '+(R.invalid?'—':V(at(R.sig[probe],cursor)));
+ }else{
+  const s=R.invalid?'':(' |VL/Vs| = '+fmt(R.gain,3)+' V/V　∠ '+fmt(R.phase,4)+'°');
+  if($('readVal').textContent!==s)$('readVal').textContent=s
+ }
+}
+const drawScope=probeInfo;
+function animate(ts){
+ if(running&&!document.hidden&&ts-last>32){
+  if(last)offset=(offset+Math.min(ts-last,80)*.002)% (2*PI);last=ts;
+  const box=$('scope').getBoundingClientRect();if(box.bottom>=0&&box.top<innerHeight)paintScope()
+ }
+ requestAnimationFrame(animate)
+}
+function drawChart(){
+ const {g,w,h,line,txt}=surface('plot'),l=62,r=w-14,a=18,b=h-29;
+ const styles=getComputedStyle(document.body),color=k=>styles.getPropertyValue('--'+k),mut=color('mut'),grid=color('line');
+ const freq=chart==='freq',turn=chart==='turns',key=freq?'f':turn?'n':'rl',m=turn?'trafo':way;
+ const low=pars[key][3],high=pars[key][4],xof=v=>l+(r-l)*log10(v/low)/log10(high/low);
+ const cur=results[ways.indexOf(m)],opt=turn?cur.nopt:mag(cur.zout);
+ const values=Array.from({length:181},(_,i)=>low*(high/low)**(i/180)).concat(p[key],...(!freq&&opt>=low&&opt<=high?[opt]:[])).sort((i,j)=>i-j);
+ const pts=values.map(v=>{const z=solve({...p,[key]:v},m);return [xof(v),freq?z.gain:z.power,z.invalid]});
+ const ymax=Math.max(1e-15,...pts.map(q=>q[1]))*1.1;
+ const yof=y=>b-(b-a)*y/ymax,ylabel=v=>freq?fmt(v,3):W(v);
+ const ticks=freq?[10,100,1000,10000,20000]:turn?[.1,1,10,100]:[10,100,1000,10000,47000];
+ for(let i=0;i<5;i++){const v=i*ymax/4,y=yof(v);line(l,y,r,y,grid);txt(!p.vs&&!freq?(i?'':'0 W'):ylabel(v),l-6,y+4,mut,'right')}
+ let lastX=-100;
+ for(const v of ticks){const x=xof(v);line(x,a,x,b,grid);if(x-lastX>51){txt(freq?eng(v,'Hz'):turn?fmt(v):Z(v),x,b+19,mut,x>r-25?'right':'center');lastX=x}}
+ for(let i=1;i<pts.length;i++){
+   const [x,y,bad]=pts[i],[u,v,prior]=pts[i-1];
+   g.setLineDash((bad||prior)?[3,4]:[]);line(u,yof(v),x,yof(y),color(bad||prior?'gold':'blue'),2.2);g.setLineDash([])
+ }
+ if(!freq&&p.vs&&opt>=low&&opt<=high){const x=xof(opt);g.setLineDash([5,4]);line(x,a,x,b,color('green'));g.setLineDash([]);txt(turn?'n*':'RL*',x,13,color('green'),'center')}
+ const x=xof(p[key]),y=yof(freq?cur.gain:cur.power);line(x,y,x,b,color('gold'));g.fillStyle=color('gold');g.beginPath();g.arc(x,y,4.7,0,2*PI);g.fill();
+ $('plotInfo').textContent=nameOf(m)+' · '+(freq?'|VL/Vs| (V/V) · f (Hz)':turn?'PL (W) · n = Np/Ns　　n* = '+fmt(opt,5):'PL (W) · RL (Ω)　　RL* = '+Z(opt))+' · '+t('Trục ngang logarit. Chấm cam là giá trị đang đặt.','Log horizontal axis. The orange dot marks the setting.')+(pts.some(q=>q[2])?t(' Đường cam là ngoại suy tuyến tính ngoài giới hạn.',' Orange segments extrapolate beyond the linear range.'):'')+(!freq&&!p.vs?t(' Vs bằng 0 nên mọi tải đều nhận 0 W.',' Vs is zero, so every load receives zero power.'):'');
+ $('plot').setAttribute('aria-label',$('plotInfo').textContent)
+}
+function notes(){
+ const {q1,q2,rin,nopt,c2,zseen,zout}=R;
+ const list=items=>'<ol>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+ const wiring=[
+ t('Nối cực âm nguồn 12 V, đường về của Vs và các ký hiệu mass về cùng nút 0 V.','Join the 12 V supply return, source return and ground symbols at the common 0 V node.'),
+ t('Nối Vs qua Rs rồi C1 đến B của Q1. Cực dương C1 về phía B. Nối R1 từ +12 V tới B và R2 từ B xuống mass.','Wire Vs through Rs and C1 to Q1 base. C1 positive faces B. R1 goes from +12 V to B and R2 from B to ground.'),
+ t('Nối RE1 từ E của Q1 xuống mass. RC1 nối từ +12 V đến C của Q1 (TP1). Nối tụ không phân cực C2 từ TP1 đến TP2.','Connect RE1 from Q1 emitter to ground. Connect RC1 from +12 V to Q1 collector (TP1). Use nonpolar C2 between TP1 and TP2.'),
+ ...(q2?[t('TP2 nối B của Q2, R3 lên +12 V và R4 xuống mass. Nối C của Q2 thẳng lên +12 V.','TP2 joins Q2 base, R3 to +12 V and R4 to ground. Connect Q2 collector directly to +12 V.'),t('Nối RE2 từ E của Q2 xuống mass. Đấu cực dương C3 vào E, cực âm ra TP3.','Connect RE2 from Q2 emitter to ground. Connect C3 positive to E and its negative lead to TP3.')]:
+ way==='trafo'?[t('Nối sơ cấp T1 từ TP2 xuống mass, thứ cấp từ TP3 xuống mass. Hai đầu có dấu chấm nối lần lượt tới TP2 và TP3.','Connect T1 primary from TP2 to ground and secondary from TP3 to ground. The dotted ends go to TP2 and TP3 respectively.')]:
+ [t('Nối thẳng TP2 tới TP3. Không gắn tầng Q2 hoặc biến áp.','Wire TP2 to TP3. Leave out Q2 and T1.')]),
+ t('Mắc RL từ TP3 xuống mass. Đo AC từng TP so với mass. Giá trị Vs là điện áp đỉnh hở mạch trước Rs.','Connect RL from TP3 to ground. Measure AC at each TP relative to ground. Vs is the open-circuit peak before Rs.')
+ ];
+ const parts='Q1'+(q2?', Q2':'')+' · NPN '+t('tín hiệu nhỏ, ví dụ 2N3904','small-signal, e.g. 2N3904')+'<br>R1 = 47 kΩ, R2 = 10 kΩ, RC1 = '+eng(p.rc,'Ω',4)+', RE1 = 1 kΩ<br>C1 = '+p.c1+' µF, C2 = '+p.c2+' µF'+(q2?'<br>R3 = R4 = 47 kΩ, RE2 = '+Z(p.re)+', C3 = '+p.c3+' µF':way==='trafo'?'<br>T1 · Np/Ns = '+p.n:'')+'<br>Rs = '+eng(p.rs,'Ω',4)+', RL = '+eng(p.rl,'Ω',5);
+ $('nets').innerHTML=`<div><h3>${t('Linh kiện theo cấu hình đang chọn','Parts for the selected circuit')}</h3><div class="math">${parts}</div><p>${t('Rs là tổng nội trở máy phát và điện trở nối tiếp bên ngoài. Nếu máy phát có nội trở 50 Ω, thêm 550 Ω để được 600 Ω. Dùng điện trở thuần làm tải.','Rs includes generator output resistance and the external series resistor. With a 50 Ω generator, add 550 Ω for 600 Ω total. Use a resistive load.')}</p><h3>${t('Đo trước khi cấp tín hiệu','Check before applying a signal')}</h3><p>${t('Đối chiếu chân B, C, E theo tài liệu của đúng linh kiện. Đặt Vs = 0 và so điện áp DC với bảng điểm làm việc. Muốn đo điện áp hở mạch, tháo một đầu C2 rồi đo AC tại TP1.','Check the B, C and E pinout for the actual part. Set Vs to zero and compare DC readings with the operating points. To measure open-circuit voltage, disconnect one end of C2 and measure AC at TP1.')}</p></div><div><h3>${t('Thứ tự nối dây','Wiring sequence')} · ${nameOf(way)}</h3>${list(wiring)}</div>`;
+ const complex=z=>fmt(z[0],5)+(z[1]<0?' − j':' + j')+fmt(abs(z[1]),4)+' Ω';
+ const method=q2?`ZE2 = RE2 ∥ (ZC3 + RL)
+ZB2 = rπ2 + (β2 + 1) ZE2
+Zin = R3 ∥ R4 ∥ ZB2
+VL = V₂ · (β2 + 1) ZE2/ZB2 · RL/(ZC3 + RL)
+Zout = ZC3 + (RE2 ∥ [(rπ2 + (R3 ∥ R4 ∥ (RC1 + ZC2)))/(β2 + 1)])`:way==='trafo'?`Zin = n² RL = ${Z(p.n**2*p.rl)}
+VL = V₂/n
+Zout = (RC1 + ZC2)/n²
+n* = √(|RC1 + ZC2|/RL) ≈ ${fmt(nopt,6)}`:'Zin = RL\nVL = V₂\nZout = RC1 + ZC2';
+ $('notes').innerHTML=`<div><h3>${t('1. Phân cực có xét dòng base','1. Bias with base current')}</h3>
+ <div class="math">VCC = 12 V, VBE = 0.70 V, VT = 26 mV
+β1 = 100${q2?', β2 = '+p.beta:''}
+Vth = VCC · R↓/(R↑ + R↓), Rth = R↑ ∥ R↓
+IB = (Vth − VBE)/(Rth + (β + 1) RE)
+IC = β IB, IE = IC + IB
+VCE = VCC − IC RC − IE RE</div>
+ <p>${t('R↑ nối lên nguồn, R↓ nối xuống mass. Với Q2, RC = 0 Ω. Tụ hở mạch ở DC. Miền chỉnh được chọn để các transistor đang dùng phân cực tích cực.','R↑ goes to the supply and R↓ to ground. RC is zero for Q2. Capacitors are open at DC. Parameter limits keep the connected transistors forward active.')}</p>
+ <h3>${t('2. Tầng Q1 và tải nhìn từ TP1','2. Q1 and the load seen from TP1')}</h3>
+ <div class="math">ZC = 1/(j2πfC), rπ = β VT/IC
+Rin1 = R1 ∥ R2 ∥ [rπ1 + (β1 + 1) RE1] = ${Z(rin)}
+VB1(ac) = Vs · Rin1/(Rs + ZC1 + Rin1)
+Voc = −RC1 · β1 VB1(ac)/[rπ1 + (β1 + 1) RE1]
+Z = ZC2 + Zin = ${complex(zseen)}
+V₁ = Voc · Z/(RC1 + Z)
+V₂ = Voc · Zin/(RC1 + Z)</div>
+ <p>${t('V₁ và V₂ là điện áp AC tại TP1 và TP2. Voc là điện áp hở tải tại collector Q1. Các điện áp AC trong công thức dùng biên độ đỉnh phức.','V₁ and V₂ are the AC voltages at TP1 and TP2. Voc is the unloaded Q1 collector voltage. AC quantities use complex peak phasors.')}</p></div>
+ <div><h3>3. ${nameOf(way)} · ${t('Điện áp và công suất','Voltage and power')}</h3><div class="math">${method}
+Zout ≈ ${complex(zout)}
+VL(rms) = |VL|/√2 ≈ ${R.invalid?'—':V(R.vo/Math.SQRT2)}
+PL = |VL|²/(2 RL) ≈ ${R.invalid?'—':W(R.power)}
+Pav(Q1) = |Voc|²/(8 RC1) ≈ ${W(R.available)}</div>
+ <p>${t('Pav là công suất khả dụng từ nguồn tương đương Q1. Q2 lấy thêm năng lượng từ nguồn DC. Không dùng PL/Pav làm hiệu suất của Q2. Với tải thuần trở có thể thay đổi, PL cực đại trong mô hình tuyến tính khi RL = |Zout|. Nếu dùng T1 và giữ RL cố định, điều chỉnh n để n²RL = |RC1 + ZC2|.','Pav is the available power from the Q1 equivalent source. Q2 draws additional power from the DC supply. PL/Pav is not the efficiency of Q2. For a variable resistive load, linear power peaks at RL = |Zout|. With T1 and fixed RL, adjust n until n²RL = |RC1 + ZC2|.')}</p>
+ <h3>${t('4. Giới hạn mô hình','4. Model limits')}</h3>
+ <p>${t('Mô hình tín hiệu nhỏ bỏ qua hiệu ứng Early, điện dung ký sinh, nhiệt độ và sai số linh kiện. T1 lý tưởng, không có tổn hao, giới hạn từ thông hay điện cảm từ hóa. Giá trị n là mục tiêu thiết kế. Biến áp thật có dải tần hữu hạn.','Small-signal analysis omits the Early effect, parasitic capacitance, temperature and component tolerances. Ideal T1 ignores losses, core limits and magnetizing current. The turns ratio is a design target. Real transformer bandwidth is finite.')}</p>
+ <p>${t('Cảnh báo sớm khi biên độ dòng collector vượt 35% ICQ là quy ước của bài. Nếu ICQ − |ic| ≤ 0 hoặc VCEQ − |vc − ve| ≤ 0,2 V, bài ẩn số đo tải. Đồ thị quét vẫn cho thấy ngoại suy tuyến tính. Không mô phỏng dạng sóng méo thực.','The 35% collector current warning is a teaching threshold. If ICQ − |ic| ≤ 0 or VCEQ − |vc − ve| ≤ 0.2 V, load measurements are hidden. The sweep still shows linear extrapolation. Actual distortion waveforms are outside this model.')}</p></div>`;
+}
+const labs=[
+ ['direct',{},'load',
+ ['1. Tải làm sụt áp','Nhận biết ảnh hưởng của RL lên điện áp tại collector Q1.','Chọn TP1 rồi TP3. So sánh với CH1 khi RL = 330 Ω.','Tăng RL lên 3 300 Ω rồi 33 000 Ω. Đọc điện áp và công suất.','Tại sao điện áp tăng liên tục nhưng công suất lại giảm sau một điểm?','Tại 1 kHz, |ZC2| gần 16 Ω. Với ba tải trên, điện áp đỉnh lần lượt gần 27,0 mV, 148,5 mV và 270 mV. Khi RL xấp xỉ 3,3 kΩ, công suất đạt khoảng 3,34 µW. Ở tải lớn hơn, dòng giảm đủ nhiều để công suất giảm.'],
+ ['1. Loading','See how RL changes the voltage at Q1 collector.','Select TP1 and then TP3. Compare each with CH1 at RL = 330 Ω.','Raise RL to 3 300 Ω and then 33 000 Ω. Read voltage and power.','Why does voltage keep rising while power eventually drops?','At 1 kHz, |ZC2| is about 16 Ω. The three peak voltages are about 27.0, 148.5 and 270 mV. Near RL = 3.3 kΩ, power peaks at about 3.34 µW. At higher resistance the falling current outweighs the gain in voltage.']],
+ ['buffer',{},'load',
+ ['2. Đệm bằng Q2','Dùng tầng C chung để giảm ảnh hưởng của tải 330 Ω.','Đo TP3 rồi bật Giữ thang. Đổi giữa Qua tụ và Tầng đệm Q2.','So sánh TP1, TP2 và TP3 khi có Q2. Đọc ICQ của Q1.','Q2 có độ lợi điện áp nhỏ hơn 1. Vì sao tải lại nhận điện áp lớn hơn?','Trở kháng nhìn vào tăng từ khoảng 330 Ω lên 12,3 kΩ. Q1 ít bị tải hơn. Q2 cấp dòng cho RL từ nguồn 12 V nên điện áp đỉnh trên tải tăng từ khoảng 27 mV lên 228 mV. C2 cách ly DC nên điểm Q của Q1 không đổi.'],
+ ['2. Q2 follower','Use a common collector to reduce loading by 330 Ω.','Probe TP3 and hold the scale. Switch between Capacitor and Q2 follower.','With Q2, compare TP1, TP2 and TP3. Read ICQ of Q1.','Q2 has a voltage gain below unity. Why is load voltage higher?','The impedance seen by Q1 rises from about 330 Ω to 12.3 kΩ. Q1 sees less loading. Q2 draws current from 12 V to drive RL, raising the peak from about 27 to 228 mV. C2 isolates DC, preserving the bias of Q1.']],
+ ['trafo',{n:1},'turns',
+ ['3. Tìm tỉ số vòng','Truyền công suất lớn nhất qua biến áp lý tưởng với RL cố định.','Ghi PL khi n = 1. Nhấn Đặt n tối ưu rồi đọc lại PL.','Thử n = 6,32 và tìm đỉnh trên đồ thị Tỉ số n.','Khi nào tải quy đổi gần bằng RC1?','Tại 1 kHz, n* gần √(3300/330) = 3,162. Sơ cấp nhìn thấy khoảng 3,3 kΩ. PL tăng từ 1,10 lên 3,34 µW rồi giảm còn khoảng 2,14 µW ở n = 6,32. Mục tiêu ở đây là truyền công suất từ Q1.'],
+ ['3. Turns ratio','Maximize power through an ideal transformer at fixed RL.','Record PL at n = 1. Press Set optimal n and read PL again.','Try n = 6.32 and find the peak in the turns-ratio plot.','When is the reflected load close to RC1?','At 1 kHz, n* is near √(3300/330) = 3.162. The primary sees about 3.3 kΩ. PL rises from 1.10 to 3.34 µW, then falls to about 2.14 µW at n = 6.32. Here the aim is power transfer from Q1.']],
+ ['direct',{c2:1,f:20},'freq',
+ ['4. Tụ ghép C2','Quan sát ảnh hưởng của dung kháng ở tần số thấp.','Đặt TP3. Với C2 = 1 µF, tăng tần số từ 20 Hz lên 1 000 Hz.','Trở về 20 Hz, tăng C2 lên 100 µF và so sánh TP1 với TP3.','Vì sao điện áp trước tụ có thể lớn trong khi tải nhận ít tín hiệu?','Ở 20 Hz và 1 µF, |ZC2| gần 7,96 kΩ. Phần lớn điện áp AC rơi trên tụ. Điện áp tải chỉ khoảng 10,3 mV đỉnh. Tăng C2 giảm dung kháng. C1 cũng làm suy giảm tín hiệu ở tần số thấp.'],
+ ['4. Coupling C2','See the effect of capacitive reactance at low frequency.','Select TP3. With C2 = 1 µF, raise frequency from 20 Hz to 1 000 Hz.','Return to 20 Hz, increase C2 to 100 µF and compare TP1 and TP3.','Why can voltage before the capacitor be high when the load receives little signal?','At 20 Hz and 1 µF, |ZC2| is about 7.96 kΩ. Most of the AC voltage is across C2. The load receives about 10.3 mV peak. A larger C2 reduces reactance. C1 also attenuates the input at low frequencies.']],
+ ['buffer',{rl:32,vs:20},'load',
+ ['5. Giới hạn dòng','Kiểm tra khả năng cấp dòng của tầng đệm với tải nhỏ.','Với RL = 32 Ω, tăng Vs từ 20 lên 100 rồi 150 mV đỉnh.','Giảm Vs về 20 mV. Tăng RL lên 330 Ω và quan sát lại.','Vì sao không thể tiếp tục tăng Vs để cấp tín hiệu lớn cho tải 32 Ω?','Ở tải 32 Ω, biên độ dòng AC của Q2 tiến tới dòng tĩnh khi Vs xấp xỉ 109 mV đỉnh. Mô hình dự báo Q2 chạm ngắt. Muốn dự đoán chính xác méo cần mô hình tín hiệu lớn hoặc phép đo thực.'],
+ ['5. Current limit','Check follower current drive with a low resistance.','At RL = 32 Ω raise Vs from 20 to 100 and then 150 mV peak.','Reduce Vs to 20 mV. Raise RL to 330 Ω and check again.','Why can we not keep increasing Vs to drive 32 Ω?','With 32 Ω, AC current swing in Q2 approaches the DC bias current at about 109 mV peak input. The model predicts cutoff. Predicting actual distortion requires a large-signal model or measurements.']]
+];
+function lesson(keep=false){
+ const idx=lang==='vi'?3:4,wasOpen=keep&&$('answer')?.open;
+ $('tabs').innerHTML=labs.map((l,i)=>`<button data-lab="${i}" aria-pressed="${exp===i}">${l[idx][0]}</button>`).join('');
+ const [,goal,s1,s2,q,a]=labs[exp][idx];
+ $('activity').innerHTML=`<div><h3>${t('Mục tiêu','Goal')}</h3><p>${goal}</p><ol><li>${s1}</li><li>${s2}</li></ol><button id="loadExp" class="primary">${t('Nạp cấu hình đầu bài','Load experiment setup')}</button></div><div class="exercise"><h3>${t('Tự kiểm tra','Think it through')}</h3><p>${q}</p><details id="answer"><summary>${t('Xem giải thích','Show explanation')}</summary><p>${a}</p></details></div>`;
+ $('answer').open=!!wasOpen;
+ $('loadExp').onclick=()=>{const [m,set,c]=labs[exp];initialize(m,set,c);$('answer').open=false;window.scrollTo(0,0)}
+}
+const headers=()=>['#',t('Cách ghép','Connection'),'Vs (mV pk)','f (Hz)','Rs (Ω)','RL (Ω)','RC1 (Ω)','C2 (µF)','RE2 (Ω)','β2','C3 (µF)','n','C1 (µF)','|Z| (Ω)','Vo (mV pk)','PL (µW)','|Av| (V/V)','φ (°)',t('Ghi chú','Note')];
+function dataRows(){
+ return records.map(({s,r},i)=>[i+1,nameOf(r.m),...Object.keys(defaults).map(k=>keys(r.m).includes(k)?s[k]:''),...[mag(r.zseen),1000*r.vo,r.power*1e6,r.gain,r.phase].map(x=>+x.toPrecision(6)),r.large?t('Biên độ lớn','Large signal'):''])
+}
+function logView(){
+ $('logTitle').textContent=t('Bảng số đo','Recorded data')+' ('+records.length+')';
+ $('csv').disabled=$('clear').disabled=!records.length;
+ $('record').innerHTML=records.length?'<table><thead><tr>'+headers().map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+dataRows().map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>':''
+}
+$('csv').onclick=()=>{
+ const body=[headers(),...dataRows()].map(row=>row.join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',body],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='EIW_AMP-13_'+lang+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+$('rec').onclick=()=>{if(R.invalid)return;records.push({s:{...p},r:R});logView();$('log').open=true;$('rec').textContent='✓ '+t('Đã ghi ','Recorded ')+records.length};
+$('clear').onclick=()=>{records=[];logView();$('rec').textContent=t('＋ Ghi số đo','＋ Record')};
+$('plot').onclick=e=>{
+ const pos=(e.clientX-$('plot').getBoundingClientRect().left-62)/($('plot').clientWidth-76);
+ if(pos<0||pos>1)return;
+ const k=chart==='turns'?'n':chart==='freq'?'f':'rl',[,,,lo,hi]=pars[k];p[k]=snap(k,lo*(hi/lo)**pos);
+ if(chart==='turns'&&way!=='trafo'){way='trafo';makeControls()}sync();refresh()
+};
+function refresh(){
+ results=ways.map(m=>solve(p,m));R=results[ways.indexOf(way)];
+ all('#ways button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.way===way));
+ all('#plots button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.chart===chart));
+ $('rec').textContent=t('＋ Ghi số đo','＋ Record');
+ drawCircuit();showResults();drawScope();drawChart();notes()
+}
+function fitCircuit(on){
+ $('sheet').classList.toggle('fit',on);
+ $('zoom').setAttribute('aria-pressed',on);
+ $('zoom').textContent=on?t('Phóng to','Zoom in'):t('Xem toàn mạch','Fit schematic')
+}
+$('zoom').onclick=()=>fitCircuit(!$('sheet').classList.contains('fit'));
+function translate(){
+ fitCircuit($('sheet').classList.contains('fit'));
+ document.documentElement.lang=lang;
+ all('[data-en]').forEach(e=>{if(!e.dataset.vi)e.dataset.vi=e.textContent;e.textContent=lang==='en'?e.dataset.en:e.dataset.vi});
+ all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ document.title='AMP-13 · '+document.querySelector('h1').textContent+' | EIW Electronics Lab';
+ $('pick').innerHTML=Object.entries(probes()).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('pick').value=probe;
+ $('guideText').innerHTML=t(
+ '<h3>So sánh ba cách ghép tải</h3><p>Bắt đầu với tầng đệm Q2. Giữ nguyên nguồn và tải rồi chọn Qua tụ hoặc Biến áp T1 trên sơ đồ. Mỗi lần đổi, dây nối và linh kiện thay đổi theo mạch. Bảng so sánh tính đồng thời ba phương án.</p><h3>Đặt thông số</h3><p>Bấm giá trị bên cạnh thanh trượt, nhập số rồi nhấn Enter. Có thể dùng dấu chấm hoặc dấu phẩy thập phân. Nhấn Esc để hủy. Trên màn hình nhỏ, kéo ngang để xem hết sơ đồ.</p><h3>Đọc máy hiện sóng</h3><p>CH1 nét đứt là điện áp hở tải tại Q1. Bấm điểm đo để chọn CH2. Hai kênh cùng thang điện áp và chỉ hiển thị thành phần AC. Vpp là điện áp đỉnh–đỉnh. Mỗi khung có 2,5 chu kỳ. Sóng cuộn chậm để dễ đọc, không chạy theo thời gian thực. Dừng để đặt con trỏ đo.</p><h3>Khảo sát</h3><p>Bấm vào đồ thị để đổi giá trị trên trục ngang. Đồ thị Tỉ số n khảo sát riêng biến áp, bấm đường này sẽ chọn T1. Chọn thí nghiệm rồi bấm Nạp cấu hình đầu bài. Ghi số đo để đối chiếu hoặc tải CSV. Đặt lại giữ ngôn ngữ và bảng số đo.</p>',
+ '<h3>Compare three load connections</h3><p>Start with the Q2 follower. Keep the source and load unchanged and select Capacitor or Transformer T1. The actual wiring and parts change with the selected circuit. All three options are calculated in the comparison table.</p><h3>Edit parameters</h3><p>Click a value beside a slider, type a number and press Enter. Decimals accept a dot or comma. Press Esc to cancel. On a narrow screen scroll the schematic horizontally.</p><h3>Read the oscilloscope</h3><p>Dashed CH1 is the unloaded Q1 reference. Click a test point to select CH2. Both traces share one scale and show only AC. Vpp means peak-to-peak voltage. Each frame shows 2.5 cycles. Scrolling is slowed for readability. Pause to take cursor readings.</p><h3>Explore</h3><p>Click a plot to set the horizontal variable. The turns-ratio plot is specific to T1. Clicking the curve selects the transformer. Select a lab and load its setup. Record data to compare readings or download CSV. Reset keeps the language and recorded data.</p>');
+ lesson(true);makeControls();logView();refresh()
+}
+function initialize(m='buffer',set={},c='load'){
+ p={...defaults,...set};way=m;chart=c;probe='out';$('pick').value=probe;
+ $('hold').checked=false;held=null;cursor=null;offset=0;last=0;running=true;
+ fitCircuit(false);$('sheet').scrollLeft=0;makeControls();refresh()
+}
+function choose(m){
+ if(way===m)return;way=m;chart=m==='trafo'?'turns':chart==='turns'?'load':chart;
+ makeControls();refresh()
+}
+for(const id of ['ways','compare'])$(id).onclick=e=>{const b=e.target.closest('[data-way]');if(b)choose(b.dataset.way)};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-lab]');if(b){exp=+b.dataset.lab;lesson()}};
+$('plots').onclick=e=>{const b=e.target.closest('[data-chart]');if(b){chart=b.dataset.chart;refresh()}};
+$('match').onclick=()=>{p.n=snap('n',R.nopt);sync();refresh()};
+$('pick').onchange=e=>{probe=e.target.value;drawCircuit();drawScope()};
+$('hold').onchange=e=>{held=e.target.checked?autoScale():null;drawScope()};
+$('run').onclick=()=>{running=!running;last=0;drawScope()};
+$('scope').onpointermove=e=>{const r=$('scope').getBoundingClientRect();cursor=clamp((e.clientX-r.left-9)/(r.width-18),0,1);paintScope()};
+$('scope').onpointerleave=()=>{cursor=null;paintScope()};
+$('reset').onclick=()=>{exp=0;lesson();initialize()};
+$('jump').onclick=()=>{$('labs').open=true;$('labs').scrollIntoView({block:'start'})};
+$('guideBtn').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
+all('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang)}catch{}translate()});
+window.addEventListener('resize',()=>{paintScope();drawChart()});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',drawChart);
+translate();requestAnimationFrame(animate);
+</script>
+</body>
+</html>
