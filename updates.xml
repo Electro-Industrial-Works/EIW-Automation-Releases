@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T14:28:07+07:00</updated>
+  <updated>2026-12-19T14:40:07+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
@@ -11,9 +11,22 @@
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
     <title>EIW Electronics Lab — Interactive electronics experiments</title>
-    <updated>2026-12-19T14:28:07+07:00</updated>
+    <updated>2026-12-19T14:40:07+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
     <summary>Browse electronics experiments by topic, change component values and observe waveforms. Run simulations online or download individual HTML files to study offline.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html</id>
+    <title>EIW · Đếm sản phẩm 00–99 bằng hai LED 7 đoạn</title>
+    <updated>2026-12-19T14:40:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>EIW Electronics Lab — Phòng thực hành điện tử</title>
+    <updated>2026-12-19T14:40:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Tìm bài thực hành theo chủ đề, thay đổi linh kiện và quan sát dạng sóng. Mở mô phỏng trực tuyến hoặc tải từng bài HTML để học ngoại tuyến.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html</id>
@@ -44,13 +57,6 @@
     <title>EIW · Đèn báo nhấp nháy dùng cổng Schmitt</title>
     <updated>2026-12-19T14:28:07+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>EIW Electronics Lab — Phòng thực hành điện tử</title>
-    <updated>2026-12-19T14:28:07+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Tìm bài thực hành theo chủ đề, thay đổi linh kiện và quan sát dạng sóng. Mở mô phỏng trực tuyến hoặc tải từng bài HTML để học ngoại tuyến.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf</id>
@@ -184,11 +190,5 @@
     <title>BJT (PDF)</title>
     <updated>2026-12-19T11:06:25+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-EN.pdf</id>
-    <title>BJT (PDF)</title>
-    <updated>2026-12-19T11:06:25+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-EN.pdf" rel="alternate" />
   </entry>
 </feed>
