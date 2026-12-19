@@ -103,6 +103,17 @@ select{padding-inline:6px}
 th,td{font-size:13px}
 }
 @media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
+
+#plc-view:empty{display:none}
+#plc-view{margin:14px 0;min-width:0}
+#plc-view .strip{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+#plc-view .segment{flex:1 1 105px;text-align:center;background:#eef4f8;color:#17334a;border-radius:8px;padding:10px 6px;overflow-wrap:anywhere;min-width:0}
+#plc-view .segment strong{display:block;font:700 1.05rem/1.5 Consolas,monospace;white-space:pre-wrap}
+#plc-view .segment small{display:block;color:#425974;font-size:.82rem}
+#plc-view .active{background:#e1f6f1;box-shadow:inset 0 0 0 1px #19816e;color:#005c50}
+#plc-view .bad{background:#ffefeb;color:#9b3218;box-shadow:inset 0 0 0 1px #bd4c30}
+#plc-view p{margin:8px 0 12px;font-size:.9rem;color:#425974}
+#plc-view .strip{margin-top:8px}#plc-view .segment{flex-basis:21%}#plc-view .segment strong{font-size:.9rem}#plc-view .segment small{font-size:.76rem}
 </style></head>
 <body>
 <header>
@@ -120,7 +131,7 @@ th,td{font-size:13px}
 <div><label><span class="vi">Hãng của địa chỉ bạn nhập</span><span class="en">Vendor of the address you type</span></label><select id="vendor" onchange="render()"></select></div>
 <div><label><span class="vi">Địa chỉ</span><span class="en">Address</span></label><input id="addr" value="I0.3" oninput="render()" autocomplete="off"></div>
 </div>
-<div id="msg"></div><div class="tw" id="conv"></div></section>
+<div id="msg"></div><div id="plc-view"></div><div class="tw" id="conv"></div></section>
 <section class="card"><h2><span class="vi">Quy ước đánh số của từng hãng</span><span class="en">Numbering conventions by vendor</span></h2><div class="tw"><table id="notes"></table></div></section>
 </div>
 <section class="card"><h2><span class="vi">Bảng đối chiếu theo thứ tự điểm</span><span class="en">Cross-reference table by point number</span></h2>
@@ -221,7 +232,11 @@ var lastLang=null;
 function fillVendor(){var s=g('vendor'),cur=s.value||'s7';s.innerHTML='';
   BR.forEach(function(b){var o=document.createElement('option');o.value=b.id;o.textContent=b.name;s.appendChild(o)});s.value=cur;lastLang=LANG}
 function tName(t){return t==='I'?T('Ngõ vào','Input'):T('Ngõ ra','Output')}
+function segment(name,value,kind=''){
+  return '<div class="segment '+kind+'"><small>'+esc(String(name))+'</small><strong>'+esc(String(value))+'</strong></div>';
+}
 function render(){
+  g('plc-view').innerHTML='';
   if(lastLang!==LANG)fillVendor();
   var vid=g('vendor').value,br=BR.filter(function(b){return b.id===vid})[0],s=g('addr').value.trim(),msg=g('msg'),conv=g('conv');
   conv.innerHTML='';msg.innerHTML='';
@@ -232,6 +247,10 @@ function render(){
     if(!r)msg.innerHTML='<div class="err">'+T('Không nhận ra định dạng. Ví dụ đúng cho hãng này: ','Unrecognised format. Valid example for this vendor: ')+esc(br.ex)+'</div>';
     else{var h='<table><tr><th>'+T('Hãng','Vendor')+'</th><th>'+tName(r.t)+' #'+r.n+'</th></tr>';
       BR.forEach(function(b){h+='<tr'+(b.id===vid?' class="sel"':'')+'><td>'+b.name+'</td><td class="mono">'+esc(b.fmt(r.n,r.t))+'</td></tr>'});
+      const start=r.n-r.n%8;
+      g('plc-view').innerHTML='<b>'+tName(r.t)+' #'+r.n+' · '+esc(br.fmt(r.n,r.t).split('  ')[0])+'</b><div class="strip">'+
+        Array.from({length:8},(_,j)=>segment(tName(r.t),'#'+(start+j),start+j===r.n?'active':'')).join('')+'</div><p>'+
+        T('Ô tô màu là điểm được chọn trong nhóm 8 số thứ tự, tính từ 0. Đây không phải số chân trên mô-đun.','The highlighted cell is the selected point in a group of eight zero-based indices. These are not module terminal numbers.')+'</p>';
       conv.innerHTML='<p>'+T('Số thứ tự lý thuyết, không phải ánh xạ đấu dây. Kiểm tra model, khe và cấu hình I/O.','Illustrative numbering only. Check model, slot and I/O mapping before use.')+'</p>'+h+'</table>'}
   }catch(e){msg.innerHTML='<div class="err">'+esc(e.message)+'</div>'}}
   var t=g('typ').value,st=num('start'),rows=+g('rows').value;

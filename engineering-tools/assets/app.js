@@ -262,7 +262,56 @@ function industrialDiagram(res){
   return '<h2>'+icon(id)+esc(title)+'</h2><div class="circuit-scroll"><svg class="wiring industrial" role="img" aria-label="'+esc(title)+'" viewBox="0 0 400 '+height+'">'+drawing+'</svg></div>'+
     '<div class="parts">'+parts.map(p=>'<span>'+esc(p)+'</span>').join('')+'</div><p>'+help+'</p>';
 }
-const hasCircuit=industrialView||['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
+// Use validated calculator results as the source for the illustration.
+const plcView=['ET13','ET14','ET15','ET16'].includes(tool?.id);
+function plcDiagram(res){
+  const row=i=>res.rows[i][1], val=n=>esc(String(print(n)));
+  const field=k=>EIW.parse(state[k],tool.fields.find(f=>f.id===k));
+  const box=(label,value,active=false)=>'<div class="plc-cell'+(active?' selected':'')+'"><small>'+esc(label)+'</small><b>'+esc(String(value))+'</b></div>';
+  let title,body,guide;
+  if(tool.id==='ET13'||tool.id==='ET14'){
+    const signal=tool.id==='ET13',pct=res.rows.at(-1)[1],outside=pct<0||pct>100;
+    const marker=Math.min(100,Math.max(0,pct));
+    const scale=(label,lo,hi,current,unit)=>{
+      const u=unit?' '+esc(unit):'';
+      return '<div class="plc-scale"><div><b>'+esc(label)+'</b><strong>'+val(current)+u+'</strong></div>'+
+        '<div class="plc-track" style="--pct:'+marker+'%"><i></i></div><div><span>'+val(lo)+u+'</span><span>'+val(hi)+u+'</span></div></div>';
+    };
+    const engineering=state.mode==='e'?field('e'):row(0);
+    title=tr(signal?'Ba thang đo tương ứng|Three equivalent scales':'Ánh xạ dải đo PLC|PLC range mapping');
+    body='<div class="plc-scales'+(outside?' outside':'')+'"><div class="plc-position">'+
+      tr('Vị trí trong dải|Span position')+' <b>'+val(pct)+'%</b></div>';
+    if(signal){
+      body+=scale('4–20 mA',4,20,state.mode==='ma'?field('ma'):row(state.mode==='v'?1:0),'mA')+
+        scale('0–10 V',0,10,state.mode==='v'?field('v'):row(1),'V');
+    }else{
+      body+=scale('Raw',field('a'),field('b'),state.mode==='raw'?field('x'):row(0),'');
+    }
+    body+=scale(tr('Giá trị kỹ thuật|Engineering value'),field('lo'),field('hi'),engineering,state.unit)+'</div>';
+    guide=tr(outside?'Giá trị nằm ngoài dải. Vạch chỉ thị dừng ở mép thang, số hiển thị vẫn là giá trị ngoại suy.|Outside the span. Markers stop at the scale edge while the numbers show extrapolated values.':
+      signal?'Cùng một vị trí trên ba thang biểu diễn cùng một giá trị đo. Dòng và áp là hai cách truyền tín hiệu khác nhau.|Matching markers represent the same measurement. Current and voltage are alternative signal formats.':
+      'Đầu trái ứng với 0%, đầu phải ứng với 100%. Hai vạch chỉ cùng một tỷ lệ, kể cả khi dải giảm dần.|Left is 0% and right is 100%. The markers share the same span position even for descending ranges.');
+  }else if(tool.id==='ET15'){
+    title=tr('Từ bit sang HEX|From bits to hex');
+    body='<div class="plc-cells nibbles">'+Array.from(row(1),(hex,i)=>{
+      const n=Number(state.bits)-1-4*i;
+      return box('b'+n+'…b'+(n-3),row(2).slice(i*4,i*4+4)+' → '+hex,hex!=='0');
+    }).join('')+'</div>';
+    guide=tr('Mỗi nhóm 4 bit tạo một chữ số HEX. Bật hoặc tắt bit ở trên để xem nhóm tương ứng thay đổi.|Each group of four bits produces one hex digit. Toggle a bit above to see its group change.');
+  }else{
+    title=tr('Từ tham chiếu đến PDU|Reference to PDU');
+    const off=row(0),fc=res.rows.at(-1)[1],hex=row(1).slice(2);
+    const six=state.mode==='ref'&&state.x.trim().length===6||off>=9999;
+    const start=Math.max(0,Math.min(65533,off-1));
+    body='<div class="plc-cells">'+[start,start+1,start+2].map(n=>
+      box('Offset '+n,state.table+String(n+1).padStart(six||n>=9999?5:4,'0'),n===off)).join('')+'</div>'+
+      '<p>'+tr('Ba byte đầu của yêu cầu đọc|First three bytes of the read PDU')+'</p><div class="plc-cells">'+
+      box(tr('Mã hàm|Function'),fc.slice(2),true)+box(tr('Byte cao|High byte'),hex.slice(0,2))+box(tr('Byte thấp|Low byte'),hex.slice(2))+'</div>';
+    guide=tr('Địa chỉ đầu tiên có offset 0. PDU gửi offset theo thứ tự byte cao rồi byte thấp, không gửi chữ số chỉ vùng dữ liệu. Các byte trên viết ở hệ HEX.|The first address has offset 0. The PDU sends the high then low byte of the offset, without the table prefix. Bytes above are hexadecimal.');
+  }
+  return '<h2>'+icon(tool.id)+esc(title)+'</h2>'+body+'<p>'+esc(guide)+'</p>';
+}
+const hasCircuit=plcView||industrialView||['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
 let charging=true;
 function componentCircuit(res){
   const path=d=>'<path d="'+d+'"/>';
@@ -499,7 +548,7 @@ function calculate(){
     return;
   }
   if(circuit){
-    circuit.innerHTML=industrialView?industrialDiagram(res):tool.id==='ET11'?timerCircuit():componentCircuit(res);
+    circuit.innerHTML=plcView?plcDiagram(res):industrialView?industrialDiagram(res):tool.id==='ET11'?timerCircuit():componentCircuit(res);
     circuit.querySelectorAll('[data-charge]').forEach(button=>button.onclick=()=>{
       charging=button.dataset.charge==='1';
       calculate();

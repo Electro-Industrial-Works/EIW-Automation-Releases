@@ -103,6 +103,13 @@ select{padding-inline:6px}
 th,td{font-size:13px}
 }
 @media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
+
+#plc-view:empty{display:none}
+#plc-view{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#plc-view svg{width:100%;max-width:500px;display:block;margin:auto}
+#plc-view text{font:600 15px system-ui;fill:#153951;text-anchor:middle}
+#plc-view p{color:#425974;font-size:.9rem;margin:6px 0}
+@media(max-width:800px){#plc-view{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header>
@@ -127,6 +134,7 @@ th,td{font-size:13px}
 <section class="card"><h2><span class="vi">Kết quả</span><span class="en">Result</span></h2><div id="msg"></div><div class="tiles" id="tiles"></div>
 <p class="note" id="formnote"></p></section>
 </div>
+<section class="card" id="plc-view"></section>
 <section class="card"><h2><span class="vi">So sánh các luật chỉnh</span><span class="en">Comparison of tuning rules</span></h2><div class="tw"><table id="cmp"></table></div>
 <p class="note"><span class="vi">Bấm vào một dòng để chọn luật đó.</span><span class="en">Click a row to select that rule.</span></p></section>
 <section class="card"><h2><span class="vi">Công thức và lưu ý</span><span class="en">Formulas and notes</span></h2>
@@ -181,6 +189,7 @@ function fillMeth(){var s=g('meth');s.innerHTML='';
   s.value=selM;lastLang=LANG}
 function pick(i){selM=i;g('meth').value=i;render()}
 function render(){
+  g('plc-view').innerHTML='';
   if(lastLang!==LANG)fillMeth();
   selM=+g('meth').value;
   var ku=num('ku'),pu=num('pu'),pf=+g('pun').value,of=+g('outn').value;
@@ -191,6 +200,28 @@ function render(){
   function calc(m){var kp=m.kp*ku,ti=m.ti===null?Infinity:m.ti*puS/of,td=m.td*puS/of;
     return {kp:kp,ti:ti,td:td,ki:isFinite(ti)?kp/ti:0,kd:kp*td,pb:100/kp}}
   var r=calc(METHODS[selM]);
+  const rule=r.td?'PID':r.ki?'PI':'P';
+  const loop=T('Vòng điều khiển kín','Closed control loop'), period=T('Chu kỳ dao động tới hạn','Ultimate oscillation period');
+  const wave=Array.from({length:161},(_,j)=>(20+2.25*j)+','+(81-32*Math.sin(Math.PI*j/40))).join(' ');
+  g('plc-view').innerHTML=`<div><h2>${loop}</h2>
+    <svg role="img" aria-label="${loop}" viewBox="0 0 400 134">
+    <g fill="none" stroke="#254861" stroke-width="2" stroke-linejoin="round">
+    <path d="M6 51H53m-7 -5 7 5-7 5M83 51H122m-7 -5 7 5-7 5M200 51H240m-7 -5 7 5-7 5M332 51H392m-7 -5 7 5-7 5"/>
+    <circle cx="68" cy="51" r="15"/><circle cx="355" cy="51" r="3" fill="#254861"/>
+    <path stroke="#007967" d="M355 51V101H68V66m-5 7 5-7 5 7"/>
+    <rect x="122" y="25" width="78" height="52" rx="7" fill="#def6f0"/>
+    <rect x="240" y="25" width="92" height="52" rx="7" fill="#edf3fb"/></g>
+    <text x="24" y="39">SP</text><text x="48" y="38">+</text><text x="51" y="81">−</text>
+    <text x="103" y="38">e</text><text x="161" y="57">${rule}</text><text x="220" y="38">u</text>
+    <text x="286" y="57">${T('Đối tượng','Process')}</text><text x="372" y="38">PV</text>
+    <text x="212" y="123">${T('Phản hồi','Feedback')}</text></svg>
+    <p>${T('Sai lệch e = SP − PV. Bộ điều khiển tạo tín hiệu u từ sai lệch giữa giá trị đặt và giá trị đo.','Error e = SP − PV. The controller uses the difference between setpoint and measured value to produce u.')}</p></div>
+    <div><h2>${period}</h2><svg role="img" aria-label="${period}" viewBox="0 0 400 134">
+    <g fill="none" stroke="#59718a" stroke-width="1.6"><path d="M15 81H388M65 35V120M245 35V120" stroke-dasharray="4 4"/>
+    <path d="M65 32H245m-7 -5 7 5-7 5M72 27l-7 5 7 5"/>
+    <polyline stroke="#007967" stroke-width="3" points="${wave}"/></g>
+    <text x="155" y="21">Pu = ${fmt(puS)} s</text><text x="380" y="105">t</text></svg>
+    <p>${T('Pu là khoảng thời gian giữa hai đỉnh liên tiếp tại Ku. Hình minh họa, không dự đoán đáp ứng sau khi chỉnh.','Pu is the time between consecutive peaks at Ku. This illustration does not predict the tuned response.')}</p></div>`;
   tiles.innerHTML=
     tile('Kp',fmt(r.kp),true)+
     tile('Ti ('+u+')',isFinite(r.ti)?fmt(r.ti):T('\u221e (tắt I)','\u221e (I off)'),true)+

@@ -104,6 +104,17 @@ th,td{font-size:13px}
 }
 @media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
 .tiles>.tile{flex-basis:23%}#tiles .tile span{font-family:Consolas,monospace;font-size:1rem}@media(max-width:900px){.tiles>.tile{flex-basis:42%}}
+
+#plc-view:empty{display:none}
+#plc-view{margin:14px 0;min-width:0}
+#plc-view .strip{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+#plc-view .segment{flex:1 1 105px;text-align:center;background:#eef4f8;color:#17334a;border-radius:8px;padding:10px 6px;overflow-wrap:anywhere;min-width:0}
+#plc-view .segment strong{display:block;font:700 1.05rem/1.5 Consolas,monospace;white-space:pre-wrap}
+#plc-view .segment small{display:block;color:#425974;font-size:.82rem}
+#plc-view .active{background:#e1f6f1;box-shadow:inset 0 0 0 1px #19816e;color:#005c50}
+#plc-view .bad{background:#ffefeb;color:#9b3218;box-shadow:inset 0 0 0 1px #bd4c30}
+#plc-view p{margin:8px 0 12px;font-size:.9rem;color:#425974}
+#plc-view .segment{flex-basis:22%}@media(max-width:560px){#plc-view .segment{flex-basis:43%}}
 </style></head>
 <body>
 <header>
@@ -125,7 +136,7 @@ th,td{font-size:13px}
 </div>
 <div id="msg"></div></section>
 <section class="card"><h2><span class="vi">Cùng một chuỗi bit, các cách đọc khác nhau</span><span class="en">The same bits, read in different ways</span></h2><div class="tiles" id="tiles"></div></section>
-<section class="card"><h2><span class="vi">Cách lưu trong thanh ghi của từng hãng</span><span class="en">How each brand stores it in registers</span></h2><div class="tw"><table id="reg"></table></div><p class="note" id="regnote"></p></section>
+<section class="card"><h2><span class="vi">Cách lưu trong thanh ghi của từng hãng</span><span class="en">How each brand stores it in registers</span></h2><div id="plc-view"></div><div class="tw"><table id="reg"></table></div><p class="note" id="regnote"></p></section>
 <section class="card hide" id="modcard"><h2><span class="vi">Thứ tự thanh ghi Modbus cho số 32 bit (A = byte cao nhất)</span><span class="en">Modbus register order for 32-bit values (A = most significant byte)</span></h2><div class="tw"><table id="mod"></table></div><p class="note"><span class="vi">Nếu giá trị đọc qua Modbus ra sai, thử đổi sang thứ tự khác trong bảng: thiết bị khác nhau dùng thứ tự khác nhau. CDAB (đổi chỗ hai word) rất phổ biến ở PLC Mitsubishi/Omron/Delta; ABCD ở thiết bị lấy chuẩn big-endian.</span><span class="en">If a Modbus value reads wrong, try another order from the table: devices differ. CDAB (word-swapped) is common on Mitsubishi/Omron/Delta; ABCD on strictly big-endian devices.</span></p></section>
 <section class="card"><h2><span class="vi">Bảng kiểu dữ liệu theo hãng</span><span class="en">Data types by vendor</span></h2><div class="tw"><table>
 <tr><th><span class="vi">Kiểu</span><span class="en">Type</span></th><th><span class="vi">Bit</span><span class="en">Bits</span></th><th><span class="vi">Phạm vi</span><span class="en">Range</span></th><th>Siemens (TIA/S7)</th><th>Omron (CX-Programmer, Sysmac)</th><th>Mitsubishi (GX Works)</th></tr>
@@ -189,7 +200,11 @@ function f32(raw){var dv=new DataView(new ArrayBuffer(4));dv.setUint32(0,raw>>>0
 function fshow(v){if(isNaN(v))return 'NaN';if(v===Infinity)return '+Inf';if(v===-Infinity)return '-Inf';
   if(v===0)return (1/v<0)?'-0':'0';var a=Math.abs(v);return (a>=1e9||a<1e-4)?v.toExponential(9):String(+v.toPrecision(9))}
 function bcd(n){var s='';for(var i=12;i>=0;i-=4){var d=(n>>i)&15;if(d>9)return '\u2014 ('+T('không phải BCD hợp lệ','not valid BCD')+')';s+=d}return s}
+function segment(name,value,kind=''){
+  return '<div class="segment '+kind+'"><small>'+esc(String(name))+'</small><strong>'+esc(String(value))+'</strong></div>';
+}
 function render(){
+  g('plc-view').innerHTML='';
   var ty=g('typ').value,d=TY[ty],s=g('val').value,msg=g('msg'),tiles=g('tiles');
   function fail(t){msg.innerHTML='<div class="err">'+t+'</div>';tiles.innerHTML='';g('reg').innerHTML='';g('regnote').textContent='';g('modcard').classList.add('hide')}
   if(!String(s).trim())return fail(T('Hãy nhập một giá trị.','Please enter a value.'));
@@ -237,6 +252,11 @@ function render(){
       md+='<tr><td><b>'+o[0]+'</b></td><td class="mono">16#'+o[1]+'</td><td class="mono">16#'+o[2]+'</td><td class="mono">'+fshow(f32(parseInt(o[3].join(''),16)))+'</td></tr>'});
     g('mod').innerHTML=md;g('modcard').classList.remove('hide');
   }
+  const bytes=H.match(/../g);
+  g('plc-view').innerHTML='<div class="strip">'+bytes.map((byte,i)=>
+    segment(String.fromCharCode(65+i)+' · '+(b-8*i-1)+'…'+(b-8*i-8),'0x'+byte,i<2?'active':'')).join('')+'</div><p>'+
+    T('Từ bit cao đến bit thấp. Mỗi ô là 8 bit. ','Most significant bits first. Each cell is 8 bits. ')+
+    (b===32?T('A và B tạo word cao, C và D tạo word thấp. Thứ tự truyền phụ thuộc cấu hình.','A and B form the high word, C and D the low word. Transfer order depends on configuration.'):T('A là byte cao, B là byte thấp.','A is the high byte and B is the low byte.'))+'</p>';
   g('reg').innerHTML=rg;
 }
 </script>
