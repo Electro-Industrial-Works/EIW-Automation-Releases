@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/</loc>
+    <loc>https://eiwtools.com/</loc>
   </url>
   <url>
-    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/</loc>
+    <loc>https://eiwtools.com/en/</loc>
   </url>
   <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/plcwork/help/</loc>
   </url>
   <url>
-    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plcwork/</loc>
+    <loc>https://eiwtools.com/en/products/plcwork/</loc>
   </url>
   <url>
-    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/relaywork/</loc>
+    <loc>https://eiwtools.com/en/products/relaywork/</loc>
   </url>
   <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/plcwork/help/</loc>
   </url>
   <url>
-    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/</loc>
+    <loc>https://eiwtools.com/products/plcwork/</loc>
   </url>
   <url>
-    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/relaywork/</loc>
+    <loc>https://eiwtools.com/products/relaywork/</loc>
   </url>
   <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/</loc>
@@ -188,8 +188,8 @@
   </url>
   <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/password-vault/</loc></url>
   <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/password-vault/</loc></url>
-  <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</loc></url>
-  <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</loc></url>
+  <url><loc>https://eiwtools.com/electronics-lab/</loc></url>
+  <url><loc>https://eiwtools.com/en/electronics-lab/</loc></url>
   <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html</loc></url>
   <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-03_HoiTiepCucC_v1.html</loc></url>
   <url><loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-04_RE_CE_v1.html</loc></url>

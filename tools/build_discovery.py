@@ -76,6 +76,9 @@ def collect(urls):
     skip = {BASE, BASE + "en/", *(BASE + directory for directory in CATALOGS.values())}
     entries = []
     for url in urls:
+        # Canonical URLs can use the verified host. Keep discovery links on the local deployment.
+        if url.startswith("https://eiwtools.com/"):
+            url = BASE + url.removeprefix("https://eiwtools.com/")
         if url in skip:
             continue
         path = url.removeprefix(BASE)

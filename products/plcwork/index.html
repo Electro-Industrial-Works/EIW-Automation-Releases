@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>EIW PLCWork — Phần mềm mô phỏng PLC Ladder miễn phí</title>
-  <meta name="description" content="Mô phỏng PLC Ladder và I/O trên Windows 11 x64 với Animation Canvas. Tạo prompt cho dịch vụ AI bên ngoài và nhập kết quả PWL v1 để kiểm tra Ladder.">
-  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/">
-  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/">
-  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plcwork/">
-  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/">
+  <title>Lập trình Ladder và mô phỏng PLC miễn phí | EIW PLCWork</title>
+  <meta name="description" content="Tải EIW PLCWork miễn phí cho Windows 11 x64 để học lập trình Ladder, mô phỏng tín hiệu I/O và quan sát thiết bị trên Animation Canvas. Không cần tài khoản EIW.">
+  <link rel="canonical" href="https://eiwtools.com/products/plcwork/">
+  <link rel="alternate" hreflang="vi" href="https://eiwtools.com/products/plcwork/">
+  <link rel="alternate" hreflang="en" href="https://eiwtools.com/en/products/plcwork/">
+  <link rel="alternate" hreflang="x-default" href="https://eiwtools.com/products/plcwork/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EIW Automation Community">
-  <meta property="og:title" content="EIW PLCWork — Phần mềm mô phỏng PLC Ladder miễn phí">
-  <meta property="og:description" content="Mô phỏng PLC Ladder và I/O trên Windows 11 x64 với Animation Canvas. Tạo prompt cho dịch vụ AI bên ngoài và nhập kết quả PWL v1 để kiểm tra Ladder.">
-  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/">
+  <meta property="og:title" content="Lập trình Ladder và mô phỏng PLC miễn phí | EIW PLCWork">
+  <meta property="og:description" content="Tải EIW PLCWork miễn phí cho Windows 11 x64 để học lập trình Ladder, mô phỏng tín hiệu I/O và quan sát thiết bị trên Animation Canvas. Không cần tài khoản EIW.">
+  <meta property="og:url" content="https://eiwtools.com/products/plcwork/">
   <meta property="og:image" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/plcwork-2.4-traffic-light.jpg">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:locale:alternate" content="en_US">
-  <link rel="icon" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/favicon.ico">
-  <link rel="stylesheet" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/site.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EIW PLCWork", "description": "Học lập trình PLC Ladder miễn phí trên Windows 11 x64. Nhập PWL v1 do AI tạo, kiểm tra Ladder và mô phỏng I/O với PLCWork.", "url": "https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/plcwork-2.4-traffic-light.jpg", "softwareVersion": "2.4.0", "operatingSystem": "Windows 11 x64", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": "https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0"}}</script>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EIW PLCWork", "description": "Tải EIW PLCWork miễn phí cho Windows 11 x64 để học lập trình Ladder, mô phỏng tín hiệu I/O và quan sát thiết bị trên Animation Canvas. Không cần tài khoản EIW.", "url": "https://eiwtools.com/products/plcwork/", "inLanguage": "vi", "image": "https://electro-industrial-works.github.io/EIW-Automation-Releases/assets/plcwork-2.4-traffic-light.jpg", "softwareVersion": "2.4.0", "operatingSystem": "Windows 11 x64", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": "https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0"}}</script>
   <script src="../../site.js?v=kh10" defer></script>
 <style id="eiw-mobile-nav">
 #eiw-return{display:none}
@@ -84,11 +84,22 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  .site-header .brand img,body>header .top .brand img{width:28px;height:28px}
 }
 </style>
+<style>
+.policy h1{line-height:1.13;font-size:clamp(2rem,4vw,3.2rem)}
+.policy h1 span{display:block;color:var(--teal);font-size:.7em;margin-top:.28em;text-wrap:balance}
+.policy .start-copy{margin:1rem 0;max-width:68ch}
+.start-links{display:flex;align-items:center;gap:.35rem 1.1rem;flex-wrap:wrap}
+.start-links a{display:inline-flex;align-items:center;min-height:46px;font-weight:650}
+.start-links a:first-child{background:var(--teal);color:white;padding:.7rem 1rem;border-radius:.55rem;text-decoration:none}
+.start-links a:first-child:hover{background:#00574e}
+.policy .start-note{color:var(--muted);font-size:.94rem;margin:.7rem 0 1.25rem}
+.start-note strong{color:var(--ink)}
+</style>
 </head>
 <body data-counter-page="product">
 
 
-<header class="site-header"><div class="wrap header-inner"><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+<header class="site-header"><div class="wrap header-inner"><div id="eiw-return"><a href="../../">Trang chủ</a><a href="../../en/">Home</a></div>
   <a class="brand" href="../../"><img class="brand-logo" src="../../assets/eiw-community-logo.png" alt="">EIW Automation Community</a>
   <nav aria-label="Sản phẩm">
     <a href="../../products/relaywork/">RelayWork</a>
@@ -97,14 +108,16 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
   </nav>
 </div></header>
 <main class="wrap policy">
-<h1>EIW PLCWork — Phần mềm mô phỏng PLC Ladder miễn phí</h1>
-<p>Học lập trình PLC Ladder, kiểm tra chương trình và mô phỏng tín hiệu I/O. Quan sát hoạt động của thiết bị và hệ thống trên Animation Canvas. PLCWork chạy trên Windows 11 x64, có 10 bài thực hành tự động hóa và Help Center VI/EN ngoại tuyến. Phần mềm miễn phí, không cần tài khoản hoặc kích hoạt.</p>
+<h1>EIW PLCWork <span>Lập trình Ladder và mô phỏng PLC miễn phí</span></h1>
+<p class="start-copy">Cài PLCWork 2.4 trên Windows 11 x64 để viết và kiểm tra chương trình Ladder. Mô phỏng tín hiệu I/O và xem đèn giao thông hoạt động trên Animation Canvas.</p>
+<div class="start-links"><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe" data-counter-click="plcwork_download_click">Tải PLCWork cho Windows 11 x64</a></div>
+<p class="start-note"><strong>Miễn phí · Không cần tài khoản EIW</strong><br>Mọi công cụ, bài thực hành và tài liệu trên EIW đều miễn phí.</p>
 <figure class="preview"><img src="../../assets/plcwork-2.4-traffic-light.jpg" alt="Giao diện PLCWork chạy Ladder và mô phỏng đèn giao thông trên Animation Canvas"><figcaption class="preview-title">Giao diện PLCWork chạy Ladder và mô phỏng đèn giao thông trên Animation Canvas</figcaption></figure>
+<p>Bộ cài gồm 10 bài thực hành tự động hóa và Help Center VI/EN ngoại tuyến. PLCWork không cần kích hoạt.</p>
 <h2 id="downloads">Tải và tài liệu</h2>
 <ul>
 <li><a href="https://apps.microsoft.com/detail/9nvxz3w5r484">Cài từ Microsoft Store</a></li>
 <li><a href="../../knowledge/#technical-guides">Đọc hướng dẫn kỹ thuật trong Knowledge Hub</a></li>
-<li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/EIW_PLCWork_2.4_RC13_RuntimeGuide_Setup.exe" data-counter-click="plcwork_download_click">Tải bộ cài Windows 11 x64</a></li>
 <li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/download/PLCWork-v2.4.0/INSTALL.vi.md">Hướng dẫn cài đặt</a></li>
 <li><a href="https://github.com/Electro-Industrial-Works/EIW-Automation-Releases/releases/tag/PLCWork-v2.4.0">Ghi chú phát hành</a></li>
 <li><a href="../../plcwork/help/">Help Center · Thiết kế với AI</a></li>
