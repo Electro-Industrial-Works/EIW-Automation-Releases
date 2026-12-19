@@ -179,3 +179,4 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_16_Nguon_xung_cach_ly_Forward_220VAC_12VDC.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/catalog/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-13_PhoiHopTroKhang_BJT_v1.html
