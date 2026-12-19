@@ -1,0 +1,59 @@
+name: Build website container
+
+on:
+  push:
+    branches: [gh-pages]
+  pull_request:
+    branches: [gh-pages]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test linux/${{ matrix.arch }}
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      IMAGE: eiw-site:${{ github.sha }}-${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build --pull --tag "$IMAGE" .
+
+      - name: Verify the running website
+        shell: bash
+        run: |
+          docker run -d --name website --read-only --tmpfs /tmp --cap-drop ALL \
+            -p 127.0.0.1:8080:8080 "$IMAGE"
+          trap 'docker logs website; docker rm -f website' EXIT
+          base=http://127.0.0.1:8080
+          curl -fsS --retry 10 --retry-connrefused "$base/" | cmp - index.html
+          for file in en/index.html catalog/index.html relaywork/help/index.html \
+            relaywork-store/sw.js site.css site.js sitemap.xml; do
+            curl -fsS "$base/$file" | cmp - "$file"
+          done
+
+      # Repository readers can download artifacts. Enable only for authorized distribution.
+      - name: Export image
+        if: github.event_name == 'push' && vars.EXPORT_CONTAINER == 'true'
+        run: docker save "$IMAGE" | gzip > "$RUNNER_TEMP/eiw-site.tar.gz"
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && vars.EXPORT_CONTAINER == 'true'
+        with:
+          name: eiw-site-${{ matrix.arch }}-${{ github.sha }}
+          path: ${{ runner.temp }}/eiw-site.tar.gz
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
