@@ -154,6 +154,13 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-t
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et24/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et25/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et26/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et27/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et28/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_04_MachCongVaTru.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_05_MaHoaGiaiMaDaHop.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_06_FlipFlop.html
