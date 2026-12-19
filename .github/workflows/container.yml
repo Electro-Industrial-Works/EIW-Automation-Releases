@@ -37,11 +37,16 @@ jobs:
           docker run -d --name website --read-only --tmpfs /tmp --cap-drop ALL \
             -p 127.0.0.1:8080:8080 "$IMAGE"
           trap 'docker logs website; docker rm -f website' EXIT
+          trap 'echo "::error::Website check failed at $BASH_COMMAND for ${file:-homepage}"' ERR
           base=http://127.0.0.1:8080
-          curl -fsS --retry 10 --retry-connrefused "$base/" | cmp - index.html
+          response="$RUNNER_TEMP/website-response"
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 -o "$response" "$base/"
+          cmp "$response" index.html
           for file in en/index.html catalog/index.html relaywork/help/index.html \
             relaywork-store/sw.js site.css site.js sitemap.xml; do
-            curl -fsS "$base/$file" | cmp - "$file"
+            echo "Checking $file"
+            curl -fsS -o "$response" "$base/$file"
+            cmp "$response" "$file"
           done
 
       # Repository readers can download artifacts. Enable only for authorized distribution.
