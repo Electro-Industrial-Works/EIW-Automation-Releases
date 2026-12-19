@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIW · Đếm sản phẩm 00–99 bằng hai LED 7 đoạn</title><style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{color-scheme:dark;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--line:#303c50}
+body{margin:0;padding:14px;background:#0f1117;color:#e2e8f0;font-size:14px;line-height:1.45}
+header,.layout,details{max-width:1440px;margin:0 auto 14px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{color:var(--blue);font-size:21px;margin:0}h2{color:#91d595;font-size:16px;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px}
+.layout>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:#1a202c;border:1px solid #2d3748;border-radius:12px;padding:12px 14px}
+button{cursor:pointer;background:#0f172a;border:1px solid #475569;color:#d0deef;border-radius:6px;padding:5px 10px;font-weight:600}
+button[aria-pressed=true]{border-color:var(--blue);background:#1c3941}
+svg,canvas{display:block;width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px}
+canvas{height:250px}svg text{fill:#c1cfe3;font-size:14px;font-weight:600}svg .sw{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+input[type=range]{accent-color:var(--blue)}
+summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}
+table{border-collapse:collapse;margin-top:8px}td,th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+tr.on td{background:#1c3941;color:var(--lime);font-weight:700}
+code{color:#fcd376;font-family:Consolas,monospace}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+:root{--g:clamp(10px,1vw,18px);--soft:#101a29;--red:#ff9090;--mute:#aabbd1}
+body{padding:var(--g);font-size:clamp(14px,.89vw,17px)}
+header,main,.layout,details{width:100%;max-width:1780px;margin:0 auto var(--g)}
+h1{font-size:clamp(20px,1.45vw,27px);text-align:center}
+.id{font-size:.92em;color:var(--mute);margin-left:8px;border-left:1px solid #516178;padding-left:10px}
+h2{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:1.12em}
+h2 button{font-size:12px;font-weight:500;padding:3px 9px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--g)}
+.layout>section{min-width:0;display:flex;flex-direction:column}
+#circuit{grid-area:1/1}#results{grid-area:1/2}#controls{grid-area:2/1}#observe{grid-area:2/2}
+.card{padding:clamp(10px,.9vw,18px)}
+#story{color:#d4e0f2;background:#142637;margin:0 0 var(--g);padding:7px 12px;border-left:3px solid var(--blue);border-radius:6px}
+#modes{gap:7px;margin:0 0 9px}
+#modes button{flex:1 1 auto;padding:.5em .7em;font-size:1em}
+button{font-size:.97em}
+button[aria-pressed=true]{background:#13394a;color:#8cdeff}
+button:hover{border-color:var(--blue);background:#1b3548}
+button:disabled{opacity:.48;cursor:default}
+.primary{background:#075477;color:#e8faff;border-color:#288fb7}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.scroll{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+#viewport,#aux{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-width:0}
+#viewport{background:#0d1117;border-radius:8px;border:1px solid var(--line)}
+#sch{border:0;max-height:46vh;min-height:175px}
+#hint,#caption,#status,#explain{font-size:.96em;color:#bfcede;margin-top:7px}
+#status{padding:7px 10px;background:#101927;border-radius:6px}
+#read{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+#read span{background:#0e1928;border:1px solid var(--line);padding:.39em .55em;flex:1 1 auto;text-align:center;border-radius:6px;line-height:1.35;color:var(--mute)}
+#read b{color:var(--amber);margin-left:5px;font-size:1.1em}
+#table{flex:1;display:flex;flex-direction:column;justify-content:center}
+table{font-size:.97em;width:100%;margin-top:5px;font-variant-numeric:tabular-nums}
+th,td{padding:.26em .45em;line-height:1.25}
+th{color:#a6dafa;background:#111b2a}
+td{background:#141c29}tr.on td{background:#133632}
+#table tr[data-do]{cursor:pointer}#table tr[data-do]:hover td{background:#27405b}
+#params{display:grid;align-content:space-evenly;flex:1;gap:6px}
+#params .row{margin-bottom:0}
+#params .bits{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.bits button,.binary{font:600 15px Consolas,monospace}
+.bits strong{min-width:64px}
+.bits button{padding:5px 10px;min-width:36px}
+.bits .lit{background:#103b32;color:var(--lime);border-color:#2d8c67}
+.bits small{color:var(--mute);font-size:1em;margin-left:4px}
+.adjust{display:grid;grid-template-columns:minmax(95px,1fr) minmax(64px,1.7fr) 72px 42px;gap:7px;align-items:center}
+input[type=range]{margin:0;width:100%;min-width:0;cursor:pointer}
+input[type=number],input[type=text],select{font:inherit;background:#0d1523;border:1px solid #4a627c;padding:4px 6px;border-radius:6px;color:var(--amber);min-width:0;max-width:100%}
+input[type=number]{width:100%;text-align:center;color:var(--blue);appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=text]{width:11em;font-family:Consolas,monospace;letter-spacing:.08em}
+#speed{max-width:95px}#runbar{border-top:1px solid var(--line);padding-top:9px;margin:10px 0 0}
+#rate{color:var(--mute);font-size:.9em}
+.good{color:var(--lime)}.bad{color:var(--red)}.gold{color:var(--amber)}
+svg text{font-size:16px;fill:#d3deec;font-weight:600}
+svg .wire{fill:none;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+svg .sw{cursor:pointer}svg .sw:hover rect,svg .sw:focus rect{stroke:white;stroke-width:2.5}
+#aux svg{max-height:305px}#tabs,details .row{margin-top:9px}
+#notes{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--g)}
+#notes details{min-width:0}#formula{white-space:pre-line;display:block;background:#0d1523;padding:8px 12px;border-radius:6px;margin-top:9px;line-height:1.55}
+ul,ol{margin:8px 0 0;padding-left:21px}li{margin:.25em 0}
+#ans{margin-top:9px;border-left:3px solid var(--lime);padding:7px 11px;background:#102825;border-radius:6px}
+#task{margin:8px 0}#refs a{display:inline-block;color:var(--blue);margin:6px 14px 0 0}#log td{text-align:left}
+[hidden]{display:none!important}
+@media(min-width:960px){.layout.large{grid-template-columns:1fr 1fr}.large #circuit{grid-area:1/1/2/3}.large #sch{max-height:70vh}.large #results{grid-area:2/2}.large #controls{grid-area:2/1}.large #observe{grid-area:3/1/4/3}}
+@media(max-width:959px){.layout,#notes{grid-template-columns:minmax(0,1fr)}#notes{gap:0}
+#circuit,#controls,#results,#observe{grid-area:auto}.large #sch{min-width:740px;max-height:none}#sch{max-height:none}
+header{justify-content:center}h1{order:3;width:100%}header>b{flex:1 1 auto}#aux svg{max-height:none}}
+@media(max-width:550px){body{padding:8px}.card{padding:9px}.id{display:block;border:0;margin:0;padding:0}header>b{font-size:12px}h1{font-size:18px}
+.adjust{grid-template-columns:1fr 70px 42px}.adjust input[type=range]{grid-area:2/1/3/4}
+#tabs button{flex:1 1 auto}.bits strong{min-width:43px}.bits button{min-width:29px;padding:6px}
+#sch{min-height:0}#read span{font-size:13px}th,td{padding:4px;font-size:13px}#aux svg{min-width:470px}#aux{overflow-x:auto;display:block}#aux:has(table){min-width:0}.langs button{padding:5px 7px}}
+
+#table table{height:100%;margin-top:2px}#table{padding:3px 0}#params .row>.bits{margin-right:12px}#params .row>.bits strong{min-width:1.5em}#formula{white-space:pre-wrap;overflow-wrap:anywhere}body{background:#0d121c}
+.layout{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+#sch{width:100%;min-width:610px;max-height:none;background:radial-gradient(#192332 .9px,transparent 1px) 0 0 / 18px 18px}
+#table svg{min-width:420px;max-height:330px}
+#table{justify-content:space-around}
+#hint{margin:8px 0;padding:5px 9px;border-left:3px solid var(--blue);background:#111b2a;border-radius:4px}
+#navigator{display:flex;gap:7px;align-items:center}#navigator select{color:#94ddff;font-weight:600;max-width:100%;min-width:0;flex:1}#navigator span{font-size:.92em;color:var(--mute)}
+#role{margin:6px 0 0;color:#c3d1e4;min-height:2.8em}
+#read span{font-variant-numeric:tabular-nums;display:grid;flex:1 1 20%;padding:5px 4px;font-size:.94em}#read b{margin:0;white-space:nowrap}
+#status{min-height:4.2em}
+.component{cursor:pointer;outline:none}.component .pick{stroke:transparent;fill:transparent;stroke-dasharray:6 4;stroke-width:1.6}
+.component:is(.active,:focus-visible,:hover) .pick{stroke:var(--blue);fill:#38bdf80d}
+.component:focus-visible .pick{stroke:var(--amber)}
+#params{align-content:center;gap:13px}
+#params button{padding:7px 11px}
+#runbar{gap:9px}#runbar button{padding:7px 12px}
+#auto[aria-pressed=true]{color:#ffd079;border-color:#bd7726}
+#params .row span{margin-right:5px;color:var(--mute)}
+#aux{align-items:center}
+#table>svg,#aux>svg{width:100%;height:auto}
+#table>svg{background:linear-gradient(#0e1724,#0d1117)}
+#explain{background:#111b2a;border-radius:6px;padding:9px 12px;min-height:4.2em}
+#task{font-size:1.04em}
+#practice,#notes,#logs{margin-bottom:var(--g)}#notes details{margin-bottom:0}
+svg text{user-select:none}
+#logWrap{overflow-x:auto}button,input,select{touch-action:manipulation}
+@media(min-width:960px){.large #sch{max-height:72vh;min-width:760px}.large #aux svg{max-height:290px}}
+@media(max-width:1120px) and (min-width:960px){.layout:not(.large){grid-template-columns:minmax(0,1.27fr) minmax(0,1fr)}#sch{min-width:0}#table svg{min-width:0}#navigator span{display:none}#read span{flex-basis:40%}}
+@media(max-width:959px){.layout{grid-template-columns:minmax(0,1fr)}#sch{min-width:660px}.large #sch{min-width:980px}#notes{gap:var(--g)}#table svg{min-width:0}#read span{flex-basis:21%}}
+@media(max-width:550px){#navigator span{display:none}#table>svg{min-width:420px}#modes{display:grid;grid-template-columns:1fr 1fr}#modes button{font-size:13px;padding:6px}#read span{flex-basis:42%}#speed{max-width:83px}#aux{display:block}#hint,#status,#caption,#explain,#role{font-size:13px}#params .row{gap:5px}}
+
+#table{gap:9px;padding-block:6px 10px;justify-content:space-evenly}
+#table table{height:auto;margin:0;font-variant-numeric:tabular-nums}
+#table th,#table td{text-align:center;padding:5px 3px;font-size:.95em}
+#table th{color:#acbed5;background:#132033}
+#table tr.on td{color:#60efb1}
+#params{align-content:space-evenly}
+#params .row{align-items:center}
+#params button{padding:9px 13px}
+#results #runbar{margin:6px 0 0;padding-top:9px;justify-content:center;flex-wrap:wrap}
+#runbar #auto{min-width:80px}
+#status{border-left:3px solid var(--blue);min-height:3.8em}
+#table svg{flex:none}
+#sch>:not(.component){pointer-events:none}
+#results #step{min-width:115px}
+#table>svg{min-width:0}
+@media(max-width:550px){#table th,#table td{font-size:12px;white-space:normal}#results #runbar{gap:6px}#table table{width:100%;min-width:0}#params button{padding:7px 9px}}
+
+#notes h3{margin:12px 0 7px;font-size:1.04em;color:var(--blue)}
+#principles{padding-inline-start:1.5em;margin:0 0 4px}#principles ::marker{color:var(--blue);font-weight:bold}
+#params .row{flex-wrap:wrap}#params .row button{flex:1 1 auto}
+@media(max-width:700px){.layout:not(.large) #sch,.layout:not(.large) #aux svg{min-width:0}.large #sch{min-width:890px}.large #aux svg{min-width:560px}}
+
+.bridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:7px;background:#102231;border:1px solid #304862;padding:7px 0;color:#b6cde0;text-align:center;font-size:.94em;font-variant-numeric:tabular-nums}
+.bridge div+div{border-left:1px solid #354c69}.bridge b{color:#5ce6cf;display:block;font-size:1.1em;margin-top:2px}
+.bridge.carry{background:#2c261b;border-color:#926e25}.bridge.carry b{color:#ffcf58}.bridge.fault b{color:#ff9fa5}
+#table{gap:9px}#results #runbar{border:0;margin:0 0 3px;padding:3px 0;justify-content:center}
+#results #explain{margin-top:4px;min-height:5.5em}.displaymode{color:var(--blue);display:block;margin-bottom:4px}
+.controlnote{padding:6px 9px;color:#94d4fb;background:#111b2a;border-radius:5px;text-align:center}
+#params{align-content:space-evenly;gap:10px}#params button{padding:8px 10px}
+#table th,#table td{padding:5px 3px}#role{min-height:3.2em}
+#aux>svg{min-width:0}
+#sch text{font-weight:600}#table svg{max-height:316px}
+@media(min-width:1121px) and (max-height:830px){#results #runbar{padding-top:0}.layout:not(.large) #table>svg{max-height:230px}#table{justify-content:center;gap:9px}#results{justify-content:flex-start}#results #table{flex:0 0 auto}#results #explain{flex:1;display:flex;justify-content:center;flex-direction:column}}
+@media(min-width:960px){.layout.large #sch{max-height:none;min-width:0;width:min(100%,1200px);justify-self:center}.layout.large #observe svg{max-height:340px}}
+@media(max-width:550px){.bridge{font-size:11.5px}.bridge div{white-space:nowrap}#results #explain{min-height:6em}#table td,#table th{font-size:12px}#params button{padding:7px 8px}.controlnote{font-size:12px}}
+
+.decade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:11px;font-size:.98em;font-variant-numeric:tabular-nums}
+.decade span{display:block;text-align:center;color:#adbed0;background:#1b2a3d;border:1px solid transparent;padding:4px 0;border-radius:4px}
+.decade .now{border-color:#39c8f4;background:#084663;color:#fff;font-weight:700}.decade .dest{background:#143b38;color:#7af6dd;font-weight:700}
+.decade .high{color:#ffcd75;background:#352d21}
+.goal{margin:6px 0 0;color:#b5c6dc;text-align:center;font-size:.95em}
+#results #explain{min-height:148px;padding:10px 12px}
+@media(max-width:550px){#results #explain{padding:9px}.decade{gap:2px;font-size:11px}.goal{font-size:12px}}
+@media(min-width:1121px){#results #explain>span{min-height:2.8em;display:block}}
+
+</style><style id="eiw-mobile-nav">
+#eiw-return{display:none}
+@media screen{
+html{scroll-padding-top:62px}
+#eiw-return{display:flex;position:sticky;top:0;z-index:25;box-sizing:border-box;align-items:center;flex:none;grid-column:1/-1;height:52px;margin:0;padding:4px max(12px,env(safe-area-inset-left),calc((100% - 1200px)/2));background:#fff;box-shadow:0 1px 0 #dce5ec,0 2px 8px #1233540d}
+#eiw-return>a{display:none;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;padding:0 14px;border:0;border-radius:10px;color:white;background:#00796e;font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a::before{content:"";width:19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#005d55}
+#eiw-return>a:focus-visible{outline:3px solid #009887;outline-offset:2px}
+}
+</style>
+<style id="eiw-compact">
+@media screen{
+ html{scroll-padding-top:68px}
+ #eiw-return{position:static;display:flex;flex:0 0 auto;grid-column:auto;order:9;width:auto;height:auto;padding:0;margin:0 0 0 auto;background:none;box-shadow:none;justify-self:end}
+ #eiw-return>a{padding:0 12px;min-width:44px;font:700 14px/1.15 system-ui,sans-serif;gap:6px}
+ .eiw-line{box-sizing:border-box;display:flex;align-items:center;position:sticky;top:0;z-index:25;grid-column:1/-1;flex:none;gap:12px;background:white;color:#102940;box-shadow:0 2px 8px #12335414;padding:6px max(12px,calc((100% - 1200px)/2));min-height:56px}
+ .eiw-line #eiw-return{margin-left:0}
+ .eiw-line>:first-child{margin-right:auto}
+ .eiw-line .logo,.eiw-badge{display:inline-flex;align-items:center;justify-content:center;font:800 15px/1.2 system-ui;letter-spacing:.5px;color:white;background:#134c97;border-radius:8px;padding:7px 9px}
+ .eiw-line .lang,.eiw-line .langs,.eiw-line .eiw-choices{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;margin:0}
+ .eiw-line button{margin:0;white-space:nowrap}
+ .eiw-line b{font:700 16px/1.15 system-ui;color:#102940}
+ .eiw-line b .id{color:#00796e}
+ @media(max-width:720px){
+  #eiw-return>a{padding:0 9px;gap:5px;font-size:13px}
+  .eiw-line{gap:6px;padding:5px 8px}
+  .eiw-line button{font-size:12px;padding-inline:6px;min-width:0}
+  .eiw-line b{font-size:13px;max-width:110px}
+  .eiw-line b .id{display:block;font-size:11px}
+  .eiw-line .logo{font-size:13px;padding:6px}
+ }
+ @media(max-width:390px){
+  .eiw-line{gap:4px;padding-inline:5px}
+  .eiw-line button{font-size:11px;padding-inline:4px}
+  .eiw-line b{max-width:78px;font-size:12px}
+ }
+}
+@media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+</head>
+<body>
+<div class="eiw-line"><b>EIW Electronics Lab <span class="id">Digital 18</span></b><div class="langs"><button id="vi">Tiếng Việt</button><button id="en">English</button></div><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
+<header><h1 id="title">Đếm sản phẩm 00–99 bằng hai LED 7 đoạn</h1>
+</header>
+<main>
+<div id="modes" class="row"></div>
+<div id="story"></div>
+<div class="layout">
+<section class="card" id="circuit"><h2><span id="schName" data-en="Circuit diagram">Sơ đồ nguyên lý</span><button id="zoom" data-en="Zoom">Phóng to</button></h2>
+<div class="scroll" id="viewport"><svg viewBox="0 0 800 581" id="sch" role="group" aria-labelledby="schName"></svg></div>
+<div id="hint"></div>
+<div id="navigator"><span data-en="Explore parts">Tìm hiểu linh kiện</span><button data-do="previous" aria-label="Trước / Previous">‹</button><select id="picker" aria-label="Linh kiện / Components"></select><button data-do="next" aria-label="Sau / Next">›</button></div>
+<p id="role"></p></section>
+<section id="controls" class="card"><h2><span data-en="Controls">Điều chỉnh</span><button id="reset" data-en="Reset circuit">Đặt lại mạch</button></h2>
+<div id="params"></div>
+<div class="row" id="runbar"><button id="step" class="primary"></button><button id="auto" data-en="Auto">Tự động</button><label for="speed" data-en="Speed">Tốc độ</label><input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"><output id="rate"></output></div>
+<div id="status"></div></section>
+<section class="card" id="results"><h2 id="resultName"></h2><div id="read"></div><div class="scroll" id="table"></div><div id="explain"></div></section>
+<section class="card" id="observe"><h2 id="obsName"></h2><div id="aux"></div><div id="caption"></div></section>
+</div>
+<details class="card" open id="practice"><summary data-en="Practice">Thực hành</summary>
+<div id="tabs" class="row"></div><p id="task"></p><div class="row"><button class="primary" id="setup" data-en="Load starting setup">Nạp cấu hình đầu bài</button>
+<button id="show" data-en="Show / hide explanation">Xem / ẩn giải thích</button></div><div id="ans" hidden></div></details>
+<div id="notes"><details class="card" open><summary data-en="Formulas and key facts">Công thức và điểm cần nhớ</summary>
+<code id="formula"></code><ul id="facts"></ul></details>
+<details class="card" open><summary data-en="Applications">Ứng dụng</summary><ul id="apps"></ul><h3 data-en="How the circuit works">Nguyên lý hoạt động</h3><ol id="principles"></ol></details></div>
+<details class="card" id="logs"><summary data-en="Data table and CSV">Bảng số liệu và CSV</summary>
+<div class="row"><button id="rec" data-en="Record">Ghi số liệu</button><button id="csv" data-en="Download CSV">Tải CSV</button><button id="clr" data-en="Clear table">Xóa bảng</button></div>
+<div class="scroll"><table id="log"></table></div></details>
+<details class="card"><summary data-en="Quick help and references">Hướng dẫn nhanh và tài liệu</summary><ol id="help"></ol><div id="refs"></div></details>
+</main><script>'use strict';
+const $=k=>document.getElementById(k),ID='18';
+let lang='vi',S,m=0,V,task=0,logs=[],timer=null;
+try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+const B=s=>String(s).split('|')[lang==='vi'?0:1]??String(s).split('|')[0];
+const seq=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i)),html=(n,f)=>seq(n,f).join(''),bit=(x,i)=>x>>i&1,bin=(x,n=4)=>x.toString(2).padStart(n,'0'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('.',lang==='vi'?',':'.');
+const hi='#4ade80',lo='#758aa6',blue='#38bdf8',gold='#fbbf24',ink='#deebfb',red='#ff9090',purple='#c4a6ff',bg='#0d1117';
+const col=v=>v===1||v===true?hi:v===0||v===false?lo:v==='X'?red:v==='Z'?purple:'#b3c7dd';
+const text=(x,y,s,c=ink,size=16,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${c};font-size:${size}px">${s}</text>`;
+const path=(d,c=ink,width=2,fill='none',more='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const wire=(d,v)=>path(d,col(v),2.5);
+const box=(x,y,w,h,c=lo,fill='#162232',r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}" stroke-width="1.8"/>`;
+const circ=(x,y,r,c,fill=bg)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="2" fill="${fill}"/>`;
+const dot=(x,y,v)=>circ(x,y,3,col(v),col(v));
+const led=(x,y,name,v)=>circ(x,y,12,col(v),v===1?'#195636':'#121d2b')+text(x,y+5,v,col(v),15)+text(x,y-20,name,ink,15);
+const gnd=(x,y)=>wire(`M${x} ${y}v7m-14 0h28m-23 6h18m-12 6h6`);
+const arrow=(x,y,x2,v)=>wire(`M${x} ${y}H${x2}m-8 -5l8 5 -8 5`,v);
+const hot=(key,s,label)=>`<g class="sw" role="button" data-do="${key}" tabindex="0" aria-label="${label}">${s}</g>`;
+const sw=(x,y,label,v,key,w=79)=>hot(key,box(x,y-16,w,32,v?hi:blue,v?'#13392c':'#122037')+text(x+w/2,y+5,label+' '+v,v?hi:ink,16),label+' '+v);
+function gate(x,y,type,name=''){
+ const and=type==='AND'||type==='NAND',neg=type==='NOR'||type==='NAND';
+ const d=and?'M0 -25H31A25 25 0 0 1 31 25H0Z':'M-6 -25Q34 -25 56 0Q34 25 -6 25Q7 0 -6 -25Z';
+ return `<g transform="translate(${x} ${y})">`+path(d,ink,2,'#182b40')+(type==='XOR'?path('M-13 -25Q0 0 -13 25',ink):'')+(neg?circ(62,0,6,ink):'')+text(23,5,and?'&':type==='XOR'?'=1':'≥1',ink,15)+(name?text(27,-34,name,blue,14):'')+'</g>'
+}
+const svg=(s,h=208)=>`<svg viewBox="0 0 640 ${h}" role="img" aria-label="${B('Hình minh họa|Diagram')}">${s}</svg>`;
+const btn=(label,key,pressed)=>`<button data-do="${key}" ${pressed===undefined?'':'aria-pressed="'+!!pressed+'"'}>${B(label)}</button>`;
+const row=s=>'<div class="row">'+s+'</div>';
+const bits=(key,label,n=1,show=true)=>`<div class="bits"><strong>${B(label)}</strong>`+html(n,i=>{const b=n-1-i,v=bit(S[key],b);return `<button aria-label="${B(label)} ${b}" title="${B(label)}${b}" class="${v?'lit':''}" data-do="bit:${key}:${b}" aria-pressed="${!!v}">${v}</button>`})+(show&&n>1?' <small>= '+S[key]+'</small>':'')+'</div>';
+const range=(k,label,min,max,step=1,unit='')=>`<div class="adjust"><label for="r${k}">${B(label)}</label><input id="r${k}" type="range" min="${min}" max="${max}" step="${step}" value="${S[k]}" data-key="${k}"><input type="number" aria-label="${B(label)}" min="${min}" max="${max}" step="${step}" value="${S[k]}" data-key="${k}"><span>${unit}</span></div>`;
+const table=(heads,rows,index=-1,action='')=>'<table><thead><tr>'+heads.map(s=>'<th>'+B(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>`<tr class="${i===index?'on':''}" ${action?'data-do="'+action+':'+i+'" tabindex="0"':''}>`+a.map(v=>'<td>'+B(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const tag=(s,ok=true)=>'<span class="'+(ok?'good':'bad')+'">'+B(s)+'</span>';
+const levels=(name,val,n=4)=>html(n,j=>led(121+j*112,54,name+(n-1-j),bit(val,n-1-j)));
+function timing(lines,min,max,ticks,unit,mark=null,shade=null){
+ const L=83,R=610,D=lines.length>5?36:43,h=lines.length*D+45,X=t=>L+(R-L)*(t-min)/(max-min);
+ let out=shade?box(X(shade[0]),6,X(shade[1])-X(shade[0]),h-39,'#785436','#392c1f',0):'';
+ for(const v of ticks)out+=path(`M${X(v)} 7V${h-31}`,'#2c3c50',1)+text(X(v),h-10,fmt(v,2),ink,14);
+ lines.forEach(([name,ev],j)=>{
+ const c=[gold,blue,hi,purple,'#f4a469','#64d8de',red][j%7],y=9+j*D,Y=b=>y+(b===1?4:b===0?D-10:D/2-3);
+ out+=text(44,y+D/2+2,name,c,15);
+ for(let k=0;k<ev.length;k++){
+  const [time,v]=ev[k],to=k+1<ev.length?ev[k+1][0]:max;
+  if(to<min||time>max)continue;
+  const xx=X(Math.max(min,time)),xe=X(Math.min(to,max));
+  out+=path(`M${xx} ${Y(v)}H${xe}`,v==='X'?red:c,2.6);
+  if(v==='X'&&xe-xx>10)out+=text((xx+xe)/2,Y(v)-4,'X',red,13);
+  if(k&&time>=min)out+=path(`M${xx} ${Y(ev[k-1][1])}V${Y(v)}`,c,2.2)
+ }
+ });
+ if(mark!==null&&mark>=min&&mark<=max)out+=path(`M${X(mark)} 4V${h-28}`,'#f9fafb',1.6,'none','stroke-dasharray="4 4"');
+ return svg(out+text(43,h-10,B(unit),ink,13),h)
+}
+function trace(names,rows,active=rows.length-1,unit='Bước|Step',first=0){
+ return timing(names.map((n,j)=>[n,rows.map((a,i)=>[i+first,a[j]])]),first,first+rows.length,seq(rows.length+1,i=>first+i).filter((_,i)=>rows.length<13||i%2===0),unit,active+.5+first)
+}
+const ti=chip=>['TI · '+chip.toUpperCase(),'https://www.ti.com/lit/ds/symlink/'+chip+'.pdf'];
+const ref14=['Nexperia · 74HC14','https://assets.nexperia.com/documents/data-sheet/74HC_HCT14.pdf'];
+const dim='#8fa5bf',steel='#23344c',orange='#ff9c61',teal='#39dfc5';
+const rH=(x,y,c=ink)=>path(`M${x} ${y}l6-8 10 16 10-16 10 16 10-16 10 16 6-8`,c,2.4);
+const rV=(x,y,c=ink)=>path(`M${x} ${y}l8 6-16 10 16 10-16 10 16 10-16 10 8 6`,c,2.4);
+const cap=(x,y,c=ink)=>path(`M${x-15} ${y}h30m0 9h-30`,c,3);
+const plus=(x,y)=>path(`M${x} ${y}v-6m-9 0h18`,red,2.2)+text(x,y-12,'+5 V',red,15);
+const group=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`;
+const hit=(id,x,y,w,h,body)=>`<g role="button" tabindex="0" data-part="${id}" aria-label="${id} · ${B(parts[id][0])}" aria-pressed="${selected===id}" class="component ${selected===id?'active':''}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="pick"/>${body}</g>`;
+const name=(x,y,s)=>text(x,y,s,blue,17);
+const dline=(d,c=dim)=>path(d,c,1.4,'none','stroke-dasharray="5 5"');
+const schmitt=(x,y,a,b,v)=>group(x,y,path('M0 -33V33L64 0Z',ink,2.5,'#172842')+circ(70,0,6,ink,col(v))+path('M12 10h11v-20h9 M16 10h13v-20h7',gold,2)+text(-10,-9,a,dim,14)+text(82,-9,b,dim,14));
+const lamp=(x,y,on,c=hi,r=23)=>group(x,y,`<g opacity="${on?.95:.25}">${on?circ(0,0,r*1.62,'none',c+'18')+circ(0,0,r*1.24,'none',c+'32'):''}${circ(0,0,r,c,on?c:'#152031')}${circ(-r*.32,-r*.38,r*.23,'none','#ffffff73')}</g>`);
+const diode=(x,y,v,led=true)=>group(x,y,path('M-12 -13L12 0L-12 13Z M12 -14V14',col(v),2.3,v?hi:bg)+(led?path('M0 -12l11-11h-7m7 0v7 M13 -11l11-11h-7m7 0v7',v?gold:lo,2):''));
+function rail(id,legend,y=329){
+ return hit(id,8,y-22,784,52,box(12,y-18,776,45,'#2e435c','#101b2c',6)+text(25,y+9,id+' · 100 nF',teal,15,'start')+
+ path(`M160 ${y+3}h19m7 0h19M179 ${y-7}v20M186 ${y-7}v20`,ink,2)+text(152,y+8,'+',red,16)+text(214,y+8,'−',dim,16)+text(504,y+9,B(legend),ink,15))
+}
+function swV(x,y,closed){return group(x,y,circ(0,0,3,ink)+circ(0,40,3,ink)+path('M0 37L'+(closed?'0 3':'-24 4'),closed?hi:ink,3))}
+function chip(x,y,w,h,id,type){
+ return box(x,y,w,h,'#4685aa','#14243a',8)+name(x+w/2,y+21,id+' · '+type)+path(`M${x+6} ${y+32}h${w-12}`,'#354866',1)
+}
+const modeBtn=(s,cmd,v)=>btn(s,cmd,v);
+const legends=(a,b)=>text(22,28,B(a),dim,16,'start')+text(616,28,B(b),blue,16,'end');
+const vnum=(x,u=' V',n=2)=>fmt(x,n)+u;
+function indicator(x,y,label,v){return group(x,y,box(-39,-23,78,46,col(v),v?'#173931':'#15202c',7)+text(0,5,label+' '+Number(v),col(v),17))}
+function rc(r,c){
+ const tau=r*c/1000,h=tau*Math.log(3.4/2),l=tau*Math.log(3/1.6),T=h+l;
+ const at=t=>{let u=t%T;const y=+(u<h);return {y,z:1-y,vc:y?5-3.4*Math.exp(-u/tau):3*Math.exp(-(u-h)/tau)}};
+ return {tau,h,l,T,at}
+}
+function signalPlot(duration,f,cur,signals,unit,n=6){
+ const X=t=>81+t/duration*532,Y=v=>78-12*v;
+ let g='';
+ for(let i=0;i<=n;i++){const t=i*duration/n;g+=path('M'+X(t)+' 7V183','#243750',1)+text(X(t),202,fmt(t,2),dim,14)}
+ for(const v of [0,1.6,3,5])g+=text(67,Y(v)+5,fmt(v,1),v===1.6||v===3?gold:dim,13,'end')+dline('M81 '+Y(v)+'H613',v>0&&v<5?'#77623c':'#30415c');
+ g+=text(24,47,'VC',blue,14)+text(24,64,'(V)',dim,13)+text(39,202,unit,dim,14);
+ const pts=seq(531,i=>f(i*duration/530));
+ g+=path(pts.map((e,i)=>(i?'L':'M')+X(i*duration/530).toFixed(2)+' '+Y(e.vc).toFixed(2)).join(''),blue,2.6);
+ signals.forEach(([s,k,c],j)=>{
+  const y=119+j*50;
+  g+=text(42,y-6,s,c,15)+path('M81 '+y+'H613',steel,1)+path(pts.map((e,i)=>(i?'H'+X(i*duration/530).toFixed(2)+'V':'M81 ')+(y-25*e[k])).join(''),c,2.6)
+ });
+ return svg(g+path('M'+X(cur)+' 6V181','#fff',1.6,'none','stroke-dasharray="5 4"')+circ(X(cur),Y(f(cur).vc),4,ink,blue),212)
+}
+function slot(x,y,w,s,c=ink){return box(x,y,w,31,steel,'#101b29')+text(x+w/2,y+21,s,c,15)}
+const capNote='Chân vào chưa dùng phải có mức xác định. Chân ra không dùng để hở.|Tie unused inputs to a defined level. Leave unused outputs open.';
+const threshold='Mô hình 5 V giả sử ngưỡng tăng 3,0 V, ngưỡng giảm 1,6 V và ngõ ra 0 hoặc 5 V. Ngưỡng và sai số RC thực tế làm thời gian thay đổi.|The 5 V model assumes 3.0 V rising and 1.6 V falling thresholds and 0 or 5 V outputs. Actual thresholds and RC tolerance affect timing.';
+const extra14='U1 dùng cổng A, chân 1 → 2. Nối các chân vào 3, 5, 9, 11, 13 chưa dùng xuống GND.|U1 uses gate A, pins 1 → 2. Ground unused inputs 3, 5, 9, 11 and 13.';
+let selected='',last=0,frame=0;
+const appPlay=()=>timer!==null;
+
+
+
+const segs=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','cdefg','abc','abcdefg','abcfg'];
+function digit(x,y,set,k=1,labels=false){
+ return `<g transform="translate(${x} ${y}) scale(${k})">`+box(-17,-17,124,201,'#324965','#080d16',9)+
+ ['M8 0H82','M90 9V74','M90 92V157','M82 166H8','M0 157V92','M0 74V9','M8 83H82'].map((d,i)=>{let c='abcdefg'[i],on=set.includes(c);return (on?path(d,'#ff414524',20):'')+path(d,on?'#ff5959':'#31232e',10)+(labels?text([44,71,71,44,18,18,44][i],[24,47,127,151,127,47,71][i],c,on?'#ffadb0':lo,16):'')}).join('')+'</g>'
+}
+const parts={
+ B1:['Cảm biến quang|Photoelectric sensor','Omron EE-SX672, nguồn 5 V. Để hở chân L để chọn Dark-ON. Mỗi hộp có một lá cờ mỏng đi qua khe 5 mm, làm ngõ OUT cực thu hở kéo X xuống thấp.|Omron EE-SX672 at 5 V. Leave terminal L open for Dark-ON. A thin flag on each box passes through the 5 mm slot, pulling open-collector OUT low.'],
+ R1:['Điện trở kéo lên|Pull-up','Kéo X lên khi B1 ngắt. Với dòng rò tối đa 0,5 mA, R1 = 1 kΩ chỉ làm sụt tối đa 0,5 V ở nguồn 5 V. Khi chắn tia, dòng xấp xỉ 5 mA.|Pulls X high when B1 is off. Even at 0.5 mA leakage, 1 kΩ drops at most 0.5 V from 5 V. When blocked it carries about 5 mA.'],
+ U1A:['Chuẩn hóa xung|Pulse shaping','Đảo mức thấp của cảm biến thành cạnh lên CLK. Ngưỡng Schmitt giúp chuyển mức dứt khoát, nhưng các lần chắn tia riêng vẫn tạo các xung riêng.|Inverts a low sensor signal into a rising CLK edge. Schmitt action sharpens transitions. Separate interruptions still produce separate pulses.'],
+ R2:['Kéo xuống MR|Reset pull-down','Giữ MR ở 0 khi không nhấn nút. Mô hình giả sử đã xóa bộ đếm trước khi chạy.|Holds MR low with the button released. The model assumes an initial reset.'],
+ S2:['Chốt LE|Latch enable','Đặt LE lên 1 để giữ mã BCD hiện tại trong U3. U2A vẫn đếm. Đưa LE về 0 để cập nhật ngay.|Raise LE to retain the present BCD code in U3. U2A keeps counting. Bring LE low to update immediately.'],
+ S3:['Thử đèn LT|Lamp test','Kéo LT xuống 0 để bật cả bảy đoạn. LT có ưu tiên cao hơn lệnh tắt BI, không thay đổi số đã đếm.|Pull LT low to light all segments. LT overrides BI without changing the counter.'],
+ S4:['Tắt hiển thị BI|Blanking input','Kéo BI xuống 0 để tắt hiển thị khi LT ở 1. Mã đếm và dữ liệu lưu trong chốt được giữ nguyên.|Pull BI low to blank the digit while LT is high. The counting logic and latch are unaffected.'],
+ 'R3–R9':['Hạn dòng từng đoạn|Segment resistors','Mỗi đoạn dùng riêng một điện trở 1 kΩ. Ước tính dưới 3 mA mỗi đoạn với LED đỏ khoảng 2 V và sụt áp ở ngõ ra U3.|One 1 kΩ resistor per segment gives less than about 3 mA with a red LED near 2 V and a finite U3 output drop.'],
+ DS1:['LED catôt chung|Common-cathode LED','Kingbright SC56-11EWA. Nối chân 3 và 8 chung xuống GND. Các đoạn a–g lần lượt ở chân 7, 6, 4, 2, 1, 9, 10. Để hở chân 5 của dấu chấm.|Kingbright SC56-11EWA. Ground common pins 3 and 8. Segments a–g use pins 7, 6, 4, 2, 1, 9, 10 respectively. Leave decimal pin 5 open.'],
+};
+const refs=[ref14,ti('cd4518b'),ti('cd4511b'),['Omron · EE-SX672','https://www.ia.omron.com/products/family/436/specification.html'],['Kingbright · SC56-11EWA','https://www.kingbrightusa.com/images/catalog/spec/sc56-11ewa.pdf']];
+
+const title='Đếm sản phẩm 00–99 bằng hai LED 7 đoạn|00–99 product counter with two seven-segment displays',focusPart='JP1';
+const story='Một băng tải đóng gói cần đếm đến 99 hộp. Khi hộp thứ 10 đi qua, tín hiệu nào làm hàng chục tăng đúng một lần?|A packing line must count up to 99 boxes. When box 10 passes, which signal advances the tens digit exactly once?';
+const modes=['Đếm từ 00|Start at 00','Ghép tầng 09 → 10|Cascade 09 → 10','Quay vòng 99 → 00|Wrap 99 → 00','Lỗi ghép tầng|Cascade fault'];
+Object.assign(parts,{
+ U2A:['Bộ đếm đơn vị|Units counter','Nửa A của CD4518B có EN ở chân 2 nối +5 V. Mỗi cạnh lên CK ở chân 1 tăng một đơn vị. Q4A ở chân 6 vừa cấp bit D cho U3 vừa điều khiển tầng chục qua JP1.|Section A of the CD4518B has EN pin 2 tied high. Each rising edge on CK pin 1 advances the units digit. Q4A pin 6 drives both U3 input D and the tens stage through JP1.'],
+ JP1:['Ghép tầng 6 → 10|Cascade link 6 → 10','Bình thường, JP1 nối Q4A (chân 6) đến EN_B (chân 10). CK_B nối GND nên U2B đếm khi EN_B chuyển từ 1 xuống 0. Ở bài tìm lỗi, JP1 nối EN_B xuống GND.|Normally JP1 connects Q4A (pin 6) to EN_B (pin 10). With CK_B grounded, U2B counts on a falling edge at EN_B. The fault preset grounds EN_B instead.'],
+ U2B:['Bộ đếm hàng chục|Tens counter','Nửa B cùng IC U2. Chân 9 nối GND. Chân 10 nhận cạnh xuống khi đơn vị đổi 9 → 0. Q1–Q4 ở chân 11–14 cấp mã BCD cho U4. Sau chín chục, tầng này cũng quay về 0.|Section B shares U2. Pin 9 is grounded. Pin 10 sees a falling edge at 9 → 0. Q1–Q4 on pins 11–14 feed U4. The tens digit also wraps after 9.'],
+ S1:['Xóa cả hai tầng|Clear both stages','Nhấn S1 tạo xung cao trên đường MR chung đến chân 7 và 15. Cả hai tầng về 0 ngay, kể cả khi Q4A đang cao. Nếu LE = 1, số trên LED vẫn được giữ.|S1 pulses the shared MR net high on pins 7 and 15. Both stages clear even if Q4A was high. The display retains its value if LE is high.'],
+ U3:['Giải mã đơn vị|Units decoder','CD4511B nhận Q1–Q4 từ U2A tại A, B, C, D (7, 1, 2, 6). Mỗi ngõ a–g mức cao bật một đoạn của DS1 qua điện trở riêng.|The CD4511B takes Q1–Q4 from U2A at A, B, C, D (7, 1, 2, 6). Each high a–g output lights a DS1 segment through its own resistor.'],
+ U4:['Giải mã hàng chục|Tens decoder','CD4511B thứ hai nhận mã từ U2B, điều khiển DS2 bên trái. Hai LED được cấp liên tục, không quét luân phiên. Số 0 ở đầu vẫn sáng.|A second CD4511B takes its code from U2B and drives DS2 on the left. Both displays are driven continuously without multiplexing. Leading zeros remain visible.'],
+ S2:['Giữ hai chữ số|Latch both digits','LE ở chân 5 của U3 và U4 cùng về 0 để cập nhật liên tục. Đưa lên 1 khi số ổn định để giữ cả hai chữ số. U2 vẫn đếm. Trả về 0 để đọc số mới.|LE pin 5 on U3 and U4 is normally low for live display. Set it high on a settled count to capture both digits while U2 continues. Return it low to update.'],
+ S3:['Thử cả hai LED|Lamp test','Chân 3 (LT) của cả hai IC xuống 0 sẽ bật đủ 14 đoạn, tạo hình 88. LT được ưu tiên hơn BI. Dữ liệu trong bộ đếm không thay đổi.|Pulling both LT pins (3) low lights all 14 segments, showing 88. LT overrides BI. The counter is unaffected.'],
+ S4:['Tắt hiển thị|Blanking control','BI ở chân 4 của cả hai bộ giải mã. Khi LT = 1 và BI = 0, hai LED tối nhưng số đếm vẫn được giữ hoặc tiếp tục tăng theo xung.|BI is pin 4 on each decoder. With LT high and BI low, both displays are dark. Counting can continue with each pulse.'],
+ 'C1–C4':['Lọc nguồn|Supply bypass','Mỗi IC có một tụ gốm 100 nF đặt sát chân nguồn. C1 cho U1 (14/7). C2, C3, C4 cho U2, U3, U4 (16/8). Số đầu là chân +5 V, số sau là GND.|Fit one 100 nF ceramic capacitor close to each IC. C1 serves U1 (14/7). C2, C3 and C4 serve U2, U3 and U4 (16/8). Each pair gives the +5 V pin first, then ground.']
+});
+parts.DS1[0]='Đơn vị · LED bên phải|Units · right display';
+parts.DS2=['Chục · LED bên trái|Tens · left display',parts.DS1[1]];
+parts['R3–R9'][0]='Hạn dòng DS1|DS1 current limit';
+parts['R10–R16']=['Hạn dòng DS2|DS2 current limit',parts['R3–R9'][1]];
+const principles=[
+ 'Cờ mỏng trên hộp che khe cảm biến B1. X xuống thấp, cổng đảo U1A tạo cạnh lên CK_A. U2A tăng một đơn vị. Cần một khoảng hở giữa hai hộp để tạo cạnh mới.|A thin flag on a box blocks B1. X falls and inverter U1A produces a rising CK_A edge. U2A advances one unit. Leave a gap between boxes to generate a new edge.',
+ 'Q4A là bit có trọng số 8. Từ 7 lên 8, bit này lên 1. Từ 8 lên 9, nó vẫn bằng 1. Chỉ khi 9 về 0, Q4A mới xuống 0 trong chuỗi đếm.|Q4A is the bit worth 8. It rises at 7 → 8, stays high at 8 → 9 and falls only at 9 → 0 as the counter runs.',
+ 'CD4518B chứa cả hai bộ đếm. JP1 nối chân 6 tới chân 10. Vì CK_B ở chân 9 giữ mức 0, cạnh xuống EN_B làm U2B tăng một chục. Hai nửa đếm nối tiếp như vậy gọi là ghép tầng không đồng bộ.|The CD4518B houses both counters. JP1 connects pin 6 to pin 10. CK_B on pin 9 is held low, so a falling edge on EN_B adds one ten. This is a ripple cascade.',
+ 'U4 đưa hàng chục ra DS2 bên trái. U3 đưa hàng đơn vị ra DS1 bên phải. Khi cùng ở 9, thêm một hộp làm cả hai tầng trở về 0.|U4 drives the left tens digit DS2. U3 drives the right units digit DS1. If both are at 9, one more box takes both back to 0.'
+];
+const formula='N = 10 × chục + đơn vị    (00…99)\n09 + 1 hộp → 10    •    99 + 1 hộp → 00\nBCD (DCBA) của 09 → 10\n0000  1001  →  0001  0000|N = 10 × tens + units    (00…99)\n09 + 1 box → 10    •    99 + 1 box → 00\nBCD (DCBA) for 09 → 10\n0000  1001  →  0001  0000';
+const facts=[
+ 'Mỗi chữ số dùng một mã BCD riêng. Q1, Q2, Q3, Q4 nối A, B, C, D với trọng số 1, 2, 4, 8. Q4A là một bit dữ liệu, không phải xung nhớ riêng.|Each digit has its own BCD code. Q1, Q2, Q3, Q4 feed A, B, C, D with weights 1, 2, 4, 8. Q4A is a data bit, not a dedicated carry pulse.',
+ 'Các chân MR (7 và 15) cùng nối với S1 để xóa đồng thời hai tầng. Các tình huống 09 và 99 bắt đầu sau 9 hoặc 99 hộp giả lập. CD4518B không có chân nạp trực tiếp hai số này.|S1 resets both stages. The 09 and 99 presets start after 9 or 99 simulated boxes. The CD4518B cannot load arbitrary digits directly.',
+ 'Mô phỏng dùng xung sạch và hiển thị sau khi tín hiệu ổn định. Trên mạch thật, hàng chục đổi sau hàng đơn vị một khoảng trễ ngắn. Tránh chốt LE đúng lúc chuyển số.|The model uses clean pulses and settled readings. The physical tens stage changes slightly after the units. Avoid latching LE during a transition.',
+ 'S2–S4 chọn 0 V hoặc 5 V cho cả U3 và U4. Ở chế độ đếm, LE = 0, LT = BI = 1. Theo kiểu hiển thị CD4511B, số 6 thiếu đoạn a và số 9 thiếu đoạn d.|S2–S4 select 0 V or 5 V on both U3 and U4. For live display use LE low, LT and BI high. The CD4511B font omits segment a on 6 and d on 9.',extra14
+];
+const apps=['Đếm hộp theo lô nhỏ, đếm chai qua băng tải hoặc chi tiết qua một khe quang. Nhấn S1 trước lô mới.|Count small batches of boxes, bottles on a belt or parts passing a photoelectric slot. Press S1 before a new batch.',
+ 'Hai chữ số chỉ giữ phần dư khi chia cho 100. Nếu cần phân biệt 100 hộp với 0 hộp, phải thêm tầng hàng trăm hoặc ghi nhận lần quay vòng.|Two digits show the count modulo 100. Add a hundreds stage or log wraps if 100 boxes must be distinguished from zero.'];
+const exercises=[
+ ['Một hộp, một xung|One box, one pulse','Bấm Chắn tia rồi giữ nguyên. Nhả tia, sau đó chắn lại. Quan sát CK_A và số trên DS1. Vì sao một hộp đứng yên chỉ tính một lần?|Block the beam and leave it blocked. Clear it, then block it again. Check CK_A and DS1. Why does a stationary box count only once?','Mỗi lần từ thông sang chắn, CK_A đổi 0 → 1. Giữ mức 1 hoặc trả về 0 không tạo cạnh lên mới. Hai lần chắn tách rời cho số 02.|Each clear-to-blocked transition raises CK_A. A steady high or a falling edge does not count. Two separated interruptions give 02.'],
+ ['Từ 09 lên 10|09 to 10','Nạp 09. Bấm Thêm 1 hộp và nhìn dây vàng. Đầu ra nào làm hàng chục tăng? Vì sao bước 07 → 08 không làm tăng hàng chục?|Load 09. Pass one box and watch the gold link. Which output advances the tens? Why does 07 → 08 leave the tens unchanged?','Ở 09 → 10, Q4A từ 1 xuống 0 kéo EN_B xuống theo. CK_B = 0 nên U2B đếm. Ở 07 → 08, Q4A đi lên nên U2B đứng yên.|At 09 → 10, Q4A falls and takes EN_B low. CK_B is low so U2B counts. At 07 → 08, Q4A rises instead, leaving U2B unchanged.'],
+ ['Sau 99|After 99','Nạp 99. Bật S2 để LE = 1 rồi thêm một hộp. So sánh số đếm và LED. Trả LE về 0 để xem kết quả.|Load 99. Set S2 to LE high and add one box. Compare the counter and the display. Return LE low.','U2A về 0, cạnh xuống làm U2B cũng về 0. U3 và U4 vẫn giữ 99 khi LE = 1. Nhả chốt thì hai LED hiện 00.|U2A wraps and its falling edge also wraps U2B. U3 and U4 retain 99 while LE is high. Release the latches to show 00.'],
+ ['Tìm lỗi|Find the fault','Nạp Lỗi ghép tầng và thêm một hộp. So sánh Q4A với EN_B. Thử lại ở Ghép tầng 09 → 10. Vì sao cùng số 09 mà kết quả khác nhau?|Load Cascade fault and pass a box. Compare Q4A with EN_B. Repeat in Cascade 09 → 10. Why do the results differ?','JP1 đặt sai khiến chân 10 luôn bằng 0. Q4A vẫn xuống ở chân 6 nhưng U2B không nhận cạnh nào, nên 09 thành 00. Ghép đúng thì 09 thành 10.|With JP1 misplaced, pin 10 stays low. Q4A still falls at pin 6 but U2B receives no edge, so 09 becomes 00. Correct wiring gives 10.']
+];
+const numberOf=s=>10*s.b+s.a, two=n=>String(n).padStart(2,'0');
+const initial=j=>({a:0,b:0,le:false,held:0,lt:true,bi:true,linked:j!==3,block:false,t:.05,history:[],event:null});
+const sample=()=>({a:S.a,b:S.b,ck:+S.block,q:bit(S.a,3),en:S.linked?bit(S.a,3):0});
+function record(carry=false,reset=false){
+ S.history.push({...sample(),carry,reset});
+ if(S.history.length>11)S.history.shift()
+}
+function track(){if(!S.le)S.held=numberOf(S)}
+function beam(blocked){
+ if(blocked===S.block)return;
+ const before=sample();
+ S.block=blocked;
+ let carry=false;
+ if(blocked){
+  S.a=(S.a+1)%10;
+  // EN_A = 1, CK_B = 0. Only a falling EN_B clocks section B.
+  carry=before.en===1 && sample().en===0;
+  if(carry)S.b=(S.b+1)%10;
+  track();
+  S.event={before,after:sample(),carry,reset:false}
+ }
+ record(carry)
+}
+function passBox(){beam(false);beam(true);beam(false)}
+function prepare(){
+ record();
+ for(let i=0;i<[0,9,99,9][m];i++)passBox();
+ S.event=null
+}
+function action(k){
+ if(k==='step'){passBox();S.t=.88}
+ if(k==='beam'){beam(!S.block);S.t=S.block?.5:.88}
+ if(k==='clr'){
+  const before=sample();
+  S.a=S.b=0;track();S.event={before,after:sample(),carry:false,reset:true};record(false,true)
+ }
+ if(k==='le'){S.le=!S.le;S.held=numberOf(S)}
+ if(k==='lt'||k==='bi')S[k]=!S[k]
+}
+function tick(dt){
+ // The optical flag covers the sensor from 40% to 60% of the travel.
+ const start=S.t,end=start+dt/1.9;
+ for(let i=0;i<=Math.floor(end);i++){
+  if(start<i+.4&&end>=i+.4)beam(true);
+  if(start<i+.6&&end>=i+.6)beam(false)
+ }
+ S.t=end%1
+}
+function display(){return !S.lt?'88':!S.bi?'––':two(S.held)}
+function diagnosis(){
+ const e=S.event;
+ if(!e)return !S.linked?'JP1 nối chân 10 xuống GND. Hãy thêm một hộp và so sánh hai đầu đường ghép.|JP1 grounds pin 10. Pass one box and compare both ends of the link.':S.a===9?'Q4A và EN_B đang cao. Thêm một hộp để xem cạnh xuống truyền sang hàng chục.|Q4A and EN_B are high. Pass one box to see the falling edge clock the tens.':'Mỗi lần cờ trên hộp che B1, CK_A lên 1 và hàng đơn vị tăng. Bấm Chạy để xem băng tải.|Whenever the flag blocks B1, CK_A rises and the units advance. Run the conveyor to watch.';
+ if(e.reset)return 'S1 đưa MR lên 1 trên cả hai tầng. Lệnh xóa ưu tiên hơn tín hiệu đếm. Nhả S1, MR trở lại 0.|S1 pulses both MR pins high. Reset overrides counting. MR returns low on release.';
+ const move=two(numberOf(e.before))+' → '+two(numberOf(e.after))+' · ';
+ return move+B(e.carry?(e.before.b===9?'Cả hai tầng đều từ 9 về 0. Mạch không lưu hàng trăm.|Both stages wrap from 9 to 0. Hundreds are not stored.':'Q4A kéo EN_B từ 1 xuống 0. CK_B đang thấp nên hàng chục tăng một.|Q4A takes EN_B from 1 to 0. With CK_B low, the tens advance once.'):
+ e.before.q>e.after.q?'Q4A đã xuống 0, nhưng EN_B luôn thấp do JP1 nối GND. Hàng chục không nhận được cạnh xuống.|Q4A fell, but JP1 holds EN_B low. The tens missed the falling edge.':
+ e.before.q<e.after.q?'Q4A vừa lên 1. U2B chỉ đếm khi EN_B đi xuống.|Q4A just rose. U2B counts only when EN_B falls.':
+ e.after.q?'Q4A vẫn cao. Đến hộp tiếp theo, Q4A mới xuống 0.|Q4A stays high. It falls on the next box.':'Q4A vẫn thấp nên chỉ hàng đơn vị thay đổi.|Q4A stays low, so only the units change.')
+}
+
+function inputSide(s){
+ const x=1-s.ck;
+ return hit('B1',7,103,101,132,box(12,110,91,116,blue)+name(57,133,'B1')+text(57,157,'OUT · OC',dim,15)+text(57,176,'L · NC',dim,14)+text(57,197,'+5 V',red,15)+text(57,217,'GND',ink,15))+
+ plus(124,35)+wire('M124 35V45',1)+hit('R1',98,39,91,73,rV(124,45)+name(155,66,'R1')+text(155,85,'1k'))+
+ wire('M124 107V151H103M124 151H154',x)+dot(124,151,x)+text(112,140,'X',col(x),14)+
+ hit('U1A',138,108,99,95,schmitt(154,151,1,2,s.ck)+name(195,104,'U1A'))+wire('M230 151H248',s.ck)+
+ text(61,248,'EE-SX672',dim,15)+
+ plus(33,290)+path('M33 290V305')+hit('S1',7,297,87,56,swV(33,305,false)+name(70,328,'S1'))+
+ wire('M33 345V384 M33 366H55',0)+dot(33,366,0)+box(55,354,43,24,lo,bg,4)+text(76,371,'MR',ink,14)+
+ hit('R2',11,381,90,77,rV(33,384)+name(69,409,'R2')+text(69,432,'10k'))+path('M33 446V465')+gnd(33,465)+
+ text(82,514,B('MR chung · 7, 15|Shared MR · 7, 15'),dim,15)
+}
+function stageCircuit(tens,value,set,s){
+ const Y=tens?253:0,label=tens?'U2B':'U2A',ds=tens?'DS2':'DS1',dec=tens?'U4':'U3',rid=tens?'R10–R16':'R3–R9';
+ const glyph=tens?'Chục|Tens':'Đơn vị|Units',edge=tens&&S.event?.carry&&!S.le&&S.lt&&S.bi,accent=edge?gold:blue;
+ let ic=chip(248,52,146,190,label,'4518')+
+ text(285,110,tens?'9 CK_B':'2 EN=1',tens?dim:hi,15)+text(286,156,tens?'10 EN_B':'1 CK_A',col(tens?s.en:s.ck),15)+
+ text(283,211,tens?'15 MR':'7 MR',dim,15);
+ let decoder=chip(454,52,115,190,dec,'4511');
+ let diagrams='';
+ for(let k=0;k<4;k++){
+  const y=105+36*k,v=bit(value,k);
+  ic+=text(361,y+5,'Q'+(k+1)+'·'+((tens?11:3)+k),col(v),15);
+  diagrams+=wire('M394 '+y+'H454',v);
+  decoder+=text(477,y+5,'ABCD'[k]+'·'+[7,1,2,6][k],col(v),15)
+ }
+ let resistors=name(628,65,rid)+text(628,248,'7 × 1 kΩ',dim,15);
+ for(let k=0;k<7;k++){
+  const y=94+22*k,c='abcdefg'[k],v=+set.includes(c);
+  decoder+=text(541,y+5,c+'·'+[13,12,11,10,9,15,14][k],col(v),14);
+  resistors+=wire('M569 '+y+'H588M650 '+y+'H689',v)+rH(588,y,col(v))+text(670,y-5,c,col(v),14)
+ }
+ return group(0,Y,
+  hit(label,241,46,160,202,ic)+diagrams+hit(dec,447,46,128,202,decoder)+
+  hit(rid,579,47,103,210,resistors)+
+  hit(ds,683,43,112,202,box(689,52,100,185,edge?gold:lo,bg)+text(739,73,ds,accent,17)+text(739,93,B(glyph),ink,15)+digit(713,112,set,.58)+text(739,228,'COM 3, 8',dim,14))+
+  path('M739 237V245')+gnd(739,245)+
+  box(187,194,43,24,lo,bg,4)+text(208,211,'MR',ink,14)+wire('M230 206H248',0)+
+  (tens?path('M248 105H218V115')+gnd(218,115):''))
+}
+function linkPath(s){
+ const carry=!!S.event?.carry,broken=!S.linked,inkA=carry?gold:col(s.q),inkB=broken?red:inkA;
+ const branch='M419 213V275H125V374',tail='M155 404H248';
+ const connector=broken?'M125 434L155 404':'M125 374L155 404';
+ const glow=carry?path(branch+'L155 404H248','#faba2433',12):'';
+ const label=carry?B('Cạnh xuống|Falling edge'):B('Mức EN_B|EN_B level');
+ return hit('JP1',106,325,91,119,glow+
+ path(branch,inkA,3.4)+circ(419,213,3.4,inkA,inkA)+
+ text(259,265,broken?'Q4A · 6    →    JP1':'Q4A · 6    →    EN_B · 10',carry?gold:ink,16)+
+ path('M315 268l-10 7 10 7',inkA,3)+path('M119 313l6 8 6-8',inkA,3)+
+ text(166,349,'JP1',broken?red:blue,16)+
+ path('M125 434V462')+gnd(125,462)+path(connector,inkB,3.5)+path(tail,inkB,3)+
+ circ(125,374,4,inkA)+circ(155,404,4,inkB)+circ(125,434,4,broken?red:lo)+
+ text(175,390,'EN_B',inkB,14)+text(151,451,'0',dim,14)+
+ box(450,260,229,29,broken?red:carry?gold:steel,carry?'#403217':'#142137',6)+
+ text(564,280,broken?'JP1   ·   EN_B = 0':label+'   ·   '+(carry?'1 → 0':String(s.en)),broken?red:carry?gold:teal,16))
+}
+function circuit(s,tens,units){
+ return inputSide(s)+
+ text(240,26,'U3 + U4',blue,16)+html(3,i=>{const v=+[S.le,S.lt,S.bi][i],x=296+i*166;
+  return hit('S'+(i+2),x-3,3,164,40,slot(x,7,156,'S'+(i+2)+' · '+['LE 5','LT 3','BI 4'][i]+' = '+v,col(v)))})+
+ stageCircuit(false,s.a,units,s)+stageCircuit(true,s.b,tens,s)+linkPath(s)+
+ rail('C1–C4','U1 · 74HC14  14/7    U2 · CD4518B  16/8    U3, U4 · CD4511B  16/8',545)
+}
+function belt(s,tens,units){
+ const px=45+290*S.t;
+ const on=s.ck?gold:hi;
+ const phase=S.t*4*Math.PI;
+ let g=text(24,30,B(s.ck?'B1 · Chắn tia|B1 · Blocked':'B1 · Thông tia|B1 · Clear'),on,18,'start')+
+ path('M240 24H328l-12-8m12 8-12 8',dim,2.4)+
+ box(15,184,350,45,'#45617d','#233042',21)+
+ html(8,i=>{let x=36+i*44;return circ(x,206,13,lo,bg)+circ(x,206,3,dim,dim)+path('M'+x+' 206l'+(9*Math.sin(phase)).toFixed(2)+' '+(-9*Math.cos(phase)).toFixed(2),dim,2)})+
+ box(165,49,50,24,'#76a3c5',steel)+circ(191,62,5,on,on)+dline('M190 74V184',s.ck?red:hi)+
+ box(px-29,95,58,10,dim,'#728aa7',3)+box(px-29,106,58,77,'#e7a560','#94613d',4)+box(px-6,106,12,77,'none','#eac389',0)+
+ box(px-22,133,44,22,'none','#ece2ca',3)+html(9,i=>path('M'+(px-17+i*4)+' 138v12','#504437',i%3===0?3:1.4))+
+ text(190,263,'X = '+(1-s.ck)+'     →     CK_A = '+s.ck,gold,20);
+ g+=box(380,12,248,263,'#415573','#101b29',14);
+ for(let j=0;j<2;j++){
+  const x=447+114*j;
+  g+=text(x,42,B(j?'ĐƠN VỊ|UNITS':'CHỤC|TENS'),j?blue:teal,16)+digit(x-37,70,j?units:tens,.82)+text(x,249,j?'DS1':'DS2',dim,15)
+ }
+ return svg(g,287)
+}
+function transition(s){
+ const e=S.event,old=e&&!e.reset?e.before:s;
+ const change=(x,y)=>x===y?String(y):x+' → '+y;
+ const flags=e?.carry?'carry':!S.linked?'fault':'';
+ return '<div class="bridge '+flags+'">'+
+ [['U2A · Q4A',change(old.q,s.q)],['JP1',S.linked?'6 → 10':'GND → 10'],['U2B · EN_B',change(old.en,s.en)],[B('Chục|Tens'),change(old.b,s.b)]].map(([txt,val])=>'<div>'+txt+'<b>'+val+'</b></div>').join('')+'</div>'
+}
+function plot(){
+ const a=S.history,w=519/a.length,origin=102,y=k=>48+k*40;
+ let g='';
+ for(let i=0;i<a.length;i++){
+  const v=a[i],x=origin+i*w,cx=x+w/2,prev=a[i-1];
+  const lost=!v.reset&&v.ck&&prev?.q===1&&v.q===0&&!v.carry;
+  const c=v.reset?purple:lost?red:v.carry?gold:ink;
+  if(v.reset||lost||v.carry||i===a.length-1)g+=box(x+1,8,w-2,212,'none',v.reset?'#28243c':lost?'#43242c':v.carry?'#433522':'#132737',4);
+  g+=path('M'+x+' 9V218','#2e425b',1)+text(cx,29,v.reset?'MR':v.carry?'↑↓':lost?'↑×':v.ck?'↑':'',c,18);
+  ['ck','q','en'].forEach((k,j)=>{
+   const Y=u=>y(j)+(u?0:22),color=[blue,teal,gold][j];
+   g+=path('M'+x+' '+Y(prev?prev[k]:v[k])+'V'+Y(v[k])+'H'+(x+w),color,2.6);
+   if(j===2&&v.carry)g+=circ(x,Y(0),4,gold,gold)
+  });
+  g+=text(cx,180,v.a,c,18)+text(cx,211,v.b,c,18)
+ }
+ g+=text(13,28,B('Sự kiện|Event'),dim,14,'start')+text(13,65,'CK_A',blue,16,'start')+text(13,105,'Q4A',teal,16,'start')+
+ text(13,145,'EN_B',gold,16,'start')+text(13,180,B('Đơn vị|Units'),ink,16,'start')+text(13,211,B('Chục|Tens'),ink,16,'start')+
+ text(320,244,B('Trình tự sự kiện →|Event sequence →'),dim,15);
+ return svg(g,255)
+}
+function decade(s){
+ const n=numberOf(s),start=10*s.b,upcoming=S.linked?(start+10)%100:start;
+ const line=html(10,i=>'<span class="'+(s.a===i?'now':i>7?'high':'')+'">'+two(start+i)+'</span>');
+ return '<div class="decade">'+line+'<span>→</span><span class="dest">'+two(upcoming)+'</span></div>'+
+   '<div class="goal">'+B(!S.linked?'EN_B = 0 cố định · Hàng chục đứng yên|EN_B tied low · Tens stay fixed':(10-s.a)+' hộp nữa → '+two(upcoming)+'  ·  Q4A = 1 tại '+two(start+8)+' và '+two(start+9)+'|'+(10-s.a)+' more '+(s.a===9?'box':'boxes')+' → '+two(upcoming)+'  ·  Q4A = 1 at '+two(start+8)+' and '+two(start+9))+'</div>'
+}
+function view(){
+ const s=sample(),shown=display(),tens=segs[shown[0]]||'',units=segs[shown[1]]||'';
+ const txt=!S.lt?'LT = 0 · Thử 14 đoạn|LT = 0 · Testing all segments':!S.bi?'BI = 0 · Hai LED tắt|BI = 0 · Both displays blank':S.le?'LE = 1 · Giữ hiển thị|LE = 1 · Display held':'LE = 0 · Hiển thị trực tiếp|LE = 0 · Live display';
+ const log=diagnosis();
+ const status=B(!S.linked?'Chọn Ghép tầng 09 → 10 để so sánh với mạch đúng. JP1 được đặt trước khi đếm.|Select Cascade 09 → 10 to compare with correct wiring. JP1 is set before counting.':'Bấm Chạy hoặc Thêm 1 hộp. Thử giữ số bằng S2 rồi so sánh ô Đếm với hai LED.|Run or pass one box. Use S2 to hold the display and compare Count with the two LEDs.');
+ const values=[['CK_A',s.ck],['Q4A · 6',s.q],['Đếm|Count',two(numberOf(S))],['DS2 DS1',shown]];
+ const bcd=table(['Tầng|Stage','Q4','Q3','Q2','Q1','BCD → LED'],[
+  ['U2B · '+B('Chục|Tens'),...bin(s.b),s.b+' → '+shown[0]],
+  ['U2A · '+B('Đơn vị|Units'),...bin(s.a),s.a+' → '+shown[1]]],S.event?.carry?0:1);
+ const controls=row(btn(S.block?'Nhả tia|Clear beam':'Chắn tia|Block beam','beam',S.block)+btn('S1 · Xóa cả hai tầng|S1 · Reset both stages','clr'))+
+ row(btn(B('S2 · Giữ số|S2 · Hold')+' · LE = '+Number(S.le),'le',S.le)+btn(B('S3 · Thử đèn|S3 · Test')+' · LT = '+Number(S.lt),'lt',!S.lt)+btn(B('S4 · Tắt số|S4 · Blank')+' · BI = '+Number(S.bi),'bi',!S.bi))+
+ '<div class="controlnote">'+B(txt)+' &nbsp; · &nbsp; '+B('JP1 nối |JP1 links ')+(S.linked?'6 → 10':'GND → 10')+'</div>';
+ return {height:581,svg:circuit(s,tens,units),result:'Băng tải và hai chữ số|Conveyor and digit pair',obs:'Tín hiệu ghép tầng|Cascade signals',
+ table:belt(s,tens,units)+transition(s)+bcd,values,controls,sync:true,step:'Thêm 1 hộp|Pass 1 box',status,
+ hint:'U2A đếm đơn vị, U2B đếm chục. Bấm JP1 để xem cách ghép. Các điểm MR nối cùng một dây.|U2A counts units and U2B counts tens. Select JP1 for wiring details. All MR labels share one net.',
+ explain:'<b class="displaymode">'+B(txt)+'</b><span>'+B(log)+'</span>'+decade(s),aux:plot(),
+ caption:'Mỗi cột là một sự kiện, đọc từ trái sang phải. ↑ nhận hộp, ↓ truyền sang chục, × mất cạnh, MR xóa. Cột vàng đánh dấu lần tăng chục, kể cả 9 → 0.|Read events left to right. ↑ box, ↓ carry, × missed edge, MR reset. Gold marks the tens advancing, including 9 → 0.',
+ inputs:'JP1='+(S.linked?'6→10':'GND→10')+' / EN_B='+s.en+' / BCD='+bin(s.b)+' '+bin(s.a)+' / LE='+Number(S.le)+' LT='+Number(S.lt)+' BI='+Number(S.bi)}
+}
+
+const listIds=Object.keys(parts);
+$('results').insertBefore($('runbar'),$('explain'));
+const speed=()=>+$('speed').value;
+function stop(){
+ if(timer!==null)cancelAnimationFrame(timer);
+ timer=null;last=frame=0;autoLabel()
+}
+function autoLabel(){
+ $('auto').textContent=timer===null?B('▶ Chạy|▶ Run'):B('Ⅱ Dừng|Ⅱ Pause');
+ $('auto').setAttribute('aria-pressed',String(appPlay()));
+ $('rate').textContent=fmt(speed())+'×'
+}
+function run(t){
+ if(!appPlay())return;
+ if(last&&t-last<40){timer=requestAnimationFrame(run);return}
+ const dt=last?Math.min(.15,(t-last)/1000)*speed():0;last=t;
+ tick(dt);paint(false,true);
+ if(appPlay())timer=requestAnimationFrame(run)
+}
+function play(){
+ last=0;timer=requestAnimationFrame(run);autoLabel()
+}
+function setup(j=0,values={}){
+ stop();task=m=j;S=Object.assign(initial(m),values);selected=focusPart;
+ if(typeof prepare==='function')prepare();
+ paint(true)
+}
+function inspect(key,scroll=false){
+ selected=key;$('picker').value=key;
+ $('role').textContent=B(parts[key][1]);
+ document.querySelectorAll('#sch [data-part]').forEach(g=>{
+  const active=g.dataset.part===key;g.classList.toggle('active',active);g.setAttribute('aria-pressed',active);
+  if(scroll&&active){let wp=$('viewport'),r=wp.getBoundingClientRect(),z=g.getBoundingClientRect();if(z.left<r.left||z.right>r.right)wp.scrollLeft+=z.left-r.left+(z.width-r.width)/2}
+ })
+}
+$('sch').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-part]');if(g&&appPlay())inspect(g.dataset.part)});
+$('picker').onchange=e=>inspect(e.target.value,true);
+function perform(cmd){
+ const [key,a]=cmd.split(':');
+ if(key==='task'){task=+a;practice();return}
+ if(key==='previous'||key==='next'){inspect(listIds[(listIds.indexOf(selected)+(key==='next'?1:-1)+listIds.length)%listIds.length],true);return}
+ if(!['le','bi','lt','clr'].includes(key))stop();
+ if(key==='mode'){task=+a;setup(+a);return}
+ action(key,+a);
+ paint()
+}
+function paint(all=false,sliding=false){
+ V=view();
+ if(all){
+  $('title').textContent=B(title);document.title='EIW · Digital '+ID+' · '+B(title);
+  $('modes').innerHTML=modes.map((s,i)=>btn(s,'mode:'+i,m===i)).join('');
+  $('story').textContent=B(story);
+  $('formula').textContent=B(formula);
+  for(const [id,arr] of [['facts',facts],['apps',apps],['principles',principles]])$(id).innerHTML=arr.map(v=>'<li>'+B(v)+'</li>').join('');
+  $('refs').innerHTML=refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('');
+  $('picker').innerHTML=listIds.map(k=>'<option value="'+k+'">'+k+' · '+B(parts[k][0])+'</option>').join('');
+  $('help').innerHTML=['Chọn tình huống ở đầu trang. Đặt lại mạch khôi phục tình huống đã chọn. Bấm Chạy để xem, hoặc bấm nút bước để dừng đúng sự kiện.|Choose a preset at the top. Reset restores that preset. Run the simulation or step through individual events.',
+  'Bấm ký hiệu trên sơ đồ hoặc chọn trong danh sách để đọc chức năng. Dùng Phóng to và vuốt ngang trên màn hình nhỏ. Xanh lá là mức 1, xám là 0, xanh dương chỉ nhãn, nút hoặc điện áp tương tự.|Select a symbol or an entry to inspect a part. Zoom or scroll horizontally on small screens. Green is logic 1, grey is 0 and blue marks labels, controls or analog voltage.',
+  'Đây là mô hình học tập với nguồn DC 5 V. Kết quả logic bỏ qua trễ cổng trừ khi có ghi chú. Ghi số liệu và tải CSV trước khi đóng trang. Mô phỏng chạy ngoại tuyến, các liên kết tài liệu cần mạng.|This learning model uses a 5 V DC supply. Gate delays are omitted unless noted. Record and export CSV before closing. The lab works offline. Reference links require internet access.'].map(x=>'<li>'+B(x)+'</li>').join('');practice();logTable()
+ }
+ const active=document.activeElement?.dataset?.part;
+ $('sch').setAttribute('viewBox','0 0 800 '+(V.height||372));$('sch').innerHTML=V.svg;
+ if(active)$('sch').querySelector('[data-part="'+active+'"]')?.focus({preventScroll:true});
+ if(all)inspect(selected);
+ $('hint').innerHTML=B(V.hint);$('status').innerHTML=B(V.status);
+ if(!sliding||!$('params').childElementCount||V.sync&&$('params').dataset.rendered!==V.controls){
+  const k=document.activeElement?.dataset?.do;
+  $('params').innerHTML=V.controls;$('params').dataset.rendered=V.controls;
+  if(k)$('params').querySelector('[data-do="'+k+'"]')?.focus({preventScroll:true})
+ }
+ $('step').textContent=B(V.step);$('auto').disabled=!!V.lock;$('step').disabled=!!V.lock;
+ if(V.lock&&appPlay())stop();
+ autoLabel();
+ $('resultName').textContent=B(V.result);$('obsName').textContent=B(V.obs);
+ $('read').innerHTML=V.values.map(([k,v])=>'<span>'+B(k)+' <b>'+B(v)+'</b></span>').join('');
+ $('table').innerHTML=V.table;$('explain').innerHTML=B(V.explain);$('aux').innerHTML=V.aux;$('caption').innerHTML=B(V.caption);
+}
+function practice(){
+ const x=exercises[task];
+ $('tabs').innerHTML=exercises.map((e,i)=>btn((i+1)+'. '+B(e[0]),'task:'+i,i===task)).join('');
+ $('task').textContent=B(x[1]);$('ans').textContent=B(x[2]);$('ans').hidden=true
+}
+function setLang(l){
+ lang=l;document.documentElement.lang=l;try{localStorage.setItem('eiw-lang',l)}catch{}
+ document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=n.dataset[lang]});
+ for(const id of ['vi','en'])$(id).setAttribute('aria-pressed',String(id===l));
+ $('zoom').textContent=document.querySelector('.layout').classList.contains('large')?B('Thu nhỏ|Fit'):B('Phóng to|Zoom');
+ paint(true)
+}
+function entries(){return [logs.length+1,B(modes[m]),V.inputs,V.values.map(([k,v])=>B(k)+' = '+B(v)).join(' · ')]}
+
+
+const head=()=>['#',B('Mạch|Circuit'),B('Đầu vào và thiết lập|Inputs and settings'),B('Kết quả|Results')];
+function logTable(){
+ $('log').innerHTML=[head(),...logs].map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('');
+ $('csv').disabled=$('clr').disabled=!logs.length
+}
+function csvText(){return '\ufeff'+[head(),...logs].map(a=>a.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')}
+$('rec').onclick=()=>{logs.push(entries());logTable()};
+$('clr').onclick=()=>{logs=[];logTable()};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));a.download='EIW_Digital_'+ID+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
+$('vi').onclick=()=>setLang('vi');$('en').onclick=()=>setLang('en');
+$('setup').onclick=()=>{setup(task);$('modes').parentElement.scrollIntoView({block:'start'})};
+$('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
+$('zoom').onclick=()=>{const a=document.querySelector('.layout').classList.toggle('large');$('zoom').textContent=a?B('Thu nhỏ|Fit'):B('Phóng to|Zoom')};
+$('step').onclick=()=>perform('step');$('auto').onclick=()=>timer===null?play():stop();
+$('speed').oninput=autoLabel;
+$('reset').onclick=()=>setup(m);
+document.addEventListener('click',e=>{
+ const info=e.target.closest('[data-part]');if(info){inspect(info.dataset.part);return}
+ const el=e.target.closest('[data-do]');if(el)perform(el.dataset.do)
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('input')){e.target.blur();return}
+ const a=e.target.closest('g[data-part],g[data-do]');if(a&&['Enter',' '].includes(e.key)){e.preventDefault();if(a.dataset.part)inspect(a.dataset.part);else perform(a.dataset.do)}
+});
+$('aux').addEventListener('click',e=>{
+ if(typeof scrub!=='function')return;
+ const rect=$('aux').querySelector('svg').getBoundingClientRect();stop();
+ scrub(clamp(((e.clientX-rect.left)*640/rect.width-81)/532,0,1));paint()
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+setup();setLang(lang);
+</script></body></html>
