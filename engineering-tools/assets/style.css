@@ -322,3 +322,22 @@ footer .ic{color:var(--teal)}
   [data-id="ET07"] #fields .field,[data-id="ET08"] #fields .field:first-child{grid-column:1/-1}
   [data-id="ET08"] #fields .field:has(#f-rl){grid-column:1/-1}
 }
+
+.industrial{text-anchor:middle}
+.industrial text.small{font-size:14px}
+.industrial text.strong{fill:#00695c;font-size:17px}
+.industrial text.major{font-size:23px}
+.industrial .device,.industrial .pipe{fill:#e8f7f4;stroke:#007968}
+.industrial .flow,.industrial .coil{stroke:#007968;stroke-width:3}
+.industrial .joint{fill:#22465b;stroke:none}
+.industrial .wall{fill:#dae2ec;stroke:#92a6b9}
+.industrial .jacket{fill:#22465b}
+.industrial .insulation{fill:#f3f8fa;stroke:#859baa}
+.industrial .copper{fill:#da8c44;stroke:#984c16}
+.industrial .aluminium{fill:#b0c0cd;stroke:#516478}
+.industrial .leader{stroke-dasharray:4 4;stroke:#637889;stroke-width:1.6}
+.industrial .loss,.industrial .fault{stroke:#ad5316;fill:#ffebc5}
+.industrial .case{fill:#f3f6fa;stroke:#667d90}
+.industrial .earth{stroke:#087647;stroke-dasharray:10 5;stroke-width:4}
+.industrial .neutral{stroke:#1868bf;stroke-width:3}
+.timer-circuit:has(.industrial) h2 .ic{flex:none}

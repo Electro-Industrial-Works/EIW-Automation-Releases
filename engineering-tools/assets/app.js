@@ -136,7 +136,133 @@ function diagram(res){
   return '';
 }
 // Draw only validated values. Numerical outputs come directly from the calculator.
-const hasCircuit=['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
+// Conceptual views only. Values and warnings remain with the existing solvers.
+const industrialView=['ET01','ET02','ET03','ET04','ET05','ET21','ET22','ET23','ET24','ET25','ET28'].includes(tool?.id);
+function industrialDiagram(res){
+  const id=tool.id,three=state.ph==='3',dc=state.ph==='dc';
+  const phase=dc?'DC':three?'3~':'1~';
+  const wire=(d,c='')=>'<path class="'+c+'" d="'+d+'"/>';
+  const text=(x,y,s,c='')=>'<text class="'+c+'" x="'+x+'" y="'+y+'">'+esc(s)+'</text>';
+  const circle=(x,y,r,c='')=>'<circle class="'+c+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+  const node=(x,y)=>circle(x,y,3.5,'joint');
+  const box=(x,y,w,h,c='')=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7"/>';
+  const arrow=(x,y,end)=>wire('M'+x+' '+y+'H'+end+'m-7 -5 7 5-7 5','flow');
+  const motor=(x,y)=>circle(x,y,32,'device')+text(x,y+8,'M','major');
+  const transformer=(x,y)=>circle(x-12,y,22)+circle(x+12,y,22);
+  const input=(k,u='')=>print(EIW.parse(state[k],tool.fields.find(f=>f.id===k)))+(u?' '+u:'');
+  const out=i=>print(res.rows[i][1])+(res.rows[i][2]?' '+res.rows[i][2]:'');
+  const source=tr('Nguồn|Source'),load=tr('Tải|Load');
+  const supply=(x,y)=>box(x-32,y-24,64,48,'device')+text(x,y+6,phase,'strong');
+  const feeds=(left,right)=> (three?[49,82,115]:[49,115]).map((y,i)=>
+    wire('M'+left+' '+y+'H'+right)+text(left+21,y-8,dc?(i?'−':'+'):three?'L'+(i+1):i?'N':'L','small')).join('');
+  let title,drawing,parts,help,height=164;
+  if(id==='ET01'){
+    title=tr('Từ điện năng đến cơ năng|Electrical to mechanical power');
+    drawing=supply(45,77)+text(45,130,source)+wire('M77 77H160')+arrow(92,60,140)+text(116,46,'I')+
+      motor(192,77)+text(120,104,'P₁')+wire('M224 73H315V81H224')+arrow(244,56,291)+text(268,42,'P₂')+
+      circle(338,77,23,'device')+wire('M326 65L350 89M326 89L350 65')+text(338,130,tr('Tải cơ|Shaft load'))+
+      text(192,130,tr('Động cơ|Motor'));
+    parts=['U = '+input('u','V'),'I = '+out(0),'P₁ = '+out(1),'η = '+input('eff','%'),'P₂ = '+input('p','kW')];
+    help=tr('P₁ là công suất điện vào, P₂ là công suất trên trục. Hiệu suất η cho biết phần công suất điện được chuyển thành cơ năng.|P₁ is electrical input and P₂ is shaft output. Efficiency η tells you how much input power becomes mechanical power.');
+  }else if(id==='ET02'){
+    title=tr('Đo điện áp và dòng điện|Voltage and current');
+    drawing=box(8,25,66,112,'device')+text(41,87,phase,'strong')+box(320,25,72,112,'device')+text(356,87,load)+
+      wire('M74 49H143M185 49H320M74 115H320M251 49V62M251 102V115')+
+      circle(164,49,21)+text(164,55,'A')+circle(251,82,20)+text(251,88,'V')+node(251,49)+node(251,115)+
+      arrow(189,31,226)+text(208,20,'I')+text(98,40,three?'L1':'L','small')+text(98,108,three?'L2':'N','small')+
+      (three?wire('M74 130H320')+text(98,150,'L3','small'):'');
+    parts=['U','I','P','cos φ'].map((label,i)=>{const k=['u','i','p','pf'][i];return label+' = '+(state.solve===k?out(0):input(k,['V','A','kW',''][i]))});
+    help=tr(three?'V đo điện áp giữa L1 và L2. A đo dòng dây trên L1. Công suất hiển thị là tổng của ba pha cân bằng.|V measures line-to-line voltage across L1 and L2. A measures line current in L1. Power is the balanced three-phase total.':'V đo điện áp giữa L và N. A mắc nối tiếp với tải để đo dòng điện.|V measures voltage across L and N. A is in series with the load to measure current.');
+  }else if(id==='ET03'){
+    const conduit=state.method==='B2',copper=state.metal==='Cu';
+    title=tr('Mặt cắt cáp và cách lắp|Cable section and installation');
+    drawing=box(17,18,32,125,'wall')+(conduit?circle(111,81,61,'pipe'):wire('M49 27H67Q148 27 148 81T67 135H49'))+
+      circle(conduit?111:95,81,45,'jacket');
+    const x=conduit?111:95;
+    [[x-17,69],[x+17,69],[x,98]].forEach(([a,b])=>{drawing+=circle(a,b,15,'insulation')+circle(a,b,9,copper?'copper':'aluminium')});
+    drawing+=wire('M'+(x+17)+' 69L209 38H240','leader')+text(307,43,tr('Lõi dẫn điện|Conductor'))+
+      text(307,75,state.metal,'major')+text(307,113,conduit?tr('B2 · Trong ống|B2 · In conduit'):tr('C · Trên tường|C · On wall'),'small');
+    parts=['Iᵦ = '+input('i','A'),'kₜ = '+input('kt'),'kɢ = '+input('kg')];
+    if(res.rows.length===4)parts.push('S = '+out(0),'Iz = '+out(3));
+    help=tr('S là diện tích phần kim loại của một lõi, không gồm lớp cách điện. Hình minh họa ba lõi mang tải, không theo tỷ lệ.|S is the metal area of one conductor, excluding insulation. The illustration shows three loaded cores and is not to scale.');
+  }else if(id==='ET04'||id==='ET25'){
+    const drop=id==='ET04';
+    title=tr(drop?'Điện áp hai đầu đường dây|Sending and receiving voltage':'Tổn thất trên dây dẫn|Conductor losses');
+    height=194;
+    drawing=box(6,25,69,114,'device')+text(41,88,phase,'strong')+box(325,25,69,114,'device')+text(359,88,load)+feeds(75,325)+
+      arrow(141,26,252)+text(196,16,'I')+wire('M75 152v12m0-6H325m0-6v12','leader')+text(200,183,tr('L · Chiều dài một lượt|L · One-way length'))+
+      text(41,117,'U₁','small')+text(359,117,'U₂','small');
+    for(const y of three?[49,82,115]:[49,115]){
+      drawing+=box(169,y-10,62,20,drop?'device':'loss')+text(200,y+5,drop&&!dc?'R + jX':'R','small');
+    }
+    parts=drop?['U₁ = '+input('u','V'),'ΔU = '+out(0),'U₂ = '+out(2)]:['R = '+out(0),'ΔP = '+out(1),'U₂ = '+input('u','V')];
+    parts.push('L = '+input('l','m'));
+    help=drop?tr('U₁ là điện áp nguồn bên trái, U₂ là điện áp tại tải bên phải. Nhập chiều dài một chiều L.|U₁ is the supply voltage on the left. U₂ is the load voltage on the right. Enter the one-way length L.'):
+      tr(three?'Ba dây pha mang dòng bằng nhau. Mỗi dây tỏa nhiệt I²R nên tổng tổn thất là 3I²R.|Each phase conductor dissipates I²R. With balanced currents the total loss is 3I²R.':'Dòng đi qua cả dây đi và dây về. Hai dây giống nhau tiêu tán tổng cộng 2I²R.|The outgoing and return conductors both carry current. Two identical conductors dissipate 2I²R in total.');
+  }else if(id==='ET05'){
+    title=tr('Khởi động trực tiếp|Direct-on-line starting');
+    drawing=wire('M16 71H322')+node(16,71)+text(24,49,'3~')+motor(354,71)+
+      box(46,47,59,48,'device')+text(75,77,'CB')+box(135,47,59,48,'device')+text(165,77,'KM')+
+      box(224,47,59,48,'device')+text(253,77,'FR')+
+      text(75,125,tr('Máy cắt|Breaker'),'small')+text(165,125,'Contactor','small')+
+      text(253,125,tr('Rơle nhiệt|Overload'),'small')+text(354,125,tr('Động cơ|Motor'),'small');
+    parts=['Iₙ = '+input('i','A'),'Iz = '+input('iz','A')];
+    help=tr('Sơ đồ một sợi mạch động lực. KM đóng cắt động cơ. Khi quá tải, tiếp điểm phụ của FR điều khiển KM nhả. Mạch điều khiển không thể hiện ở đây.|Single-line power circuit. KM switches the motor. On overload, an auxiliary contact of FR drops out KM through the control circuit, which is not shown.');
+  }else if(id==='ET21'){
+    title=tr('Tụ bù song song với tải|Shunt compensation');
+    height=183;
+    drawing=box(8,43,66,105,'device')+text(41,101,'AC','strong')+wire('M74 58H305M74 133H305M208 58V91M188 91H228M188 100H228M208 100V133')+
+      box(305,43,88,105,'device')+text(349,90,tr('Tải|Inductive'),'small')+text(349,111,tr('cảm|load'),'small')+
+      arrow(99,41,168)+text(133,24,tr('Dòng nguồn|Supply current'),'small')+node(208,58)+node(208,133)+text(259,102,'Qc')+
+      text(208,164,tr('Bộ tụ bù|Capacitor bank'));
+    parts=[phase+' · '+input('u','V'),'cos φ₁ = '+input('pf1'),'cos φ₂ = '+input('pf2'),'Qc = '+out(0)];
+    help=tr('Mạch tương đương một pha. Bộ tụ mắc song song, cấp công suất phản kháng tại tải. Dòng nguồn giảm nhưng công suất tác dụng của tải không đổi.|Single-phase equivalent. The shunt capacitor supplies reactive power locally. Supply current falls while the active power of the load stays the same.');
+  }else if(id==='ET22'){
+    title=tr('Biến áp cấp nhiều tải|Transformer feeding several loads');
+    height=182;
+    drawing=text(45,62,tr('Lưới|Grid'))+wire('M18 90H86M154 90H216M216 36V144')+node(18,90)+transformer(120,90)+text(120,143,'kVA');
+    [36,90,144].forEach((y,i)=>{drawing+=node(216,y)+wire('M216 '+y+'H269')+box(269,y-20,115,40,'device')+text(326,y+6,load+' '+['1','2','n'][i])});
+    parts=['P = '+input('p','kW'),'kᵤ = '+input('ku'),'kₛ = '+input('ks'),'S = '+out(1)];
+    help=tr('Các nhánh minh họa một nhóm tải. Hệ số sử dụng và hệ số đồng thời chuyển tổng công suất lắp đặt thành nhu cầu thực tế ước tính trước khi cộng dự phòng.|The branches illustrate a load group. Utilisation and coincidence factors convert installed power to estimated demand before adding reserve.');
+  }else if(id==='ET23'){
+    title=tr('Cuộn dây động cơ|Motor windings');
+    height=214;
+    const winding=(x,y,a,b)=>{
+      const length=Math.hypot(a-x,b-y);
+      return '<g transform="translate('+x+' '+y+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')">'+wire('M0 0H'+(length/2-18)+'m36 0H'+length)+
+        '<path class="coil" d="M'+(length/2-18)+' 0q6 -16 12 0q6 -16 12 0q6 -16 12 0"/></g>';
+    };
+    drawing=text(100,21,tr('Y · Khởi động|Y · Start'),'strong')+text(300,21,tr('Δ · Chạy|Δ · Run'),'strong')+
+      wire('M200 20V196','leader');
+    for(const x of [100,300]){
+      const points=[[x,55],[x-66,166],[x+66,166]];
+      points.forEach(([a,b],i)=>{const end=x===100?[100,129]:points[(i+1)%3];drawing+=winding(a,b,...end)+node(a,b)+text(a,i?190:46,'L'+(i+1),'small')});
+    }
+    drawing+=node(100,129);
+    parts=['I (Y) = '+out(1),'I (Δ, DOL) = '+out(0)];
+    help=tr('Ở sao, ba cuộn có điểm chung. Ở tam giác, ba cuộn nối thành vòng. Các dòng trên so sánh hai cách khởi động, không phải dòng khi chạy ổn định.|In star, the three windings share a common point. In delta they form a loop. The currents compare two starting methods, not steady running current.');
+  }else if(id==='ET24'){
+    title=tr('Hai vị trí sự cố|Two fault locations');
+    drawing=wire('M13 68H44M112 68H379')+transformer(78,68)+text(78,25,tr('Biến áp|Transformer'),'small')+
+      box(213,53,75,30,'device')+text(250,74,tr('Cáp|Cable'))+text(251,104,'L');
+    [148,349].forEach((x,i)=>{drawing+=node(x,68)+text(x,45,'F'+(i+1),'strong')+wire('M'+(x+4)+' 80l-13 18h10l-5 17 17-23h-11z','fault')});
+    parts=['F1 = '+out(1),'F2 = '+out(3),'L = '+input('l','m')];
+    help=tr('Xét riêng từng vị trí ngắn mạch ba pha. F1 ở đầu ra biến áp. F2 ở cuối cáp, có thêm tổng trở cáp. Đây là ước tính sơ bộ.|Consider one three-phase fault at a time. F1 is at the transformer secondary. F2 includes the cable impedance. These estimates are preliminary.');
+  }else{
+    title=tr('Dây pha, N và PE|Phase, N and PE');
+    height=216;
+    drawing=box(9,19,91,177,'device')+text(54,91,source)+text(54,116,phase)+box(292,19,99,177,'case')+
+      box(301,29,81,108,'device')+text(341,92,load)+text(341,161,tr('Vỏ máy|Case'),'small');
+    const lines=three?['L1','L2','L3','N']:['L','N'];
+    lines.forEach((l,i)=>{const y=lines.length===2?55+63*i:40+28*i;drawing+=wire('M100 '+y+'H301',l==='N'?'neutral':'')+text(199,y-6,l,'small')});
+    drawing+=wire('M100 181H292','earth')+node(292,181)+text(198,171,'PE','strong');
+    parts=['S = '+input('s','mm²'),state.metal,state.ins,'Ik = '+input('ik','kA')];
+    help=tr('N là dây trung tính của mạch tải. PE nối vỏ kim loại với hệ thống bảo vệ, không mang dòng tải trong vận hành bình thường. Hình chỉ minh họa chức năng hai dây.|N is the load neutral. PE bonds the metal case to the protective system and normally carries no load current. This diagram illustrates their separate roles.');
+  }
+  return '<h2>'+icon(id)+esc(title)+'</h2><div class="circuit-scroll"><svg class="wiring industrial" role="img" aria-label="'+esc(title)+'" viewBox="0 0 400 '+height+'">'+drawing+'</svg></div>'+
+    '<div class="parts">'+parts.map(p=>'<span>'+esc(p)+'</span>').join('')+'</div><p>'+help+'</p>';
+}
+const hasCircuit=industrialView||['ET07','ET08','ET09','ET10','ET11'].includes(tool?.id);
 let charging=true;
 function componentCircuit(res){
   const path=d=>'<path d="'+d+'"/>';
@@ -373,7 +499,7 @@ function calculate(){
     return;
   }
   if(circuit){
-    circuit.innerHTML=tool.id==='ET11'?timerCircuit():componentCircuit(res);
+    circuit.innerHTML=industrialView?industrialDiagram(res):tool.id==='ET11'?timerCircuit():componentCircuit(res);
     circuit.querySelectorAll('[data-charge]').forEach(button=>button.onclick=()=>{
       charging=button.dataset.charge==='1';
       calculate();
