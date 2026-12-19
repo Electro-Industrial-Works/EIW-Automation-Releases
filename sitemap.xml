@@ -240,10 +240,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/"/>
   </url>
   <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/word-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/"/>
+  </url>
+  <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/ocr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/"/>
+  </url>
+  <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/image/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/"/>
+  </url>
+  <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/</loc>
     <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/"/>
+  </url>
+  <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/word-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/word-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/"/>
+  </url>
+  <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/ocr/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/ocr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/ocr/"/>
+  </url>
+  <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/image/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/utilities/image/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/image/"/>
   </url>
   <url xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/</loc>

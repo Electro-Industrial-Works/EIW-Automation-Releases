@@ -20,6 +20,7 @@ SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ATOM = "http://www.w3.org/2005/Atom"
 LOCAL_TIME = timezone(timedelta(hours=7))
 CATEGORIES = {
+    "utilities": ("Tiện ích hằng ngày", "Daily utilities"),
     "knowledge": ("Knowledge Hub", "Knowledge Hub"),
     "electronics-lab": ("Electronics Lab", "Electronics Lab"),
     "docs": ("Tài liệu PDF", "PDF guides"),
