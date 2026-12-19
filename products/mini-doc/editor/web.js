@@ -6,6 +6,11 @@
   function localize() {
     const en = byId('lang').value === 'en';
     const tr = (vi, english) => en ? english : vi;
+    const home = byId('webHome');
+    home.href = tr('../', '../../../en/products/mini-doc/');
+    home.querySelector('span').textContent = tr('Trang chủ', 'Home');
+    home.title = tr('Trang chủ Mini_Doc (mở thẻ mới)', 'Mini_Doc home (opens in a new tab)');
+    home.setAttribute('aria-label', home.title);
     button.textContent = tr('🎙 Nhập giọng nói', '🎙 Voice typing');
     byId('voiceTitle').textContent = tr('Nhập giọng nói trên Windows', 'Voice typing on Windows');
     byId('voiceIntro').textContent = tr(

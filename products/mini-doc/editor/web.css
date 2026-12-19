@@ -1,3 +1,7 @@
+#webHome{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 9px;border-radius:5px;color:white;background:#00796e;border:1px solid #ffffff85;font-weight:650;white-space:nowrap;text-decoration:none}
+#webHome svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#webHome:is(:hover,:active,:focus-visible){background:#005d55}
+#webHome:focus-visible{outline:2px solid white;outline-offset:2px}
 #webVoiceGuide{max-width:min(32rem,calc(100vw - 2rem));max-height:88vh;background:var(--bar);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:1.3rem;line-height:1.55;font-size:1rem}
 #webVoiceGuide::backdrop{background:#10223d73}
 #webVoiceGuide h2{font-size:1.25rem;margin:0 0 .6rem}
