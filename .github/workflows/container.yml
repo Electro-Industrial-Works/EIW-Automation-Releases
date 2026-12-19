@@ -41,13 +41,46 @@ jobs:
           base=http://127.0.0.1:8080
           response="$RUNNER_TEMP/website-response"
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 -o "$response" "$base/"
-          cmp "$response" index.html
-          for file in en/index.html catalog/index.html relaywork/help/index.html \
-            relaywork-store/sw.js site.css site.js sitemap.xml; do
+          grep -Fq '<link rel="canonical" href="https://eiwtools.com/">' "$response"
+          for file in index.html en/index.html catalog/index.html en/catalog/index.html \
+            relaywork/help/index.html engineering-tools/assets/app.js sitemap.xml sitemap.txt updates.xml; do
             echo "Checking $file"
+            curl -fsS -o "$response" "$base/$file"
+            sed 's|https://electro-industrial-works\.github\.io/EIW-Automation-Releases/|https://eiwtools.com/|g' "$file" | cmp - "$response"
+          done
+          for file in relaywork-store/sw.js site.css site.js; do
             curl -fsS -o "$response" "$base/$file"
             cmp "$response" "$file"
           done
+          curl -fsS -o "$response" "$base/robots.txt"
+          grep -Fx 'Sitemap: https://eiwtools.com/sitemap.xml' "$response"
+          python3 - "$base" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          from urllib.request import urlopen
+
+          local = sys.argv[1]
+          origin = "https://eiwtools.com/"
+          sitemap_ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          atom_ns = "{http://www.w3.org/2005/Atom}"
+
+          def fetch(path):
+              with urlopen(f"{local}/{path}", timeout=5) as response:
+                  return response.read()
+
+          sitemap = ET.fromstring(fetch("sitemap.xml"))
+          urls = [node.text for node in sitemap.iter(sitemap_ns + "loc")]
+          text_urls = fetch("sitemap.txt").decode().splitlines()
+          assert urls and urls == text_urls
+          assert all(url.startswith(origin) for url in urls)
+          assert all(origin + path in urls for path in ("", "en/", "catalog/", "en/catalog/"))
+
+          feed = ET.fromstring(fetch("updates.xml"))
+          entries = feed.findall(atom_ns + "entry")
+          assert feed.findtext(atom_ns + "id") == origin + "updates.xml"
+          assert entries and all(entry.findtext(atom_ns + "id").startswith(origin) for entry in entries)
+          assert all(link.get("href", "").startswith(origin) for link in feed.iter(atom_ns + "link"))
+          PY
 
       # Repository readers can download artifacts. Enable only for authorized distribution.
       - name: Export image

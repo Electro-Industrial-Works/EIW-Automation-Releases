@@ -1,5 +1,6 @@
 **
 !nginx.conf
+!container-origin.sh
 !*.html
 !be134a1e7532c8c955651e8e4e255f83.txt
 !favicon.ico
