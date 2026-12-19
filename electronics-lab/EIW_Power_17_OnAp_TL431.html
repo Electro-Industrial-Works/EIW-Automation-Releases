@@ -27,7 +27,7 @@ function skeleton(){
  <div class="stack"><section class="card tune"><div class="tops"><h2>${T(mem?'Bảng điều khiển':'Thông số mạch',mem?'Control panel':'Circuit settings')}</h2><span class="mute">${mem?'5 V · PDIP-28':T('Nhập số hoặc kéo','Type or drag')}</span></div><div id="panel"></div><div role="alert" class="error" id="error"></div><div class="metrics" id="readings"></div><div role="status" id="state" class="status"></div></section>
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
- <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
+ <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0.1</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
  for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
@@ -140,7 +140,7 @@ function simulate(){
  
  let {vi,rs,r1,rl}=p,div=1000*(r1+2.2),target=2.495*(1+r1/2.2),calc=r=>{let q=par(div,r),v=min(target,vi*q/(q+rs));return [v,max(0,(vi-v)/rs-v/q)*1000]},[vo,ik]=calc(rl),is=(vi-vo)/rs;
  let s=V(86,93,f(vi,'V'))+R(86,93,363,93,'Rs '+rs+' Ω')+path('M363 93H787')+dot(363,93)+R(363,93,363,188,'R1 '+fmt(r1)+' kΩ',-16)+dot(363,188)+R(363,188,363,277,'R2 2.2 kΩ',-16)+gnd(363,277)+dot(555,93)+path('M555 93V169M535 162v7h40v7M535 207L555 169L575 207ZM555 207V277M363 188H545')+gnd(555,277)+pair(582,163,'K 1')+pair(582,228,'A 6')+tx(450,177,'REF 8','hot')+pair(585,201,'TL431A','ok')+tp(697,93,'Vo '+volt(vo))+R(787,93,787,277,'RL '+rl+' Ω',-15)+gnd(787,277)+arr(530,107,530,145)+tx(488,135,'IK','gold')+tx(228,136,'Is '+ma(is),'hot')+tx(426,304,'Vref '+volt(vo*2200/div),'hot');
- return {s,items:[['Vset',volt(target)],['Vo',volt(vo)],['IK',f(ik,'mA',3)],['PK',f(ik*vo,'mW')]],bad:ik<1,msg:(ik<1e-6?T('Ngừng ổn áp','Out of regulation'):ik<1?T('IK thấp, chưa đảm bảo ổn áp','Low IK, regulation uncertain'):T('Đủ dòng ổn áp','Regulated'))+' · IL '+ma(vo/rl)+' · Idiv '+ma(vo/div),note:T(d.pins)+'  PRs = '+f(is*is*rs*1e3,'mW'),graphs:[[T('Quét RL','Load sweep'),signal('Vo (V)','IK (mA)',calc,100,5000,'Ω',rl)]]}
+ return {s,items:[['Vset',volt(target)],['Vo',volt(vo)],['IK',f(ik,'mA',3)],['PK',f(ik*vo,'mW')]],bad:ik<1,msg:(ik<1e-6?T('Ngừng ổn áp','Out of regulation'):ik<1?T('IK thấp, chưa đảm bảo ổn áp','Low IK, regulation uncertain'):T('Đủ dòng ổn áp','Regulated'))+' · IL '+ma(vo/rl)+' · Idiv '+ma(vo/div),note:T(d.pins)+'  PK ≈ '+f(vo,'V',6)+' × '+f(ik,'mA',6)+' ≈ '+f(ik*vo,'mW')+T(' (dùng IK chưa làm tròn).',' (using unrounded IK).')+'  PRs = '+f(is*is*rs*1e3,'mW'),graphs:[[T('Quét RL','Load sweep'),signal('Vo (V)','IK (mA)',calc,100,5000,'Ω',rl)]]}
 
 }
 
@@ -154,7 +154,7 @@ skeleton()
  "group": "group-regulation",
  "goal": "Chọn điện trở cấp dòng cho TL431 và tìm giới hạn tải.~Select the TL431 feed resistor and find the load limit.",
  "pins": "U1 · TI TL431ACP · PDIP-8 · 1 K, 6 A, 8 REF. 2, 3, 4, 5, 7 NC. R2 = 2,2 kΩ. Tải thuần trở.~U1 · TI TL431ACP · PDIP-8 · 1 K, 6 A, 8 REF. Pins 2, 3, 4, 5, 7 NC. R2 = 2.2 kΩ. Resistive load.",
- "formula": "Vset ≈ 2.495(1 + R1/R2) · Is = (Vin − Vo)/Rs · IK = Is − Vo/RL − Vo/(R1 + R2) · PK = Vo IK",
+ "formula": "Vset ≈ 2.495(1 + R1/R2) · Is = (Vin − Vo)/Rs · IK = Is − Vo/RL − Vo/(R1 + R2) · PK = Vo × IK",
  "lim": "Mô hình kẹp lý tưởng bỏ qua dòng REF. Khi 0 < IK < 1 mA, điện áp chỉ là ước tính, chưa đảm bảo ổn áp. IK = 0 dùng chia áp. Chưa xét nhiệt, ổn định và quá độ.~Ideal clamp, ignoring REF current. At 0 < IK < 1 mA regulation is uncertain. Use the divider at IK = 0. Heat, stability and transients omitted.",
  "refs": [
   [
@@ -217,7 +217,7 @@ skeleton()
    "vi=12",
    "Công suất~Power",
    "Giảm Rs và theo dõi công suất tiêu tán.~Reduce Rs and watch dissipation.",
-   "Dòng dư đi qua TL431. Cần xét cả điện trở cấp dòng khi chọn công suất linh kiện.~Excess current flows through the TL431. The feed resistor also dissipates power."
+   "Dòng dư đi qua TL431. Tính PK = Vo × IK với IK chưa làm tròn. Kiểm tra cả công suất trên Rs.~Excess current flows through the TL431. Use unrounded IK in PK = Vo × IK. Check power in Rs as well."
   ]
  ]
 });

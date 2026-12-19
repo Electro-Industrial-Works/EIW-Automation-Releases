@@ -27,7 +27,7 @@ function skeleton(){
  <div class="stack"><section class="card tune"><div class="tops"><h2>${T(mem?'Bảng điều khiển':'Thông số mạch',mem?'Control panel':'Circuit settings')}</h2><span class="mute">${mem?'5 V · PDIP-28':T('Nhập số hoặc kéo','Type or drag')}</span></div><div id="panel"></div><div role="alert" class="error" id="error"></div><div class="metrics" id="readings"></div><div role="status" id="state" class="status"></div></section>
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
- <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
+ <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0.1</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
  for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
@@ -141,11 +141,17 @@ function simulate(){
  let {r1,b,vin,rl,ce}=p,rt=par(r1,10),ib=(90/(r1+10)-.7)/(rt+b+1),ic=b*ib,ve=ic+ib,vc=9-3.3*ic,vce=vc-ve,ac=par(3.3,rl),gm=ic/.026;
  let limited=vce<=.2;
  if(limited){ve=((90/(r1+10)-.7)/rt+8.8/3.3)/(1/rt+1/3.3+1);vc=ve+.2;ic=(9-vc)/3.3;vce=.2}
- let gain=limited?0:-ac/(1/gm+(ce?0:(1+1/b))),low=limited?0:(vce-.2)*ac/(ac+(ce?0:(1+1/b))),high=ic*ac,raw=abs(gain)*vin/1000,hit=raw>min(low,high);
+ let gain=limited?0:-ac/(1/gm+(ce?0:(1+1/b))),low=limited?0:(vce-.2)*ac/(ac+(ce?0:(1+1/b))),high=ic*ac,raw=abs(gain)*vin/1000;
+ // Allow for roundoff when the predicted swing equals the smaller headroom.
+ const headroom=min(low,high), margin=raw-headroom;
+ const tol=32*Number.EPSILON*max(1,headroom,raw);
+ const touching=!limited&&vin>0&&abs(margin)<=tol, clipped=!limited&&margin>tol;
+ const boundary=high<=low?T('ngắt','cutoff'):T('bão hòa','saturation');
  let wave=t=>clamp(gain*vin*sin(t)/1000,-low,high),dc=0;for(let i=0;i<2048;i++)dc+=wave(i*tau/2048)/2048;
  let s=path('M215 44H465M465 44H774')+tx(206,49,'+9 V','hot','end')+dot(270,44)+dot(465,44)+dot(774,44)+R(270,44,270,168,'R1 '+r1+' kΩ',-16)+R(270,168,270,276,'R2 10 kΩ',-16)+gnd(270,276)+R(465,44,465,118,'RC 3.3 kΩ')+npn(450,168)+line(270,168,405,168)+dot(270,168)+source(65,168,'Vin')+C(65,168,270,168,'C1')+tx(186,191,'+','lbl')+tp(355,168,'B '+volt(ve+.7))+R(465,218,465,276,'RE 1 kΩ',-16)+gnd(465,276)+line(465,218,592,218)+dot(465,218)+
  (ce?line(592,218,633,218):line(592,218,629,197))+dot(592,218)+dot(633,218)+tx(614,188,'SW','hot')+'<rect id="ceTap" x="574" y="170" width="86" height="60" fill="transparent" style="cursor:pointer"/>'+C(633,218,633,276,'CE')+gnd(633,276)+C(465,118,774,118,'C2')+tx(597,141,'+','lbl')+tp(465,118,'C '+volt(vc),78,26)+R(774,118,774,276,'RL '+rl+' kΩ',-16)+gnd(774,276)+tp(774,118,'Vo',35,6)+C(774,44,852,44,'100 nF')+gnd(852,44)+tx(505,307,'VE = '+volt(ve),'hot');
- return {s,items:[['IC',f(ic,'mA',3)],['VCE',volt(vce)],['Av',limited?'—':f(gain,'V/V')],['Vo pp',limited?'—':volt(min(high,raw)+min(low,raw))]],bad:limited||hit,msg:limited?T('Q bão hòa. Không áp dụng độ lợi tuyến tính.','Saturated bias. Linear gain unavailable.'):hit?T('Dự báo chạm biên tại cực C.','Predicted collector clipping.'):T('Q tích cực · đầu ra đảo pha.','Active bias · inverted output.'),graphs:limited?[]:[[scope,AC(['Vin (mV)','Vo (V)'],t=>[vin*sin(t),limited?0:wave(t)-dc],1000)]]}
+ return {s,items:[['IC',f(ic,'mA',3)],['VCE',volt(vce)],['Av',limited?'—':f(gain,'V/V')],['Vo pp',limited?'—':volt(min(high,raw)+min(low,raw))]],bad:limited||touching||clipped,msg:limited?T('Q bão hòa. Không áp dụng độ lợi tuyến tính.','Saturated bias. Linear gain unavailable.'):touching?T('Vừa chạm biên '+boundary+' tại cực C. Chưa cắt đỉnh.','Just at the '+boundary+' limit. No clipping yet.'):clipped?T('Vượt biên tại cực C. Dự báo cắt đỉnh.','Collector swing exceeds the limit. Clipping predicted.'):
+ T('Q tích cực · đầu ra đảo pha.','Active bias · inverted output.'),graphs:limited?[]:[[scope,AC(['Vin (mV)','Vo (V)'],t=>[vin*sin(t),limited?0:wave(t)-dc],1000)]]}
 
 }
 
@@ -224,8 +230,8 @@ skeleton()
   [
    "vin=45",
    "Biên tín hiệu~Signal limits",
-   "Giảm Vin tới khi hết chạm biên. Theo dõi Vpp.~Reduce Vin until limiting stops. Watch Vpp.",
-   "Khi tăng dòng, VC giảm. Khi dòng tiến về 0, VC tăng. Hai biên phụ thuộc điểm Q và tải.~Higher current lowers VC. As current approaches zero VC rises. Both limits depend on Q and load."
+   "Giữ CE đóng. Thử Vin lần lượt 25, 26 và 27 mV đỉnh. Đổi RL từ 10 lên 20 kΩ rồi thử lại.~Keep CE connected. Try 25, 26 and 27 mV peak. Change RL from 10 to 20 kΩ and repeat.",
+   "Với cả hai tải, 25 mV chưa chạm biên, 26 mV vừa chạm biên ngắt và 27 mV vượt biên. Khi vừa chạm, đỉnh sóng chưa bị cắt.~For either load, 25 mV is below the limit, 26 mV just reaches cutoff and 27 mV exceeds it. At first contact the peak is still intact."
   ],
   [
    "r1=70",

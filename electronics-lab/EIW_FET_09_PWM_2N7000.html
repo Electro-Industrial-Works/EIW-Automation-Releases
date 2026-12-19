@@ -27,7 +27,7 @@ function skeleton(){
  <div class="stack"><section class="card tune"><div class="tops"><h2>${T(mem?'Bảng điều khiển':'Thông số mạch',mem?'Control panel':'Circuit settings')}</h2><span class="mute">${mem?'5 V · PDIP-28':T('Nhập số hoặc kéo','Type or drag')}</span></div><div id="panel"></div><div role="alert" class="error" id="error"></div><div class="metrics" id="readings"></div><div role="status" id="state" class="status"></div></section>
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
- <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
+ <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0.1</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
  for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
@@ -142,7 +142,9 @@ function simulate(){
  for(let i=0;i<60;i++){let x=(lo+hi)/2;if(.03*(u> x?2*u*x-x*x:u*u)<(7-x)/r)lo=x;else hi=x}
  let amps=(7-hi)/r,on=amps>.00000001&&D>0;
  let s=source(70,200,'PWM').replace(/<path d="M58 219q[^>]+\/>/,path('M58 226h5v-14h13v14h6'))+R(70,200,273,200,'RG 100 Ω')+dot(273,200)+R(273,200,273,276,'RPD 100 kΩ',-15)+gnd(273,276)+line(273,200,446,200)+path('M446 168V232M458 163v20m0 7v20m0 7v20M458 172H513V140M458 228H513V276M513 228V200H490')+arr(490,200,459,200)+dot(513,228)+gnd(513,276)+V(513,38,'+9 V')+R(513,38,513,95,fmt(r)+' Ω')+line(513,95,513,107)+led(513,117,on)+line(513,128,513,140)+pair(560,125,'D1 · LED','gold')+pair(550,206,'Q1 · 2N7000','ok')+tx(418,189,'G2','lbl')+tx(539,168,'D3','lbl')+tx(537,247,'S1','lbl')+tp(345,200,'VGS')+tp(513,146,'VD',-37,5)+dot(766,159,'#263245',48)+dot(766,159,`rgba(255,76,51,${min(1,amps*D/1.3)})`,38)+tx(766,230,'Iavg '+ma(amps*D/100),'gold');
- return {s,items:[['VGS,H',volt(vgs)],['Ion',ma(amps)],['VDS,on',u>0?volt(hi):'—'],['Iavg',ma(amps*D/100)]],bad:!!D&&(!on||hi>=u),msg:!D?T('D = 0% · LED tắt.','D = 0% · LED off.'):!on?T('Dưới ngưỡng, Q1 ngắt.','Below threshold, Q1 off.'):hi>=u?T('Chưa mở mạnh. Tăng mức kích.','Weak drive. Increase gate voltage.'):T('Q1 dẫn ở vùng điện trở khi xung cao.','Q1 is in its ohmic region during high pulses.'),graphs:[[scope,AC(['VGS (V)','ID (mA)'],t=>t%tau<tau*D/100?[vgs,1000*amps]:[0,0],freq,3)]]}
+ const avg=amps*D/100;
+ const note=T(d.pins)+'  Iavg ≈ '+fmt(D/100,2)+' × '+f(amps*1000,'mA',6)+' ≈ '+ma(avg)+T(' (dùng Ion chưa làm tròn).',' (using unrounded Ion).');
+ return {s,note,items:[['VGS,H',volt(vgs)],['Ion',ma(amps)],['VDS,on',u>0?volt(hi):'—'],['Iavg',ma(avg)]],bad:!!D&&(!on||hi>=u),msg:!D?T('D = 0% · LED tắt.','D = 0% · LED off.'):!on?T('Dưới ngưỡng, Q1 ngắt.','Below threshold, Q1 off.'):hi>=u?T('Chưa mở mạnh. Tăng mức kích.','Weak drive. Increase gate voltage.'):T('Q1 dẫn ở vùng điện trở khi xung cao.','Q1 is in its ohmic region during high pulses.'),graphs:[[scope,AC(['VGS (V)','ID (mA)'],t=>t%tau<tau*D/100?[vgs,1000*amps]:[0,0],freq,3)]]}
 
 }
 
@@ -156,7 +158,7 @@ skeleton()
  "group": "group-mosfet",
  "goal": "Đo dòng xung qua LED và phân biệt điện áp ngưỡng với điện áp mở mạnh.~Measure LED pulse current and compare threshold with strong gate drive.",
  "pins": "Q1 · onsemi 2N7000 · TO-92 · S1 G2 D3. D1 LED đỏ · Vf 2 V. RG 100 Ω. RPD 100 kΩ. Nguồn PWM lý tưởng.~Q1 · onsemi 2N7000 · TO-92 · S1 G2 D3. D1 red LED · Vf 2 V. RG 100 Ω. RPD 100 kΩ. Ideal PWM source.",
- "formula": "VGS = VGH × 100000/100100 · u = max(VGS − VTH, 0) · i = k(2uVDS − VDS²) (VDS < u), i = ku² (VDS ≥ u) · Iavg = D Ion",
+ "formula": "VGS = VGH × 100000/100100 · u = max(VGS − VTH, 0) · i = k(2uVDS − VDS²) (VDS < u), i = ku² (VDS ≥ u) · Iavg = D × Ion   (40% → D = 0.40)",
  "lim": "Tính giao với đường tải LED 9 V. k = 30 mA/V² là giá trị minh họa. Bỏ qua thời gian chuyển mạch. Độ sáng mô tả theo dòng trung bình.~Solve the 9 V LED load line. k = 30 mA/V² is illustrative. Switching time is omitted. Brightness follows average current.",
  "refs": [
   [
@@ -216,7 +218,7 @@ skeleton()
    "d=20",
    "Độ rộng xung~Pulse width",
    "Đổi D lên 80%. Dòng đỉnh có tăng không?~Raise D to 80%. Does peak current rise?",
-   "Dòng khi mở giữ nguyên, dòng trung bình tăng bốn lần.~On current is unchanged. Average current quadruples."
+   "Ion giữ nguyên nên Iavg tăng gấp bốn. Tính Iavg = D × Ion với D ở dạng thập phân và Ion chưa làm tròn.~Ion stays constant, so Iavg quadruples. Use the duty fraction D and unrounded Ion in Iavg = D × Ion."
   ],
   [
    "v=2.2",

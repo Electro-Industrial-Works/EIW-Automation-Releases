@@ -27,7 +27,7 @@ function skeleton(){
  <div class="stack"><section class="card tune"><div class="tops"><h2>${T(mem?'Bảng điều khiển':'Thông số mạch',mem?'Control panel':'Circuit settings')}</h2><span class="mute">${mem?'5 V · PDIP-28':T('Nhập số hoặc kéo','Type or drag')}</span></div><div id="panel"></div><div role="alert" class="error" id="error"></div><div class="metrics" id="readings"></div><div role="status" id="state" class="status"></div></section>
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
- <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
+ <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0.1</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
  for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
@@ -155,7 +155,7 @@ skeleton()
  "goal": "Đo hai ngưỡng và thời gian nạp xả khi op-amp có biên ra bất đối xứng.~Measure the two thresholds and RC intervals with asymmetric output swing.",
  "pins": "U1A · TI LM358P · 8 +6 V, 4 −6 V, 1 OUT, 2 VC, 3 V+. U1B nối 5 về 0 V, nối 6 với 7.~U1A · TI LM358P · 8 +6 V, 4 −6 V, 1 OUT, 2 VC, 3 V+. U1B pin 5 to 0 V, pin 6 tied to 7.",
  "formula": "β = Rg/(Rg + Rf) · VH = β H · VL = β L · tH = RC ln[(H − VL)/(H − VH)] · tL = RC ln[(VH − L)/(VL − L)]",
- "lim": "Giả định H = +4,5 V và L = −5,95 V. Mô phỏng xác lập. LM358 là op-amp, thời gian phục hồi bão hòa và tốc độ chuyển mức thực làm tần số thay đổi.~Assume H = +4.5 V and L = −5.95 V. Steady state. LM358 is an op amp. Saturation recovery and slew rate affect real frequency.",
+ "lim": "Nguồn đối xứng ±6 V. Giả định mức ra H = +4,5 V và L = −5,95 V. Mô phỏng xác lập. LM358 là op-amp, thời gian phục hồi bão hòa và tốc độ chuyển mức thực làm tần số thay đổi.~With ±6 V supplies, assume output levels H = +4.5 V and L = −5.95 V. Steady state. LM358 is an op amp. Saturation recovery and slew rate affect real frequency.",
  "refs": [
   [
    "LM358",
@@ -217,7 +217,7 @@ skeleton()
    "c=220",
    "Bất đối xứng~Asymmetry",
    "So tH và tL. Đổi C. D có về 50% không?~Compare tH and tL. Change C. Does duty return to 50%?",
-   "Hai biên ra lệch nhau. C làm cả hai khoảng cùng thay đổi theo một tỷ lệ.~The rails are asymmetric. C scales both intervals equally."
+   "Nguồn đối xứng ±6 V. Hai mức ra +4,5 V và −5,95 V có độ lớn khác nhau. Đổi C làm tH và tL thay đổi cùng tỷ lệ nên D vẫn ≈ 54,2%.~The supply rails are ±6 V. The +4.5 V and −5.95 V output levels have unequal magnitudes. C scales tH and tL equally, so duty stays near 54.2%."
   ]
  ]
 });
