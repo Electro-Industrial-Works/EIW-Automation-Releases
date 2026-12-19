@@ -13,9 +13,9 @@ const tr=s=>local(s,lang);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const href=t=>base+(t?t.id.toLowerCase()+'/':'')+'index.html?lang='+lang;
 function toolGuide(group){
-  if(group!==0&&group!==1&&group!==2)return '';
-  const series=group===2?'PLC':group===1?'ELECTRONICS':'INDUSTRIAL';
-  const title=group===2?tr('Thực hành PLC và Tự động hóa|PLC and Automation guide'):group===1?tr('Thực hành Điện tử|Electronics guide'):tr('Thực hành Điện công nghiệp|Industrial electrical guide');
+  if(![0,1,2,3].includes(group))return '';
+  const series=group===3?'MECHANICS':group===2?'PLC':group===1?'ELECTRONICS':'INDUSTRIAL';
+  const title=group===3?tr('Thực hành Cơ khí và Quy đổi|Mechanics and Conversions guide'):group===2?tr('Thực hành PLC và Tự động hóa|PLC and Automation guide'):group===1?tr('Thực hành Điện tử|Electronics guide'):tr('Thực hành Điện công nghiệp|Industrial electrical guide');
   const links=[lang,lang==='vi'?'en':'vi'].map(l=>{
     const file='EIW-'+series+'-'+l.toUpperCase()+'.pdf';
     return `<a href="${base}docs/${file}" download="${file}" type="application/pdf" hreflang="${l}" aria-label="${title} · PDF ${l.toUpperCase()}">PDF ${l.toUpperCase()}</a>`;

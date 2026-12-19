@@ -155,9 +155,11 @@ def catalog(entries, dates, language):
         ('vi', 'engineering-tools/docs/EIW-INDUSTRIAL-VI.pdf', 'Điện công nghiệp · Engineering Tools (PDF)', 'Engineering Tools ET01 ET02 ET03 ET04 ET05 ET21 ET22 ET23 ET24 ET25 ET26 Tài liệu PDF PDF guides'),
         ('vi', 'engineering-tools/docs/EIW-ELECTRONICS-VI.pdf', 'Điện tử · Engineering Tools (PDF)', 'Engineering Tools ET06 ET07 ET08 ET09 ET10 ET11 ET12 Tài liệu PDF PDF guides'),
         ('vi', 'engineering-tools/docs/EIW-PLC-VI.pdf', 'PLC và Tự động hóa · Engineering Tools (PDF)', 'Engineering Tools PLC Modbus PID encoder ET13 ET14 ET15 ET16 ET36 ET37 ET38 ET39 ET40 Tài liệu PDF PDF guides'),
+        ('vi', 'engineering-tools/docs/EIW-MECHANICS-VI.pdf', 'Cơ khí và Quy đổi · Engineering Tools (PDF)', 'Engineering Tools Mechanics conversions Cơ khí Quy đổi ET17 ET18 ET19 ET20 ET42 Tài liệu PDF PDF guides'),
         ('en', 'engineering-tools/docs/EIW-INDUSTRIAL-EN.pdf', 'Industrial electrical · Engineering Tools (PDF)', 'Engineering Tools ET01 ET02 ET03 ET04 ET05 ET21 ET22 ET23 ET24 ET25 ET26 Tài liệu PDF PDF guides'),
         ('en', 'engineering-tools/docs/EIW-ELECTRONICS-EN.pdf', 'Electronics · Engineering Tools (PDF)', 'Engineering Tools ET06 ET07 ET08 ET09 ET10 ET11 ET12 Tài liệu PDF PDF guides'),
         ('en', 'engineering-tools/docs/EIW-PLC-EN.pdf', 'PLC and Automation · Engineering Tools (PDF)', 'Engineering Tools PLC Modbus PID encoder ET13 ET14 ET15 ET16 ET36 ET37 ET38 ET39 ET40 Tài liệu PDF PDF guides'),
+        ('en', 'engineering-tools/docs/EIW-MECHANICS-EN.pdf', 'Mechanics and Conversions · Engineering Tools (PDF)', 'Engineering Tools Mechanics conversions Cơ khí Quy đổi ET17 ET18 ET19 ET20 ET42 Tài liệu PDF PDF guides'),
     ]
     keywords = {path: terms for _, path, _, terms in guides}
     ordered.extend(Entry(BASE + path, path, code, "docs", name) for code, path, name, _ in guides)
