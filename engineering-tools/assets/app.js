@@ -12,10 +12,12 @@ let lang=(params.get('lang')||read('lang'))==='en'?'en':'vi';
 const tr=s=>local(s,lang);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const href=t=>base+(t?t.id.toLowerCase()+'/':'')+'index.html?lang='+lang;
-function industrialGuide(){
-  const title=tr('Thực hành Điện công nghiệp|Industrial electrical guide');
+function toolGuide(group){
+  if(group!==0&&group!==1)return '';
+  const series=group===1?'ELECTRONICS':'INDUSTRIAL';
+  const title=group===1?tr('Thực hành Điện tử|Electronics guide'):tr('Thực hành Điện công nghiệp|Industrial electrical guide');
   const links=[lang,lang==='vi'?'en':'vi'].map(l=>{
-    const file='EIW-INDUSTRIAL-'+l.toUpperCase()+'.pdf';
+    const file='EIW-'+series+'-'+l.toUpperCase()+'.pdf';
     return `<a href="${base}docs/${file}" download="${file}" type="application/pdf" hreflang="${l}" aria-label="${title} · PDF ${l.toUpperCase()}">PDF ${l.toUpperCase()}</a>`;
   }).join('');
   return `<div class="et-guide"><strong>${icon('book')}${title}</strong><span>${links}</span></div>`;
@@ -82,7 +84,7 @@ function cards(){
     const groupTools=matches.filter(t=>t.group===i);
     if(!groupTools.length)return;
     html+=`<section class="category g${i}"><div class="heading"><h2>${tr(name)}</h2><span class="count">${groupTools.length}</span>${first?toggle:''}</div>
-    ${i===0?industrialGuide():''}
+    ${toolGuide(i)}
       <div class="tools ${view}">${groupTools.map(t=>{
         const label=tr(saved.has(t.id)?'Bỏ lưu|Unsave':'Lưu công cụ|Save tool')+' '+t.id;
         return `<article class="card"><a href="${href(t)}"><div class="tile">${icon(t.id)}</div><span class="id">${t.id}</span>
@@ -144,7 +146,7 @@ function detail(){
       <section id="results" class="panel" aria-live="polite" aria-atomic="true"></section>
       <section class="note"><h2>${icon('info')}${tr('Điều kiện và giới hạn|Conditions & limits')}</h2><p>${tr(tool.limits)}</p></section>
     </div></div>
-    ${tool.group===0?industrialGuide():''}
+    ${toolGuide(tool.group)}
     <div class="panel learn">
       <section><h2>${icon('book')}${tr('Công thức|Formula')}</h2><div class="formula">${esc(tr(tool.formula))}</div><p>${tr(tool.guide)}</p></section>
       <section><h2>${tr('Ví dụ thực tế|Worked example')}</h2><p>${tr(tool.example)}</p></section>
