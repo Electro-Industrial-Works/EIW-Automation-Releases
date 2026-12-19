@@ -99,6 +99,8 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/products/qr-tools/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/qr-tools/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/
