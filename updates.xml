@@ -2,201 +2,198 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T16:31:47+07:00</updated>
+  <updated>2026-12-19T21:19:02+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et42/</id>
-    <title>EIW ET42 - Băng tải: tốc độ, công suất, năng suất</title>
-    <updated>2026-12-19T16:31:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et42/" rel="alternate" />
-    <summary>Tính tốc độ băng tải, năng suất (t/h), lực kéo, công suất động cơ và lực căng băng.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/</id>
-    <title>EIW ET40 - Tính CRC Modbus RTU</title>
-    <updated>2026-12-19T16:31:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/" rel="alternate" />
-    <summary>Tính và kiểm tra CRC-16 Modbus RTU, LRC Modbus ASCII và tạo khung yêu cầu đọc/ghi.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/</id>
-    <title>EIW ET39 - Bảng đối chiếu địa chỉ I/O theo hãng</title>
-    <updated>2026-12-19T16:31:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/" rel="alternate" />
-    <summary>Đối chiếu và đổi địa chỉ ngõ vào/ra giữa Siemens, Mitsubishi, Omron, Schneider, LS, Allen-Bradley, Panasonic, CODESYS.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/</id>
-    <title>EIW ET38 - Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</title>
-    <updated>2026-12-19T16:31:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/" rel="alternate" />
-    <summary>Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/</id>
-    <title>EIW ET37 - Tính thời gian, tần số encoder và tốc độ</title>
-    <updated>2026-12-19T16:31:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/" rel="alternate" />
-    <summary>Quy đổi xung/vòng sang vòng/phút, mm/s, tần số và độ phân giải encoder; kiểm tra giới hạn HSC của PLC.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/</id>
-    <title>EIW ET36 - Tính PID cơ bản (Ziegler-Nichols)</title>
-    <updated>2026-12-19T16:31:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/" rel="alternate" />
-    <summary>Nhập Ku, Pu để tính Kp, Ti, Td theo Ziegler-Nichols và các luật liên quan.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/</id>
-    <title>Mini_Doc – Soạn văn bản miễn phí, lưu DOCX và nhập giọng nói | EIW</title>
-    <updated>2026-12-19T16:23:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/" rel="alternate" />
-    <summary>Soạn văn bản tiếng Việt ngay trên trình duyệt và lưu DOCX miễn phí, không cần tài khoản. Bản Windows hỗ trợ nhập giọng nói Việt và Anh ngoại tuyến với Whisper small.</summary>
-  </entry>
   <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/</id>
-    <title>Mini_Doc – Free online document editor and Windows voice typing | EIW</title>
-    <updated>2026-12-19T16:23:47+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/" rel="alternate" />
-    <summary>Write and save DOCX files in your browser for free, with no account required. The Windows version adds offline Vietnamese and English voice typing with Whisper small.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/</id>
-    <title>EIW Engineering Tools</title>
-    <updated>2026-12-19T16:18:38+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/" rel="alternate" />
-    <summary>34 công cụ tính toán điện, điện tử, PLC, tự động hóa và cơ khí miễn phí.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et28/</id>
-    <title>Dây nối đất PE và trung tính N · EIW Engineering Tools</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et28/" rel="alternate" />
-    <summary>Chọn tiết diện dây PE và N theo dây pha và kiểm tra bằng dòng sự cố.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et27/</id>
-    <title>Mã lỗi biến tần · EIW Engineering Tools</title>
-    <updated>2026-12-19T16:06:22+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et27/" rel="alternate" />
-    <summary>Tra nguyên nhân, cách kiểm tra và mã tương ứng của các lỗi biến tần thường gặp.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
+    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
+    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
     <title>Nguồn điện · 01–16 (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf</id>
     <title>Power supplies · 01–16 (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-VI.pdf</id>
     <title>Mạch tạo xung (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-EN.pdf</id>
     <title>Pulse circuits (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
     <title>Công suất (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
     <title>Power amplifiers (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-VI.pdf</id>
     <title>Mạch dao động (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-EN.pdf</id>
     <title>Oscillators (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OPAMP-VI.pdf</id>
     <title>OP-AMP (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OPAMP-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OPAMP-EN.pdf</id>
     <title>Op-amp circuits (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OPAMP-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-VI.pdf</id>
     <title>MOSFET (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-EN.pdf</id>
     <title>MOSFET (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-VI.pdf</id>
     <title>JFET (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-EN.pdf</id>
     <title>JFET (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-VI.pdf</id>
     <title>Mạch lọc và xử lý tín hiệu (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf</id>
     <title>Filters and signal processing (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf</id>
     <title>Điện tử số (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf</id>
     <title>Digital electronics (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf</id>
     <title>Ghép tầng (PDF)</title>
-    <updated>2026-12-19T15:32:03+07:00</updated>
+    <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-EN.pdf</id>
+    <title>Interstage coupling (PDF)</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-EN.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-VI.pdf</id>
+    <title>BJT (PDF)</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-VI.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-EN.pdf</id>
+    <title>BJT (PDF)</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-BJT-EN.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html</id>
+    <title>PULSE-05 · Kéo dài xung nút nhấn để báo sáng | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html" rel="alternate" />
+    <summary>NE555P · Kích bộ định thời, giữ nút hoặc dùng RESET để tìm nguyên nhân xung dài bất thường.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html</id>
+    <title>POWER-17 · Nguồn chuẩn điều chỉnh kiểu song song | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html" rel="alternate" />
+    <summary>TL431ACP · Chọn điện trở cấp dòng cho TL431 và tìm giới hạn tải.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html</id>
+    <title>OSC-07 · Tạo nhịp bằng hồi tiếp Schmitt | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html" rel="alternate" />
+    <summary>LM358P · Đo hai ngưỡng và thời gian nạp xả khi op-amp có biên ra bất đối xứng.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_13_CamBien_LM358.html</id>
+    <title>OP-AMP-13 · Đọc tín hiệu cảm biến một chiều | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_13_CamBien_LM358.html" rel="alternate" />
+    <summary>LM358P · Mô phỏng khuếch đại điện áp nhỏ, sai số điểm 0 và bão hòa.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Filter_08_LocNhieu_LM358.html</id>
+    <title>FILTER-08 · Lọc nhiễu cho cảm biến bằng hai tầng RC | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Filter_08_LocNhieu_LM358.html" rel="alternate" />
+    <summary>LM358P · Dùng hai bộ đệm ngăn tải chéo và tách nhiễu khỏi tín hiệu chậm.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_09_PWM_2N7000.html</id>
+    <title>FET-09 · Điều chỉnh độ sáng LED bằng PWM | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_09_PWM_2N7000.html" rel="alternate" />
+    <summary>2N7000 · Đo dòng xung qua LED và phân biệt điện áp ngưỡng với điện áp mở mạnh.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_08_Dem_J113.html</id>
+    <title>FET-08 · Bộ đệm cho nguồn trở kháng cao | EIW Electronics Lab</title>
+    <updated>2026-12-19T21:19:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_08_Dem_J113.html" rel="alternate" />
+    <summary>J113 · Dùng JFET theo nguồn để giảm tải cho cảm biến.</summary>
   </entry>
 </feed>
