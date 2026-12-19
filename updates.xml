@@ -2,12 +2,54 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T22:05:19+07:00</updated>
+  <updated>2026-12-19T22:16:32+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et35/</id>
+    <title>Điện trở cho nhiều nhánh LED · EIW Engineering Tools</title>
+    <updated>2026-12-19T22:16:32+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et35/" rel="alternate" />
+    <summary>Tính điện trở E24 cho từng nhánh LED, tổng dòng và công suất nguồn.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et34/</id>
+    <title>Nguồn xung buck và boost · EIW Engineering Tools</title>
+    <updated>2026-12-19T22:16:32+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et34/" rel="alternate" />
+    <summary>Tính duty, cuộn cảm và tụ ra cho mạch buck hoặc boost cơ bản.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et33/</id>
+    <title>Tụ lọc nguồn và gợn sóng · EIW Engineering Tools</title>
+    <updated>2026-12-19T22:16:32+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et33/" rel="alternate" />
+    <summary>Tính điện dung tụ lọc sau chỉnh lưu hoặc gợn sóng khi biết tụ.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et31/</id>
+    <title>Khuếch đại Op-amp · EIW Engineering Tools</title>
+    <updated>2026-12-19T22:16:32+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et31/" rel="alternate" />
+    <summary>Chọn điện trở cho mạch khuếch đại đảo, không đảo hoặc cộng đảo theo độ lợi mong muốn.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et30/</id>
+    <title>Bộ lọc RC và LC · EIW Engineering Tools</title>
+    <updated>2026-12-19T22:16:32+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et30/" rel="alternate" />
+    <summary>Tính tần số cắt, độ suy hao và góc pha của bộ lọc RC hoặc LC.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/</id>
+    <title>EIW Engineering Tools</title>
+    <updated>2026-12-19T22:16:32+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/" rel="alternate" />
+    <summary>39 công cụ tính toán điện, điện tử, PLC, tự động hóa và cơ khí miễn phí.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf</id>
     <title>Ghép tầng (PDF)</title>
@@ -165,43 +207,5 @@
     <updated>2026-12-19T21:41:17+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-18_Darlington_2N3904.html" rel="alternate" />
     <summary>2 × 2N3904 · Một cảm biến có trở nguồn lớn bị sụt áp khi cấp dòng cho tải. Ghép thêm một transistor có giúp giữ điện áp trên tải không?</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-17_Cascode_2N3904.html</id>
-    <title>AMP-17 · Khuếch đại cascode bằng hai BJT | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:41:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-17_Cascode_2N3904.html" rel="alternate" />
-    <summary>2 × 2N3904 · Một đầu thu cần khuếch đại tín hiệu nhỏ ở tần số cao. Vì sao thêm Q2 giúp giảm ảnh hưởng của điện dung hồi tiếp?</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:41:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-VI.pdf</id>
-    <title>Mạch tạo xung (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-EN.pdf</id>
-    <title>Pulse circuits (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
-    <title>Công suất (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
-    <title>Power amplifiers (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
   </entry>
 </feed>

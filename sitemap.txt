@@ -158,6 +158,11 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-t
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et26/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et27/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et28/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et30/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et31/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et33/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et34/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et35/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/
