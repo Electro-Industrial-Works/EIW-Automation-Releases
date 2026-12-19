@@ -2,12 +2,40 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T21:44:48+07:00</updated>
+  <updated>2026-12-19T21:52:21+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/</id>
+    <title>EIW ET40 - Tính CRC Modbus RTU</title>
+    <updated>2026-12-19T21:52:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et40/" rel="alternate" />
+    <summary>Tính và kiểm tra CRC-16 Modbus RTU, LRC Modbus ASCII và tạo khung yêu cầu đọc/ghi.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/</id>
+    <title>EIW ET39 - Bảng đối chiếu địa chỉ I/O theo hãng</title>
+    <updated>2026-12-19T21:52:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et39/" rel="alternate" />
+    <summary>Đối chiếu và đổi địa chỉ ngõ vào/ra giữa Siemens, Mitsubishi, Omron, Schneider, LS, Allen-Bradley, Panasonic, CODESYS.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/</id>
+    <title>EIW ET38 - Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</title>
+    <updated>2026-12-19T21:52:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/" rel="alternate" />
+    <summary>Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/</id>
+    <title>EIW ET36 - Tính PID cơ bản (Ziegler-Nichols)</title>
+    <updated>2026-12-19T21:52:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et36/" rel="alternate" />
+    <summary>Nhập Ku, Pu để tính Kp, Ti, Td theo Ziegler-Nichols và các luật liên quan.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
     <title>Nguồn điện · 01–16 (PDF)</title>
@@ -173,29 +201,5 @@
     <title>JFET (PDF)</title>
     <updated>2026-12-19T21:19:02+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-VI.pdf</id>
-    <title>Mạch lọc và xử lý tín hiệu (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf</id>
-    <title>Filters and signal processing (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf</id>
-    <title>Điện tử số (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf</id>
-    <title>Digital electronics (PDF)</title>
-    <updated>2026-12-19T21:19:02+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf" rel="alternate" />
   </entry>
 </feed>
