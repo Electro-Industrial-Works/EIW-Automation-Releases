@@ -57,6 +57,53 @@ header .lang button{min-height:42px}
 .tile span,.err,.warn{overflow-wrap:anywhere}
 @media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
 @media(min-width:761px){.mobile-title{display:none}}
+
+main,footer{max-width:1220px}
+main{gap:14px;margin-top:0}
+.back{display:block;max-width:1220px;margin:auto;padding:12px 15px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack>.card:last-child{flex:auto}
+.card{padding:16px;box-shadow:0 2px 5px #14224605}
+.card:has(>details:only-child:not([open])){padding-block:11px}
+.grid,.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.grid{align-items:end}
+.grid>div{flex:1 1 195px;min-width:0}
+.tiles>.tile{flex:1 1 168px;min-width:0;padding:10px 12px;border-left-width:3px}
+.tile.big{background:color-mix(in srgb,var(--accent) 7%,white)}
+.tile span{display:block;font-size:1.13rem;word-break:normal;line-height:1.3;margin-top:4px}
+.tile.big span{font-size:1.35rem;color:#102e47}
+.tile b{color:#475669;font-size:.81rem}
+select,input:not([type=checkbox]){min-height:44px}
+label{color:#34485d}
+.note{font-size:.9rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+canvas{display:block;margin:auto}
+#tab{min-width:940px}
+.tw:has(#tab){max-height:60vh}
+#tab tr:first-child th{position:sticky;top:0;z-index:1}
+#tab tr:nth-child(odd) td{background:#f5f8fc}
+#tab tr:hover td{background:#fef4d5}
+@media(min-width:961px){
+.pid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.pid .tile{flex-basis:28%}
+.belt{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.belt .grid>div{flex-basis:172px}
+.belt .tile,.encoder .tile{flex-basis:40%}
+}
+@media(max-width:960px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+main{padding:0 10px;gap:10px}.pair,.stack{gap:10px}
+.card{padding:13px}.grid,.tiles{gap:8px}
+.grid>div{flex-basis:148px}
+select{padding-inline:6px}
+.tiles>.tile{flex-basis:125px;padding:9px}
+.tile span,.tile.big span{font-size:1rem}
+th,td{font-size:13px}
+}
+@media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
+.tiles>.tile{flex-basis:23%}#tiles .tile span{font-family:Consolas,monospace;font-size:1rem}@media(max-width:900px){.tiles>.tile{flex-basis:42%}}
 </style></head>
 <body>
 <header>
@@ -67,8 +114,7 @@ header .lang button{min-height:42px}
 <a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
 <a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</span><span class="en">PLC data type converter (INT, DINT, REAL, WORD)</span></div>
 <main>
-<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Chọn kiểu dữ liệu của giá trị đang có (INT, DINT, REAL, WORD...) và nhập giá trị. WORD/DWORD nhập hệ 16 (có thể gõ tiền tố 2# cho nhị phân).</span><span class="en">Pick the data type of the value you have (INT, DINT, REAL, WORD...) and enter it. WORD/DWORD are entered in hex (you may use the 2# prefix for binary).</span></li><li><span class="vi">Xem cùng một chuỗi bit được hiểu thế nào ở các kiểu khác (ví dụ REAL 1.0 chính là DWORD 16#3F800000).</span><span class="en">See how the same bit pattern reads as other types (for example REAL 1.0 is DWORD 16#3F800000).</span></li><li><span class="vi">Xem cách số được lưu trong thanh ghi của Siemens, Mitsubishi, Omron và các thứ tự thanh ghi thường gặp trên Modbus khi đọc số 32 bit.</span><span class="en">See how the value sits in the registers of Siemens, Mitsubishi and Omron, plus the usual Modbus register orders when reading 32-bit values.</span></li></ol></details></section>
-
+<section class="card"><details><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Chọn kiểu dữ liệu của giá trị đang có (INT, DINT, REAL, WORD...) và nhập giá trị. WORD/DWORD nhập hệ 16 (có thể gõ tiền tố 2# cho nhị phân).</span><span class="en">Pick the data type of the value you have (INT, DINT, REAL, WORD...) and enter it. WORD/DWORD are entered in hex (you may use the 2# prefix for binary).</span></li><li><span class="vi">Xem cùng một chuỗi bit được hiểu thế nào ở các kiểu khác (ví dụ REAL 1.0 chính là DWORD 16#3F800000).</span><span class="en">See how the same bit pattern reads as other types (for example REAL 1.0 is DWORD 16#3F800000).</span></li><li><span class="vi">Xem cách số được lưu trong thanh ghi của Siemens, Mitsubishi, Omron và các thứ tự thanh ghi thường gặp trên Modbus khi đọc số 32 bit.</span><span class="en">See how the value sits in the registers of Siemens, Mitsubishi and Omron, plus the usual Modbus register orders when reading 32-bit values.</span></li></ol></details></section>
 <section class="card"><h2><span class="vi">Nhập giá trị</span><span class="en">Enter a value</span></h2>
 <div class="grid">
 <div><label><span class="vi">Kiểu dữ liệu</span><span class="en">Data type</span></label><select id="typ" onchange="render()">
@@ -97,7 +143,6 @@ header .lang button{min-height:42px}
 </table></div>
 <p class="note"><span class="vi">Tên kiểu có thể khác nhau tùy dòng PLC và phiên bản phần mềm (ví dụ Omron CJ/CP cổ điển chỉ làm việc theo word và định dạng hiển thị; Sysmac NJ/NX có đủ kiểu IEC). Hãy đối chiếu với phần mềm đang dùng.</span><span class="en">Names vary with PLC family and software version (classic Omron CJ/CP works mostly with words and display formats; Sysmac NJ/NX has the full IEC types). Check against the software you use.</span></p></section>
 <section class="card"><h2><span class="vi">Lưu ý khi chuyển đổi</span><span class="en">Conversion tips</span></h2><ul class="note"><li><span class="vi">INT &times; INT có thể tràn 16 bit. Hãy đổi sang DINT trước khi nhân, ví dụ INT_TO_DINT rồi mới nhân.</span><span class="en">INT &times; INT can overflow 16 bits. Convert to DINT before multiplying (e.g. INT_TO_DINT first).</span></li><li><span class="vi">REAL 32 bit chỉ có khoảng 7 chữ số có nghĩa: số nguyên lớn hơn 16 777 216 (2<sup>24</sup>) không biểu diễn chính xác từng đơn vị. Dùng DINT cho bộ đếm.</span><span class="en">A 32-bit REAL only has about 7 significant digits: integers above 16,777,216 (2<sup>24</sup>) cannot be represented exactly. Use DINT for counters.</span></li><li><span class="vi">Chuyển REAL sang INT thường làm tròn (Siemens) hoặc cắt phần thập phân (tùy lệnh). Hãy kiểm tra lệnh dùng: ROUND, TRUNC, FIX, FIXL...</span><span class="en">REAL to INT conversion may round (Siemens) or truncate depending on the instruction. Check which one you use: ROUND, TRUNC, FIX, FIXL...</span></li></ul></section>
-
 </main>
 <footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
 <script>

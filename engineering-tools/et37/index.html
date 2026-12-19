@@ -57,6 +57,52 @@ header .lang button{min-height:42px}
 .tile span,.err,.warn{overflow-wrap:anywhere}
 @media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
 @media(min-width:761px){.mobile-title{display:none}}
+
+main,footer{max-width:1220px}
+main{gap:14px;margin-top:0}
+.back{display:block;max-width:1220px;margin:auto;padding:12px 15px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack>.card:last-child{flex:auto}
+.card{padding:16px;box-shadow:0 2px 5px #14224605}
+.card:has(>details:only-child:not([open])){padding-block:11px}
+.grid,.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.grid{align-items:end}
+.grid>div{flex:1 1 195px;min-width:0}
+.tiles>.tile{flex:1 1 168px;min-width:0;padding:10px 12px;border-left-width:3px}
+.tile.big{background:color-mix(in srgb,var(--accent) 7%,white)}
+.tile span{display:block;font-size:1.13rem;word-break:normal;line-height:1.3;margin-top:4px}
+.tile.big span{font-size:1.35rem;color:#102e47}
+.tile b{color:#475669;font-size:.81rem}
+select,input:not([type=checkbox]){min-height:44px}
+label{color:#34485d}
+.note{font-size:.9rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+canvas{display:block;margin:auto}
+#tab{min-width:940px}
+.tw:has(#tab){max-height:60vh}
+#tab tr:first-child th{position:sticky;top:0;z-index:1}
+#tab tr:nth-child(odd) td{background:#f5f8fc}
+#tab tr:hover td{background:#fef4d5}
+@media(min-width:961px){
+.pid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.pid .tile{flex-basis:28%}
+.belt{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.belt .grid>div{flex-basis:172px}
+.belt .tile,.encoder .tile{flex-basis:40%}
+}
+@media(max-width:960px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+main{padding:0 10px;gap:10px}.pair,.stack{gap:10px}
+.card{padding:13px}.grid,.tiles{gap:8px}
+.grid>div{flex-basis:148px}
+select{padding-inline:6px}
+.tiles>.tile{flex-basis:125px;padding:9px}
+.tile span,.tile.big span{font-size:1rem}
+th,td{font-size:13px}
+}
+@media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
 </style></head>
 <body>
 <header>
@@ -67,8 +113,9 @@ header .lang button{min-height:42px}
 <a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
 <a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Tính thời gian, tần số encoder và tốc độ</span><span class="en">Encoder time, frequency and speed calculator</span></div>
 <main>
-<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Nhập số xung/vòng (PPR) in trên nhãn encoder và chọn hệ số đếm: x1, x2 hoặc x4 (x4 là đếm cả cạnh lên và cạnh xuống của hai kênh A, B).</span><span class="en">Enter the encoder pulses per revolution (PPR) from its label and pick the counting multiplier: x1, x2 or x4 (x4 counts every edge of both channels A and B).</span></li><li><span class="vi">Nếu có hộp số, nhập tỉ số truyền = số vòng encoder trên 1 vòng tải. Nếu muốn ra mm/s, chọn cơ cấu (vít me: bước vít; puly/bánh xe: đường kính).</span><span class="en">If there is a gearbox, enter the ratio = encoder turns per 1 load turn. For mm/s, choose the mechanism (lead screw: lead; pulley/wheel: diameter).</span></li><li><span class="vi">Chọn đại lượng đã biết (vòng/phút, tần số, mm/s hoặc số xung đếm trong một khoảng thời gian), nhập giá trị.</span><span class="en">Choose the known quantity (rpm, frequency, mm/s or pulses counted over a time window) and enter the value.</span></li><li><span class="vi">Đọc các giá trị còn lại. Nhập tần số tối đa của ngõ vào đếm tốc độ cao (HSC) để kiểm tra PLC có đọc kịp không.</span><span class="en">Read the remaining values. Enter the maximum frequency of the high-speed counter (HSC) input to check whether the PLC can keep up.</span></li></ol></details></section>
-
+<section class="card"><details><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Nhập số xung/vòng (PPR) in trên nhãn encoder và chọn hệ số đếm: x1, x2 hoặc x4 (x4 là đếm cả cạnh lên và cạnh xuống của hai kênh A, B).</span><span class="en">Enter the encoder pulses per revolution (PPR) from its label and pick the counting multiplier: x1, x2 or x4 (x4 counts every edge of both channels A and B).</span></li><li><span class="vi">Nếu có hộp số, nhập tỉ số truyền = số vòng encoder trên 1 vòng tải. Nếu muốn ra mm/s, chọn cơ cấu (vít me: bước vít; puly/bánh xe: đường kính).</span><span class="en">If there is a gearbox, enter the ratio = encoder turns per 1 load turn. For mm/s, choose the mechanism (lead screw: lead; pulley/wheel: diameter).</span></li><li><span class="vi">Chọn đại lượng đã biết (vòng/phút, tần số, mm/s hoặc số xung đếm trong một khoảng thời gian), nhập giá trị.</span><span class="en">Choose the known quantity (rpm, frequency, mm/s or pulses counted over a time window) and enter the value.</span></li><li><span class="vi">Đọc các giá trị còn lại. Nhập tần số tối đa của ngõ vào đếm tốc độ cao (HSC) để kiểm tra PLC có đọc kịp không.</span><span class="en">Read the remaining values. Enter the maximum frequency of the high-speed counter (HSC) input to check whether the PLC can keep up.</span></li></ol></details></section>
+<div class="pair encoder">
+<div class="stack">
 <section class="card"><h2><span class="vi">Thông số encoder và cơ cấu</span><span class="en">Encoder and mechanism</span></h2>
 <div class="grid">
 <div><label>PPR (<span class="vi">xung/vòng mỗi kênh</span><span class="en">pulses/rev per channel</span>)</label><input id="ppr" type="number" step="any" min="0" value="1000" oninput="render()"></div>
@@ -85,13 +132,16 @@ header .lang button{min-height:42px}
 <div id="w_cnt" class="hide"><label><span class="vi">Số xung kênh A đếm được</span><span class="en">Channel A pulses counted</span></label><input id="cnt" type="number" step="any" value="5000" oninput="render()"></div>
 <div id="w_win" class="hide"><label><span class="vi">Khoảng thời gian đếm (ms)</span><span class="en">Counting window (ms)</span></label><input id="win" type="number" step="any" value="100" oninput="render()"></div>
 </div></section>
+</div>
 <section class="card"><h2><span class="vi">Kết quả</span><span class="en">Results</span></h2><div id="msg"></div><div class="tiles" id="tiles"></div></section>
+</div>
+<div class="pair ">
 <section class="card"><h2><span class="vi">Dạng sóng A/B và các cạnh đếm</span><span class="en">A/B waveform and counted edges</span></h2>
 <canvas id="cv" width="760" height="230"></canvas>
 <p class="note"><span class="vi">Kênh B lệch pha 90&deg; so với A. Hàng x1 đếm cạnh lên của A, x2 đếm mọi cạnh của A, x4 đếm mọi cạnh của A và B. Chiều quay quyết định B nhanh hay chậm pha hơn A.</span><span class="en">Channel B is shifted 90&deg; from A. The x1 row counts A rising edges, x2 counts every A edge, x4 counts every edge of A and B. Direction decides whether B leads or lags A.</span></p></section>
 <section class="card"><h2><span class="vi">Công thức</span><span class="en">Formulas</span></h2><ul class="note">
 <li><span class="vi">Số xung đếm/vòng CPR = PPR &times; hệ số đếm. Tần số kênh A: f = (vòng/phút &divide; 60) &times; PPR.</span><span class="en">Counts per revolution CPR = PPR &times; multiplier. Channel A frequency: f = (rpm &divide; 60) &times; PPR.</span></li><li><span class="vi">Vòng/phút trục tải = vòng/phút encoder &divide; tỉ số truyền. Tốc độ dài (mm/s) = (vòng/phút tải &divide; 60) &times; quãng đường mỗi vòng (bước vít, hoặc &pi;&times;D).</span><span class="en">Load rpm = encoder rpm &divide; gear ratio. Linear speed (mm/s) = (load rpm &divide; 60) &times; travel per turn (lead, or &pi;&times;D).</span></li><li><span class="vi">Độ phân giải = 360&deg;/CPR (góc) hoặc quãng đường/(CPR &times; tỉ số truyền) (mm/xung).</span><span class="en">Resolution = 360&deg;/CPR (angle) or travel/(CPR &times; ratio) (mm/count).</span></li><li><span class="vi">Thông số HSC của từng PLC ghi theo cách khác nhau (theo tần số xung vào hay theo tần số đếm sau nhân). Công cụ so với tần số kênh A; hãy đọc kỹ datasheet và chừa dư 20-30%.</span><span class="en">HSC specs are quoted differently by each PLC (input pulse rate vs. count rate after multiplying). This tool compares against the channel A frequency; read the datasheet and keep a 20-30% margin.</span></li></ul></section>
-
+</div>
 </main>
 <footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
 <script>

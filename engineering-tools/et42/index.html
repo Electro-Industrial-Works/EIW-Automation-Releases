@@ -57,6 +57,52 @@ header .lang button{min-height:42px}
 .tile span,.err,.warn{overflow-wrap:anywhere}
 @media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
 @media(min-width:761px){.mobile-title{display:none}}
+
+main,footer{max-width:1220px}
+main{gap:14px;margin-top:0}
+.back{display:block;max-width:1220px;margin:auto;padding:12px 15px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack>.card:last-child{flex:auto}
+.card{padding:16px;box-shadow:0 2px 5px #14224605}
+.card:has(>details:only-child:not([open])){padding-block:11px}
+.grid,.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.grid{align-items:end}
+.grid>div{flex:1 1 195px;min-width:0}
+.tiles>.tile{flex:1 1 168px;min-width:0;padding:10px 12px;border-left-width:3px}
+.tile.big{background:color-mix(in srgb,var(--accent) 7%,white)}
+.tile span{display:block;font-size:1.13rem;word-break:normal;line-height:1.3;margin-top:4px}
+.tile.big span{font-size:1.35rem;color:#102e47}
+.tile b{color:#475669;font-size:.81rem}
+select,input:not([type=checkbox]){min-height:44px}
+label{color:#34485d}
+.note{font-size:.9rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+canvas{display:block;margin:auto}
+#tab{min-width:940px}
+.tw:has(#tab){max-height:60vh}
+#tab tr:first-child th{position:sticky;top:0;z-index:1}
+#tab tr:nth-child(odd) td{background:#f5f8fc}
+#tab tr:hover td{background:#fef4d5}
+@media(min-width:961px){
+.pid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.pid .tile{flex-basis:28%}
+.belt{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.belt .grid>div{flex-basis:172px}
+.belt .tile,.encoder .tile{flex-basis:40%}
+}
+@media(max-width:960px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+main{padding:0 10px;gap:10px}.pair,.stack{gap:10px}
+.card{padding:13px}.grid,.tiles{gap:8px}
+.grid>div{flex-basis:148px}
+select{padding-inline:6px}
+.tiles>.tile{flex-basis:125px;padding:9px}
+.tile span,.tile.big span{font-size:1rem}
+th,td{font-size:13px}
+}
+@media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
 </style></head>
 <body>
 <header>
@@ -67,8 +113,9 @@ header .lang button{min-height:42px}
 <a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
 <a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Băng tải: tốc độ, công suất, năng suất</span><span class="en">Conveyor: speed, power, capacity</span></div>
 <main>
-<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi"><b>Tốc độ:</b> nhập thẳng tốc độ băng (m/s) hoặc tính từ động cơ: vòng/phút, tỉ số truyền hộp số, đường kính tang, và tần số biến tần.</span><span class="en"><b>Speed:</b> enter the belt speed (m/s) directly, or derive it from the drive: motor rpm, gearbox ratio, drum diameter and VFD frequency.</span></li><li><span class="vi"><b>Tải và năng suất:</b> chọn cách mô tả tải: kg trên mỗi mét băng, hàng rời (tiết diện &times; khối lượng riêng), hoặc hàng rời rạc (khối lượng mỗi kiện và bước đặt). Hoặc nhập năng suất yêu cầu (tấn/giờ) để suy ra tải trên mét băng.</span><span class="en"><b>Load and capacity:</b> choose how the load is described: kg per metre of belt, bulk (cross-section &times; density), or piece goods (mass per piece and pitch). Or enter the required capacity (t/h) to derive the load per metre.</span></li><li><span class="vi"><b>Công suất:</b> nhập chiều dài, góc nghiêng, khối lượng băng và con lăn trên mỗi mét, hệ số ma sát. Công cụ tính lực kéo, công suất trục, công suất động cơ và gợi ý cỡ động cơ chuẩn kế tiếp.</span><span class="en"><b>Power:</b> enter length, incline angle, belt and idler mass per metre and friction factor. The tool gives pull force, shaft power, motor power and suggests the next standard motor size.</span></li><li><span class="vi">Công thức đơn giản hóa theo cách làm của DIN 22101/ISO 5048 cho băng ngắn và trung bình, dùng để ước tính nhanh. Băng dài, tải nặng hoặc dốc lớn cần tính thiết kế đầy đủ.</span><span class="en">Simplified formulas in the spirit of DIN 22101 / ISO 5048 for short and medium conveyors, for quick estimates. Long, heavy or steep conveyors need a full design calculation.</span></li></ol></details></section>
-
+<section class="card"><details><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi"><b>Tốc độ:</b> nhập thẳng tốc độ băng (m/s) hoặc tính từ động cơ: vòng/phút, tỉ số truyền hộp số, đường kính tang, và tần số biến tần.</span><span class="en"><b>Speed:</b> enter the belt speed (m/s) directly, or derive it from the drive: motor rpm, gearbox ratio, drum diameter and VFD frequency.</span></li><li><span class="vi"><b>Tải và năng suất:</b> chọn cách mô tả tải: kg trên mỗi mét băng, hàng rời (tiết diện &times; khối lượng riêng), hoặc hàng rời rạc (khối lượng mỗi kiện và bước đặt). Hoặc nhập năng suất yêu cầu (tấn/giờ) để suy ra tải trên mét băng.</span><span class="en"><b>Load and capacity:</b> choose how the load is described: kg per metre of belt, bulk (cross-section &times; density), or piece goods (mass per piece and pitch). Or enter the required capacity (t/h) to derive the load per metre.</span></li><li><span class="vi"><b>Công suất:</b> nhập chiều dài, góc nghiêng, khối lượng băng và con lăn trên mỗi mét, hệ số ma sát. Công cụ tính lực kéo, công suất trục, công suất động cơ và gợi ý cỡ động cơ chuẩn kế tiếp.</span><span class="en"><b>Power:</b> enter length, incline angle, belt and idler mass per metre and friction factor. The tool gives pull force, shaft power, motor power and suggests the next standard motor size.</span></li><li><span class="vi">Công thức đơn giản hóa theo cách làm của DIN 22101/ISO 5048 cho băng ngắn và trung bình, dùng để ước tính nhanh. Băng dài, tải nặng hoặc dốc lớn cần tính thiết kế đầy đủ.</span><span class="en">Simplified formulas in the spirit of DIN 22101 / ISO 5048 for short and medium conveyors, for quick estimates. Long, heavy or steep conveyors need a full design calculation.</span></li></ol></details></section>
+<div class="pair belt">
+<div class="stack">
 <section class="card"><h2><span class="vi">1. Tốc độ băng tải</span><span class="en">1. Belt speed</span></h2>
 <div class="grid">
 <div><label><span class="vi">Cách xác định tốc độ</span><span class="en">How to determine speed</span></label><select id="sm" onchange="render()"><option value="direct" data-vi="Nhập trực tiếp (m/s)" data-en="Enter directly (m/s)">Nhập trực tiếp (m/s)</option><option value="drive" data-vi="Tính từ động cơ, hộp số, tang" data-en="Derive from motor, gearbox, drum">Tính từ động cơ, hộp số, tang</option></select></div>
@@ -105,10 +152,11 @@ header .lang button{min-height:42px}
 <div><label><span class="vi">Bề rộng băng (mm)</span><span class="en">Belt width (mm)</span></label><input id="bw" type="number" step="any" min="0" value="500" oninput="render()"></div>
 <div><label><span class="vi">Công suất động cơ đang có (kW), để so sánh</span><span class="en">Installed motor power (kW), to compare</span></label><input id="mk" type="number" step="any" min="0" value="" placeholder="" oninput="render()"></div>
 </div></section>
+</div>
 <section class="card"><h2><span class="vi">Kết quả</span><span class="en">Results</span></h2><div id="msg"></div><div class="tiles" id="tiles"></div></section>
+</div>
 <section class="card"><h2><span class="vi">Công thức</span><span class="en">Formulas</span></h2><ul class="note">
 <li><span class="vi">Tốc độ: v = &pi;&middot;D&middot;n/60, với n = vòng/phút động cơ &divide; i &times; (f/f<sub>định mức</sub>).</span><span class="en">Speed: v = &pi;&middot;D&middot;n/60, with n = motor rpm &divide; i &times; (f/f<sub>rated</sub>).</span></li><li><span class="vi">Năng suất: Q(t/h) = 3,6 &times; q &times; v; hàng rời q = A&times;&rho;&times;1000; kiện q = m &divide; bước (m).</span><span class="en">Capacity: Q(t/h) = 3.6 &times; q &times; v; bulk q = A&times;&rho;&times;1000; pieces q = m &divide; pitch (m).</span></li><li><span class="vi">Lực cản chính: F<sub>c</sub> = f&middot;L&middot;g&middot;[qr + (2&middot;qb + q)&middot;cos&delta;]. Lực nâng: F<sub>n</sub> = q&middot;g&middot;L&middot;sin&delta;.</span><span class="en">Main resistance: F<sub>m</sub> = f&middot;L&middot;g&middot;[qr + (2&middot;qb + q)&middot;cos&delta;]. Lift force: F<sub>l</sub> = q&middot;g&middot;L&middot;sin&delta;.</span></li><li><span class="vi">Lực kéo tổng: F<sub>e</sub> = C&middot;F<sub>c</sub> + F<sub>n</sub> + F<sub>s</sub>. Công suất trục P = F<sub>e</sub>&middot;v/1000 (kW); động cơ = P &times; hệ số dự trữ &divide; &eta;.</span><span class="en">Effective pull: F<sub>e</sub> = C&middot;F<sub>m</sub> + F<sub>l</sub> + F<sub>s</sub>. Shaft power P = F<sub>e</sub>&middot;v/1000 (kW); motor = P &times; service factor &divide; &eta;.</span></li><li><span class="vi">Lực căng: T1 = F<sub>e</sub>&middot;e<sup>&mu;&alpha;</sup>/(e<sup>&mu;&alpha;</sup> &minus; 1), T2 = F<sub>e</sub>/(e<sup>&mu;&alpha;</sup> &minus; 1) (Euler-Eytelwein, &alpha; tính bằng rad). Mômen tang = F<sub>e</sub>&middot;D/2.</span><span class="en">Tensions: T1 = F<sub>e</sub>&middot;e<sup>&mu;&alpha;</sup>/(e<sup>&mu;&alpha;</sup> &minus; 1), T2 = F<sub>e</sub>/(e<sup>&mu;&alpha;</sup> &minus; 1) (Euler-Eytelwein, &alpha; in rad). Drum torque = F<sub>e</sub>&middot;D/2.</span></li><li><span class="vi">Nếu F<sub>e</sub> &lt; 0 (xuống dốc, tải kéo ngược), băng sẽ chạy quá tốc và động cơ làm việc ở chế độ hãm: cần phanh hoặc biến tần hãm tái sinh, không chọn công suất theo kết quả này.</span><span class="en">If F<sub>e</sub> &lt; 0 (downhill, load drives the belt) the belt will overspeed and the motor works as a brake: you need a brake or regenerative drive; do not size the motor from this result.</span></li></ul></section>
-
 </main>
 <footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
 <script>

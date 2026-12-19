@@ -122,6 +122,16 @@ function diagram(res){
       <path d="M30 15H310M30 58H310M30 10V65M170 10V65M310 10V65" opacity=".26" stroke-dasharray="4 3"/>
       <path d="${w===0?'M30 58H310':w===140?'M30 15H310':`M30 58V15h${w}V58H170V15h${w}V58H310`}" stroke-width="2.5"/></svg>`;
   }
+  if(tool.id==='ET11'&&state.mode==='mono'){
+    return `<svg class="diagram" viewBox="0 0 340 126" role="img" aria-label="${tr('Xung kích và xung ra|Trigger and output pulse')}" fill="none" stroke="currentColor">
+      <path d="M106 12V113M258 54V113" opacity=".4" stroke-dasharray="4 3"/>
+      <path d="M65 20H106V45H132V20H320M65 98H106V66H258V98H320" stroke-width="2.5"/>
+      <g fill="currentColor" stroke="none" font-size="14" font-weight="600">
+        <text x="5" y="36">TRIG</text><text x="5" y="87">OUT</text>
+        <text x="182" y="89" text-anchor="middle">${print(res.rows[0][1])} ms</text>
+      </g>
+    </svg>`;
+  }
   if(tool.id==='ET08'){
     return `<svg viewBox="0 0 340 108" class="diagram" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M46 27h42m0-9h50v18H88zM138 27h125M180 27v18m-9 0h18v30h-18zM180 75v15m-80 0h180"/>
@@ -130,6 +140,42 @@ function diagram(res){
       ${state.mode==='load'?'<path d="M245 27v18m-9 0h18v30h-18zM245 75v15"/><text x="261" y="65" fill="currentColor" stroke="none">Rʟ</text>':''}</svg>`;
   }
   return '';
+}
+function timerCircuit(){
+  const ast=state.mode==='ast';
+  const label=tr(ast?'Đa hài|Astable':'Đơn ổn|Monostable');
+  const text=tr(ast?
+    'Chân 2 nối với chân 6. Tụ C nạp qua Rᴀ và Rʙ, rồi xả qua Rʙ về chân 7. Chân 3 phát xung liên tục.|Pins 2 and 6 share the timing node. C charges through Rᴀ and Rʙ and discharges through Rʙ to pin 7. Pin 3 produces a continuous pulse train.':
+    'Một xung mức thấp ngắn ở chân 2 kích hoạt đầu ra. Tụ C nạp qua Rᴀ. Khi điện áp trên C đạt ⅔ VCC, chân 3 trở về mức thấp.|A short low pulse on pin 2 triggers the output. C charges through Rᴀ. When it reaches ⅔ VCC, pin 3 returns low.');
+  const value=(key,unit)=>esc(print(EIW.parse(state[key],tool.fields.find(f=>f.id===key))))+' '+unit;
+  return '<h2>'+icon('chip')+tr('Sơ đồ nguyên lý|Circuit diagram')+' · '+label+'</h2>'+`
+  <svg viewBox="0 0 400 268" role="img" aria-label="NE555 · ${label}" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#22465b" stroke-width="2" stroke-linejoin="round">
+      <path d="M55 25H340M55 25V41m0 36v21H161M206 25V62M263 25V62M55 150H161M55 150V177m-16 0h32m-32 8h32m-16 0v52H344M235 216V237M307 150H344V177m-16 0h32m-32 8h32m-16 0v52M218 237h34m-28 6h22m-16 6h10"/>
+      <path d="M307 98H382m-7 -5 7 5-7 5" stroke="#007968"/>
+      <rect x="48" y="41" width="14" height="36" stroke="#007968" fill="#dcf5ed"/>
+      ${ast?'<path d="M55 98V108m0 32V150M116 150V193H161"/><rect x="48" y="108" width="14" height="32" stroke="#007968" fill="#dcf5ed"/>':'<path d="M55 98V150M84 193H161M85 172h12v9h13v-9h11" stroke="#22465b"/>'}
+      <rect x="161" y="62" width="146" height="154" rx="8" fill="#102e47"/>
+    </g>
+    <g fill="#22465b">
+      <circle cx="206" cy="25" r="3.4"/><circle cx="263" cy="25" r="3.4"/>
+      <circle cx="55" cy="98" r="3.4"/><circle cx="55" cy="150" r="3.4"/><circle cx="235" cy="237" r="3.4"/>
+      ${ast?'<circle cx="116" cy="150" r="3.4"/>':''}
+    </g>
+    <g font-size="14" font-weight="650" fill="#153951">
+      <text x="55" y="17">+VCC</text><text x="255" y="253">GND</text>
+      <text x="75" y="65">Rᴀ</text>${ast?'<text x="75" y="130">Rʙ</text>':'<text x="82" y="210">TRIG</text>'}
+      <text x="22" y="186">C</text><text x="344" y="206" text-anchor="middle">10 nF</text>
+      <text x="342" y="86" fill="#007968">OUT</text>
+      <g fill="white" font-size="13"><text x="181" y="81">4 RST</text><text x="244" y="81">8 VCC</text>
+        <text x="170" y="104">7 DIS</text><text x="258" y="104">3 OUT</text>
+        <text x="170" y="155">6 THR</text><text x="255" y="155">5 CTRL</text>
+        <text x="170" y="198">2 TRIG</text><text x="229" y="210">1 GND</text></g>
+      <text x="234" y="131" text-anchor="middle" fill="#75f1d6" font-size="18">NE555</text>
+    </g>
+  </svg>
+  <div class="parts"><span>Rᴀ = ${value('a','kΩ')}</span>${ast?'<span>Rʙ = '+value('b','kΩ')+'</span>':''}<span>C = ${value('c','µF')}</span></div>
+  <p>${text}</p>`;
 }
 function detail(){
   $('main').innerHTML=`<div class="g${tool.group}">
@@ -152,6 +198,23 @@ function detail(){
       <section><h2>${tr('Ví dụ thực tế|Worked example')}</h2><p>${tr(tool.example)}</p></section>
     </div>
   </div>`;
+  if(tool.id==='ET11'||tool.id==='ET27'){
+    const work=document.querySelector('.work');
+    const input=work.querySelector('.inputs');
+    const learn=document.querySelector('.learn');
+    const output=work.querySelector('.output');
+    work.classList.add('compact-work');
+    const side=document.createElement('div');
+    side.className='work-side';
+    work.prepend(side);
+    side.append(input);
+    if(tool.id==='ET11'){
+      side.insertAdjacentHTML('beforeend','<section class="panel timer-circuit" id="timer-circuit"></section>');
+      output.append(learn);
+    }else{
+      side.append(output.querySelector('.note'),learn);
+    }
+  }
   $('reset').onclick=()=>{state=defaults(tool);fields()};
   fields();
 }
@@ -214,6 +277,8 @@ function calculate(){
   const box=$('results');
   document.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')});
   $('bits').innerHTML='';
+  const circuit=$('timer-circuit');
+  if(circuit)circuit.replaceChildren();
   let res;
   try{res=run(tool,state)}catch(e){
     if(!(e instanceof RangeError))throw e;
@@ -224,6 +289,7 @@ function calculate(){
     box.innerHTML=`<div class="error" id="error"><h2>${icon('info')}${tr('Kiểm tra thông số|Check inputs')}</h2><p>${name?'<b>'+esc(tr(name))+'</b> · ':''}${esc(tr(e.message))}</p></div>`;
     return;
   }
+  if(circuit)circuit.innerHTML=timerCircuit();
   if(res.word!==undefined){
     $('bits').innerHTML=`<div class="bitset">${res.rows[2][1].split('').map((v,i)=>{
       const bit=+state.bits-1-i;

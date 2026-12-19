@@ -57,6 +57,52 @@ header .lang button{min-height:42px}
 .tile span,.err,.warn{overflow-wrap:anywhere}
 @media(max-width:760px){header{padding:6px 9px;gap:6px}header h1{display:none}.brand span{display:none}.lang{margin-left:auto}.lang button{padding:4px 8px}header .home{font-size:14px;padding:10px}.mobile-title{display:block;margin:4px 12px 10px;font-size:1.1rem}}
 @media(min-width:761px){.mobile-title{display:none}}
+
+main,footer{max-width:1220px}
+main{gap:14px;margin-top:0}
+.back{display:block;max-width:1220px;margin:auto;padding:12px 15px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack>.card:last-child{flex:auto}
+.card{padding:16px;box-shadow:0 2px 5px #14224605}
+.card:has(>details:only-child:not([open])){padding-block:11px}
+.grid,.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.grid{align-items:end}
+.grid>div{flex:1 1 195px;min-width:0}
+.tiles>.tile{flex:1 1 168px;min-width:0;padding:10px 12px;border-left-width:3px}
+.tile.big{background:color-mix(in srgb,var(--accent) 7%,white)}
+.tile span{display:block;font-size:1.13rem;word-break:normal;line-height:1.3;margin-top:4px}
+.tile.big span{font-size:1.35rem;color:#102e47}
+.tile b{color:#475669;font-size:.81rem}
+select,input:not([type=checkbox]){min-height:44px}
+label{color:#34485d}
+.note{font-size:.9rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+canvas{display:block;margin:auto}
+#tab{min-width:940px}
+.tw:has(#tab){max-height:60vh}
+#tab tr:first-child th{position:sticky;top:0;z-index:1}
+#tab tr:nth-child(odd) td{background:#f5f8fc}
+#tab tr:hover td{background:#fef4d5}
+@media(min-width:961px){
+.pid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.pid .tile{flex-basis:28%}
+.belt{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.belt .grid>div{flex-basis:172px}
+.belt .tile,.encoder .tile{flex-basis:40%}
+}
+@media(max-width:960px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+main{padding:0 10px;gap:10px}.pair,.stack{gap:10px}
+.card{padding:13px}.grid,.tiles{gap:8px}
+.grid>div{flex-basis:148px}
+select{padding-inline:6px}
+.tiles>.tile{flex-basis:125px;padding:9px}
+.tile span,.tile.big span{font-size:1rem}
+th,td{font-size:13px}
+}
+@media print{.pair{display:block}.tw:has(#tab){max-height:none}header{position:static}.back,.home{display:none}}
 </style></head>
 <body>
 <header>
@@ -67,14 +113,16 @@ header .lang button{min-height:42px}
 <a class="home" href="../../"><span class="vi">Trang chủ</span><span class="en">Home</span></a></header>
 <a class="back" href="../index.html">← Engineering Tools</a><div class="mobile-title"><span class="vi">Bảng đối chiếu địa chỉ I/O theo hãng</span><span class="en">I/O address cross-reference by vendor</span></div>
 <main>
-<section class="card"><details open><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Để đổi địa chỉ: chọn hãng, gõ một địa chỉ (ví dụ I0.3, X10, 0.05, %I0.2), công cụ cho ra địa chỉ tương ứng ở mọi hãng khác.</span><span class="en">To convert an address: choose the vendor, type an address (e.g. I0.3, X10, 0.05, %I0.2) and the tool shows the equivalent on every other vendor.</span></li><li><span class="vi">Để xem bảng: chọn Ngõ vào hoặc Ngõ ra, điểm bắt đầu và số dòng, rồi in hoặc chụp bảng đối chiếu.</span><span class="en">For a table: choose Inputs or Outputs, the starting point and the number of rows, then print or screenshot the cross-reference.</span></li><li><span class="vi">Việc đối chiếu theo thứ tự điểm vào/ra thứ n của CPU. Địa chỉ thật còn phụ thuộc cấu hình phần cứng (khe, module mở rộng), nên luôn kiểm tra lại trong phần mềm.</span><span class="en">The mapping follows the n-th I/O point. Real addresses also depend on hardware configuration (slot, expansion modules), so always verify in the software.</span></li></ol></details></section>
-
+<section class="card"><details><summary><span class="vi">Hướng dẫn sử dụng</span><span class="en">How to use</span></summary><ol><li><span class="vi">Để đổi địa chỉ: chọn hãng, gõ một địa chỉ (ví dụ I0.3, X10, 0.05, %I0.2), công cụ cho ra địa chỉ tương ứng ở mọi hãng khác.</span><span class="en">To convert an address: choose the vendor, type an address (e.g. I0.3, X10, 0.05, %I0.2) and the tool shows the equivalent on every other vendor.</span></li><li><span class="vi">Để xem bảng: chọn Ngõ vào hoặc Ngõ ra, điểm bắt đầu và số dòng, rồi in hoặc chụp bảng đối chiếu.</span><span class="en">For a table: choose Inputs or Outputs, the starting point and the number of rows, then print or screenshot the cross-reference.</span></li><li><span class="vi">Việc đối chiếu theo thứ tự điểm vào/ra thứ n của CPU. Địa chỉ thật còn phụ thuộc cấu hình phần cứng (khe, module mở rộng), nên luôn kiểm tra lại trong phần mềm.</span><span class="en">The mapping follows the n-th I/O point. Real addresses also depend on hardware configuration (slot, expansion modules), so always verify in the software.</span></li></ol></details></section>
+<div class="pair ">
 <section class="card"><h2><span class="vi">Đổi địa chỉ I/O giữa các hãng</span><span class="en">Convert an I/O address between vendors</span></h2>
 <div class="grid">
 <div><label><span class="vi">Hãng của địa chỉ bạn nhập</span><span class="en">Vendor of the address you type</span></label><select id="vendor" onchange="render()"></select></div>
 <div><label><span class="vi">Địa chỉ</span><span class="en">Address</span></label><input id="addr" value="I0.3" oninput="render()" autocomplete="off"></div>
 </div>
 <div id="msg"></div><div class="tw" id="conv"></div></section>
+<section class="card"><h2><span class="vi">Quy ước đánh số của từng hãng</span><span class="en">Numbering conventions by vendor</span></h2><div class="tw"><table id="notes"></table></div></section>
+</div>
 <section class="card"><h2><span class="vi">Bảng đối chiếu theo thứ tự điểm</span><span class="en">Cross-reference table by point number</span></h2>
 <div class="grid">
 <div><label><span class="vi">Loại</span><span class="en">Type</span></label><select id="typ" onchange="render()"><option value="I" data-vi="Ngõ vào (Input)" data-en="Inputs">Ngõ vào (Input)</option><option value="Q" data-vi="Ngõ ra (Output)" data-en="Outputs">Ngõ ra (Output)</option></select></div>
@@ -83,7 +131,6 @@ header .lang button{min-height:42px}
 </div>
 <div class="tw" style="margin-top:10px"><table id="tab"></table></div>
 <div class="row"><button class="btn alt" onclick="window.print()"><span class="vi">In bảng</span><span class="en">Print</span></button></div></section>
-<section class="card"><h2><span class="vi">Quy ước đánh số của từng hãng</span><span class="en">Numbering conventions by vendor</span></h2><div class="tw"><table id="notes"></table></div></section>
 <section class="card"><h2><span class="vi">Bộ nhớ trong thường dùng</span><span class="en">Common internal memory areas</span></h2><div class="tw"><table>
 <tr><th><span class="vi">Hãng</span><span class="en">Vendor</span></th><th><span class="vi">Rơ le nội bộ (bit)</span><span class="en">Internal relay (bit)</span></th><th><span class="vi">Thanh ghi dữ liệu (word)</span><span class="en">Data register (word)</span></th><th><span class="vi">Bộ định thời</span><span class="en">Timer</span></th><th><span class="vi">Bộ đếm</span><span class="en">Counter</span></th></tr>
 <tr><td>Siemens S7</td><td>M0.0</td><td>MW0 / DB1.DBW0</td><td>T0 (IEC: TON)</td><td>C0 (IEC: CTU)</td></tr>
@@ -95,7 +142,6 @@ header .lang button{min-height:42px}
 <tr><td>Delta DVP</td><td>M0</td><td>D0</td><td>T0</td><td>C0</td></tr>
 <tr><td>Panasonic FP</td><td>R0</td><td>DT0</td><td>T0</td><td>C0</td></tr>
 </table></div></section>
-
 </main>
 <footer><span class="vi">EIW · Công cụ kỹ thuật miễn phí. Kết quả chỉ để tham khảo/học tập; hãy đối chiếu tài liệu hãng và kiểm tra thực tế trước khi đưa vào hệ thống thật.</span><span class="en">EIW · Free engineering tools. Results are for reference/learning only; always check the vendor manual and test on real equipment.</span></footer>
 <script>
