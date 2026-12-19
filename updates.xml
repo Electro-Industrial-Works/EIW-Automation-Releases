@@ -2,12 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T16:18:38+07:00</updated>
+  <updated>2026-12-19T16:23:47+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/</id>
+    <title>Mini_Doc – Soạn văn bản miễn phí, lưu DOCX và nhập giọng nói | EIW</title>
+    <updated>2026-12-19T16:23:47+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/" rel="alternate" />
+    <summary>Soạn văn bản tiếng Việt ngay trên trình duyệt và lưu DOCX miễn phí, không cần tài khoản. Bản Windows hỗ trợ nhập giọng nói Việt và Anh ngoại tuyến với Whisper small.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/</id>
+    <title>Mini_Doc – Free online document editor and Windows voice typing | EIW</title>
+    <updated>2026-12-19T16:23:47+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/" rel="alternate" />
+    <summary>Write and save DOCX files in your browser for free, with no account required. The Windows version adds offline Vietnamese and English voice typing with Whisper small.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et42/</id>
     <title>EIW ET42 - Băng tải: tốc độ, công suất, năng suất</title>
@@ -70,20 +84,6 @@
     <updated>2026-12-19T16:06:22+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et27/" rel="alternate" />
     <summary>Tra nguyên nhân, cách kiểm tra và mã tương ứng của các lỗi biến tần thường gặp.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/</id>
-    <title>Mini_Doc – Soạn văn bản miễn phí, lưu DOCX và nhập giọng nói | EIW</title>
-    <updated>2026-12-19T15:57:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/mini-doc/" rel="alternate" />
-    <summary>Soạn văn bản tiếng Việt ngay trên trình duyệt và lưu DOCX miễn phí, không cần tài khoản. Bản Windows hỗ trợ nhập giọng nói Việt và Anh ngoại tuyến với Whisper small.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/</id>
-    <title>Mini_Doc – Free online document editor and Windows voice typing | EIW</title>
-    <updated>2026-12-19T15:57:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/mini-doc/" rel="alternate" />
-    <summary>Write and save DOCX files in your browser for free, with no account required. The Windows version adds offline Vietnamese and English voice typing with Whisper small.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
