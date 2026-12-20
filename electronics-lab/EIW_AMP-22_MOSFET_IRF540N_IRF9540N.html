@@ -9,7 +9,28 @@
 
 .recap{background:#101b2b;padding:10px 12px;border-radius:7px;border-left:3px solid var(--gold);margin-top:16px;color:#c5d3e6}.recap b{display:block;margin-bottom:5px;color:var(--gold)}#role{min-height:4.5em}.scope svg{font-variant-numeric:tabular-nums}#details .formula{overflow-wrap:anywhere}#readings .metric{min-width:0}.parts{justify-content:space-evenly}#play[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 
-.audio-nav{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0}.audio-nav a{font-size:13px;color:var(--mute);font-weight:500;border:1px solid #344761;border-radius:6px;padding:4px 11px;background:#131e2f}.audio-nav a b{margin-right:5px;color:#8facc9}.audio-nav [aria-current],.audio-nav a:hover{color:#ecfffa;background:#183b41;border-color:#399483}.audio-nav [aria-current] b{color:var(--green)}.metric b{font-variant-numeric:tabular-nums}.board svg{font-variant-numeric:tabular-nums}.board svg text{font-size:15.5px}.board svg .lbl{font-size:14px}.scope svg{height:auto}.parts .recap{line-height:1.45}details p{max-width:106ch}details a{display:inline-block;margin-right:14px} @media(max-width:610px){.audio-nav{display:grid;grid-template-columns:1fr 1fr}.audio-nav a{padding:6px 7px}.board.zoom svg{min-width:910px}}</style></head><body><script>
+.audio-nav{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0}.audio-nav a{font-size:13px;color:var(--mute);font-weight:500;border:1px solid #344761;border-radius:6px;padding:4px 11px;background:#131e2f}.audio-nav a b{margin-right:5px;color:#8facc9}.audio-nav [aria-current],.audio-nav a:hover{color:#ecfffa;background:#183b41;border-color:#399483}.audio-nav [aria-current] b{color:var(--green)}.metric b{font-variant-numeric:tabular-nums}.board svg{font-variant-numeric:tabular-nums}.board svg text{font-size:15.5px}.board svg .lbl{font-size:14px}.scope svg{height:auto}.parts .recap{line-height:1.45}details p{max-width:106ch}details a{display:inline-block;margin-right:14px} @media(max-width:610px){.audio-nav{display:grid;grid-template-columns:1fr 1fr}.audio-nav a{padding:6px 7px}.board.zoom svg{min-width:910px}}</style><style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style></head><body><script>
 (function run(d){
 'use strict';
 const id=d.id,$=s=>document.getElementById(s);
@@ -27,7 +48,7 @@ function skeleton(){
  const opened=$('details')?.open;
  document.documentElement.lang=en?'en':'vi';document.title='EIW · '+id+' · '+T(d.title);
  stopSweep();
- document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>${id}</small><a class="push" href="${location.pathname.includes('/electronics-lab/')?(en?'../en/electronics-lab/index.html#topic-power':'./index.html#topic-power'):'https://electro-industrial-works.github.io/EIW-Automation-Releases/'+(en?'en/':'')+'electronics-lab/#topic-power'}">${T('Danh mục','All labs')}</a><nav><button id="vi" aria-pressed="${!en}">VI</button><button id="en" aria-pressed="${en}">EN</button></nav><button id="reset">↺ ${T('Đặt lại','Reset')}</button></header><div class="audio-nav" aria-label="${T('Công suất âm thanh','Audio power')}"><a href="./EIW_AMP-21_DayKeo_BD139_BD140.html#${en?'en':'vi'}"><b>21</b> BJT · B / AB</a><a aria-current="page" href="./EIW_AMP-22_MOSFET_IRF540N_IRF9540N.html#${en?'en':'vi'}"><b>22</b> MOSFET · AB</a><a href="./EIW_AMP-23_CongSuat_TDA7294.html#${en?'en':'vi'}"><b>23</b> TDA7294</a><a href="./EIW_AMP-24_ClassD_TPA3116D2.html#${en?'en':'vi'}"><b>24</b> TPA3116D2</a></div>
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>${id}</small><a class="push" href="${location.pathname.includes('/electronics-lab/')?(en?'../en/electronics-lab/index.html#topic-power':'./index.html#topic-power'):'https://electro-industrial-works.github.io/EIW-Automation-Releases/'+(en?'en/':'')+'electronics-lab/#topic-power'}">${T('Danh mục','All labs')}</a><nav><button id="vi" aria-pressed="${!en}">VI</button><button id="en" aria-pressed="${en}">EN</button></nav><button id="reset">↺ ${T('Đặt lại','Reset')}</button><a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')}</a></header><div class="audio-nav" aria-label="${T('Công suất âm thanh','Audio power')}"><a href="./EIW_AMP-21_DayKeo_BD139_BD140.html#${en?'en':'vi'}"><b>21</b> BJT · B / AB</a><a aria-current="page" href="./EIW_AMP-22_MOSFET_IRF540N_IRF9540N.html#${en?'en':'vi'}"><b>22</b> MOSFET · AB</a><a href="./EIW_AMP-23_CongSuat_TDA7294.html#${en?'en':'vi'}"><b>23</b> TDA7294</a><a href="./EIW_AMP-24_ClassD_TPA3116D2.html#${en?'en':'vi'}"><b>24</b> TPA3116D2</a></div>
  <div class="intro"><div class="flex"><h1>${T(d.title)}</h1><span class="pill">${d.part}</span></div><p>${T(d.goal)}</p></div>
  <main><div class="stack"><section class="card schem"><div class="tops"><h2>${T('Sơ đồ nguyên lý','Circuit schematic')}</h2><button id="zoom"></button></div><div class="board" id="board"></div><p id="schemNote" class="note"></p></section>
  <section class="card chart"><div class="tops"><h2 id="graphTitle"></h2><div class="flex" id="gbtn"></div></div><div id="plot"></div></section>

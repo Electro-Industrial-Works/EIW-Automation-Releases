@@ -11,7 +11,28 @@
 
 .audio-nav{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0}.audio-nav a{font-size:13px;color:var(--mute);font-weight:500;border:1px solid #344761;border-radius:6px;padding:4px 11px;background:#131e2f}.audio-nav a b{margin-right:5px;color:#8facc9}.audio-nav [aria-current],.audio-nav a:hover{color:#ecfffa;background:#183b41;border-color:#399483}.audio-nav [aria-current] b{color:var(--green)}.metric b{font-variant-numeric:tabular-nums}.board svg{font-variant-numeric:tabular-nums}.board svg text{font-size:15.5px}.board svg .lbl{font-size:14px}.scope svg{height:auto}.parts .recap{line-height:1.45}details p{max-width:106ch}details a{display:inline-block;margin-right:14px} @media(max-width:610px){.audio-nav{display:grid;grid-template-columns:1fr 1fr}.audio-nav a{padding:6px 7px}.board.zoom svg{min-width:910px}}.views{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 9px}.views button{font-size:13px;min-height:30px}.views [aria-pressed=true]{background:#15443e;color:#92ffe4;border-color:#488e84}.observe table{width:100%;border-collapse:collapse;margin:7px 0;font-variant-numeric:tabular-nums}.observe td,.observe th{padding:9px 7px;text-align:right;border-bottom:1px solid #33445b;font-size:14px}.observe th{color:var(--green)}.observe tr:first-child th{color:#acbfd6;font-size:13px}.observe th:first-child{text-align:left}.observe td:last-child{color:var(--gold)}.observe .note{margin-bottom:0}.how .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}.duo .side{background:#101a28;padding:13px;border-radius:6px;border-top:2px solid var(--blue)}.duo .side+ .side{border-color:var(--gold)}.duo h3{margin:0 0 8px;font-size:16px}.duo div+div{margin-top:6px}.duo .side+.side{margin-top:0}.duo .pos{color:var(--green)}.duo .neg{color:var(--gold)}.board .lead{fill:none;stroke:#8fdff6;stroke-width:2.4}.parts{justify-content:flex-start}.parts .recap{margin-top:10px}.board svg text.thin{font-size:13px}.card.chart .tops{flex-wrap:wrap}.status{font-size:14px} .audio-nav{margin-bottom:4px}
 @media(max-width:900px){.observe{order:4}.how{order:5}.parts{order:6}.audio-nav a:last-child{grid-column:1/-1}.tune{order:2}.chart{order:3}}
-@media(max-width:620px){.how .duo{grid-template-columns:1fr}.observe td,.observe th,.observe tr:first-child th{padding:7px 3px;font-size:12px}.observe{overflow:auto}.views button{font-size:12px}.flex h1{line-height:1.2}}</style></head><body><script>
+@media(max-width:620px){.how .duo{grid-template-columns:1fr}.observe td,.observe th,.observe tr:first-child th{padding:7px 3px;font-size:12px}.observe{overflow:auto}.views button{font-size:12px}.flex h1{line-height:1.2}}</style><style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style></head><body><script>
 (function run(d){
 'use strict';
 const id=d.id,$=s=>document.getElementById(s);
@@ -29,7 +50,7 @@ function skeleton(){
  const opened=$('details')?.open;
  document.documentElement.lang=en?'en':'vi';document.title='EIW · '+id+' · '+T(d.title);
  stopSweep();
- document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>${id}</small><a class="push" href="${location.pathname.includes('/electronics-lab/')?(en?'../en/electronics-lab/index.html#topic-power':'./index.html#topic-power'):'https://electro-industrial-works.github.io/EIW-Automation-Releases/'+(en?'en/':'')+'electronics-lab/#topic-power'}">${T('Danh mục','All labs')}</a><nav><button id="vi" aria-pressed="${!en}">VI</button><button id="en" aria-pressed="${en}">EN</button></nav><button id="reset">↺ ${T('Đặt lại','Reset')}</button></header><div class="audio-nav" aria-label="${T('Công suất âm thanh','Audio power')}"><a ${id==='AMP-25'?'aria-current="page"':''} href="./EIW_AMP-25_OCL_OTL_LM1875.html#${en?'en':'vi'}"><b>25</b> OCL / OTL · LM1875</a><a ${id==='AMP-26'?'aria-current="page"':''} href="./EIW_AMP-26_CongSuat_TPA3255.html#${en?'en':'vi'}"><b>26</b> BTL · TPA3255</a><a ${id==='AMP-27'?'aria-current="page"':''} href="./EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html#${en?'en':'vi'}"><b>27</b> BJT · MJL3281A / 1302A</a></div>
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>${id}</small><a class="push" href="${location.pathname.includes('/electronics-lab/')?(en?'../en/electronics-lab/index.html#topic-power':'./index.html#topic-power'):'https://electro-industrial-works.github.io/EIW-Automation-Releases/'+(en?'en/':'')+'electronics-lab/#topic-power'}">${T('Danh mục','All labs')}</a><nav><button id="vi" aria-pressed="${!en}">VI</button><button id="en" aria-pressed="${en}">EN</button></nav><button id="reset">↺ ${T('Đặt lại','Reset')}</button><a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')}</a></header><div class="audio-nav" aria-label="${T('Công suất âm thanh','Audio power')}"><a ${id==='AMP-25'?'aria-current="page"':''} href="./EIW_AMP-25_OCL_OTL_LM1875.html#${en?'en':'vi'}"><b>25</b> OCL / OTL · LM1875</a><a ${id==='AMP-26'?'aria-current="page"':''} href="./EIW_AMP-26_CongSuat_TPA3255.html#${en?'en':'vi'}"><b>26</b> BTL · TPA3255</a><a ${id==='AMP-27'?'aria-current="page"':''} href="./EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html#${en?'en':'vi'}"><b>27</b> BJT · MJL3281A / 1302A</a></div>
  <div class="intro"><div class="flex"><h1>${T(d.title)}</h1><span class="pill">${d.part}</span></div><p>${T(d.goal)}</p></div>
  <main><div class="stack"><section class="card schem"><div class="tops"><h2>${T('Sơ đồ nguyên lý','Circuit schematic')}</h2><button id="zoom"></button></div><div class="board" id="board"></div><p id="schemNote" class="note"></p></section>
  <section class="card chart"><div class="tops"><h2 id="graphTitle"></h2><div class="flex" id="gbtn"></div></div><div class="views" id="views"></div><div id="plot"></div></section>
