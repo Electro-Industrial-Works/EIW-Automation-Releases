@@ -2,12 +2,48 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-20T13:42:30+07:00</updated>
+  <updated>2026-12-20T14:04:38+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-30_SoSanh_CongSuat_Class_AB_D.html</id>
+    <title>AMP-30 · So sánh ampli công suất lớn lớp AB và lớp D | EIW Electronics Lab</title>
+    <updated>2026-12-20T14:04:38+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-30_SoSanh_CongSuat_Class_AB_D.html#vi" rel="alternate" hreflang="vi" />
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-30_SoSanh_CongSuat_Class_AB_D.html#en" rel="alternate" hreflang="en" />
+    <summary>Giữ cùng nguồn, tải và tín hiệu vào. Đối chiếu công suất, hiệu suất và nhiệt tỏa ra. Quan sát xung PWM trước và sau bộ lọc LC. / Use identical rails, loads and input signals to compare power, efficiency and heat. Inspect PWM before and after the LC filter.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
+    <title>Khuếch đại công suất · 14 bài (PDF)</title>
+    <updated>2026-12-20T14:04:38+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
+    <summary>AMP-30 · So sánh ampli lớp AB và lớp D. 5 thí nghiệm, đối chiếu số đo và tra cứu theo tình huống.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
+    <title>Power amplifiers · 14 labs (PDF)</title>
+    <updated>2026-12-20T14:04:38+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
+    <summary>AMP-30 · Class AB vs Class D. Five experiments, a comparison of readings and a task index.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
+    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
+    <updated>2026-12-20T14:04:38+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
+    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2026-12-20T14:04:38+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
     <title>Nguồn điện · 01–17 (PDF)</title>
@@ -31,18 +67,6 @@
     <title>Pulse circuits (PDF)</title>
     <updated>2026-12-20T13:42:30+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
-    <title>Công suất (PDF)</title>
-    <updated>2026-12-20T13:42:30+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
-    <title>Power amplifiers (PDF)</title>
-    <updated>2026-12-20T13:42:30+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-VI.pdf</id>
@@ -148,20 +172,6 @@
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-29_SoSanh_CongSuat_BJT_MOSFET.html#en" rel="alternate" hreflang="en" />
     <summary>Giữ cùng nguồn, tải và tín hiệu vào. So sánh công suất loa, ngưỡng xén, chia dòng và tổn hao của hai tầng ra lớp AB. / Use identical rails, loads and input signals to compare power, clipping onset, current sharing and losses in two class AB output stages.</summary>
   </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
-    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2026-12-20T11:30:59+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
-    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
-    <updated>2026-12-20T11:30:59+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
-  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-28_DayKeo_Nhieu_MOSFET_Exicon.html</id>
     <title>AMP-28 · Tầng ra lớp AB nhiều cặp MOSFET · Exicon | EIW Electronics Lab</title>
@@ -193,12 +203,5 @@
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html#vi" rel="alternate" hreflang="vi" />
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html#en" rel="alternate" hreflang="en" />
     <summary>Thử một đến ba cặp transistor và đo dòng đỉnh, độ lệch dòng nghỉ và công suất tỏa nhiệt. / Try one to three complementary pairs. Compare peak currents, idle imbalance and device dissipation.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-24_ClassD_TPA3116D2.html</id>
-    <title>AMP-24 · Khuếch đại lớp D mắc cầu BTL | EIW Electronics Lab</title>
-    <updated>2026-12-20T08:56:25+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-24_ClassD_TPA3116D2.html" rel="alternate" />
-    <summary>TPA3116D2 · BD · Hai đầu ra cùng phát xung nhưng loa có thể im. Đo điện áp giữa hai đầu loa và tìm lúc tín hiệu vượt khả năng điều chế.</summary>
   </entry>
 </feed>
