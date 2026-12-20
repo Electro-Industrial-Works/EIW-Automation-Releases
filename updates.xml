@@ -2,12 +2,24 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-20T08:56:25+07:00</updated>
+  <updated>2026-12-20T09:03:14+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
+    <title>Công suất (PDF)</title>
+    <updated>2026-12-20T09:03:14+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
+    <title>Power amplifiers (PDF)</title>
+    <updated>2026-12-20T09:03:14+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
+  </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
     <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
@@ -199,17 +211,5 @@
     <updated>2026-12-19T21:47:45+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et37/" rel="alternate" />
     <summary>Quy đổi xung/vòng sang vòng/phút, mm/s, tần số và độ phân giải encoder; kiểm tra giới hạn HSC của PLC.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
-    <title>Nguồn điện · 01–16 (PDF)</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf</id>
-    <title>Power supplies · 01–16 (PDF)</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf" rel="alternate" />
   </entry>
 </feed>
