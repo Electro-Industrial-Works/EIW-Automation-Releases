@@ -2,12 +2,48 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-20T10:02:24+07:00</updated>
+  <updated>2026-12-20T10:44:29+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-28_DayKeo_Nhieu_MOSFET_Exicon.html</id>
+    <title>AMP-28 · Tầng ra lớp AB nhiều cặp MOSFET · Exicon | EIW Electronics Lab</title>
+    <updated>2026-12-20T10:44:29+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-28_DayKeo_Nhieu_MOSFET_Exicon.html#vi" rel="alternate" hreflang="vi" />
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-28_DayKeo_Nhieu_MOSFET_Exicon.html#en" rel="alternate" hreflang="en" />
+    <summary>So sánh 2, 3 và 4 cặp ECX10N20 và ECX10P20. Đo dòng từng nhánh, công suất loa và nhiệt trên từng MOSFET. / Compare two, three and four ECX10N20 and ECX10P20 pairs. Measure current sharing, speaker power and loss per MOSFET.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
+    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
+    <updated>2026-12-20T10:44:29+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
+    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2026-12-20T10:44:29+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
+    <title>Sổ tay Khuếch đại công suất · 12 bài (PDF)</title>
+    <updated>2026-12-20T10:44:29+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
+    <summary>AMP-28 · Exicon ECX10N20-W6 + ECX10P20-W6 · 5 thí nghiệm, 51 trang</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
+    <title>Power amplifiers guide · 12 labs (PDF)</title>
+    <updated>2026-12-20T10:44:29+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
+    <summary>AMP-28 · Exicon ECX10N20-W6 + ECX10P20-W6 · 5 experiments, 51 pages</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-25_OCL_OTL_LM1875.html</id>
     <title>AMP-25 · So sánh OCL và OTL · LM1875 | EIW Electronics Lab</title>
@@ -31,34 +67,6 @@
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html#vi" rel="alternate" hreflang="vi" />
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html#en" rel="alternate" hreflang="en" />
     <summary>Thử một đến ba cặp transistor và đo dòng đỉnh, độ lệch dòng nghỉ và công suất tỏa nhiệt. / Try one to three complementary pairs. Compare peak currents, idle imbalance and device dissipation.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
-    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2026-12-20T10:02:24+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
-    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
-    <updated>2026-12-20T10:02:24+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf</id>
-    <title>Sổ tay Khuếch đại công suất · 11 bài (PDF)</title>
-    <updated>2026-12-20T10:02:24+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-VI.pdf" rel="alternate" />
-    <summary>AMP-25, AMP-26, AMP-27 · LM1875, TPA3255, MJL3281A, MJL1302A · 47 trang</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf</id>
-    <title>Power amplifiers guide · 11 labs (PDF)</title>
-    <updated>2026-12-20T10:02:24+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-POWER-EN.pdf" rel="alternate" />
-    <summary>AMP-25, AMP-26, AMP-27 · LM1875, TPA3255, MJL3281A, MJL1302A · 47 pages</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
