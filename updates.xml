@@ -2,12 +2,54 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-19T22:31:40+07:00</updated>
+  <updated>2026-12-20T08:56:25+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
+    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
+    <updated>2026-12-20T08:56:25+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
+    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-24_ClassD_TPA3116D2.html</id>
+    <title>AMP-24 · Khuếch đại lớp D mắc cầu BTL | EIW Electronics Lab</title>
+    <updated>2026-12-20T08:56:25+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-24_ClassD_TPA3116D2.html" rel="alternate" />
+    <summary>TPA3116D2 · BD · Hai đầu ra cùng phát xung nhưng loa có thể im. Đo điện áp giữa hai đầu loa và tìm lúc tín hiệu vượt khả năng điều chế.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-23_CongSuat_TDA7294.html</id>
+    <title>AMP-23 · Khuếch đại công suất lớn lớp AB | EIW Electronics Lab</title>
+    <updated>2026-12-20T08:56:25+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-23_CongSuat_TDA7294.html" rel="alternate" />
+    <summary>TDA7294 · Multiwatt15 · Mức tín hiệu nào đủ làm loa 8 Ω nhận gần 40 W? Tìm giới hạn khi tăng âm lượng và thử chức năng tắt tiếng.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-22_MOSFET_IRF540N_IRF9540N.html</id>
+    <title>AMP-22 · Tầng công suất âm thanh MOSFET lớp AB | EIW Electronics Lab</title>
+    <updated>2026-12-20T08:56:25+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-22_MOSFET_IRF540N_IRF9540N.html" rel="alternate" />
+    <summary>IRF540N + IRF9540N · Điều chỉnh điện áp hai cực G để xóa vùng chết. Quan sát dòng nghỉ và tổn hao tăng nhanh khi phân cực quá mức.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-21_DayKeo_BD139_BD140.html</id>
+    <title>AMP-21 · Công suất đẩy kéo BJT lớp B và AB | EIW Electronics Lab</title>
+    <updated>2026-12-20T08:56:25+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-21_DayKeo_BD139_BD140.html" rel="alternate" />
+    <summary>BD139 + BD140 · Vì sao loa phát nhỏ dễ bị méo ở điểm qua 0? Thử hai diode phân cực, rồi đo phần công suất mất đi khi không có nhạc.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2026-12-20T08:56:25+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/utilities/word-pdf/</id>
     <title>Chuyển đổi Word ↔ PDF · EIW Tools</title>
@@ -169,43 +211,5 @@
     <title>Power supplies · 01–16 (PDF)</title>
     <updated>2026-12-19T21:44:48+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-VI.pdf</id>
-    <title>Mạch dao động (PDF)</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-EN.pdf</id>
-    <title>Oscillators (PDF)</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-OSC-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-VI.pdf</id>
-    <title>MOSFET (PDF)</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-EN.pdf</id>
-    <title>MOSFET (PDF)</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html</id>
-    <title>POWER-17 · Nguồn chuẩn điều chỉnh kiểu song song | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html" rel="alternate" />
-    <summary>TL431ACP · Chọn điện trở cấp dòng cho TL431 và tìm giới hạn tải.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html</id>
-    <title>OSC-07 · Tạo nhịp bằng hồi tiếp Schmitt | EIW Electronics Lab</title>
-    <updated>2026-12-19T21:44:48+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html" rel="alternate" />
-    <summary>LM358P · Đo hai ngưỡng và thời gian nạp xả khi op-amp có biên ra bất đối xứng.</summary>
   </entry>
 </feed>
