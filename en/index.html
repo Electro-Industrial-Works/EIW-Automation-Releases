@@ -20,7 +20,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="vi_VN">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/eiw-tools/portal.css"><script src="../assets/eiw-tools/portal.js" defer></script>  <link rel="stylesheet" href="../assets/eiw-pdf/home.css">
+  <link rel="stylesheet" href="../assets/eiw-tools/portal.css"><script src="../assets/eiw-tools/portal.js" defer></script>  <link rel="stylesheet" href="../assets/eiw-pdf/home.css?v=daily2">
 <!-- EIW-DOC-01 -->
 <style>
 .eiw-docs{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.72rem 0;font-size:.94rem}
@@ -41,7 +41,6 @@
 #eiw-tools .tools-vault-link img{flex-shrink:0}
 #eiw-tools .tools-vault-link strong{display:inline-block;margin-bottom:.17rem}
 #eiw-tools .tools-vault-link .ic{flex-shrink:0}
-#eiw-tools .eiw-pdf-mini{flex:1;justify-content:space-between;background:#eef6f8}
 #eiw-tools .eiw-pdf-mini li a{height:100%;justify-content:space-between;gap:.35rem}
 #eiw-tools .eiw-pdf-mini li a:after,.et-set a:after{content:"";flex:none;width:.36rem;height:.36rem;border:solid #388579;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-right:.2rem}
 .et-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:.85rem;flex:1}
@@ -65,7 +64,6 @@
  #eiw-tools{grid-template-rows:auto auto auto 1fr;row-gap:0}
  #eiw-tools>section{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
  .et-grid{grid-row:3/5}
- #eiw-tools .eiw-pdf-mini ul{flex:1;grid-auto-rows:1fr}
 }
 @media(max-width:1000px){
  #eiw-tools{grid-template-columns:minmax(0,1fr);gap:1.7rem;padding-block:1.9rem}
@@ -231,26 +229,30 @@
  </div>
 </section>
 <div class="wrap tools" id="eiw-tools">
- <section id="utilities"><h2 id="eiw-tools-title">Everyday utilities</h2><a class="tools-vault-link" href="../en/products/password-vault/">
-          <img width="54" height="54" alt="" src="../assets/password-vault/Logo_EIW_KetMatKhau.png">
-          <span><strong>EIW Password Vault V4.5</strong><br>An encrypted JSON vault that works offline</span><svg class="ic" aria-hidden="true"><use href="#arrow"></use></svg></a>
-  <a class="tools-vault-link" href="./products/qr-tools/" style="margin-top:.85rem">
-   <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true" style="flex:none">
-    <rect width="54" height="54" rx="11" fill="#0b3d91"/>
+ <section id="utilities"><h2 id="eiw-tools-title">Everyday utilities</h2>
+  <div class="daily-pair">
+   <a class="tools-vault-link" href="../en/products/password-vault/"><img width="38" height="38" alt="" src="../assets/password-vault/Logo_EIW_KetMatKhau.png">
+    <span><strong>EIW Password Vault V4.5</strong>Store passwords offline in encrypted JSON</span></a>
+   <a class="tools-vault-link" href="./products/qr-tools/"><svg width="38" height="38" viewBox="0 0 54 54" aria-hidden="true">
+    <rect width="38" height="38" rx="11" fill="#0b3d91"/>
     <path fill="none" stroke="white" stroke-width="3" d="M10 10h13v13H10zM31 10h13v13H31zM10 31h13v13H10z"/>
     <path fill="white" d="M14 14h5v5h-5zM35 14h5v5h-5zM14 35h5v5h-5z"/>
     <path fill="#51e3cb" d="M30 30h6v6h-6zM40 30h5v10h-5zM35 40h5v5h-5zM30 37h5v5h-5zM42 42h3v3h-3z"/>
    </svg>
-   <span><strong>EIW QR Tools V1.0</strong><br>Create QR codes for links, Wi-Fi and contacts. Scan images or use your camera.</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-  <section class="eiw-pdf-mini" id="mini-tools" aria-labelledby="eiw-pdf-mini-title">
-   <h3 id="eiw-pdf-mini-title">Mini Tools</h3>
-   <a class="tools-vault-link" href="./products/mini-doc/index.html" style="margin:0 0 .85rem">
-    <img width="48" height="48" alt="" src="../assets/eiw-community-logo.png" style="border-radius:9px">
-    <span><strong>Mini_Doc</strong><br>Write online and save DOCX files for free</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a class="tools-vault-link" href="./utilities/word-pdf/" style="margin:0 0 .85rem"><svg aria-hidden="true" width="48" height="48" style="flex:none" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b3d91"/><path transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6"/></svg><span><strong>Word ↔ PDF converter</strong><br>Extract PDF text into DOCX or create a PDF from a Word document (.docx).</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a class="tools-vault-link" href="./utilities/ocr/" style="margin:0 0 .85rem"><svg aria-hidden="true" width="48" height="48" style="flex:none" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b3d91"/><path transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M8 8h8M12 8v9M9 17h6"/></svg><span><strong>Image & PDF OCR</strong><br>Extract Vietnamese and English text from images and scanned documents.</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a class="tools-vault-link" href="./utilities/image/" style="margin:0 0 .85rem"><svg aria-hidden="true" width="48" height="48" style="flex:none" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b3d91"/><path transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.2"/></svg><span><strong>Image tools & background removal</strong><br>Compress, resize, convert JPG, PNG and WebP files and remove backgrounds.</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-   <h4 style="margin:0 0 .6rem">PDF Tools</h4>
+    <span><strong>EIW QR Tools V1.0</strong>Create QR codes or scan via image or camera</span></a>
+  </div>
+  <div class="daily-pair" id="mini-tools">
+   <a class="tools-vault-link" href="./products/mini-doc/index.html"><img width="38" height="38" alt="" src="../assets/eiw-community-logo.png">
+    <span><strong>Mini_Doc</strong>Write online and save as DOCX</span></a>
+   <a class="tools-vault-link" href="./utilities/word-pdf/"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b3d91"/><path transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M5 3h10l5 5v13H5zM14 3v6h6M8 13h9M8 17h6"/></svg>
+    <span><strong>Word ↔ PDF</strong>Create PDFs from DOCX or extract PDF text</span></a>
+   <a class="tools-vault-link" href="./utilities/ocr/"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b3d91"/><path transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M8 8h8M12 8v9M9 17h6"/></svg>
+    <span><strong>Image & PDF OCR</strong>Extract Vietnamese or English text from scans</span></a>
+   <a class="tools-vault-link" href="./utilities/image/"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b3d91"/><path transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.2"/></svg>
+    <span><strong>Image tools</strong>Compress, resize, convert and remove backgrounds</span></a>
+  </div>
+  <section class="eiw-pdf-mini" aria-labelledby="eiw-pdf-mini-title">
+   <div class="daily-heading"><h3 id="eiw-pdf-mini-title">PDF Tools</h3><a class="eiw-pdf-all" href="./pdf-tools/">All PDF tools →</a></div>
    <ul>
     <li><a href="./pdf-tools/merge/">Merge PDF</a></li>
     <li><a href="./pdf-tools/split/">Split PDF</a></li>
@@ -259,7 +261,6 @@
     <li><a href="./pdf-tools/pdf-to-image/">PDF to Image</a></li>
     <li><a href="./pdf-tools/compress/">Compress PDF</a></li>
    </ul>
-   <a class="eiw-pdf-all" href="./pdf-tools/">All PDF tools →</a>
   </section>
  </section>
  <section id="engineering"><h2>Engineering &amp; technology</h2>

@@ -1,31 +1,81 @@
-.eiw-pdf-mini {
-    margin-top: 1rem;
-    padding: .9rem;
-    border: 1px solid #cddce6;
-    border-radius: 12px;
-    background: #f7fbfd;
+.daily-pair {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.8rem;
 }
-.eiw-pdf-mini h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
+#mini-tools {margin-top:.8rem;scroll-margin-top:5rem}
+#utilities .daily-pair a {
+    padding:.85rem;
+    gap:.7rem;
+    align-items:flex-start;
+    font-size:.88rem;
+    line-height:1.4;
+}
+#utilities .daily-pair a strong {
+    display:block;
+    font-size:1rem;
+    line-height:1.25;
+    margin:.04rem 0 .27rem;
+    color:var(--ink);
+}
+.daily-pair a > :first-child {
+    width:2.35rem;
+    height:2.35rem;
+    flex:none;
+    border-radius:.58rem;
+}
+#utilities .daily-pair svg {border-radius:0}
+#mini-tools a:nth-child(2) rect {fill:#b24636}
+#mini-tools a:nth-child(3) rect {fill:#6550ab}
+#mini-tools a:nth-child(4) rect {fill:#00796e}
+#utilities a:focus-visible {outline:3px solid var(--teal);outline-offset:2px}
+#utilities a:is(:hover,:focus-visible) strong {color:var(--teal)}
+.eiw-pdf-mini {
+    margin-top:.8rem;
+    padding:0 .85rem .85rem;
+    border:1px solid #cddce6;
+    border-radius:.9rem;
+    background:#eef6f8;
+}
+.daily-heading {display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.daily-heading h3 {margin:0;font-size:1.05rem}
+.daily-heading a {display:flex;align-items:center;min-height:48px;color:#00695e;font-size:.9rem;font-weight:650}
+.daily-heading a:hover {text-decoration:underline}
 .eiw-pdf-mini ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .5rem;
-    margin: 0 0 .7rem;
-    padding: 0;
-    list-style: none;
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.5rem;
+    margin:0;
+    padding:0;
+    list-style:none;
 }
 .eiw-pdf-mini li a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: .5rem .6rem;
-    color: #123354;
-    background: #fff;
-    border: 1px solid #cddce6;
-    border-radius: 7px;
-    font-size: .9rem;
-    font-weight: 650;
-    text-decoration: none;
+    display:flex;
+    align-items:center;
+    min-height:44px;
+    padding:.45rem .7rem;
+    color:#123354;
+    background:white;
+    border:1px solid #cddce6;
+    border-radius:.5rem;
+    font-size:.9rem;
+    font-weight:600;
+    text-decoration:none;
 }
-.eiw-pdf-mini li a:hover { background: #e9f7f5; border-color: #348777; }
-.eiw-pdf-mini .eiw-pdf-all { color: #0f6256; font-weight: 650; }
+.eiw-pdf-mini li a:hover {background:#e9f7f5;border-color:#348777}
+@media (min-width:741px) and (max-width:1000px) {
+    .eiw-pdf-mini ul {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px) {
+    .daily-pair {grid-template-columns:1fr;gap:.55rem}
+    #mini-tools,.eiw-pdf-mini {margin-top:.55rem}
+    #utilities .daily-pair a {align-items:center;padding:.75rem}
+    #utilities .daily-pair a:after {content:"";margin:0 .3rem 0 auto;flex:none;width:.42rem;height:.42rem;border:solid var(--teal);border-width:2px 2px 0 0;transform:rotate(45deg)}
+    .eiw-pdf-mini {padding:0 .6rem .6rem}
+    .eiw-pdf-mini li a {padding:.45rem .5rem}
+}
+@media (max-width:359px) {
+    .eiw-pdf-mini ul {grid-template-columns:1fr}
+    .daily-heading a {font-size:.8rem}
+}
