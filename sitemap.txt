@@ -224,6 +224,9 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-22_MOSFET_IRF540N_IRF9540N.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-23_CongSuat_TDA7294.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-24_ClassD_TPA3116D2.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-25_OCL_OTL_LM1875.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-26_CongSuat_TPA3255.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-27_DayKeo_Nhieu_BJT_MJL3281A.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_08_Dem_J113.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_FET_09_PWM_2N7000.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_13_CamBien_LM358.html
