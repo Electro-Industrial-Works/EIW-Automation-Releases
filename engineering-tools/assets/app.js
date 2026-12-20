@@ -23,7 +23,8 @@ function toolGuide(group){
   }).join('');
   return `<div class="et-guide"><strong>${icon('book')}${title}</strong><span>${links}</span></div>`;
 }
-let query='', group=-1, favorites=false, view=read('view')==='list'?'list':'grid';
+const topics=["industrial-electrical", "electronics", "plc-automation", "mechanics-conversions"];
+let query='', group=topics.indexOf(params.get('topic')), favorites=false, view=read('view')==='list'?'list':'grid';
 const saved=new Set((read('saved')||'').split(',').filter(k=>catalog.some(t=>t.id===k)));
 let state=tool?defaults(tool):null;
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/[^a-z0-9]+/g,' ').trim();
@@ -69,6 +70,14 @@ function home(){
   cards();
 }
 function cards(){
+  if(params.get('topic')!==(topics[group]||null)){
+    const url=new URL(location.href);
+    if(group<0)url.searchParams.delete('topic');
+    else url.searchParams.set('topic',topics[group]);
+    try{history.replaceState(null,'',url)}catch{}
+    params.delete('topic');
+    if(group>=0)params.set('topic',topics[group]);
+  }
   const words=normalize(query).split(' ');
   $('clear').hidden=!query;
   $('short').hidden=!!query;

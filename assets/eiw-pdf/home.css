@@ -79,3 +79,37 @@
     .eiw-pdf-mini ul {grid-template-columns:1fr}
     .daily-heading a {font-size:.8rem}
 }
+
+/* Keep the catalog shortcuts aligned with Everyday utilities. */
+.et-explore {color:var(--teal);font-weight:650}
+#engineering .et-set {padding:.72rem .9rem .65rem}
+#engineering .et-set h3 {gap:.45rem;line-height:1.25;margin-bottom:.2rem}
+.et-count {
+    margin-left:auto;
+    min-width:1.85rem;
+    padding:.2rem .4rem;
+    text-align:center;
+    font-size:.84rem;
+    font-variant-numeric:tabular-nums;
+    border-radius:1rem;
+    background:#edf3f7;
+    color:#33536a;
+}
+#engineering .et-more {
+    flex:none;
+    min-height:44px;
+    margin-top:.3rem;
+    border:0;
+    border-radius:.55rem;
+    padding:0 .75rem;
+    background:#e3f6f1;
+    color:#00665c;
+    font-weight:700;
+}
+#engineering .et-more:after {display:none}
+#engineering .et-more .ic {width:1.1rem;height:1.1rem;background:none;padding:0;color:inherit}
+#engineering .et-more:is(:hover,:focus-visible) {color:white;background:var(--teal);text-decoration:none}
+#engineering a:focus-visible {outline:3px solid var(--teal);outline-offset:2px}
+@media(min-width:1001px){
+    #engineering .et-set a:not(.et-more) {min-height:2.35rem}
+}

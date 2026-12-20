@@ -8,6 +8,24 @@
   const toggle = document.querySelector('.menu');
   const navigation = document.querySelector('#menu-links');
 
+  // Leave the published HTML counts in place for file:// and network failures.
+  const total = document.querySelector('[data-et-total]');
+  if (total && !local) {
+    const url = new URL('catalog.json', total.closest('a').href);
+    fetch(url, {cache:'no-cache'}).then(response => {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }).then(({tools}) => {
+      const published = tools.filter(tool => tool.published === true);
+      if (!published.length) return;
+      total.textContent = published.length;
+      for (const card of document.querySelectorAll('#engineering [data-topic]')) {
+        card.querySelector('.et-count').textContent =
+          published.filter(tool => tool.topic === card.dataset.topic).length;
+      }
+    }).catch(() => {});
+  }
+
   // The published directory URLs also work when index.html is opened from disk.
   if (local) {
     for (const link of document.links) {
