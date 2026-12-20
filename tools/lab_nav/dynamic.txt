@@ -1,0 +1,22 @@
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style>

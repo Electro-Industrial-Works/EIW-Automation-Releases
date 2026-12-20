@@ -1,0 +1,9 @@
+#!/bin/sh
+# EIW Electronics Lab. Only inspect lesson files staged for this commit.
+if git diff --cached --quiet -- electronics-lab/; then
+  exit 0
+fi
+if command -v python >/dev/null 2>&1; then
+  exec python -B tools/lab_home.py --staged
+fi
+exec python3 -B tools/lab_home.py --staged

@@ -1,0 +1,52 @@
+name: Electronics Lab home navigation
+
+on:
+  push:
+    branches: [gh-pages]
+    paths:
+      - 'electronics-lab/**'
+      - 'tools/lab_home.py'
+      - 'tools/lab_nav/**'
+      - 'tools/test_lab_home.py'
+      - '.github/workflows/lab-home.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: lab-home-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  check-navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          sparse-checkout: |
+            electronics-lab
+            tools
+      - name: Check and restore bilingual Home controls
+        run: |
+          python3 -B tools/lab_home.py
+          python3 -B tools/lab_home.py --check
+          python3 -B tools/test_lab_home.py
+      - name: Commit only repaired lessons
+        id: repair
+        run: |
+          git add -u -- electronics-lab/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore VI/EN Home navigation in Electronics Lab"
+          git push origin HEAD:gh-pages
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+      # A push using GITHUB_TOKEN does not start the branch Pages build.
+      - name: Request Pages rebuild after a repair
+        if: steps.repair.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
