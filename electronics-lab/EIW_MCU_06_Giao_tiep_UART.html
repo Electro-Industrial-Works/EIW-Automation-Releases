@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EIW Electronics Lab · Giao tiếp UART với Arduino Uno R3, đọc A0 và gửi lệnh bật tắt LED qua Serial Monitor ảo.">
+<title>EIW MCU_06 · UART · Xem số đo và gửi lệnh đến Uno</title>
+<style>
+:root{--accent:#087f77;--dark:#0f2a4a;--ink:#192a42;--muted:#53657c;--line:#d9e1eb;--mint:#e5f7f3;--paper:#f3f5f9;--error:#ad281d;--lh:22px;--gutter:42px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+body.en .vi,body:not(.en) .en,[hidden]{display:none!important}
+h1,h2,p,pre{margin:0}
+button,textarea{font:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #c7d3e0;color:#2a405b;border-radius:8px;font-size:15px;font-weight:600;padding:9px 15px;line-height:1.35;white-space:nowrap}
+button:hover:not(:disabled){background:#eff6f8;border-color:#97afc1}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0b70c9;outline-offset:3px}
+svg{display:block}
+.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:3px solid #0d9488}
+.head,.brand,.lang,.goal,.task,.tools,.pane-head,.title,.led-state,.live,.summary-name,.exercise-top{display:flex;align-items:center}
+.head{gap:15px;padding:13px 0}
+.brand{gap:9px;font-weight:800;font-size:19px;letter-spacing:.4px;color:var(--dark)}
+.code{background:var(--accent);color:white;font-weight:700;font-size:14px;border-radius:6px;padding:3px 9px}
+h1{font-size:21px;line-height:1.25;letter-spacing:-.3px;flex:1}
+.lang button{font-size:14px;border-color:#bccbd6;padding:6px 13px;border-radius:0}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button[aria-pressed="true"],#run{background:var(--accent);border-color:var(--accent);color:white}
+.lang button[aria-pressed="true"]:hover,#run:hover{background:#066b64}
+main.wrap{margin-top:20px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #17335804}
+.goal{justify-content:space-between;gap:18px;padding:19px 21px}
+.task{gap:15px}
+.target{width:46px;height:46px;display:grid;place-items:center;flex:none;color:var(--accent);background:var(--mint);border-radius:12px}
+.target .ico{width:27px;height:27px}
+.task h2{font-size:19px;line-height:1.42;letter-spacing:-.25px}
+.task p{margin-top:3px;color:var(--muted);font-size:15px}
+.task b{color:var(--accent)}
+.tools{gap:9px;flex:none}
+#run{padding-inline:21px}
+.tools .ico{width:17px;height:17px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.pane{min-width:0;padding:0 17px 17px}
+.pane-head{height:59px;justify-content:space-between;gap:8px}
+.title{gap:9px;font-size:17px;line-height:1.3}
+.title .ico,.summary-name .ico{color:var(--accent);width:21px;height:21px}
+.mini{font-size:14px;gap:6px;padding:6px 10px;color:var(--accent);border-color:#c9deda}
+.mini .ico{height:16px;width:16px}
+code,.editor,textarea,.count-name{font-family:Consolas,"Cascadia Mono","Liberation Mono",monospace}
+code{color:#075d60;background:#eaf5f4;border-radius:4px;padding:.07em .29em;font-size:.95em}
+.editor,.device{height:366px;overflow:hidden;border:1px solid #ccd8e5;border-radius:9px}
+.editor{position:relative;display:flex;background:#fbfdff;--pad:16px;font-size:15px;line-height:var(--lh)}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #0d948820}
+.gutter{width:var(--gutter);flex:none;overflow:hidden;user-select:none;background:#eff4f9;border-right:1px solid #e1e8f1;color:#677d94;text-align:right;font-size:13px;padding:var(--pad) 0 60px}
+.gutter div{padding-right:10px;height:var(--lh)}
+.gutter .current{background:#ffedb9;color:#775108;font-weight:bold}
+.gutter .bad{background:#ffd9d5;color:var(--error);font-weight:bold}
+.codebox{position:relative;min-width:0;flex:1;overflow:hidden}
+#src,#paint{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:var(--pad) 13px;border:0;font:inherit;letter-spacing:0;tab-size:2;white-space:pre;overflow-wrap:normal;font-variant-ligatures:none}
+#paint{overflow:visible;pointer-events:none;color:#1c3454}
+#src{color:transparent;caret-color:#132f46;resize:none;background:transparent;outline:0;overflow:auto}
+#src::selection{background:#97c6ff85;color:transparent}
+#activeLine{position:absolute;height:var(--lh);left:0;right:0;background:#fff3cc;border-left:3px solid #e8ab22}
+#activeLine.bad{background:#fee8e5;border-color:#ca3024}
+.kw{color:#8741aa;font-weight:600}.fn{color:#006c85}.num{color:#ad4a11}.fixed{color:#164dab}.comment{color:#54816e}
+#problem{padding:10px 12px;background:#fff2ef;border:1px solid #f7c9c2;border-radius:8px;color:var(--error);font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+#copyMsg{color:var(--muted);margin-top:10px;font-size:14px}
+#status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+#status::before{content:"";width:8px;height:8px;border-radius:50%;background:#94a4b6}
+[data-state="run"] #status{color:#067457}
+[data-state="run"] #status::before{background:#10a579;box-shadow:0 0 0 4px #dcf8ef}
+[data-state="error"] #status{color:var(--error)}
+[data-state="error"] #status::before{background:var(--error)}
+[data-state="edit"] #status::before{background:#da9022}
+.device{display:flex;flex-direction:column;background:#f5f9fc}
+.stage{flex:1;min-height:0;display:grid;place-items:center;background-image:radial-gradient(circle,#d5e1ea 1px,transparent 1.2px);background-size:16px 16px;background-position:center}
+#board{display:block;width:100%;height:100%;min-height:0}
+.live{position:relative;min-height:64px;background:#fff;border-top:1px solid var(--line);padding:12px 16px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.led-state{gap:9px;font-weight:650;font-size:15px}
+.bulb{width:14px;height:14px;border-radius:50%;background:#c1cdd8;border:1px solid #8396a8;box-shadow:0 0 0 4px #f1f5f9}
+.lit .bulb{background:#ffcf29;border-color:#cf8701;box-shadow:0 0 0 4px #fff2c5,0 0 12px #fda6008c}
+#light{fill:#544a36}
+#shine{opacity:0}
+.lit #light{fill:#fff8a5}
+.lit #shine{opacity:1}
+#counter{flex:1;text-align:right;color:var(--muted);font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[data-state="run"] #counter{font-size:16px;color:#113953;font-weight:600}
+.count-name{color:#03695e;font-weight:bold}
+details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);margin:0 4px 3px 0;flex:none}
+details[open]>summary:after{transform:rotate(225deg);margin:4px 4px 0 0}
+.guide>details+details{border-top:1px solid #e3e9f1}
+.guide>details>summary{padding:15px 20px;font-weight:650;color:#233a55;border-radius:12px}
+summary:hover .summary-name{color:var(--accent)}
+.summary-name{gap:11px}
+.content{padding:0 26px 19px 52px;color:#344963;line-height:1.65;font-size:15px;overflow-wrap:anywhere}
+.content p+p,.content li+li{margin-top:8px}
+.steps{list-style:none;padding:0;margin:1px 0;counter-reset:n}
+.steps li{counter-increment:n;position:relative;padding-left:34px}
+.steps li::before{content:counter(n);left:0;top:0;position:absolute;width:24px;height:24px;border-radius:50%;text-align:center;font-size:14px;line-height:24px;font-weight:bold;background:var(--mint);color:#08685e}
+.content details{margin-top:14px}
+.content summary,.answer summary{width:fit-content;font-weight:650;gap:12px;color:#08746a}
+.content details p,.answer p{margin-top:10px}
+.exercise{padding:18px 21px;background:linear-gradient(100deg,#f0faf8,#fbfefd);border-color:#bddfd8}
+.exercise-top{gap:10px;color:#066a62;font-size:17px}
+.exercise p{font-size:15px;margin-top:7px}
+.exercise a{display:inline-block;color:#066a62;text-underline-offset:3px;margin-top:10px;font-weight:600;font-size:14px}
+.answer{margin-top:11px;font-size:15px}
+.answer[open] .show,.answer:not([open]) .hide{display:none}
+footer.wrap{margin-top:16px;margin-bottom:25px;font-size:13px;line-height:1.6;color:#63768c}
+@media(max-width:1010px){
+ .goal{align-items:flex-start;gap:14px;flex-direction:column}.tools{margin-left:61px}.task h2{font-size:18px}
+ .editor{font-size:14px;--gutter:34px}.pane{padding:0 12px 12px}.title{font-size:16px}.lab{gap:12px}
+ .live{padding:10px 12px}.head{gap:11px}.wrap{width:calc(100% - 28px)}
+}
+@media(max-width:850px){
+ .lab{grid-template-columns:minmax(0,1fr)}.editor{font-size:15px;--gutter:40px}
+ .device{height:clamp(300px,69vw,390px)}.board-pane{grid-row:1}
+ .goal{padding:14px 16px}.head{flex-wrap:wrap;gap:8px 12px}.lang{margin-left:auto}
+ .wrap{width:min(660px,calc(100% - 24px))}main.wrap{margin-top:12px;gap:12px}
+ .pane-head{height:49px}.target{display:none}.tools{margin:0}.task p{font-size:14px}
+ .guide>details>summary{padding:14px}.content{padding:0 15px 16px}.exercise{padding:15px}
+}
+@media(max-width:620px){
+ .head{padding:10px 0}.brand svg{width:34px;height:34px}.brand{font-size:17px}.code{font-size:13px}h1{order:4;flex:0 0 100%;font-size:19px}
+ .tools{width:100%;gap:7px}.tools button,#run{flex:1;padding:9px 5px;font-size:14px;gap:5px}
+ .task h2{font-size:17px}.pane{padding:0 10px 10px}.title{font-size:15px;gap:6px}
+ .editor{font-size:clamp(12px,3.25vw,15px);--lh:20px;--pad:11px;height:336px;--gutter:30px}
+ .gutter{font-size:12px}.gutter div{padding-right:6px}#src,#paint{padding-inline:7px}
+ .live{gap:8px;min-height:56px}.led-state,#counter,[data-state="run"] #counter{font-size:13px}
+ #status{font-size:12px}.device{height:clamp(243px,70vw,340px)}.guide>details>summary{font-size:15px}
+ .goal{position:relative}.tools{scroll-margin-top:8px}
+ #src{scroll-margin-block:65px}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 14px)}.tools button .ico:not(#run .ico){display:none}.goal{padding:12px}
+ .title .ico{display:none}.tools button,#run{font-size:13px}
+}
+.lessonRef{margin-top:12px;color:#273e57;font-size:14px;line-height:1.5;text-align:left}
+.lessonRef details{border:1px solid #d7e2ed;border-radius:9px;margin-top:7px;overflow:hidden}
+.lessonRef summary{padding:10px 12px;font-weight:650;color:#123a57;background:#f5f9fc;font-size:15px}
+.lessonRef details[open] summary{background:#e6f6f3;color:#06645c}
+.lessonRef .refRow{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:10px;padding:11px;border-top:1px solid #e0e8f0;overflow-wrap:anywhere}
+.lessonRef code{display:block;font:600 13px/1.55 Consolas,monospace;white-space:pre-wrap;color:#076c65;background:none;padding:0;margin:0}
+.lessonRef small{display:block;color:#526780;font-size:13px;margin:4px 0}
+.lessonRef .refWarn{padding:7px 10px;background:#fff5d9;color:#804409;border-radius:6px}
+.lessonRef .refNote{padding:11px;background:#f9fbfd}
+.lessonRef table{border-collapse:collapse;width:100%;table-layout:fixed;margin:10px 0;font-size:13px}
+.lessonRef th,.lessonRef td{padding:6px 1px;text-align:center;border:1px solid #d5e2ee;overflow-wrap:anywhere}
+.lessonRef th{background:#e9f0fa}
+.prompts{padding:0 0 0 20px;font-size:14px;margin:10px 0 6px}
+@media(max-width:490px){.lessonRef .refRow{grid-template-columns:1fr;gap:4px}}
+.device{height:auto}.stage{display:block;flex:none}#board{height:auto}
+.timing,.knobTools,.presets,.switchRow{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.knobTools{padding:11px 14px;background:white;border-top:1px solid var(--line);font-size:14px}
+#slider{width:100%;accent-color:#087f77;cursor:pointer;margin:6px 0;height:20px}
+.presets{width:100%}.presets button{min-width:24%;padding:6px 10px;font-size:14px}
+button[aria-pressed=true]:not([data-lang]){background:#e4f7f1;color:#06685e;border-color:#65b2a6}
+#dial{cursor:grab;touch-action:none}#dial:active{cursor:grabbing}#pin{cursor:pointer}
+.tracing #signal{stroke:#03ac77;stroke-width:9;filter:drop-shadow(0 0 5px #28db8e)}
+.tracing #pin rect,#pin:focus rect{fill:#baf2d8;stroke-width:3}
+.readHelp{font-size:14px;line-height:1.5;color:#435770;margin-top:11px}
+main.wrap{margin-top:16px;gap:14px}
+main code{font-family:Consolas,monospace}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.modes button{font-size:14px;padding:5px 12px;border-radius:7px}
+.goal{padding:14px 19px}
+.task h2{font-size:18px}
+.task p{font-size:14px}
+#sim,#terminal{align-self:stretch;display:flex;flex-direction:column}
+#sim .pane-head,#terminal .pane-head{height:54px;flex:none}
+.device{height:auto}.stage{display:block;flex:none}
+#board{height:auto;max-height:273px}
+.rx #board{max-height:282px}
+.knobTools{gap:5px;padding:9px 13px}
+#slider{margin:4px 0}
+.readouts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:11px;font-size:14px;color:#344965;font-weight:600}
+.readouts strong{font:700 18px Consolas,monospace;color:#087568;overflow-wrap:anywhere}
+#adcName{overflow-wrap:anywhere}
+.rx .txOnly,body:not(.rx) .rxOnly{display:none!important}
+#ledRead{background:#eef3fa;padding:11px 14px;border-radius:8px}
+#ledRead.on{background:#fff1c9;color:#825500}
+#ledRead.on strong{color:#905503}
+#ledRead b:before{content:"";display:inline-block;width:11px;height:11px;background:#97a8bd;border-radius:50%;margin-right:8px}
+#ledRead.on b:before{background:#ffa600;box-shadow:0 0 10px #ffc73c}
+#terminal .pane-head{gap:7px}
+#terminal .title{flex:1}
+select,#payload{background:#fff;border:1px solid #c5d3e1;border-radius:7px;color:#1b3953;font:inherit;padding:7px 8px;min-width:0}
+select{font-size:14px;font-weight:600}
+select:focus-visible,input:focus-visible,#log:focus-visible{outline:3px solid #1a78b6;outline-offset:2px}
+#consoleBox{border:1px solid #cbd8e5;border-radius:9px;overflow:hidden;background:#f9fbfe;display:flex;flex:1;flex-direction:column;position:relative}
+.cols,.packet{display:grid;grid-template-columns:24% 35% minmax(0,1fr);column-gap:6px;padding:7px 13px;align-items:center}
+.cols{color:#3f5976;background:#eaf0f7;border-bottom:1px solid #d6e2ed;font-size:13px;font-weight:650}
+#viewport{position:relative;flex:1;min-height:221px}
+.rx #viewport{min-height:158px}
+#log{position:absolute;inset:0;overflow:auto;scrollbar-gutter:stable;overflow-anchor:none}
+.packet{font-size:14px;font-variant-numeric:tabular-nums;border-bottom:1px solid #e4ebf2;background:#fff;line-height:1.4}
+.packet:nth-child(even){background:#f7fafd}
+.packet span{color:#60748d;font-size:13px}
+.packet b{color:#067369;font-weight:650}
+.packet.sent b{color:#255ea7}
+.packet code{font-size:17px;color:#102e4c;font-weight:bold;white-space:pre-wrap;overflow-wrap:anywhere}
+#empty{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;text-align:center;gap:7px;color:#52687f;font-size:14px;padding:10px;pointer-events:none}
+#empty svg{width:40px;height:40px;color:#168577;stroke-width:1.35}
+#empty strong{color:#244460;font-size:16px}
+#stats{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:8px 12px;background:#edf7f5;font-size:13px;color:#08695f;font-weight:650}
+#baudError,#sendError{font-size:14px;color:#972b1e;background:#fff3e9;border-radius:7px;padding:7px 10px;margin-top:9px}
+#command{margin-top:11px;display:grid;gap:8px}
+#command label{font-size:14px;font-weight:650}
+#messageRow{display:flex;gap:7px}
+#payload{flex:1;font-family:Consolas,monospace}
+#send{background:var(--accent);color:white;border-color:var(--accent)}
+#send:hover:not(:disabled){background:#076660}
+#lastByte{font-size:14px;font-weight:600;color:#335272;overflow-wrap:anywhere}
+#endMode{max-width:50%}
+#sim,#editorPane{scroll-margin-top:10px}#slider,#ledRead{scroll-margin-top:82px}
+.editor{height:calc(9 * var(--lh) + 41px)}
+.rx .editor{height:calc(15 * var(--lh) + 41px)}
+#coach{padding:16px 18px}
+#coach p{font-size:15px;margin-top:9px}
+#coach h2,#coach h3{font-size:17px;margin:0;color:#163c5d}
+#coach p b{color:#066e65}
+#coach .guide{margin-top:13px;border-top:1px solid var(--line)}
+#coach .guide summary{font-size:15px;padding:12px 0}
+#coach .content{padding:0 0 8px}
+.lessonRef .refRow{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+#practice{grid-column:1/-1}
+#practice code{overflow-wrap:anywhere;color:#075f58}
+#practice .answer{max-width:900px}
+#again{margin-top:11px}
+#quickRun{margin-left:auto}
+.fns{display:flex;gap:7px}
+.hint{font-size:13px;color:#50667f;margin:9px 0 0}
+@media(max-width:1010px){
+ .goal{flex-direction:row;align-items:center;gap:12px}.tools{margin:0}.target{display:none}.tools button,#run{padding:8px 10px}
+ #terminal .title .ico{display:none}.editor{font-size:14px}
+ .cols,.packet{padding-inline:9px}
+}
+@media(max-width:850px){
+ .goal{flex-direction:column;align-items:start}
+ .stage{max-width:425px;margin:auto;width:100%}
+ #viewport{min-height:180px}
+ .lab{gap:12px}
+ #terminal .title .ico{display:block}
+ #coach{padding:15px}
+}
+@media(max-width:540px){
+ .modes button{font-size:13px;padding:5px 8px}
+ .task h2{font-size:16px}.task p{font-size:13px}
+ .goal{padding:12px}.readouts{font-size:13px}.readouts strong{font-size:16px}
+ .cols,.packet{grid-template-columns:23% 34% minmax(0,1fr);gap:4px;padding:7px 8px}
+ .cols,.packet b,.packet span{font-size:12px}.packet code{font-size:15px}
+ #terminal .title .ico,.title .ico{display:none}
+ .mini,select{font-size:13px;padding:6px 7px}
+ .title{font-size:14px}
+ .lessonRef .refRow{grid-template-columns:1fr;gap:4px}
+ .editor{font-size:12px}
+ .knobTools{padding:7px 9px}
+ #sim .pane-head,#terminal .pane-head{height:48px}
+ #messageRow{flex-wrap:wrap}#payload{flex-basis:40%}
+ #endMode{max-width:46%;font-size:12px}
+ #send{padding:7px 10px}
+}
+@media(max-width:365px){.fns svg{display:none}#terminal .title{font-size:13px}#terminal .pane-head{gap:3px}#endMode{order:3;max-width:100%;width:100%}}
+</style>
+<style id="eiw-mobile-nav">
+@media screen{
+ html{scroll-padding-top:112px}
+ body>header{position:sticky;top:0;z-index:20}
+ header .head{padding-block:7px;gap:10px}
+ .lab-back,#eiw-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 14px/1.2 system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:#00665e}
+ #eiw-return a{background:#00796e;color:white;padding:0 12px;border-radius:9px;gap:5px}
+ #eiw-return a:before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+ #eiw-return a:hover{background:#005d55}
+ .head a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+ @media(max-width:960px){
+  header .head{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"brand code lang home" "title title title back";gap:3px 8px}
+  .head .brand{grid-area:brand;font-size:0;gap:0}
+  .head .code{grid-area:code;justify-self:start}
+  .head .lang{grid-area:lang}
+  .head h1{grid-area:title;font-size:16px;margin:0}
+  .head #eiw-return{grid-area:home;justify-self:end}
+  .head .lab-back{grid-area:back;justify-self:end;min-height:36px}
+  .head .lang button{min-height:40px;padding-inline:10px}
+ }
+ @media(max-width:390px){
+  header .head{gap:3px 5px}
+  .head .lang button{padding-inline:7px}
+  .head .code{font-size:12px;padding:3px 5px}
+  .head #eiw-return a{font-size:13px;padding-inline:8px}
+  .head h1{font-size:15px}
+ }
+}
+</style>
+<style id="eiw-compact">@media print{#eiw-return,.lab-back{display:none}}</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="target" viewBox="0 0 24 24"><path d="M21.4 10a9.5 9.5 0 1 1-7.3-7.3M17.5 11.4A5.6 5.6 0 1 1 12.6 6.5M12 12l5-5m0 0V4l4-3v3h3l-4 3z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1.5-.9l14 8a1 1 0 0 1 0 1.8l-14 8A1 1 0 0 1 5 20Z" fill="currentColor"/></symbol>
+ <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="currentColor"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .9 8"/></symbol>
+ <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+ <symbol id="steps" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M2 5l2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+ <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 17 2l5 5L9 20l-7 2zm10-10 5 5M4 15l5 5"/></symbol>
+ <symbol id="waveIcon" viewBox="0 0 24 24"><path d="M1 18h4V6h7v12h7V6h4"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16M10 6l-6 6 6 6"/></symbol>
+ <symbol id="bulbIcon" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z"/></symbol>
+</svg>
+<header><div class="wrap head">
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg>EIW</div>
+ <span class="code">MCU_06</span>
+ <h1><span class="vi">UART · Xem số đo và gửi lệnh đến Uno</span><span class="en">UART · Read measurements and send commands</span></h1>
+ <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<a class="lab-back vi" href="./index.html?topic=mcu">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/index.html?topic=mcu">← All labs</a>
+<div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+</div></header>
+<main class="wrap">
+ <section class="goal card" aria-labelledby="objective">
+  <div class="task"><div class="target"><svg class="ico" aria-hidden="true"><use href="#target"/></svg></div>
+    <div id="objective">
+     <div class="modes" role="group" aria-label="Ví dụ / Examples">
+      <button id="txMode" aria-pressed="true"><span class="vi">1 · Gửi số đo</span><span class="en">1 · Send readings</span></button>
+      <button id="rxMode" aria-pressed="false"><span class="vi">2 · Nhận lệnh</span><span class="en">2 · Receive commands</span></button>
+     </div>
+     <div class="txOnly"><h2><span class="vi">Xoay biến trở và xem Uno gửi kết quả đo lên máy tính.</span><span class="en">Turn the potentiometer and watch the Uno send readings to the computer.</span></h2>
+     <p><span class="vi">Bấm <b>Chạy</b>, thử GND, chính giữa và 5 V. So sánh các dòng trong Serial Monitor.</span><span class="en">Press <b>Run</b>, then try GND, the midpoint and 5 V. Compare the lines in Serial Monitor.</span></p></div>
+     <div class="rxOnly"><h2><span class="vi">Gửi ký tự 1 để bật LED L, gửi ký tự 0 để tắt.</span><span class="en">Send the character 1 to turn L on and 0 to turn it off.</span></h2>
+     <p><span class="vi">Bấm <b>Chạy</b>, gõ từng ký tự vào ô Gửi và nhấn Enter. Thử thêm ký tự X.</span><span class="en">Press <b>Run</b>, type one character in the Send field and press Enter. Try X as well.</span></p></div>
+    </div>
+   </div>
+  <div class="tools" id="tools">
+   <button id="run"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+   <button id="stop" disabled><svg class="ico" aria-hidden="true"><use href="#square"/></svg><span class="vi">Dừng</span><span class="en">Stop</span></button>
+   <button id="reset"><svg class="ico" aria-hidden="true"><use href="#reset-icon"/></svg><span class="vi">Đặt lại</span><span class="en">Reset</span></button>
+  </div>
+ </section>
+ <div class="lab">
+  <section class="card pane board-pane" id="sim" data-state="ready" aria-labelledby="boardName">
+   <div class="pane-head">
+    <h2 class="title" id="boardName"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Bo ảo · Uno R3</span><span class="en">Virtual board · Uno R3</span></h2>
+    <span id="status" role="status"></span>
+   </div>
+   <div class="device">
+    <div class="stage">
+     <svg id="board" viewBox="46 0 713 409" role="group" aria-labelledby="boardLabel" xmlns="http://www.w3.org/2000/svg">
+      <title id="boardLabel">Arduino Uno R3 · GND — 10 kΩ — 5 V · A0</title>
+      <defs>
+       <linearGradient id="pcb" x2=".7" y2="1"><stop stop-color="#138d99"/><stop offset=".5" stop-color="#087d88"/><stop offset="1" stop-color="#066673"/></linearGradient>
+       <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f7fafc"/><stop offset=".1" stop-color="#c3ceda"/><stop offset=".48" stop-color="#e1e8ee"/><stop offset=".8" stop-color="#aabac9"/><stop offset="1" stop-color="#8397ad"/></linearGradient>
+       <linearGradient id="plastic" x2="0" y2="1"><stop stop-color="#455566"/><stop offset=".23" stop-color="#263545"/><stop offset="1" stop-color="#132233"/></linearGradient>
+       <radialGradient id="aura"><stop stop-color="#fffa96"/><stop offset=".35" stop-color="#ffd725" stop-opacity=".94"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+       <pattern id="legs" width="13" height="8" patternUnits="userSpaceOnUse"><rect x="3" width="6" height="8" rx="1" fill="url(#steel)"/></pattern>
+       <pattern id="contacts" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#273746"/><rect x="3" y="3" width="9" height="9" fill="#0c1728" stroke="#53636f" rx="1.3"/><rect x="5" y="5" width="5" height="5" fill="#101d29" stroke="#af9658" stroke-width=".9"/></pattern>
+       <pattern id="vents" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="3" height="4" fill="#d2dce4"/></pattern>
+       <path id="outline" d="M112 21H465L479 35V120L486 127V252L473 265V280L463 290H112Q102 290 102 280V31Q102 21 112 21Z"/>
+       <g id="mount"><circle r="10" fill="#255d64"/><circle r="8.5" fill="url(#steel)"/><circle r="5.7" fill="#eaf1f6" stroke="#8aa7b7" stroke-width="2"/></g>
+       <g id="cap"><circle cy="3" r="14" fill="#093f49"/><circle r="13" fill="#25303a"/><circle r="11" fill="url(#steel)"/><path d="M-8 6a10 10 0 0 1 0-12" stroke="#7c91a7" stroke-width="2.4" fill="none"/><path d="M0-7V7M-6-3 6 3M-6 3 6-3" stroke="#8193a6"/></g>
+       <g id="smd"><rect width="15" height="6" rx="1" fill="url(#steel)"/><rect x="3" width="9" height="6" fill="#34404c"/></g>
+       <g id="icsp"><rect x="-3" y="-4" width="26" height="37" rx="2" fill="#073f4c" stroke="#9dd5d4"/><path d="M2 2h5v5H2zm11 0h5v5h-5zM2 12h5v5H2zm11 0h5v5h-5zM2 22h5v5H2zm11 0h5v5h-5z" fill="#f0c374" stroke="#a77936"/></g>
+       <filter id="shade" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <g font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#efffff">
+       <use href="#outline" y="8" filter="url(#shade)" fill="#102e42" opacity=".24"/>
+       <use href="#outline" y="4" fill="#07525e"/>
+       <use href="#outline" fill="url(#pcb)" stroke="#096877" stroke-width="1.5"/>
+       <g stroke="#96dcda" stroke-width="1.3" fill="none" opacity=".2">
+        <path d="M150 55h20l20 20v37l-21 21m-11-80h14l23 21v45l-23 23M263 46v37l-15 15v48l21 21v35m5-154v38l-17 17v34l23 23v44m10-160v46l-24 22v25l24 24v42m9-162v52l-22 22v20l26 26v42M240 276v-24l-24-24v-41l32-34m-16 122v-22l-22-22v-46l25-25M242 239h-12v-41l30-28m158 105v-25l36-36v-19m-51 82v-26l42-42v-28l-19-19h-31M438 52V95l19 19v43m-9-106v39l19 19v25M163 148h24l15 15h23m-65-10h24l15 15h26m-88 6h37l11 11v26m-53-30h36l10 10v26"/>
+        <path d="M382 49v42l-17 17h-34l-11 11v46l9 9v26m43-154v39l-18 17h-32l-11 11v56l10 10v22m75-155v54l16 16h17l12 13v40m-32-121v48l13 13h13l12 12v45"/>
+       </g>
+       <use href="#mount" x="139" y="202"/><use href="#mount" x="464" y="68"/><use href="#mount" x="457" y="250"/><use href="#mount" x="161" y="38"/>
+       <!-- Digital headers and the D13 to L signal path -->
+       <g fill="#152534">
+        <rect x="178" y="28" width="154" height="21" rx="3"/><rect x="343" y="28" width="124" height="21" rx="3"/>
+        <rect x="208" y="266" width="124" height="21" rx="3"/><rect x="358" y="266" width="94" height="21" rx="3"/>
+       </g>
+       <g fill="url(#contacts)">
+        <rect x="180" y="30" width="150" height="15"/><rect x="345" y="30" width="120" height="15"/>
+        <rect x="210" y="270" width="120" height="15"/><rect x="360" y="270" width="90" height="15"/>
+       </g>
+       <rect x="241" y="31" width="13" height="13" rx="2" stroke="#8eabaf" stroke-width="2" fill="none"/>
+       <g font-size="10" font-weight="bold">
+        <g font-size="7.5"><text transform="translate(189 60) rotate(-90)">SCL</text><text transform="translate(204 61) rotate(-90)">SDA</text><text transform="translate(219 63) rotate(-90)">AREF</text><text transform="translate(234 61) rotate(-90)">GND</text></g>
+        <text x="247" y="62" fill="#ffe791" font-size="13">13</text>
+        <text x="262" y="61">12</text><text x="277" y="61">11</text><text x="292" y="61">10</text><text x="307.5" y="63" font-size="14" fill="#ffed94">9</text><text x="322" y="61">8</text>
+        <text x="352 367 382 397 412 427 442 457" y="61">76543210</text>
+        <text x="360" y="78" letter-spacing=".9" font-size="9">DIGITAL (PWM~)</text>
+        <text x="276" y="262" letter-spacing="1">POWER</text><text x="405" y="262" letter-spacing="1">ANALOG IN</text>
+       </g>
+       <!-- USB, reset button and barrel jack -->
+       <rect x="111" y="30" width="35" height="31" rx="4" fill="url(#steel)" stroke="#526b79"/>
+       <path d="M113 34h4m22 0h4m-30 23h4m22 0h4" stroke="#455665" stroke-width="3"/>
+       <circle cx="128.5" cy="46" r="10" fill="#7b1923"/><circle cx="128.5" cy="44" r="9" fill="#e84640" stroke="#a3292e"/>
+       <text x="129" y="73" font-size="9">RESET</text>
+       <g transform="translate(72,103)">
+        <rect y="5" width="85" height="66" rx="5" fill="#073c4f" opacity=".55"/>
+        <rect width="85" height="66" rx="5" fill="url(#steel)" stroke="#8296a8"/>
+        <rect x="4" y="6" width="78" height="54" rx="3" fill="none" stroke="#f7fbff" stroke-opacity=".75"/>
+        <path d="M0 2v62m6-62v62" stroke="#718599" stroke-width="2"/>
+        <rect x="25" y="12" width="16" height="5" rx="1.5" fill="#546779"/><rect x="25" y="49" width="16" height="5" rx="1.5" fill="#546779"/>
+        <path d="M57 8v50m6-49v48" stroke="#61778a" stroke-width="1" opacity=".6"/>
+        <text x="35" y="36" font-weight="bold" font-size="11" fill="#607387">USB</text>
+       </g>
+       <g transform="translate(88 232)">
+        <rect x="2" y="4" width="73" height="46" rx="4" fill="#064452"/>
+        <rect width="74" height="46" rx="4" fill="url(#plastic)" stroke="#122333"/>
+        <rect x="1" y="1" width="16" height="44" rx="2" fill="#1a2736"/>
+        <path d="M4 5h9m9 2h42M22 39h42" stroke="#556271" stroke-width="2"/>
+        <path d="M49 15h12v17H49Z" fill="#0d1722"/>
+       </g>
+       <use href="#cap" x="185" y="228"/><use href="#cap" x="185" y="261"/>
+       <use href="#smd" x="168" y="180"/><use href="#smd" x="168" y="191"/>
+       <use href="#smd" x="202" y="111"/><use href="#smd" x="202" y="121"/>
+       <use href="#smd" x="236" y="146"/><use href="#smd" x="236" y="157"/>
+       <use href="#icsp" x="450" y="143"/>
+       <g transform="translate(194 149) rotate(45)">
+        <rect x="-22" y="-16" width="44" height="32" fill="url(#vents)"/><rect x="-21" y="-15" width="42" height="30" transform="rotate(90)" fill="url(#vents)"/>
+        <rect x="-16" y="-16" width="32" height="32" fill="url(#plastic)" rx="2"/>
+        <circle cx="-11" cy="-11" r="2" fill="#718695"/>
+       </g>
+       <rect x="216" y="184" width="17" height="47" rx="8" fill="url(#steel)" stroke="#7a99ad"/>
+       <path d="M220 192v30" stroke="white" stroke-width="2"/>
+       <g transform="translate(254 185)">
+        <rect x="-3" y="4" width="187" height="50" rx="4" fill="#034856"/>
+        <rect width="182" height="49" fill="url(#legs)"/>
+        <rect x="-2" y="6" width="186" height="37" rx="3" fill="#121c29"/>
+        <rect y="6" width="182" height="34" rx="3" fill="url(#plastic)"/>
+        <circle cx="10" cy="16" r="3" fill="#0b1520"/><path d="M1 17a6 6 0 0 1 0 12" fill="#0e1c27"/>
+        <text x="91" y="27" font-family="Consolas,monospace" font-size="13" letter-spacing="1" fill="#e0e8ed">ATmega328P</text>
+       </g>
+       <g transform="translate(318 129)" fill="none" stroke="#f1ffff" stroke-width="4.3">
+        <path d="M0 0C-10-14-15-18-23-18a18 18 0 1 0 0 36C-8 18 8-18 23-18a18 18 0 1 1 0 36C15 18 10 14 0 0Z"/>
+        <path d="M-31 0h15M16 0h15M23-7v14" stroke-width="3"/>
+       </g>
+       <rect x="371" y="110" width="61" height="37" rx="7" fill="#edfafa"/>
+       <text x="401.5" y="136" font-weight="bold" font-size="22" fill="#087786">UNO</text>
+       <text x="402" y="163" letter-spacing="2" font-weight="700">R3</text>
+       <text x="319" y="163" letter-spacing="1.3" font-weight="bold">ARDUINO</text>
+       <path d="M247 66v10l-15 15h-15" stroke="#ffe089" stroke-width="2.3" fill="none"/>
+       <g transform="translate(205 91)">
+        <circle r="16.5" fill="#035662" stroke="#c1f7ec" stroke-width="1.2"/>
+        <circle r="11.5" stroke="#eabb48" stroke-width="2" fill="#1c3546"/>
+        <circle id="shine" r="36" fill="url(#aura)"/>
+        <circle id="light" r="9.2"/>
+        <ellipse cx="-2.8" cy="-3.5" rx="4" ry="2.2" fill="white" opacity=".29"/>
+       </g>
+       <path d="M164 91H187" stroke="#f3ca58" stroke-width="2"/>
+       <rect x="68" y="78" width="107" height="26" rx="6" fill="#eef4f8" stroke="#91a5b5"/>
+       <text x="121.5" y="96" font-size="15" font-weight="700" fill="#354c66">LED L · D13</text>
+      </g>
+
+      <defs>
+       <radialGradient id="knob" cx=".38" cy=".22" r=".8"><stop stop-color="#50647b"/><stop offset="1" stop-color="#19273b"/></radialGradient>
+       <path id="wiper" d="M640 233V302Q640 316 626 316H381Q367.5 316 367.5 302V277.5"/>
+      </defs>
+      <g class="txOnly" font-family="Arial,sans-serif" font-size="19" font-weight="bold" text-anchor="middle">
+       <g fill="none" stroke-linecap="round" stroke-width="7">
+        <path d="M277.5 277.5V374Q277.5 388 291 388H696Q710 388 710 374V233" stroke="#db3e45"/>
+        <path d="M292.5 277.5V338Q292.5 352 307 352H556Q570 352 570 338V233" stroke="#304156"/>
+        <use href="#wiper" stroke="#f6faff" stroke-width="15"/>
+        <use id="signal" href="#wiper" stroke="#098877"/>
+       </g>
+       <g stroke="white" stroke-width="1.8"><circle cx="277.5" cy="277.5" r="5.7" fill="#db3e45"/><circle cx="292.5" cy="277.5" r="5.7" fill="#304156"/><circle cx="367.5" cy="277.5" r="6" fill="#0aa17c"/></g>
+       <text fill="#b62a36" x="243" y="322">5 V</text><text fill="#2c4057" x="332" y="346">GND</text>
+       <g id="pin" tabindex="0" role="button" aria-label="A0" aria-pressed="false">
+        <rect x="378" y="283" width="58" height="30" rx="8" fill="#e4faf3" stroke="#0a9479"/><text x="407" y="305" fill="#006952">A0</text>
+        <circle r="14" cx="367.5" cy="277.5" fill="transparent"/>
+       </g>
+       <text x="640" y="30" fill="#193254" font-size="22">10 kΩ</text>
+       <rect x="554" y="159" width="172" height="65" rx="14" fill="#885137" stroke="#502b20" stroke-width="3"/>
+       <rect x="562" y="206" width="16" height="34" rx="4" fill="url(#steel)" stroke="#52647a" stroke-width="2"/><circle cx="570" cy="233" r="5" fill="#304156"/><rect x="632" y="206" width="16" height="34" rx="4" fill="url(#steel)" stroke="#52647a" stroke-width="2"/><circle cx="640" cy="233" r="5" fill="#098877"/><rect x="702" y="206" width="16" height="34" rx="4" fill="url(#steel)" stroke="#52647a" stroke-width="2"/><circle cx="710" cy="233" r="5" fill="#db3e45"/>
+       <g id="dial">
+        <circle cx="640" cy="133" r="92" fill="#c2cbd6" stroke="#748494" stroke-width="2"/>
+        <circle cx="640" cy="133" r="86" fill="#e4ebf0"/>
+        <path d="M640 50v11" transform="rotate(-135 640 133)" stroke="#087d74" stroke-width="4"/><path d="M640 50v6" transform="rotate(-120 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v6" transform="rotate(-105 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v11" transform="rotate(-90 640 133)" stroke="#087d74" stroke-width="4"/><path d="M640 50v6" transform="rotate(-75 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v6" transform="rotate(-60 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v11" transform="rotate(-45 640 133)" stroke="#087d74" stroke-width="4"/><path d="M640 50v6" transform="rotate(-30 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v6" transform="rotate(-15 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v11" transform="rotate(0 640 133)" stroke="#087d74" stroke-width="4"/><path d="M640 50v6" transform="rotate(15 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v6" transform="rotate(30 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v11" transform="rotate(45 640 133)" stroke="#087d74" stroke-width="4"/><path d="M640 50v6" transform="rotate(60 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v6" transform="rotate(75 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v11" transform="rotate(90 640 133)" stroke="#087d74" stroke-width="4"/><path d="M640 50v6" transform="rotate(105 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v6" transform="rotate(120 640 133)" stroke="#8294a5" stroke-width="2"/><path d="M640 50v11" transform="rotate(135 640 133)" stroke="#087d74" stroke-width="4"/>
+        <circle cx="640" cy="136" r="69" fill="#101e2c"/>
+        <circle cx="640" cy="133" r="65" fill="url(#knob)" stroke="#0c1b2d" stroke-width="3"/>
+        <circle cx="640" cy="133" r="57" fill="none" stroke="#8496a7" stroke-opacity=".35" stroke-width="1.6"/>
+        <path id="needle" d="M640 76V107" stroke="#71f1d0" stroke-linecap="round" stroke-width="8"/>
+        <circle cx="640" cy="133" r="14" fill="url(#steel)" stroke="#111e2c" stroke-width="3"/>
+       </g>
+       <g font-size="18"><text x="535" y="267" fill="#304156">GND</text><text x="610" y="267" fill="#057465">A0</text><text x="683" y="267" fill="#ba2b37">5 V</text></g>
+      </g>
+     </svg>
+    </div>
+    <div class="knobTools txOnly">
+     <label for="slider"><b><span class="vi">Biến trở 10 kΩ</span><span class="en">10 kΩ potentiometer</span></b></label>
+     <button class="mini" id="trace" aria-pressed="false"><span class="vi">Đường tín hiệu A0</span><span class="en">Trace A0</span></button>
+     <input id="slider" type="range" min="0" max="10000" step="1" value="5000">
+     <div class="presets"><button data-point="0">GND</button><button data-point="5000"><span class="vi">Chính giữa</span><span class="en">Midpoint</span></button><button data-point="10000">5 V</button></div>
+    </div>
+   </div>
+   <div class="readouts txOnly"><span>A0 · <strong id="voltage"></strong></span><span><span id="adcName">giaTriADC</span> = <strong id="reading">—</strong></span></div>
+   <div class="readouts rxOnly" id="ledRead"><b>LED L · D13</b><strong id="lamp"></strong></div>
+   <p class="readHelp rxOnly"><span class="vi">Quan sát đèn L tích hợp trên Uno. Chương trình đọc từng byte theo thứ tự nhận được.</span><span class="en">Watch the built-in L LED. The sketch reads bytes in the order they arrive.</span></p>
+  </section>
+  <section id="terminal" class="card pane" aria-labelledby="monTitle">
+   <div class="pane-head">
+    <h2 class="title" id="monTitle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Serial Monitor</h2>
+    <select id="baud" aria-label="Baud"><option selected value="9600">9600 baud</option><option value="19200">19200 baud</option><option value="115200">115200 baud</option></select>
+    <button class="mini" id="clearLog"><span class="vi">Xóa</span><span class="en">Clear</span></button>
+   </div>
+   <div id="consoleBox">
+    <div class="cols"><span class="vi">Thời gian</span><span class="en">Time</span><span class="vi">Chiều truyền</span><span class="en">Direction</span><span class="vi">Dữ liệu</span><span class="en">Data</span></div>
+    <div id="viewport">
+     <div id="log" role="log" aria-live="off" aria-label="Serial Monitor" tabindex="0"></div>
+     <div id="empty"><svg class="ico" aria-hidden="true"><use href="#waveIcon"/></svg><strong id="prompt"></strong><span id="hint"></span></div>
+    </div>
+    <div id="stats"><span id="count"></span><span id="rate"></span></div>
+   </div>
+   <div id="baudError" role="alert" hidden></div>
+   <form id="command" class="rxOnly">
+    <label for="payload"><span class="vi">Máy tính → Uno · Gửi ký tự</span><span class="en">Computer → Uno · Send characters</span></label>
+    <div id="messageRow">
+     <input type="text" id="payload" maxlength="48" spellcheck="false" autocomplete="off" autocapitalize="off" disabled>
+     <select id="endMode" aria-label="Kết thúc dòng / Line ending"><option value="none">Không xuống dòng</option><option value="lf">LF</option><option value="both">CR + LF</option></select>
+     <button type="submit" id="send" disabled><span class="vi">Gửi</span><span class="en">Send</span></button>
+    </div>
+    <div id="sendError" role="alert" hidden></div>
+    <div id="lastByte"></div>
+   </form>
+   <p class="readHelp txOnly"><span class="vi">Mỗi lần <b>println</b> gửi, một dòng mới xuất hiện. Mốc thời gian tính từ lúc bấm Chạy.</span><span class="en">Each <b>println</b> adds one line. Time starts when you press Run.</span></p>
+   <p class="readHelp rxOnly"><span class="vi">Dòng <b>PC → Uno</b> ghi lại dữ liệu bạn gửi. Mẫu này chỉ đổi đèn, nên Uno không gửi dòng trả lời.</span><span class="en">A <b>PC → Uno</b> line records your input. This sample only controls L, so the Uno sends no reply.</span></p>
+  </section>
+ </div>
+ <div class="lab">
+  <section class="card pane" id="editorPane" aria-labelledby="editorName">
+   <div class="pane-head">
+    <h2 class="title" id="editorName"><svg class="ico" aria-hidden="true"><use href="#code-icon"/></svg><span class="vi">Mã Arduino</span><span class="en">Arduino sketch</span></h2>
+    <div class="fns"><button class="mini" id="quickRun"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+    <button class="mini" id="copy"><svg class="ico" aria-hidden="true"><use href="#copy-icon"/></svg><span class="vi">Chép mã</span><span class="en">Copy code</span></button></div>
+   </div>
+   <div class="editor">
+    <div class="gutter" id="gut" aria-hidden="true"></div>
+    <div class="codebox">
+     <div id="activeLine" hidden></div><pre id="paint" aria-hidden="true"></pre>
+     <textarea id="src" aria-labelledby="editorName" aria-describedby="problem" aria-keyshortcuts="Control+Enter" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no">void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int giaTriADC = analogRead(A0);
+  Serial.println(giaTriADC);
+  delay(500);
+}</textarea>
+    </div>
+   </div>
+   <div id="problem" role="alert" hidden></div>
+   <p id="copyMsg" role="status" hidden></p>
+   <p class="hint"><span class="vi">Sửa mã sẽ dừng mô phỏng. Nhấn Ctrl + Enter để chạy lại.</span><span class="en">Editing stops the simulation. Press Ctrl + Enter to run again.</span></p>
+<div class="lessonRef txOnly">
+<small><span class="vi">Giải thích mã mẫu</span><span class="en">Sample sketch guide</span> · <span class="vi">Gửi số đo</span><span class="en">Send readings</span></small>
+<div class="refWarn" id="warn0" hidden><span class="vi">Mã đang xem khác mẫu trên. Các mục dưới đây chỉ giải thích mẫu gốc.</span><span class="en">The current sketch differs from this sample. Both sections below describe the original sample only.</span></div>
+<details><summary><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do I want to do → which command?</span></summary>
+<div class="refRow"><div><strong><span class="vi">Mở UART</span><span class="en">Start UART</span></strong><small>Serial.begin(baud);</small><code>Serial.begin(9600);</code></div><div><span class="vi">Serial là cổng nối tiếp. Dấu chấm chọn hàm begin. Tham số 9600 đặt tốc độ UART, phải khớp với Serial Monitor. Chỉ khởi tạo một lần trong setup(). Dấu ; kết thúc lệnh.</span><span class="en">Serial is the serial port. The dot selects its begin function. The 9600 argument sets the UART rate and must match Serial Monitor. Initialize once in setup(). A semicolon ends a statement.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Đo tại A0</span><span class="en">Sample A0</span></strong><small>int name = analogRead(pin);</small><code>int giaTriADC = analogRead(A0);</code></div><div><span class="vi">int tạo biến nguyên giaTriADC. analogRead nhận chân A0 và trả về số nguyên 0–1023. Dấu = lưu kết quả vào biến của lượt này.</span><span class="en">int declares the integer giaTriADC. analogRead takes pin A0 and returns an integer from 0 to 1023. The = stores it in this pass’s variable.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Gửi một dòng</span><span class="en">Send a line</span></strong><small>Serial.println(value);</small><code>Serial.println(giaTriADC);</code></div><div><span class="vi">Tham số là giá trị hiện tại của giaTriADC. Nếu biến bằng 512, println gửi các chữ số 5, 1, 2 rồi kết thúc dòng bằng CR và LF. Màn hình thêm một dòng 512. Hàm trả về số byte đã ghi, bài này bỏ qua kết quả đó.</span><span class="en">The argument is the current value of giaTriADC. For 512, println sends the digits 5, 1 and 2 followed by CR and LF. The monitor adds one line showing 512. The function returns the number of bytes written, which this sketch ignores.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Đổi nhịp đo</span><span class="en">Set sampling pace</span></strong><small>delay(ms);</small><code>delay(500);</code></div><div><span class="vi">Tham số là số mili giây cần chờ. Chờ 500 ms sau mỗi lần gửi tạo nhịp khoảng hai dòng mỗi giây. Tốc độ UART vẫn là 9600 baud.</span><span class="en">The argument is the wait in milliseconds. Waiting 500 ms after each send gives about two lines per second. UART still runs at 9600 baud.</span></div></div>
+</details>
+<details><summary><span class="vi">Đọc chương trình từng dòng</span><span class="en">Read the sketch line by line</span></summary>
+<div class="refRow"><code>void setup() {</code><div><span class="vi">setup() chạy một lần khi bật nguồn hoặc đặt lại. Cặp () trống nghĩa là không nhận tham số. void nghĩa là không trả về giá trị. Hai dấu { } bao các lệnh của hàm.</span><span class="en">setup() runs once at power-up or reset. Empty parentheses mean no arguments. void means no return value. Braces enclose the function body.</span></div></div>
+<div class="refRow"><code>  Serial.begin(9600);</code><div><span class="vi">Serial là cổng nối tiếp. Dấu chấm chọn hàm begin. Tham số 9600 đặt tốc độ UART, phải khớp với Serial Monitor. Chỉ khởi tạo một lần trong setup(). Dấu ; kết thúc lệnh.</span><span class="en">Serial is the serial port. The dot selects its begin function. The 9600 argument sets the UART rate and must match Serial Monitor. Initialize once in setup(). A semicolon ends a statement.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc setup(). Arduino chuyển sang loop().</span><span class="en">End setup(). Arduino proceeds to loop().</span></div></div>
+<div class="refRow"><code>void loop() {</code><div><span class="vi">Bắt đầu một lượt loop(). Khi hết hàm, Arduino gọi lại từ đây.</span><span class="en">Start a pass through loop(). Arduino calls it again when the function ends.</span></div></div>
+<div class="refRow"><code>  int giaTriADC = analogRead(A0);</code><div><span class="vi">int tạo biến nguyên giaTriADC. analogRead nhận chân A0 và trả về số nguyên 0–1023. Dấu = lưu kết quả vào biến của lượt này.</span><span class="en">int declares the integer giaTriADC. analogRead takes pin A0 and returns an integer from 0 to 1023. The = stores it in this pass’s variable.</span></div></div>
+<div class="refRow"><code>  Serial.println(giaTriADC);</code><div><span class="vi">Tham số là giá trị hiện tại của giaTriADC. Nếu biến bằng 512, println gửi các chữ số 5, 1, 2 rồi kết thúc dòng bằng CR và LF. Màn hình thêm một dòng 512. Hàm trả về số byte đã ghi, bài này bỏ qua kết quả đó.</span><span class="en">The argument is the current value of giaTriADC. For 512, println sends the digits 5, 1 and 2 followed by CR and LF. The monitor adds one line showing 512. The function returns the number of bytes written, which this sketch ignores.</span></div></div>
+<div class="refRow"><code>  delay(500);</code><div><span class="vi">Tham số là số mili giây cần chờ. Chờ 500 ms sau mỗi lần gửi tạo nhịp khoảng hai dòng mỗi giây. Tốc độ UART vẫn là 9600 baud.</span><span class="en">The argument is the wait in milliseconds. Waiting 500 ms after each send gives about two lines per second. UART still runs at 9600 baud.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc lượt. Lượt mới đọc lại A0 trước khi gửi số tiếp theo.</span><span class="en">End this pass. The next pass reads A0 again before sending the next number.</span></div></div>
+</details></div>
+<div class="lessonRef rxOnly">
+<small><span class="vi">Giải thích mã mẫu</span><span class="en">Sample sketch guide</span> · <span class="vi">Nhận lệnh</span><span class="en">Receive commands</span></small>
+<div class="refWarn" id="warn1" hidden><span class="vi">Mã đang xem khác mẫu trên. Các mục dưới đây chỉ giải thích mẫu gốc.</span><span class="en">The current sketch differs from this sample. Both sections below describe the original sample only.</span></div>
+<details><summary><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do I want to do → which command?</span></summary>
+<div class="refRow"><div><strong><span class="vi">Mở UART</span><span class="en">Start UART</span></strong><small>Serial.begin(baud);</small><code>Serial.begin(9600);</code></div><div><span class="vi">Serial là cổng nối tiếp. Dấu chấm chọn hàm begin. Tham số 9600 đặt tốc độ UART, phải khớp với Serial Monitor. Chỉ khởi tạo một lần trong setup(). Dấu ; kết thúc lệnh.</span><span class="en">Serial is the serial port. The dot selects its begin function. The 9600 argument sets the UART rate and must match Serial Monitor. Initialize once in setup(). A semicolon ends a statement.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Chọn đầu ra</span><span class="en">Set output mode</span></strong><small>pinMode(pin, mode);</small><code>pinMode(LED_BUILTIN, OUTPUT);</code></div><div><span class="vi">Đối số đầu là LED_BUILTIN, tức D13 trên Uno R3. Đối số sau là OUTPUT để chân này điều khiển đèn L.</span><span class="en">The first argument is LED_BUILTIN, D13 on the Uno R3. The second is OUTPUT so the pin can drive L.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Kiểm tra bộ đệm</span><span class="en">Check the buffer</span></strong><small>if (Serial.available() &gt; 0) { … }</small><code>if (Serial.available() &gt; 0) {</code></div><div><span class="vi">available() không nhận tham số và trả về số byte đang chờ. Nếu số này lớn hơn 0, vào khối if. Nếu bằng 0, bỏ qua khối và kiểm tra lại ở lượt sau.</span><span class="en">available() takes no arguments and returns the number of waiting bytes. Enter the if block if the count is greater than zero. Otherwise skip it and check again next time.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Lấy một byte</span><span class="en">Read one byte</span></strong><small>char name = Serial.read();</small><code>char lenh = Serial.read();</code></div><div><span class="vi">read() không nhận tham số. Hàm lấy byte đầu ra khỏi bộ đệm, trả về mã byte dạng int hoặc −1 nếu trống. Đã kiểm tra có dữ liệu nên dùng = để lưu byte vào biến ký tự char tên lenh.</span><span class="en">read() takes no arguments. It removes the first byte and returns its code as an int, or −1 if empty. After checking availability, use = to store the byte in a char variable named lenh.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">So sánh ký tự</span><span class="en">Compare a character</span></strong><small>if (name == 'x') { … }</small><code>if (lenh == '1') {</code></div><div><span class="vi">Dấu == so sánh hai giá trị. Nháy đơn bao một ký tự. Gõ phím 1 gửi byte 49, tức '1'. Nếu lenh bằng '1', chạy khối bật đèn.</span><span class="en">The == operator compares values. Single quotes enclose a character. Typing 1 sends byte 49, which is '1'. If lenh equals '1', run the on block.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Bật đèn</span><span class="en">Turn on</span></strong><small>digitalWrite(pin, level);</small><code>digitalWrite(LED_BUILTIN, HIGH);</code></div><div><span class="vi">Đối số đầu chọn LED_BUILTIN. Đối số sau đặt HIGH để bật LED L.</span><span class="en">The first argument selects LED_BUILTIN. The second sets HIGH to turn L on.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Tắt đèn</span><span class="en">Turn off</span></strong><small>digitalWrite(pin, level);</small><code>digitalWrite(LED_BUILTIN, LOW);</code></div><div><span class="vi">Chọn LED_BUILTIN và đặt LOW để tắt đèn L.</span><span class="en">Select LED_BUILTIN and set LOW to turn L off.</span></div></div>
+</details>
+<details><summary><span class="vi">Đọc chương trình từng dòng</span><span class="en">Read the sketch line by line</span></summary>
+<div class="refRow"><code>void setup() {</code><div><span class="vi">setup() chạy một lần khi bật nguồn hoặc đặt lại. Cặp () trống nghĩa là không nhận tham số. void nghĩa là không trả về giá trị. Hai dấu { } bao các lệnh của hàm.</span><span class="en">setup() runs once at power-up or reset. Empty parentheses mean no arguments. void means no return value. Braces enclose the function body.</span></div></div>
+<div class="refRow"><code>  Serial.begin(9600);</code><div><span class="vi">Serial là cổng nối tiếp. Dấu chấm chọn hàm begin. Tham số 9600 đặt tốc độ UART, phải khớp với Serial Monitor. Chỉ khởi tạo một lần trong setup(). Dấu ; kết thúc lệnh.</span><span class="en">Serial is the serial port. The dot selects its begin function. The 9600 argument sets the UART rate and must match Serial Monitor. Initialize once in setup(). A semicolon ends a statement.</span></div></div>
+<div class="refRow"><code>  pinMode(LED_BUILTIN, OUTPUT);</code><div><span class="vi">Đối số đầu là LED_BUILTIN, tức D13 trên Uno R3. Đối số sau là OUTPUT để chân này điều khiển đèn L.</span><span class="en">The first argument is LED_BUILTIN, D13 on the Uno R3. The second is OUTPUT so the pin can drive L.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc setup(). Arduino chuyển sang loop().</span><span class="en">End setup(). Arduino proceeds to loop().</span></div></div>
+<div class="refRow"><code>void loop() {</code><div><span class="vi">Bắt đầu một lượt loop(). Khi hết hàm, Arduino gọi lại từ đây.</span><span class="en">Start a pass through loop(). Arduino calls it again when the function ends.</span></div></div>
+<div class="refRow"><code>  if (Serial.available() &gt; 0) {</code><div><span class="vi">available() không nhận tham số và trả về số byte đang chờ. Nếu số này lớn hơn 0, vào khối if. Nếu bằng 0, bỏ qua khối và kiểm tra lại ở lượt sau.</span><span class="en">available() takes no arguments and returns the number of waiting bytes. Enter the if block if the count is greater than zero. Otherwise skip it and check again next time.</span></div></div>
+<div class="refRow"><code>    char lenh = Serial.read();</code><div><span class="vi">read() không nhận tham số. Hàm lấy byte đầu ra khỏi bộ đệm, trả về mã byte dạng int hoặc −1 nếu trống. Đã kiểm tra có dữ liệu nên dùng = để lưu byte vào biến ký tự char tên lenh.</span><span class="en">read() takes no arguments. It removes the first byte and returns its code as an int, or −1 if empty. After checking availability, use = to store the byte in a char variable named lenh.</span></div></div>
+<div class="refRow"><code>    if (lenh == '1') {</code><div><span class="vi">Dấu == so sánh hai giá trị. Nháy đơn bao một ký tự. Gõ phím 1 gửi byte 49, tức '1'. Nếu lenh bằng '1', chạy khối bật đèn.</span><span class="en">The == operator compares values. Single quotes enclose a character. Typing 1 sends byte 49, which is '1'. If lenh equals '1', run the on block.</span></div></div>
+<div class="refRow"><code>      digitalWrite(LED_BUILTIN, HIGH);</code><div><span class="vi">Đối số đầu chọn LED_BUILTIN. Đối số sau đặt HIGH để bật LED L.</span><span class="en">The first argument selects LED_BUILTIN. The second sets HIGH to turn L on.</span></div></div>
+<div class="refRow"><code>    } else if (lenh == '0') {</code><div><span class="vi">Đóng nhánh đầu. Chỉ khi so sánh trước sai, else if mới kiểm tra lenh có bằng ký tự '0' (mã 48) hay không.</span><span class="en">Close the first branch. Only if the first test failed does else if check whether lenh equals the character '0' (code 48).</span></div></div>
+<div class="refRow"><code>      digitalWrite(LED_BUILTIN, LOW);</code><div><span class="vi">Chọn LED_BUILTIN và đặt LOW để tắt đèn L.</span><span class="en">Select LED_BUILTIN and set LOW to turn L off.</span></div></div>
+<div class="refRow"><code>    }</code><div><span class="vi">Đóng nhánh tắt. Nếu cả hai phép so sánh đều sai thì không có lệnh ghi nào chạy. Đèn giữ nguyên.</span><span class="en">Close the off branch. If both tests fail, neither write runs. The LED keeps its state.</span></div></div>
+<div class="refRow"><code>  }</code><div><span class="vi">Kết thúc khối xử lý một byte đang chờ.</span><span class="en">Finish handling one pending byte.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Quay lại đầu loop(). Nếu gửi 10 liền nhau, hai lượt đọc lần lượt '1' rồi '0', cuối cùng đèn tắt.</span><span class="en">Return to the start of loop(). Sending 10 together causes two passes to read '1' and then '0'. L ends up off.</span></div></div>
+</details></div>
+  </section>
+  <section id="coach" class="card">
+   <div class="txOnly">
+    <h2><span class="vi">Từ A0 đến một dòng số</span><span class="en">From A0 to a line of text</span></h2>
+    <p><span class="vi"><b>1 · Xoay.</b> Hai đầu biến trở nối GND và 5 V. Chân giữa nối A0. Với tham chiếu lý tưởng 5,00 V, ba vị trí cho 0, 512 và 1023.</span><span class="en"><b>1 · Turn.</b> The outer pins connect to GND and 5 V. The wiper feeds A0. With an ideal 5.00 V reference, the three positions give 0, 512 and 1023.</span></p>
+    <p><span class="vi"><b>2 · Đọc và gửi.</b> analogRead(A0) lấy một mẫu. println(giaTriADC) gửi số vừa lưu. Xoay trong lúc chờ, điện áp đổi ngay và số mới xuất hiện ở lần đọc sau.</span><span class="en"><b>2 · Read and send.</b> analogRead(A0) samples the voltage. println(giaTriADC) sends the stored number. Turn during the wait and the voltage changes immediately. The new reading appears at the next sample.</span></p>
+    <p><span class="vi"><b>3 · So sánh thời gian.</b> Serial.begin(9600) chỉ cần chạy một lần trong setup() để đặt tốc độ truyền. delay(500) trong loop() tạo khoảng chờ giữa hai số đo. Thử đổi thành 1000 và so sánh hai mốc liên tiếp.</span><span class="en"><b>3 · Compare times.</b> Serial.begin(9600) sets the link speed once in setup(). delay(500) in loop() sets the wait between measurements. Try 1000 and compare consecutive timestamps.</span></p>
+   </div>
+   <div class="rxOnly">
+    <h2><span class="vi">Một phím bấm đi đâu?</span><span class="en">Where does a keystroke go?</span></h2>
+    <p><span class="vi"><b>1 · Kiểm tra.</b> Gửi đưa các byte vào bộ đệm nhận của Uno. Serial.available() cho biết còn bao nhiêu byte đang chờ.</span><span class="en"><b>1 · Check.</b> Send puts bytes in the Uno’s receive buffer. Serial.available() reports how many bytes are waiting.</span></p>
+    <p><span class="vi"><b>2 · Đọc.</b> Khi có dữ liệu, Serial.read() lấy một byte đầu hàng. Gõ phím 1 gửi mã ASCII 49. Trong C++, <code>'1'</code> có giá trị 49, còn số <code>1</code> có giá trị 1. Trong ô Gửi, chỉ gõ <b>1</b> nhé.</span><span class="en"><b>2 · Read.</b> When data is available, Serial.read() takes the first byte. Typing 1 sends ASCII code 49. In C++, <code>'1'</code> has value 49, while the number <code>1</code> has value 1. Type just <b>1</b> in the Send field.</span></p>
+    <p><span class="vi"><b>3 · Quyết định.</b> So sánh lenh với '1' và '0'. digitalWrite đặt D13 ở HIGH hoặc LOW. Gửi X khi đèn sáng rồi khi đèn tắt. Cả hai lần đèn đều giữ trạng thái trước đó.</span><span class="en"><b>3 · Decide.</b> Compare lenh with '1' and '0'. digitalWrite sets D13 HIGH or LOW. Send X with L on, then with L off. Both times the previous state is kept.</span></p>
+    <p><span class="vi">Chọn không xuống dòng để mỗi lần gõ một chữ số chỉ gửi một byte. LF thêm byte 10, CR + LF thêm 13 rồi 10. Mẫu bỏ qua các byte này.</span><span class="en">Use No line ending to send just one byte per digit. LF adds byte 10. CR + LF adds 13 then 10. This sample ignores those bytes.</span></p>
+   </div>
+   <div class="guide">
+    <details><summary><span class="vi">UART qua cáp USB của Uno R3</span><span class="en">UART over the Uno R3 USB cable</span></summary>
+     <div class="content"><p><span class="vi">ATmega328P ↔ UART ↔ cầu USB–serial ATmega16U2 ↔ cáp USB ↔ máy tính. Cầu nối trên Uno R3 chuyển dữ liệu theo cả hai chiều. Khi dùng cáp USB, bạn không cần nối thêm D0 (RX) và D1 (TX).</span><span class="en">ATmega328P ↔ UART ↔ ATmega16U2 USB-to-serial bridge ↔ USB cable ↔ computer. The Uno R3 bridge converts data in both directions. With USB, you need no extra wires on D0 (RX) or D1 (TX).</span></p>
+     <p><span class="vi">Với cấu hình mặc định 8N1, mỗi byte dùng 1 bit bắt đầu, 8 bit dữ liệu và 1 bit dừng. Ở 9600 baud, gửi một byte mất khoảng 1,04 ms. Khoảng chờ 500 ms là lựa chọn trong chương trình.</span><span class="en">With the default 8N1 format, a byte uses 1 start bit, 8 data bits and 1 stop bit. At 9600 baud, one byte takes about 1.04 ms. The 500 ms wait is a separate choice in the sketch.</span></p></div>
+    </details>
+    <details><summary><span class="vi">Phạm vi của Serial Monitor ảo</span><span class="en">Virtual Serial Monitor limits</span></summary>
+     <div class="content"><p><span class="vi">Chỉ mô phỏng hai cấu trúc mẫu. Có thể đổi tên biến nhất quán, đổi baud ở cả hai đầu (9600, 19200, 115200), in biến hoặc số nguyên 0–32767, đặt delay từ 50 đến 60000 ms và đổi ký tự ASCII hoặc HIGH/LOW trong hai nhánh.</span><span class="en">The two sample structures are supported. Rename variables consistently, match baud rates (9600, 19200, 115200), print a variable or integer from 0 to 32767, set delay from 50 to 60000 ms, or change the ASCII characters and HIGH/LOW in either branch.</span></p>
+     <p><span class="vi">Nhật ký giữ 500 dòng gần nhất. Thời gian mô phỏng bỏ qua độ trễ phần cứng. Nếu khác baud, mô phỏng báo sai tốc độ và bỏ qua dữ liệu. Xóa chỉ xóa nhật ký. Đặt lại khôi phục mẫu đang chọn. Không kết nối cổng COM thật.</span><span class="en">The log retains the latest 500 lines. Simulation time ignores hardware latency. Mismatched baud rates produce a warning and data is skipped. Clear empties only the log. Reset restores the selected sketch. No physical COM port is used.</span></p></div>
+    </details>
+   </div>
+  </section>
+  <section id="practice" class="card exercise">
+  <h2 class="exercise-top"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Bài tự luyện</span><span class="en">Try it yourself</span></h2>
+   <p><b><span class="vi">Dự đoán → sửa một dòng → chạy thử</span><span class="en">Predict → edit one line → run</span></b></p>
+   <div class="txOnly">
+    <p><span class="vi">Hãy làm cho Uno luôn gửi 123 dù xoay biến trở. Biến giaTriADC sẽ thay đổi thế nào?</span><span class="en">Make the Uno send 123 at every position. What will happen to giaTriADC?</span></p>
+      <ol class="prompts"><li><span class="vi">Cần sửa dòng nào?</span><span class="en">Which line needs changing?</span></li><li><span class="vi">Em dự đoán điều gì sẽ thay đổi?</span><span class="en">What do you predict will change?</span></li><li><span class="vi">Chạy thử thấy gì?</span><span class="en">What do you see when you run it?</span></li></ol>
+    <details class="answer"><summary><span class="vi">Gợi ý</span><span class="en">Hint</span></summary><p><span class="vi">Giữ nguyên analogRead. Tìm đối số trong ngoặc của println.</span><span class="en">Keep analogRead. Find the argument inside println.</span></p></details>
+      <details class="answer"><summary><span class="vi">Xem đáp án</span><span class="en">Show answer</span></summary><p><code>Serial.println(123);</code></p><p><span class="vi">Dòng mới luôn là 123. Biến giaTriADC vẫn thay đổi theo A0 ở mỗi lần đọc.</span><span class="en">Every new line shows 123. The variable giaTriADC still follows A0 at each reading.</span></p></details>
+   </div>
+   <div class="rxOnly">
+    <p><span class="vi">Hãy dùng chữ A in hoa để bật LED. Vẫn dùng 0 để tắt. Sau khi sửa, phím 1 còn bật được đèn không?</span><span class="en">Use uppercase A to turn L on. Keep 0 for off. Will typing 1 still turn L on?</span></p>
+      <ol class="prompts"><li><span class="vi">Cần sửa dòng nào?</span><span class="en">Which line needs changing?</span></li><li><span class="vi">Em dự đoán điều gì sẽ thay đổi?</span><span class="en">What do you predict will change?</span></li><li><span class="vi">Chạy thử thấy gì?</span><span class="en">What do you see when you run it?</span></li></ol>
+    <details class="answer"><summary><span class="vi">Gợi ý</span><span class="en">Hint</span></summary><p><span class="vi">Chỉ đổi ký tự trong điều kiện trước lệnh ghi HIGH. Giữ dấu nháy đơn.</span><span class="en">Change only the character in the test before the HIGH write. Keep the single quotes.</span></p></details>
+      <details class="answer"><summary><span class="vi">Xem đáp án</span><span class="en">Show answer</span></summary><p><code>if (lenh == 'A') {</code></p><p><span class="vi">Bấm Chạy rồi gửi lần lượt 1, A, X, 0. Đèn lần lượt tắt, sáng, giữ sáng và tắt.</span><span class="en">Press Run, then send 1, A, X and 0. L stays off, turns on, stays on and turns off.</span></p></details>
+   </div>
+   <button id="again" class="mini"><span class="vi">Quay lại ô mã ↑</span><span class="en">Back to the sketch ↑</span></button>
+  </section>
+ </div>
+</main>
+<footer class="wrap">EIW Electronics Lab · MCU_06 · <span class="vi">Mô phỏng ngoại tuyến trên Arduino Uno R3</span><span class="en">Offline Arduino Uno R3 simulation</span></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const src = $("src"), sample = src.defaultValue;
+let lang = "vi";
+const tr = (vi,en) => lang === "en" ? en : vi;
+const symbol = /^[A-Za-z_][A-Za-z_0-9]*$/;
+const reserved = new Set(("alignas alignof and and_eq asm auto bitand bitor bool break case catch char char16_t char32_t class compl const constexpr const_cast continue decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq setup loop main HIGH LOW INPUT OUTPUT INPUT_PULLUP LED_BUILTIN pinMode digitalWrite digitalRead analogWrite analogRead A0 delay byte word boolean String Serial true false millis micros min max").split(" "));
+
+/* Keep both versions of a diagnostic so switching languages never restarts a run. */
+class LessonError extends Error {
+  constructor(token, vi, en) {
+    super(en);
+    this.at = token;
+    this.vi = vi;
+    this.en = en;
+  }
+}
+function problem(at, vi, en) { throw new LessonError(at, vi, en); }
+function tokenize(text) {
+  const re = /\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|\/\*|'[\x20-\x26\x28-\x5b\x5d-\x7e]'|[A-Za-z_]\w*|\d+|\+\+|--|<=|>=|==|!=|\+=|-=|./gy;
+  const tokens = [];
+  let line = 1, lineStart = 0, hit;
+  while ((hit = re.exec(text))) {
+    const v = hit[0], pos = hit.index;
+    const t = {v, pos, line, col:pos-lineStart+1};
+    if (v === "/*") problem(t,"Chú thích chưa đóng. Thêm */.","Unclosed comment. Add */.");
+    if (!/^\s|^\/[/*]/.test(v)) tokens.push(t);
+    for (let j=0; j<v.length; j++) if (v[j] === "\n") {line++; lineStart=pos+j+1;}
+  }
+  tokens.push({v:"",pos:text.length,line,col:text.length-lineStart+1});
+  return tokens;
+}
+
+/* Parse the complete teaching subset. No source is executed as JavaScript. */
+function parseSketch(text) {
+  const input = tokenize(text);
+  let pos=0;
+  const vars=new Set();
+  const peek=()=>input[pos];
+  const at=v=>peek().v===v;
+  function take(v) {
+    const t=peek();
+    if (!at(v)) {
+      if (v===";" && pos>0) {
+        const prev=input[pos-1];
+        const loc={pos:prev.pos+prev.v.length,line:prev.line,col:prev.col+prev.v.length};
+        problem(loc,"Thiếu dấu ; sau “"+prev.v+"”.","Missing ; after “"+prev.v+"”.");
+      }
+      if (!t.v) problem(t,"Mã chưa đầy đủ. Cần thêm “"+v+"”.","Incomplete sketch. Expected “"+v+"”.");
+      if (v==="}" && /^(void|for)$/.test(t.v)) problem(t,"Thiếu dấu } để đóng khối trước.","Missing } to close the previous block.");
+      problem(t,"Bài này cần “"+v+"” ở đây. Chưa hỗ trợ “"+t.v+"” tại vị trí này.",
+                "Expected “"+v+"” here. This lesson does not support “"+t.v+"” in this position.");
+    }
+    pos++; return t;
+  }
+  function name() {
+    const t=peek();
+    if (!symbol.test(t.v) || reserved.has(t.v) || t.v.startsWith("__"))
+      problem(t,"Cần tên biến hợp lệ, chẳng hạn giaTriADC hoặc lenh.","Use a valid variable name such as reading or cmd.");
+    if(vars.has(t.v)) problem(t,"Tên “"+t.v+"” đã được dùng. Hãy chọn tên khác.","“"+t.v+"” is already in use. Choose a different name.");
+    vars.add(t.v);pos++;return t.v;
+  }
+  function functionStart(fn){take("void");take(fn);take("(");take(")");take("{");}
+  function number(min,max){
+    const t=peek();
+    if(!/^(0|[1-9]\d*)$/.test(t.v)||+t.v<min||+t.v>max)
+      problem(t,"Dùng số nguyên từ "+min+" đến "+max+" trong bài này.","Use an integer from "+min+" to "+max+" in this lesson.");
+    pos++;return +t.v;
+  }
+  function serial(fn){const t=take("Serial");take(".");take(fn);take("(");return t.line;}
+  function finish(){take(")");take(";");}
+  function ledPin(){if(at("13"))take("13");else take("LED_BUILTIN");}
+  function branch(id){
+    take("if");take("(");take(id);take("==");
+    const key=peek();
+    if(!/^'.'$/.test(key.v))problem(key,"Dùng một ký tự ASCII trong nháy đơn như '1' hoặc 'A'.","Use one ASCII character in single quotes, such as '1' or 'A'.");
+    pos++;take(")");take("{");
+    const line=take("digitalWrite").line;take("(");ledPin();take(",");
+    const high=at("HIGH");take(high?"HIGH":"LOW");finish();take("}");
+    return {key:key.v.charCodeAt(1),high,line};
+  }
+  functionStart("setup");serial("begin");
+  const speed=peek(),baud=number(1,115200);
+  if(![9600,19200,115200].includes(baud))problem(speed,"Bài này hỗ trợ 9600, 19200 hoặc 115200 baud.","Choose 9600, 19200 or 115200 baud in this lesson.");
+  finish();
+  if(rx){take("pinMode");take("(");ledPin();take(",");take("OUTPUT");finish();}
+  take("}");functionStart("loop");
+  let plan;
+  if(!rx){
+    take("int");const id=name();take("=");take("analogRead");take("(");take("A0");finish();
+    const line=serial("println");
+    let constant=null;
+    if(at(id))take(id);
+    else if(symbol.test(peek().v))problem(peek(),"Hãy in biến "+id+" hoặc một số nguyên.","Print "+id+" or an integer.");
+    else constant=number(0,32767);
+    finish();take("delay");take("(");const ms=number(50,60000);finish();
+    plan={id,baud,constant,ms,line};
+  }else{
+    take("if");take("(");const line=serial("available");take(")");take(">");take("0");take(")");take("{");
+    take("char");const id=name();take("=");const readLine=serial("read");finish();
+    const first=branch(id);take("else");const second=branch(id);
+    take("}");
+    plan={id,baud,line,readLine,branches:[first,second]};
+  }
+  take("}");
+  if(!at(""))problem(peek(),"Bài này chưa hỗ trợ lệnh sau khối loop().","This lesson does not support statements after loop().");
+  return plan;
+}
+const ledSample="void setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char lenh = Serial.read();\n    if (lenh == '1') {\n      digitalWrite(LED_BUILTIN, HIGH);\n    } else if (lenh == '0') {\n      digitalWrite(LED_BUILTIN, LOW);\n    }\n  }\n}";
+const drafts=[sample,ledSample];
+let rx=false,raw=5000,trace=false,state="ready",program=null,fault=null;
+let monitorBaud=9600,reading=null,lamp=false,lastByte=null,active=0;
+let start=0,due=0,clock=0,drainTimer=0,txCount=0,rxCount=0;
+const fifo=[],limit=500;
+function updateGuide(){
+  $("warn"+Number(rx)).hidden=src.value.trim()===(rx?ledSample:sample).trim();
+}
+function showVoltage(){
+  const volts=(raw/2000).toFixed(2);
+  $("voltage").textContent=(lang==="vi"?volts.replace(".",","):volts)+" V";
+  $("slider").value=raw;
+  $("slider").setAttribute("aria-valuetext",$("voltage").textContent);
+  $("needle").setAttribute("transform","rotate("+(raw*.027-135)+" 640 133)");
+  document.querySelectorAll("[data-point]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.point===raw)));
+}
+
+function byteLabel(byte){
+  if(byte===10)return "LF";
+  if(byte===13)return "CR";
+  if(byte===32)return tr("Dấu cách","Space");
+  return byte>=33&&byte<=126?"'"+String.fromCharCode(byte)+"'":"0x"+byte.toString(16).toUpperCase().padStart(2,"0");
+}
+function mismatch(){return !!program&&monitorBaud!==program.baud}
+function showStats(){
+  $("empty").hidden=$("log").childElementCount!==0;
+  $("count").textContent=rx?"PC → Uno · "+rxCount+" B":tr("Số dòng nhận · ","Lines received · ")+txCount;
+  $("rate").textContent=rx?tr("Đang chờ · ","Buffered · ")+fifo.length+" B":program?"delay · "+program.ms+" ms":"Uno → PC";
+  $("reading").textContent=reading??"—";
+  $("lamp").textContent=lamp?tr("Sáng · HIGH","On · HIGH"):tr("Tắt · LOW","Off · LOW");
+  $("board").classList.toggle("lit",lamp);
+  $("ledRead").classList.toggle("on",lamp);
+  $("lastByte").textContent=lastByte===null?tr("Chưa đọc byte nào","No bytes read yet"):
+    tr("Byte vừa đọc · ","Last byte · ")+program.id+" = "+byteLabel(lastByte)+" · "+tr("mã ","code ")+lastByte;
+}
+function appendPacket(sent,data,elapsed){
+  const log=$("log");
+  const follow=log.scrollHeight-log.scrollTop-log.clientHeight<16;
+  const row=document.createElement("div");row.className=sent?"packet sent":"packet";
+  const time=document.createElement("span"),dir=document.createElement("b"),value=document.createElement("code");
+  time.textContent=(elapsed/1000).toFixed(3)+" s";
+  dir.textContent=sent?"PC → Uno":"Uno → PC";
+  value.textContent=data;
+  row.append(time,dir,value);log.append(row);
+  if(log.childElementCount>limit){
+    const first=log.firstElementChild,h=first.offsetHeight;first.remove();
+    if(!follow)log.scrollTop=Math.max(0,log.scrollTop-h);
+  }
+  if(follow)log.scrollTop=log.scrollHeight;
+}
+function wipeLog(){
+  $("log").replaceChildren();txCount=rxCount=0;
+}
+function render(){
+  document.body.classList.toggle("rx",rx);
+  $("board").setAttribute("viewBox",rx?"42 0 472 312":"46 0 713 409");
+  $("boardLabel").textContent=rx?"Arduino Uno R3 · LED L · D13":"Arduino Uno R3 · GND — 10 kΩ — 5 V · A0";
+  $("txMode").setAttribute("aria-pressed",String(!rx));
+  $("rxMode").setAttribute("aria-pressed",String(rx));
+  $("adcName").textContent=program&&!rx?program.id:tr("Số vừa đọc","Last reading");
+  $("sim").dataset.state=state;
+  $("stop").disabled=state!=="run";
+  $("run").disabled=$("quickRun").disabled=state==="run";
+  $("status").textContent=({run:tr("Đang chạy","Running"),stop:tr("Đã dừng","Stopped"),edit:tr("Đã sửa mã","Edited"),error:tr("Lỗi mã","Code error"),ready:tr("Sẵn sàng","Ready")})[state];
+  $("problem").hidden=!fault;
+  $("problem").textContent=fault?tr("Dòng ","Line ")+fault.at.line+tr(", cột ",", column ")+fault.at.col+" · "+fault[lang]:"";
+  $("baudError").hidden=!mismatch();
+  $("baudError").textContent=mismatch()?tr("Khác tốc độ. Hãy chọn ","Baud mismatch. Select ")+program.baud+tr(" baud để khớp Serial.begin()."," baud to match Serial.begin()."):"";
+  $("prompt").textContent=mismatch()?tr("Kiểm tra baud","Check baud rate"):
+    state==="error"?tr("Kiểm tra ô mã","Check the sketch"):
+    !program?tr("Bấm Chạy để bắt đầu","Press Run to begin"):
+    rx?tr("Chờ bạn gửi lệnh","Waiting for a command"):tr("Chờ dòng tiếp theo","Waiting for next line");
+  $("hint").textContent=rx?tr("Gõ ký tự rồi nhấn Gửi","Type a character and press Send"):tr("Uno → PC · Mỗi dòng là một lần gửi","Uno → PC · One line per transmission");
+  $("endMode").options[0].textContent=tr("Không xuống dòng","No line ending");
+  $("payload").placeholder=tr("Nhập ký tự","Type here");
+  $("payload").disabled=$("send").disabled=$("endMode").disabled=!rx||!program||mismatch();
+  $("sendError").textContent=tr("Nhập dữ liệu từ 1 đến 48 byte, kể cả ký tự cuối dòng.","Enter 1 to 48 bytes, including the line ending.");
+  updateGuide();showVoltage();showStats();syncEditor();
+}
+// One pass of the transmit sketch reads A0, prints its selected operand and waits.
+// Flush elapsed deadlines before changing the physical input or baud setting.
+function advance(now){
+  if(!program||rx||now<due)return;
+  const ms=program.ms,steps=Math.floor((now-due)/ms)+1;
+  reading=Math.min(1023,Math.floor(raw*1024/10000));
+  if(!mismatch()){
+    const payload=program.constant??reading;
+    const base=Math.max(0,steps-limit);
+    if(base)$("log").replaceChildren();
+    for(let j=base;j<steps;j++)appendPacket(false,String(payload),Math.round(due-start)+j*ms);
+    txCount+=steps;
+  }
+  due+=steps*ms;showStats();
+}
+function tick(){
+  if(!program||rx)return;
+  advance(performance.now());
+  clock=setTimeout(tick,Math.max(1,Math.ceil(due-performance.now())));
+}
+function setRaw(v){
+  advance(performance.now());
+  raw=Math.min(10000,Math.max(0,Math.round(v)));showVoltage();
+}
+// Sending enqueues bytes. Only the parsed program's digitalWrite branches can drive L.
+function serviceReceiver(){
+  drainTimer=0;
+  if(!program||!rx)return;
+  while(fifo.length>0){
+    lastByte=fifo.shift();
+    const branch=program.branches.find(b=>b.key===lastByte);
+    if(branch)lamp=branch.high;
+    active=branch?branch.line:program.readLine;
+  }
+  showStats();syncEditor();
+}
+$("command").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!program||!rx||mismatch())return;
+  const text=$("payload").value;
+  const ending=({none:"",lf:"\n",both:"\r\n"})[$("endMode").value];
+  const bytes=new TextEncoder().encode(text+ending);
+  if(!bytes.length||bytes.length>48){$("sendError").hidden=false;return;}
+  $("sendError").hidden=true;
+  fifo.push(...bytes);rxCount+=bytes.length;
+  appendPacket(true,text.replaceAll(" ","␣")+ending.replace("\r","␍").replace("\n","␊"),performance.now()-start);
+  $("payload").value="";$("payload").focus({preventScroll:true});
+  showStats();
+  if(!drainTimer)drainTimer=setTimeout(serviceReceiver,0);
+});
+$("baud").addEventListener("change",()=>{
+  advance(performance.now());monitorBaud=+$("baud").value;render();
+});
+$("clearLog").addEventListener("click",()=>{advance(performance.now());wipeLog();showStats();});
+function clearRun(next){
+  clearTimeout(clock);clearTimeout(drainTimer);clock=drainTimer=0;
+  state=next;fault=null;program=null;fifo.length=0;
+  lamp=false;lastByte=reading=null;active=0;
+  $("sendError").hidden=true;
+  if(next!=="stop")wipeLog();
+}
+function halt(next){clearRun(next);render();}
+
+function run(){
+  clearRun("run");clearNotice();
+  try{program=parseSketch(src.value);}
+  catch(err){
+    state="error";
+    fault=err instanceof LessonError?err:new LessonError({line:1,col:1,pos:0},"Không đọc được mã. Kiểm tra lại cấu trúc mẫu.","Could not read the sketch. Check its structure.");
+    render();src.focus({preventScroll:true});
+    src.setSelectionRange(fault.at.pos,fault.at.pos+(fault.at.v||"").length);
+    const lineHeight=parseFloat(getComputedStyle(src).lineHeight);
+    src.scrollTop=Math.max(0,(fault.at.line-3)*lineHeight);
+    syncEditor();
+    if($("problem").getBoundingClientRect().bottom>window.innerHeight)$("problem").scrollIntoView({block:"nearest"});
+    return;
+  }
+  active=program.line;start=due=performance.now();render();
+  if(rx)$("payload").focus({preventScroll:true});else tick();
+  // Bring the live result back into view when running from below the editor.
+  if($("sim").getBoundingClientRect().top<0 || $("terminal").getBoundingClientRect().bottom>window.innerHeight){
+    const target=window.innerWidth<=850?(rx?"ledRead":"slider"):"sim";
+    $(target).scrollIntoView({block:"start"});
+  }
+}
+function paint(){
+  const lines=src.value.split("\n").length;
+  const numbers=document.createDocumentFragment();
+  for(let i=1;i<=lines;i++){
+    const el=document.createElement("div");el.textContent=i;numbers.append(el);
+  }
+  $("gut").replaceChildren(numbers);
+  const tokens=src.value.match(/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|'[^'\n]'|\b(?:int|const|void|char|else|if|setup|loop|delay|Serial|begin|available|read|println|digitalWrite|analogRead|pinMode|A0|OUTPUT|HIGH|LOW|LED_BUILTIN|\d+)\b|[A-Za-z_]\w*|[^A-Za-z0-9_/\x27]+|./g)||[];
+  const pre=document.createDocumentFragment();
+  for(const word of tokens){
+    const cls=word.startsWith("//")||word.startsWith("/*")?"comment":word.startsWith("\x27")?"num":
+      /^(int|const|void|char|else|if)$/.test(word)?"kw":/^(setup|loop|delay|Serial|begin|available|read|println|digitalWrite|analogRead|pinMode)$/.test(word)?"fn":
+      /^(A0|OUTPUT|HIGH|LOW|LED_BUILTIN)$/.test(word)?"fixed":/^\d+$/.test(word)?"num":"";
+    if(!cls){pre.append(document.createTextNode(word));continue;}
+    const el=document.createElement("span");el.className=cls;el.textContent=word;pre.append(el);
+  }
+  $("paint").replaceChildren(pre);syncEditor();
+}
+function syncEditor(){
+  $("paint").style.transform="translate("+(-src.scrollLeft)+"px,"+(-src.scrollTop)+"px)";
+  $("gut").scrollTop=src.scrollTop;
+  const line=fault?fault.at.line:active;
+  const mark=$("activeLine");mark.hidden=!line;
+  const old=$("gut").querySelector(".bad,.current");
+  if(old)old.className="";
+  if(line){
+    const css=getComputedStyle(src);
+    mark.style.top=(parseFloat(css.paddingTop)+(line-1)*parseFloat(css.lineHeight)-src.scrollTop)+"px";
+    mark.className=fault?"bad":"";
+    const num=$("gut").children[line-1];
+    if(num)num.className=fault?"bad":"current";
+  }
+}
+let copyNotice="",noticeTimer,copyId=0;
+function showNotice(){
+  $("copyMsg").hidden=!copyNotice;
+  $("copyMsg").textContent=copyNotice==="ok"?tr("Đã chép mã Arduino.","Arduino sketch copied."):
+    copyNotice?tr("Đã chọn mã. Nhấn Ctrl + C để chép.","Sketch selected. Press Ctrl + C to copy."):"";
+}
+function clearNotice(){
+  copyId++;clearTimeout(noticeTimer);copyNotice="";showNotice();
+}
+async function copySketch(){
+  clearNotice();const id=copyId, text=src.value;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
+  if(id!==copyId)return;
+  if(!ok){
+    src.focus();src.select();
+    try{ok=document.execCommand("copy");}catch(e){}
+  }
+  copyNotice=ok?"ok":"manual";showNotice();
+  noticeTimer=setTimeout(clearNotice,ok?2200:7000);
+}
+function setLang(next){
+  lang=next==="en"?"en":"vi";
+  document.documentElement.lang=lang;document.body.classList.toggle("en",lang==="en");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  document.title="EIW MCU_06 · "+tr("UART · Xem số đo và gửi lệnh đến Uno","UART · Read measurements and send commands");
+  showNotice();render();
+}
+function loadDraft(reset){
+  clearRun("ready");clearNotice();
+  src.value=reset?(rx?ledSample:sample):drafts[+rx];
+  src.setSelectionRange(0,0);src.scrollTop=0;src.scrollLeft=0;
+  $("payload").value="";$("endMode").value="none";$("baud").value="9600";monitorBaud=9600;
+  paint();render();
+}
+function switchMode(next){
+  if(rx===next)return;
+  drafts[+rx]=src.value;rx=next;loadDraft(false);
+}
+$("txMode").addEventListener("click",()=>switchMode(false));
+$("rxMode").addEventListener("click",()=>switchMode(true));
+$("quickRun").addEventListener("click",run);
+$("again").addEventListener("click",()=>{src.focus({preventScroll:true});$("editorPane").scrollIntoView({block:"start"});});
+function setTrace(next){
+  trace=next;$("board").classList.toggle("tracing",trace);
+  for(const id of ["pin","trace"])$(id).setAttribute("aria-pressed",String(trace));
+}
+for(const id of ["trace","pin"])$(id).addEventListener("click",()=>setTrace(!trace));
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setTrace(!trace);}});
+$("slider").addEventListener("input",e=>setRaw(+e.target.value));
+document.querySelectorAll("[data-point]").forEach(b=>b.addEventListener("click",()=>setRaw(+b.dataset.point)));
+function turn(e){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($("board").getScreenCTM().inverse());
+  const x=p.x-640,y=133-p.y;
+  if(Math.hypot(x,y)<8)return;
+  let deg=Math.atan2(x,y)*180/Math.PI;
+  if(Math.abs(deg)>150)deg=raw>5000?135:-135;
+  setRaw((deg+135)/.027);
+}
+$("dial").addEventListener("pointerdown",e=>{$("dial").setPointerCapture(e.pointerId);turn(e);});
+$("dial").addEventListener("pointermove",e=>{if($("dial").hasPointerCapture(e.pointerId))turn(e);});
+$("run").addEventListener("click",run);
+$("stop").addEventListener("click",()=>halt("stop"));
+$("reset").addEventListener("click",()=>{raw=5000;setTrace(false);loadDraft(true);});
+$("copy").addEventListener("click",copySketch);
+src.addEventListener("input",()=>{clearRun("edit");clearNotice();paint();render();});
+src.addEventListener("scroll",syncEditor);
+src.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){e.preventDefault();run();}
+});
+window.addEventListener("resize",syncEditor);
+window.addEventListener("pagehide",()=>halt("stop"));
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
+  setLang(b.dataset.lang);
+  try{localStorage.setItem("eiw_lang",lang);}catch(e){}
+}));
+try{lang=localStorage.getItem("eiw_lang")||"vi";}catch(e){}
+$("endMode").value="none";$("baud").value="9600";
+if(/^#(en|vi)$/.test(location.hash))lang=location.hash.slice(1);
+paint();setLang(lang);
+</script>
+<script>
+if(location.protocol==='file:'){
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/?topic=mcu');
+}
+</script>
+</body>
+</html>

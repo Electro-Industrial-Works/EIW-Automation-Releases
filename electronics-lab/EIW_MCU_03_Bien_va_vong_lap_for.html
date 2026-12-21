@@ -144,6 +144,23 @@ footer.wrap{margin-top:16px;margin-bottom:25px;font-size:13px;line-height:1.6;co
  .title .ico{display:none}.tools button,#run{font-size:13px}
 }
 @media(forced-colors:active){#src{color:CanvasText}#paint{visibility:hidden}#src::selection{color:HighlightText;background:Highlight}}
+
+.lessonRef{margin-top:12px;color:#273e57;font-size:14px;line-height:1.5;text-align:left}
+.lessonRef details{border:1px solid #d7e2ed;border-radius:9px;margin-top:7px;overflow:hidden}
+.lessonRef summary{padding:10px 12px;font-weight:650;color:#123a57;background:#f5f9fc;font-size:15px}
+.lessonRef details[open] summary{background:#e6f6f3;color:#06645c}
+.lessonRef .refRow{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:10px;padding:11px;border-top:1px solid #e0e8f0;overflow-wrap:anywhere}
+.lessonRef code{display:block;font:600 13px/1.55 Consolas,monospace;white-space:pre-wrap;color:#076c65;background:none;padding:0;margin:0}
+.lessonRef small{display:block;color:#526780;font-size:13px;margin:4px 0}
+.lessonRef .refWarn{padding:7px 10px;background:#fff5d9;color:#804409;border-radius:6px}
+.lessonRef .refNote{padding:11px;background:#f9fbfd}
+.lessonRef table{border-collapse:collapse;width:100%;table-layout:fixed;margin:10px 0;font-size:13px}
+.lessonRef th,.lessonRef td{padding:6px 1px;text-align:center;border:1px solid #d5e2ee;overflow-wrap:anywhere}
+.lessonRef th{background:#e9f0fa}
+.prompts{padding:0 0 0 20px;font-size:14px;margin:10px 0 6px}
+@media(max-width:490px){.lessonRef .refRow{grid-template-columns:1fr;gap:4px}}
+body.fade #scope{align-self:start}
+
 </style>
 <style id="eiw-mobile-nav">
 @media screen{
@@ -239,6 +256,31 @@ void loop() {
    </div>
    <div id="problem" role="alert" hidden></div>
    <p id="copyMsg" role="status" hidden></p>
+<div class="lessonRef" id="ref2">
+<small><span class="vi">Giải thích mã mẫu</span><span class="en">Sample sketch guide</span> · <span class="vi">Nháy theo cụm</span><span class="en">Grouped flashes</span></small>
+<div class="refWarn" id="warn2" hidden><span class="vi">Mã đang xem khác mẫu trên. Các mục dưới đây chỉ giải thích mẫu gốc.</span><span class="en">The current sketch differs from this sample. Both sections below describe the original sample only.</span></div>
+<details><summary><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do I want to do → which command?</span></summary>
+<div class="refRow"><div><strong><span class="vi">Đặt số lần</span><span class="en">Set the count</span></strong><small>int name = value;</small><code>int soLan = 3;</code></div><div><span class="vi">int tạo biến số nguyên soLan. Dấu = đặt giá trị ban đầu là 3. Dấu ; kết thúc khai báo.</span><span class="en">int declares the integer soLan. The = sets its initial value to 3. A semicolon ends the declaration.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Chọn đầu ra</span><span class="en">Set up output</span></strong><small>pinMode(pin, mode);</small><code>pinMode(LED_BUILTIN, OUTPUT);</code></div><div><span class="vi">Chọn LED_BUILTIN (D13 trên Uno), rồi OUTPUT để có thể điều khiển đèn L.</span><span class="en">Select LED_BUILTIN (D13 on the Uno), then OUTPUT to drive L.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Lặp một nhóm lệnh</span><span class="en">Repeat a block</span></strong><small>for (start; test; update) { … }</small><code>for (int i = 0; i &lt; soLan; i++) {</code></div><div><span class="vi">Đặt i = 0 một lần ở đầu cụm. Trước mỗi lượt, chỉ chạy nếu i &lt; soLan. Sau mỗi lượt, i++ tăng i thêm 1. Hai dấu ; tách ba phần. Với 3 lần, i lần lượt là 0, 1, 2.</span><span class="en">Set i = 0 once per group. Before each pass check i &lt; soLan. After each pass i++ adds one. Two semicolons separate the three parts. For three flashes, i takes 0, 1, 2.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Bật đèn</span><span class="en">Turn on</span></strong><small>digitalWrite(pin, level);</small><code>digitalWrite(LED_BUILTIN, HIGH);</code></div><div><span class="vi">Chọn LED_BUILTIN, đặt HIGH để bật đèn cho lượt i + 1.</span><span class="en">Select LED_BUILTIN and set HIGH to light it for flash i + 1.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Tắt đèn</span><span class="en">Turn off</span></strong><small>digitalWrite(pin, level);</small><code>digitalWrite(LED_BUILTIN, LOW);</code></div><div><span class="vi">Đặt chân LED_BUILTIN ở LOW để tắt đèn.</span><span class="en">Set LED_BUILTIN to LOW to turn it off.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Chờ giữa các lượt</span><span class="en">Wait between flashes</span></strong><small>if (test) { delay(ms); }</small><code>if (i + 1 &lt; soLan) { delay(500); }</code></div><div><span class="vi">Nếu còn lượt tiếp theo thì chờ tắt 500 ms. Khi i = 2, 3 &lt; 3 sai nên bỏ qua khoảng chờ này.</span><span class="en">Wait 500 ms with L off only if another flash remains. At i = 2, 3 &lt; 3 is false so skip this wait.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Nghỉ sau cụm</span><span class="en">Pause after a group</span></strong><small>delay(ms);</small><code>delay(2000);</code></div><div><span class="vi">Ngoài for, đèn tắt 2000 ms một lần sau cả cụm.</span><span class="en">Outside for, keep the LED off for 2000 ms once per group.</span></div></div></details>
+<details><summary><span class="vi">Đọc chương trình từng dòng</span><span class="en">Read the sketch line by line</span></summary>
+<div class="refRow"><code>int soLan = 3;</code><div><span class="vi">int tạo biến số nguyên soLan. Dấu = đặt giá trị ban đầu là 3. Dấu ; kết thúc khai báo.</span><span class="en">int declares the integer soLan. The = sets its initial value to 3. A semicolon ends the declaration.</span></div></div>
+<div class="refRow"><code>void setup() {</code><div><span class="vi">setup() chạy một lần khi khởi động. () không nhận tham số, void không trả về giá trị. Cặp { } bao các lệnh của hàm.</span><span class="en">setup() runs once at startup. Empty parentheses take no arguments, void returns no value. Braces enclose the function body.</span></div></div>
+<div class="refRow"><code>  pinMode(LED_BUILTIN, OUTPUT);</code><div><span class="vi">Chọn LED_BUILTIN (D13 trên Uno), rồi OUTPUT để có thể điều khiển đèn L.</span><span class="en">Select LED_BUILTIN (D13 on the Uno), then OUTPUT to drive L.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc setup(). Bắt đầu chạy loop().</span><span class="en">End setup(). Start loop().</span></div></div>
+<div class="refRow"><code>void loop() {</code><div><span class="vi">Mỗi lượt loop() bắt đầu ở đây. Đọc các lệnh trong { } từ trên xuống.</span><span class="en">Each pass through loop() starts here. Read the statements inside the braces from top to bottom.</span></div></div>
+<div class="refRow"><code>  for (int i = 0; i &lt; soLan; i++) {</code><div><span class="vi">Đặt i = 0 một lần ở đầu cụm. Trước mỗi lượt, chỉ chạy nếu i &lt; soLan. Sau mỗi lượt, i++ tăng i thêm 1. Hai dấu ; tách ba phần. Với 3 lần, i lần lượt là 0, 1, 2.</span><span class="en">Set i = 0 once per group. Before each pass check i &lt; soLan. After each pass i++ adds one. Two semicolons separate the three parts. For three flashes, i takes 0, 1, 2.</span></div></div>
+<div class="refRow"><code>    digitalWrite(LED_BUILTIN, HIGH);</code><div><span class="vi">Chọn LED_BUILTIN, đặt HIGH để bật đèn cho lượt i + 1.</span><span class="en">Select LED_BUILTIN and set HIGH to light it for flash i + 1.</span></div></div>
+<div class="refRow"><code>    delay(500);</code><div><span class="vi">Chờ số mili giây trong ngoặc. Đèn sáng 500 ms mỗi lượt.</span><span class="en">Wait for the milliseconds in parentheses. Each flash lasts 500 ms.</span></div></div>
+<div class="refRow"><code>    digitalWrite(LED_BUILTIN, LOW);</code><div><span class="vi">Đặt chân LED_BUILTIN ở LOW để tắt đèn.</span><span class="en">Set LED_BUILTIN to LOW to turn it off.</span></div></div>
+<div class="refRow"><code>    if (i + 1 &lt; soLan) { delay(500); }</code><div><span class="vi">Nếu còn lượt tiếp theo thì chờ tắt 500 ms. Khi i = 2, 3 &lt; 3 sai nên bỏ qua khoảng chờ này.</span><span class="en">Wait 500 ms with L off only if another flash remains. At i = 2, 3 &lt; 3 is false so skip this wait.</span></div></div>
+<div class="refRow"><code>  }</code><div><span class="vi">Hết nhóm lệnh trong for. Tăng i rồi kiểm tra lại. Khi i = 3, điều kiện 3 &lt; 3 sai, thoát for.</span><span class="en">End of the for body. Increment i and test again. At i = 3, 3 &lt; 3 is false and the loop exits.</span></div></div>
+<div class="refRow"><code>  delay(2000);</code><div><span class="vi">Ngoài for, đèn tắt 2000 ms một lần sau cả cụm.</span><span class="en">Outside for, keep the LED off for 2000 ms once per group.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Hết loop(). Arduino gọi lại loop() từ đầu, bỏ qua setup().</span><span class="en">End loop(). Arduino calls loop() again from the top, skipping setup().</span></div></div></details></div>
   </section>
   <section class="card pane board-pane" id="sim" data-state="ready" aria-labelledby="boardName">
    <div class="pane-head">
@@ -410,7 +452,8 @@ void loop() {
   <h2 class="exercise-top"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Bài tự luyện</span><span class="en">Try it yourself</span></h2>
   <p class="vi">Hãy sửa mã để LED nháy <strong>2 lần</strong>, nghỉ <strong>1 giây</strong> rồi lặp lại. Giữ nguyên thời gian sáng của mỗi lượt.</p>
   <p class="en">Edit the sketch to blink <strong>twice</strong>, wait <strong>1 second</strong> and repeat. Keep the same on-time for each blink.</p>
-  <details class="answer">
+  <ol class="prompts"><li><span class="vi">Cần sửa dòng nào?</span><span class="en">Which line needs changing?</span></li><li><span class="vi">Em dự đoán điều gì sẽ thay đổi?</span><span class="en">What do you predict will change?</span></li><li><span class="vi">Chạy thử thấy gì?</span><span class="en">What do you see when you run it?</span></li></ol><details class="answer"><summary><span class="vi">Gợi ý</span><span class="en">Hint</span></summary><p><span class="vi">Tìm soLan và lần delay sau dấu } đóng for.</span><span class="en">Find soLan and the delay after the closing brace of for.</span></p></details>
+<details class="answer">
    <summary><span class="show"><span class="vi">Xem đáp án</span><span class="en">Show answer</span></span><span class="hide"><span class="vi">Ẩn đáp án</span><span class="en">Hide answer</span></span></summary>
    <p class="vi">Đổi dòng đầu thành <code>int soLan = 2;</code> và dòng chờ sau <code>for</code> thành <code>delay(1000);</code>. Bấm <b>Chạy</b>. Đèn sáng 0,5 giây, tắt 0,5 giây, sáng 0,5 giây rồi tắt 1 giây. Cụm mới bắt đầu sau 2,5 giây.</p>
    <p class="en">Set the first line to <code>int soLan = 2;</code> and the wait after <code>for</code> to <code>delay(1000);</code>. Press <b>Run</b>. L is on for 0.5 s, off for 0.5 s, on for 0.5 s and off for 1 s. A new group starts after 2.5 s.</p>
@@ -681,7 +724,7 @@ function setLang(next){
 $("run").addEventListener("click",run);
 $("stop").addEventListener("click",()=>halt("stop"));
 $("reset").addEventListener("click",()=>{
-  clearRun("ready");clearNotice();src.value=sample;
+  clearRun("ready");clearNotice();src.value=sample;syncGuide();
   src.setSelectionRange(0,0);src.scrollTop=0;src.scrollLeft=0;
   paint();render();
 });
@@ -700,6 +743,11 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
 try{lang=localStorage.getItem("eiw_lang")||"vi";}catch(e){}
 if(/^#(en|vi)$/.test(location.hash))lang=location.hash.slice(1);
 paint();setLang(lang);
+function syncGuide(){
+  document.getElementById("warn2").hidden=document.getElementById("src").value.trim()==="int soLan = 3;\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < soLan; i++) {\n    digitalWrite(LED_BUILTIN, HIGH);\n    delay(500);\n    digitalWrite(LED_BUILTIN, LOW);\n    if (i + 1 < soLan) { delay(500); }\n  }\n  delay(2000);\n}";
+}
+document.getElementById("src").addEventListener("input",syncGuide);
+syncGuide();
 </script>
 <script>
 if(location.protocol==='file:'){

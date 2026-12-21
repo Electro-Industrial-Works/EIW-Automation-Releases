@@ -300,6 +300,23 @@ code{overflow-wrap:anywhere}
  .inline,#pressValue{font-size:13px}.rw .k{min-width:78px}.mh b{font-size:15px!important}
  #modal{padding:7px}.mbox{padding:11px}.extra .row button{max-width:100%;white-space:normal}.guide>details>summary{padding:14px;font-size:15px}}
 
+
+.lessonRef{margin-top:12px;color:#273e57;font-size:14px;line-height:1.5;text-align:left}
+.lessonRef details{border:1px solid #d7e2ed;border-radius:9px;margin-top:7px;overflow:hidden}
+.lessonRef summary{padding:10px 12px;font-weight:650;color:#123a57;background:#f5f9fc;font-size:15px}
+.lessonRef details[open] summary{background:#e6f6f3;color:#06645c}
+.lessonRef .refRow{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:10px;padding:11px;border-top:1px solid #e0e8f0;overflow-wrap:anywhere}
+.lessonRef code{display:block;font:600 13px/1.55 Consolas,monospace;white-space:pre-wrap;color:#076c65;background:none;padding:0;margin:0}
+.lessonRef small{display:block;color:#526780;font-size:13px;margin:4px 0}
+.lessonRef .refWarn{padding:7px 10px;background:#fff5d9;color:#804409;border-radius:6px}
+.lessonRef .refNote{padding:11px;background:#f9fbfd}
+.lessonRef table{border-collapse:collapse;width:100%;table-layout:fixed;margin:10px 0;font-size:13px}
+.lessonRef th,.lessonRef td{padding:6px 1px;text-align:center;border:1px solid #d5e2ee;overflow-wrap:anywhere}
+.lessonRef th{background:#e9f0fa}
+.prompts{padding:0 0 0 20px;font-size:14px;margin:10px 0 6px}
+@media(max-width:490px){.lessonRef .refRow{grid-template-columns:1fr;gap:4px}}
+body.fade #scope{align-self:start}
+
 </style>
 <style id="eiw-mobile-nav">
 @media screen{
@@ -389,6 +406,26 @@ code{overflow-wrap:anywhere}
 </div>
 <div class="pane-foot"><label class="inline" for="tpl"><span class="vi">Mẫu</span><span class="en">Example</span></label><select id="tpl" aria-label="Mẫu / Example" onchange="loadTplCode(this.value)"><option value="blink" data-vi="Nháy LED (Blink)" data-en="Blink LED">Nháy LED (Blink)</option><option value="alt" data-vi="Nháy luân phiên 2 LED" data-en="Alternate two LEDs">Nháy luân phiên 2 LED</option><option value="sos" data-vi="Tín hiệu SOS" data-en="SOS signal">Tín hiệu SOS</option><option value="regfast" data-vi="Viết bằng thanh ghi (nhanh)" data-en="Register style (fast)">Viết bằng thanh ghi (nhanh)</option><option value="empty" data-vi="Khung trống để tự viết" data-en="Empty skeleton to write your own">Khung trống để tự viết</option><option value="nopin" data-vi="Quên pinMode" data-en="Missing pinMode">Quên pinMode</option><option value="pwm" data-vi="Điều chỉnh độ sáng" data-en="Brightness">Điều chỉnh độ sáng</option><option value="nodelay" data-vi="Bỏ delay" data-en="No delay">Bỏ delay</option><option value="regnodelay" data-vi="Thanh ghi không delay" data-en="Registers without delay">Thanh ghi không delay</option><option value="lowR" data-vi="Điện trở nhỏ · chỉ mô phỏng" data-en="Low resistance · simulation only">Điện trở nhỏ · chỉ mô phỏng</option></select><div class="tabs"><button id="tab_code" class="on" onclick="setTab('code')"><span class="vi">Mã</span><span class="en">Code</span></button><button id="tab_blocks" onclick="setTab('blocks')"><span class="vi">Ghép khối</span><span class="en">Blocks</span></button></div></div>
 <div id="cmsg" role="alert"></div><p id="copyMsg" role="status"></p>
+<div class="lessonRef" id="ref0">
+<small><span class="vi">Giải thích mã mẫu</span><span class="en">Sample sketch guide</span> · <span class="vi">Nháy LED</span><span class="en">Blink</span></small>
+<div class="refWarn" id="warn0" hidden><span class="vi">Mã đang xem khác mẫu trên. Các mục dưới đây chỉ giải thích mẫu gốc.</span><span class="en">The current sketch differs from this sample. Both sections below describe the original sample only.</span></div>
+<details><summary><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do I want to do → which command?</span></summary>
+<div class="refRow"><div><strong><span class="vi">Chọn LED</span><span class="en">Choose the LED</span></strong><small>#define name pin</small><code>#define LED 13</code></div><div><span class="vi">LED là tên thay cho 13, chân D13 nối đèn L có sẵn. #define đặt tên trước khi biên dịch, không cần dấu ;.</span><span class="en">LED stands for 13, the D13 pin connected to the built-in L LED. #define names a value before compilation and needs no semicolon.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Cấu hình đầu ra</span><span class="en">Set output mode</span></strong><small>pinMode(pin, mode);</small><code>pinMode(LED, OUTPUT);</code></div><div><span class="vi">Đầu tiên chọn LED (D13), sau đó đặt OUTPUT để chân chủ động xuất mức điều khiển đèn. Dấu ; kết thúc lệnh.</span><span class="en">First select LED (D13), then set OUTPUT so the pin can drive the LED. A semicolon ends the statement.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Bật đèn</span><span class="en">Turn on</span></strong><small>digitalWrite(pin, level);</small><code>digitalWrite(LED, HIGH);</code></div><div><span class="vi">Đối số đầu chọn LED (D13), đối số sau là mức HIGH. Đèn L sáng.</span><span class="en">The first argument selects LED (D13), the second sets HIGH. L lights up.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Tắt đèn</span><span class="en">Turn off</span></strong><small>digitalWrite(pin, level);</small><code>digitalWrite(LED, LOW);</code></div><div><span class="vi">Vẫn chọn LED nhưng đặt LOW. L tắt.</span><span class="en">Select LED again and set LOW. L turns off.</span></div></div>
+<div class="refRow"><div><strong><span class="vi">Giữ trạng thái</span><span class="en">Hold a state</span></strong><small>delay(ms);</small><code>delay(1000);</code></div><div><span class="vi">Đối số duy nhất là thời gian chờ tính bằng mili giây. LED giữ sáng 1000 ms, tức 1 giây.</span><span class="en">The only argument is the wait in milliseconds. L stays on for 1000 ms, or one second.</span></div></div></details>
+<details><summary><span class="vi">Đọc chương trình từng dòng</span><span class="en">Read the sketch line by line</span></summary>
+<div class="refRow"><code>#define LED 13</code><div><span class="vi">LED là tên thay cho 13, chân D13 nối đèn L có sẵn. #define đặt tên trước khi biên dịch, không cần dấu ;.</span><span class="en">LED stands for 13, the D13 pin connected to the built-in L LED. #define names a value before compilation and needs no semicolon.</span></div></div>
+<div class="refRow"><code>void setup() {</code><div><span class="vi">setup() chạy một lần khi khởi động. () không nhận tham số, void không trả về giá trị. Cặp { } bao các lệnh của hàm.</span><span class="en">setup() runs once at startup. Empty parentheses take no arguments, void returns no value. Braces enclose the function body.</span></div></div>
+<div class="refRow"><code>  pinMode(LED, OUTPUT);</code><div><span class="vi">Đầu tiên chọn LED (D13), sau đó đặt OUTPUT để chân chủ động xuất mức điều khiển đèn. Dấu ; kết thúc lệnh.</span><span class="en">First select LED (D13), then set OUTPUT so the pin can drive the LED. A semicolon ends the statement.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc setup(). Bắt đầu chạy loop().</span><span class="en">End setup(). Start loop().</span></div></div>
+<div class="refRow"><code>void loop() {</code><div><span class="vi">Mỗi lượt loop() bắt đầu ở đây. Đọc các lệnh trong { } từ trên xuống.</span><span class="en">Each pass through loop() starts here. Read the statements inside the braces from top to bottom.</span></div></div>
+<div class="refRow"><code>  digitalWrite(LED, HIGH);</code><div><span class="vi">Đối số đầu chọn LED (D13), đối số sau là mức HIGH. Đèn L sáng.</span><span class="en">The first argument selects LED (D13), the second sets HIGH. L lights up.</span></div></div>
+<div class="refRow"><code>  delay(1000);</code><div><span class="vi">Đối số duy nhất là thời gian chờ tính bằng mili giây. LED giữ sáng 1000 ms, tức 1 giây.</span><span class="en">The only argument is the wait in milliseconds. L stays on for 1000 ms, or one second.</span></div></div>
+<div class="refRow"><code>  digitalWrite(LED, LOW);</code><div><span class="vi">Vẫn chọn LED nhưng đặt LOW. L tắt.</span><span class="en">Select LED again and set LOW. L turns off.</span></div></div>
+<div class="refRow"><code>  delay(1000);</code><div><span class="vi">Chờ thêm 1000 ms khi LED đang tắt. Thử chỉ giảm lần chờ đầu còn 500 ms. Trước khi chạy, đoán khoảng nào ngắn lại.</span><span class="en">Wait another 1000 ms with L off. Try reducing only the first wait to 500 ms. Predict which interval will shorten before running.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Hết loop(). Arduino gọi lại loop() từ đầu, bỏ qua setup().</span><span class="en">End loop(). Arduino calls loop() again from the top, skipping setup().</span></div></div></details></div>
   </section>
   <section class="card pane board-pane" id="sim" data-state="ready" aria-labelledby="boardName">
    <div class="pane-head">
@@ -569,6 +606,7 @@ code{overflow-wrap:anywhere}
 <section class="card exercise">
 <h2 class="exercise-top"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Bài tự luyện</span><span class="en">Try it yourself</span></h2>
 <p><span class="vi">Hãy làm cho LED L sáng 0,5 giây, tắt 1,5 giây rồi lặp lại.</span><span class="en">Make L turn on for 0.5 seconds, then off for 1.5 seconds. Repeat.</span></p>
+<ol class="prompts"><li><span class="vi">Cần sửa dòng nào?</span><span class="en">Which line needs changing?</span></li><li><span class="vi">Em dự đoán điều gì sẽ thay đổi?</span><span class="en">What do you predict will change?</span></li><li><span class="vi">Chạy thử thấy gì?</span><span class="en">What do you see when you run it?</span></li></ol><details class="answer"><summary><span class="vi">Gợi ý</span><span class="en">Hint</span></summary><p><span class="vi">Đổi hai khoảng chờ sau HIGH và LOW. Một giây bằng 1000 ms.</span><span class="en">Edit the waits after HIGH and LOW. One second is 1000 ms.</span></p></details>
 <details class="answer"><summary><span class="show"><span class="vi">Xem đáp án</span><span class="en">Show answer</span></span><span class="conceal"><span class="vi">Ẩn đáp án</span><span class="en">Hide answer</span></span></summary>
 <p><span class="vi">Sau HIGH, viết <code>delay(500);</code>. Sau LOW, viết <code>delay(1500);</code>. Mỗi chu kỳ kéo dài khoảng 2 giây.</span><span class="en">Put <code>delay(500);</code> after HIGH and <code>delay(1500);</code> after LOW. Each cycle takes about 2 seconds.</span></p></details>
 <a href="#src" onclick="showCode()"><span class="vi">Quay lại ô mã ↑</span><span class="en">Back to the editor ↑</span></a></section>
@@ -1051,7 +1089,7 @@ function applyLang(){
   setGoal(g('tpl').value);buildExps();if(!g('modal').classList.contains('hide'))fullSvg();
   render()
 }
-function setSrc(s){g('src').value=s;gutter()}
+function setSrc(s){g('src').value=s;gutter();syncGuide()}
 function showCode(){if(!BUTTON)setTab('code')}
 function showPanel(id){const p=g(id);p.open=true;p.scrollIntoView({block:'start'});update()}
 function syncEditor(){
@@ -1499,6 +1537,11 @@ async function realUpload(){
  }
 }
 
+function syncGuide(){
+  document.getElementById("warn0").hidden=document.getElementById("src").value.trim()==="#define LED 13\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  delay(1000);\n  digitalWrite(LED, LOW);\n  delay(1000);\n}";
+}
+document.getElementById("src").addEventListener("input",syncGuide);
+syncGuide();
 </script>
 <script>
 if(location.protocol==='file:'){
