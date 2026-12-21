@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW MCU_02 · Nút nhấn và điều kiện if/else</title>
+<meta name="description" content="EIW Electronics Lab · Arduino Uno R3 · Nút nhấn và điều kiện if/else">
+<style>
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#f3f6fb;border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px}
+.tile b{display:block;font-size:12px;color:#556;font-weight:600}
+.tile span{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;word-break:normal;overflow-wrap:anywhere}
+.tile.big span{font-size:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #dbe1ea;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr.sel td{background:#fff6e0;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#f1f6ff}
+.tw{overflow-x:auto}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:8px 10px;margin:6px 0}
+.ok{color:#05603a;background:#ecfdf3;border:1px solid #abefc6;border-radius:8px;padding:8px 10px;margin:6px 0}
+.warn{color:#93370d;background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:8px 10px;margin:6px 0}
+.note{font-size:13px;color:#4a5568}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+details ol,details ul{margin:8px 0 0;padding-left:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hide{display:none!important}
+canvas{max-width:100%;height:auto;border:1px solid #dbe1ea;border-radius:8px;background:#fff}
+@media print{header .lang,.btn{display:none}body{background:#fff}.card{border:0;padding:6px 0}}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.rw{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border:1px solid #dbe1ea;border-radius:8px;padding:5px 8px;margin:5px 0;background:#fafcff}
+.rw select,.rw input{width:auto;padding:4px 6px}.rw input{width:84px}
+.rw .k{font-weight:700;color:var(--accent);min-width:98px}
+.mini{border:1px solid #b9c3d1;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:700}
+.mini:hover{background:#eef2f8}
+.sub{font-weight:700;margin:10px 0 4px}
+.bits{display:flex;gap:3px;flex-wrap:nowrap}
+.bit{width:44px;text-align:center;border:1px solid #b9c3d1;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#fff}
+.bit b{display:block;padding:3px 0;font-size:15px}.bit.on b{background:var(--accent);color:#fff;border-radius:5px 5px 0 0}
+.bit i{display:block;font-style:normal;color:#556;font-size:10px;padding:1px 0}
+.regrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.regrow .nm{width:62px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.exp{border:1px solid #dbe1ea;border-radius:10px;padding:10px 12px;margin:8px 0}
+.exp h3{margin:0 0 4px;font-size:15px}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+
+#cv{width:100%}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;border:1px solid #dbe1ea;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fcfdff}
+.step .no{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0 0 4px;font-size:16px}
+.step h4{margin:8px 0 2px;font-size:13px;color:#334155;text-transform:uppercase;letter-spacing:.4px}
+.step ul{margin:2px 0 4px;padding-left:20px}.step p{margin:2px 0}
+.step details{margin-top:6px}.step details summary{font-size:13px}
+.todo{background:#f0fdf4;border-left:4px solid #16a34a;border-radius:6px;padding:4px 10px}
+.see{background:#eff6ff;border-left:4px solid #2563eb;border-radius:6px;padding:4px 10px}
+.menu{font-family:ui-monospace,Consolas,monospace;background:#1e293b;color:#e2e8f0;border-radius:6px;padding:1px 7px;font-size:13px;white-space:nowrap}
+.skel{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.5}
+.skel .zone{border-radius:8px;padding:6px 12px;margin:6px 0;border:2px solid}
+.skel .z1{background:#fef9c3;border-color:#eab308}.skel .z2{background:#dcfce7;border-color:#22c55e}.skel .z3{background:#dbeafe;border-color:#3b82f6}
+.skel .tag{display:inline-block;background:#1e293b;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-weight:700;font-size:13px;margin-right:6px}
+.skel .why{font-family:system-ui,sans-serif;font-size:13px;color:#334155}
+.skel .here{background:#fff;border:1px dashed #64748b;border-radius:6px;padding:2px 8px;margin:3px 0 3px 18px;font-family:system-ui,sans-serif;font-size:13px}
+.rules li{margin:3px 0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:50;overflow:auto;padding:16px}
+.mbox{background:#fff;max-width:1100px;margin:0 auto;border-radius:14px;padding:14px 18px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.blk:hover rect{filter:brightness(.93)}
+#binfo{background:#f8fafc;border:1px solid #dbe1ea;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px;min-height:56px}
+:root{--accent:#087f77;--dark:#0f2a4a;--ink:#192a42;--muted:#53657c;--line:#d9e1eb;--mint:#e5f7f3;--paper:#f3f5f9;--error:#ad281d;--lh:22px;--gutter:42px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+body.en .vi,body:not(.en) .en,[hidden]{display:none!important}
+h1,h2,p,pre{margin:0}
+button,textarea{font:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #c7d3e0;color:#2a405b;border-radius:8px;font-size:15px;font-weight:600;padding:9px 15px;line-height:1.35;white-space:nowrap}
+button:hover:not(:disabled){background:#eff6f8;border-color:#97afc1}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0b70c9;outline-offset:3px}
+svg{display:block}
+.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:3px solid #0d9488}
+.head,.brand,.lang,.goal,.task,.tools,.pane-head,.title,.led-state,.live,.summary-name,.exercise-top{display:flex;align-items:center}
+.head{gap:15px;padding:13px 0}
+.brand{gap:9px;font-weight:800;font-size:19px;letter-spacing:.4px;color:var(--dark)}
+.code{background:var(--accent);color:white;font-weight:700;font-size:14px;border-radius:6px;padding:3px 9px}
+h1{font-size:21px;line-height:1.25;letter-spacing:-.3px;flex:1}
+.lang button{font-size:14px;border-color:#bccbd6;padding:6px 13px;border-radius:0}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button[aria-pressed="true"],#run{background:var(--accent);border-color:var(--accent);color:white}
+.lang button[aria-pressed="true"]:hover,#run:hover{background:#066b64}
+main.wrap{margin-top:20px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #17335804}
+.goal{justify-content:space-between;gap:18px;padding:19px 21px}
+.task{gap:15px}
+.target{width:46px;height:46px;display:grid;place-items:center;flex:none;color:var(--accent);background:var(--mint);border-radius:12px}
+.target .ico{width:27px;height:27px}
+.task h2{font-size:19px;line-height:1.42;letter-spacing:-.25px}
+.task p{margin-top:3px;color:var(--muted);font-size:15px}
+.task b{color:var(--accent)}
+.tools{gap:9px;flex:none}
+#run{padding-inline:21px}
+.tools .ico{width:17px;height:17px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.pane{min-width:0;padding:0 17px 17px}
+.pane-head{height:59px;justify-content:space-between;gap:8px}
+.title{gap:9px;font-size:17px;line-height:1.3}
+.title .ico,.summary-name .ico{color:var(--accent);width:21px;height:21px}
+.mini{font-size:14px;gap:6px;padding:6px 10px;color:var(--accent);border-color:#c9deda}
+.mini .ico{height:16px;width:16px}
+code,.editor,textarea,.count-name{font-family:Consolas,"Cascadia Mono","Liberation Mono",monospace}
+code{color:#075d60;background:#eaf5f4;border-radius:4px;padding:.07em .29em;font-size:.95em}
+.editor,.device{height:366px;overflow:hidden;border:1px solid #ccd8e5;border-radius:9px}
+.editor{position:relative;display:flex;background:#fbfdff;--pad:16px;font-size:15px;line-height:var(--lh)}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #0d948820}
+.gutter{width:var(--gutter);flex:none;overflow:hidden;user-select:none;background:#eff4f9;border-right:1px solid #e1e8f1;color:#677d94;text-align:right;font-size:13px;padding:var(--pad) 0 60px}
+.gutter div{padding-right:10px;height:var(--lh)}
+.gutter .current{background:#ffedb9;color:#775108;font-weight:bold}
+.gutter .bad{background:#ffd9d5;color:var(--error);font-weight:bold}
+.codebox{position:relative;min-width:0;flex:1;overflow:hidden}
+#src,#paint{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:var(--pad) 13px;border:0;font:inherit;letter-spacing:0;tab-size:2;white-space:pre;overflow-wrap:normal;font-variant-ligatures:none}
+#paint{overflow:visible;pointer-events:none;color:#1c3454}
+#src{color:transparent;caret-color:#132f46;resize:none;background:transparent;outline:0;overflow:auto}
+#src::selection{background:#97c6ff85;color:transparent}
+#activeLine{position:absolute;height:var(--lh);left:0;right:0;background:#fff3cc;border-left:3px solid #e8ab22}
+#activeLine.bad{background:#fee8e5;border-color:#ca3024}
+.kw{color:#8741aa;font-weight:600}.fn{color:#006c85}.num{color:#ad4a11}.fixed{color:#164dab}.comment{color:#54816e}
+#problem{padding:10px 12px;background:#fff2ef;border:1px solid #f7c9c2;border-radius:8px;color:var(--error);font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+#copyMsg{color:var(--muted);margin-top:10px;font-size:14px}
+#status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+#status::before{content:"";width:8px;height:8px;border-radius:50%;background:#94a4b6}
+[data-state="run"] #status{color:#067457}
+[data-state="run"] #status::before{background:#10a579;box-shadow:0 0 0 4px #dcf8ef}
+[data-state="error"] #status{color:var(--error)}
+[data-state="error"] #status::before{background:var(--error)}
+[data-state="edit"] #status::before{background:#da9022}
+.device{display:flex;flex-direction:column;background:#f5f9fc}
+.stage{flex:1;min-height:0;display:grid;place-items:center;background-image:radial-gradient(circle,#d5e1ea 1px,transparent 1.2px);background-size:16px 16px;background-position:center}
+#board{display:block;width:100%;height:100%;min-height:0}
+.live{position:relative;min-height:64px;background:#fff;border-top:1px solid var(--line);padding:12px 16px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.led-state{gap:9px;font-weight:650;font-size:15px}
+.bulb{width:14px;height:14px;border-radius:50%;background:#c1cdd8;border:1px solid #8396a8;box-shadow:0 0 0 4px #f1f5f9}
+.lit .bulb{background:#ffcf29;border-color:#cf8701;box-shadow:0 0 0 4px #fff2c5,0 0 12px #fda6008c}
+#light{fill:#544a36}
+#shine{opacity:0}
+.lit #light{fill:#fff8a5}
+.lit #shine{opacity:1}
+#counter{flex:1;text-align:right;color:var(--muted);font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[data-state="run"] #counter{font-size:16px;color:#113953;font-weight:600}
+.count-name{color:#03695e;font-weight:bold}
+details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);margin:0 4px 3px 0;flex:none}
+details[open]>summary:after{transform:rotate(225deg);margin:4px 4px 0 0}
+.guide>details+details{border-top:1px solid #e3e9f1}
+.guide>details>summary{padding:15px 20px;font-weight:650;color:#233a55;border-radius:12px}
+summary:hover .summary-name{color:var(--accent)}
+.summary-name{gap:11px}
+.content{padding:0 26px 19px 52px;color:#344963;line-height:1.65;font-size:15px;overflow-wrap:anywhere}
+.content p+p,.content li+li{margin-top:8px}
+.steps{list-style:none;padding:0;margin:1px 0;counter-reset:n}
+.steps li{counter-increment:n;position:relative;padding-left:34px}
+.steps li::before{content:counter(n);left:0;top:0;position:absolute;width:24px;height:24px;border-radius:50%;text-align:center;font-size:14px;line-height:24px;font-weight:bold;background:var(--mint);color:#08685e}
+.content details{margin-top:14px}
+.content summary,.answer summary{width:fit-content;font-weight:650;gap:12px;color:#08746a}
+.content details p,.answer p{margin-top:10px}
+.exercise{padding:18px 21px;background:linear-gradient(100deg,#f0faf8,#fbfefd);border-color:#bddfd8}
+.exercise-top{gap:10px;color:#066a62;font-size:17px}
+.exercise p{font-size:15px;margin-top:7px}
+.exercise a{display:inline-block;color:#066a62;text-underline-offset:3px;margin-top:10px;font-weight:600;font-size:14px}
+.answer{margin-top:11px;font-size:15px}
+.answer[open] .show,.answer:not([open]) .conceal{display:none}
+footer.wrap{margin-top:16px;margin-bottom:25px;font-size:13px;line-height:1.6;color:#63768c}
+@media(max-width:1010px){
+ .goal{align-items:flex-start;gap:14px;flex-direction:column}.tools{margin-left:61px}.task h2{font-size:18px}
+ .editor{font-size:14px;--gutter:34px}.pane{padding:0 12px 12px}.title{font-size:16px}.lab{gap:12px}
+ .live{padding:10px 12px}.head{gap:11px}.wrap{width:calc(100% - 28px)}
+}
+@media(max-width:850px){
+ .lab{grid-template-columns:minmax(0,1fr)}.editor{font-size:15px;--gutter:40px}
+ .device{height:clamp(300px,69vw,390px)}.board-pane{grid-row:1}
+ .goal{padding:14px 16px}.head{flex-wrap:wrap;gap:8px 12px}.lang{margin-left:auto}
+ .wrap{width:min(660px,calc(100% - 24px))}main.wrap{margin-top:12px;gap:12px}
+ .pane-head{height:49px}.target{display:none}.tools{margin:0}.task p{font-size:14px}
+ .guide>details>summary{padding:14px}.content{padding:0 15px 16px}.exercise{padding:15px}
+}
+@media(max-width:620px){
+ .head{padding:10px 0}.brand svg{width:34px;height:34px}.brand{font-size:17px}.code{font-size:13px}h1{order:4;flex:0 0 100%;font-size:19px}
+ .tools{width:100%;gap:7px}.tools button,#run{flex:1;padding:9px 5px;font-size:14px;gap:5px}
+ .task h2{font-size:17px}.pane{padding:0 10px 10px}.title{font-size:15px;gap:6px}
+ .editor{font-size:clamp(12px,3.25vw,15px);--lh:20px;--pad:11px;height:336px;--gutter:30px}
+ .gutter{font-size:12px}.gutter div{padding-right:6px}#src,#paint{padding-inline:7px}
+ .live{gap:8px;min-height:56px}.led-state,#counter,[data-state="run"] #counter{font-size:13px}
+ #status{font-size:12px}.device{height:clamp(243px,70vw,340px)}.guide>details>summary{font-size:15px}
+ .goal{position:relative}.tools{scroll-margin-top:8px}
+ #src{scroll-margin-block:65px}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 14px)}.tools button .ico:not(#run .ico){display:none}.goal{padding:12px}
+ .title .ico{display:none}.tools button,#run{font-size:13px}
+}
+@media(forced-colors:active){#src{color:CanvasText}#paint{visibility:hidden}#src::selection{color:HighlightText;background:Highlight}}
+
+.hide{display:none!important}
+main.wrap>*{min-width:0}
+.pane-foot,.bar,.pin-label{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.pane-foot{padding-top:13px;justify-content:space-between}
+.pane-foot select{flex:1;min-width:110px;width:auto;font-size:14px;max-width:100%}
+.pane-foot button,.bar button,.rw button,.extra button:not(.close){font-size:14px;padding:7px 11px}
+.bar{padding:12px 16px;gap:10px 19px}
+label{margin:0}
+.inline{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.35}
+input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.bar select{width:auto}.bar .real{margin-left:auto}
+select,input:not([type=checkbox]){color:var(--ink);font-size:14px;padding:7px 9px}
+select{cursor:pointer}
+#status{font-weight:600}
+#counter{font-variant-numeric:tabular-nums}
+#sim .live{padding:10px 14px;gap:10px}
+#sim .live .pin-label{font-size:14px;font-weight:600;gap:7px;color:#2f526d;justify-content:end}
+#sim .live .led-state{font-size:14px}
+.externalLamp{width:14px;height:14px;border:1px solid #8196ac;border-radius:50%;background:#c4cfda;box-shadow:0 0 0 3px #eef3f7}
+.pin-label strong{font-weight:650;color:#03665f}
+.mini{font-weight:600}
+.brand svg text,#board text{font-family:Arial,sans-serif}
+#sim .device{position:relative}
+#sim #shine{opacity:var(--glow,0)}
+#sim #light{fill:var(--lens,#544a36)}
+#sim .bulb{background:var(--lamp,#c1cdd8)}
+#pushb{flex:1;color:#603c00;border:1px solid #dda037;background:#ffdb87;box-shadow:0 2px 0 #d9952a;touch-action:none;user-select:none;min-height:37px;padding:6px 12px}
+#pushb.down{transform:translateY(2px);box-shadow:none;background:#f0b93f}
+#pressValue{min-width:5.3em;text-align:right;color:#815512;font-size:14px;font-weight:650}
+#rlog:empty,#cmsg:empty,#copyMsg:empty,#msg:empty,#wiringWarning:empty{display:none}
+#cmsg,#copyMsg,#wiringWarning,#msg{margin-top:9px;overflow-wrap:anywhere;font-size:14px}
+#copyMsg{color:var(--accent)}
+#src{font-size:inherit;font-family:inherit}
+#paint,#src{padding-inline:11px}
+#paint{width:max-content}
+.gutter .el{background:#ffd9d5;color:#ad281d;font-weight:700}
+#activeLine{z-index:0}
+#paint{z-index:1}
+#src{z-index:2}
+#pane_blocks{min-height:366px}
+.tabs{margin:0;gap:0;display:inline-flex}
+.tabs button{border:1px solid var(--line);color:#365476;padding:7px 10px;font-size:14px;border-radius:7px 0 0 7px}
+.tabs button+button{border-radius:0 7px 7px 0;border-left:0}
+.tabs button.on{color:white;background:#087f77;border-color:#087f77}
+.extra{padding:0 20px 18px;line-height:1.56;font-size:15px;overflow-wrap:anywhere;min-width:0}
+.extra p,.extra h3,.extra ul,.extra ol{margin:8px 0}
+.extra h3,.extra h4{color:#173a58}
+.extra .grid{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.grid label{margin-bottom:5px}
+.extra summary{display:inline-flex;color:#08766e;padding:4px 1px;font-size:14px;margin-top:6px}
+.guide>details>summary{font-size:16px;color:#233a55}
+.circuit{background:#f8fbfd;border-radius:10px;border:1px solid #dbe4ee;padding:12px}
+.circuit h3{margin:0 0 5px;font-size:15px}
+.circuit svg{margin:auto;width:100%;max-width:500px;display:block}
+.circuit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px;margin-top:16px}
+.circuit p{font-size:14px;color:#475d73}
+.circuit.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+#regs{overflow:auto}
+.regrow{min-width:510px}
+#cv{height:auto}
+#tiles{margin:10px 0}
+.skels{overflow:auto}
+#uploadPanel{scroll-margin-top:8px}
+#uploadPanel .summary-name .ico{color:#1d6caa}
+#rlog{white-space:pre-wrap;min-height:64px;background:#102a45;border-radius:9px;padding:12px 14px;color:white;margin-top:10px;max-height:260px;overflow:auto;font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+#rprog{width:100%;height:12px;margin-top:14px;accent-color:var(--accent)}
+#rbtn{background:#12639a;color:white}
+#rbtn:hover{background:#0d517f}
+#btype{max-width:370px}
+#modal{z-index:20}
+.mbox{max-width:1060px}
+.mh{gap:12px}
+.mh b{font-size:19px!important}
+#modal .note,#legend,#binfo{margin:8px 0}
+.schema-window{overflow:auto}
+#fsvg{min-width:780px;background:#f8fbfd;border-radius:9px;margin:10px 0}
+#fsvg .blk:focus-visible>rect:first-child{stroke:#0b70c9;stroke-width:4}
+#fsvg text{font-family:system-ui,Arial,sans-serif}
+#binfo{background:#f0f9f7;border:1px solid #c3e6e1;padding:10px;border-radius:8px;min-height:45px}
+#exps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr))}
+.exp{margin:0;padding:12px 16px}
+.exp h3{margin-top:0}
+code{overflow-wrap:anywhere}
+@media(max-width:1010px){.bar .real{margin-left:0}.bar{gap:9px}.pane-foot{gap:8px}}
+@media(max-width:850px){.bar{padding:12px}.extra{padding:0 15px 15px}.circuit.big{grid-template-columns:1fr}.pane-foot{padding-top:10px}}
+@media(max-width:620px){#sim .live{padding:8px 11px;gap:6px}#sim .live .led-state,#sim .live .pin-label{font-size:12px}
+ .push{gap:10px 12px}.bar button{font-size:13px;padding:7px}.bar select{padding:7px}
+ .step{grid-template-columns:30px minmax(0,1fr);gap:8px}.step .no{width:27px;height:27px;font-size:14px}
+ .inline,#pressValue{font-size:13px}.rw .k{min-width:78px}.mh b{font-size:15px!important}
+ #modal{padding:7px}.mbox{padding:11px}.extra .row button{max-width:100%;white-space:normal}.guide>details>summary{padding:14px;font-size:15px}}
+
+</style>
+<style id="eiw-mobile-nav">
+@media screen{
+ html{scroll-padding-top:112px}
+ body>header{position:sticky;top:0;z-index:20}
+ header .head{padding-block:7px;gap:10px}
+ .lab-back,#eiw-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 14px/1.2 system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:#00665e}
+ #eiw-return a{background:#00796e;color:white;padding:0 12px;border-radius:9px;gap:5px}
+ #eiw-return a:before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+ #eiw-return a:hover{background:#005d55}
+ .head a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+ @media(max-width:960px){
+  header .head{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"brand code lang home" "title title title back";gap:3px 8px}
+  .head .brand{grid-area:brand;font-size:0;gap:0}
+  .head .code{grid-area:code;justify-self:start}
+  .head .lang{grid-area:lang}
+  .head h1{grid-area:title;font-size:16px;margin:0}
+  .head #eiw-return{grid-area:home;justify-self:end}
+  .head .lab-back{grid-area:back;justify-self:end;min-height:36px}
+  .head .lang button{min-height:40px;padding-inline:10px}
+ }
+ @media(max-width:390px){
+  header .head{gap:3px 5px}
+  .head .lang button{padding-inline:7px}
+  .head .code{font-size:12px;padding:3px 5px}
+  .head #eiw-return a{font-size:13px;padding-inline:8px}
+  .head h1{font-size:15px}
+ }
+}
+</style>
+<style id="eiw-compact">@media print{#eiw-return,.lab-back{display:none}}</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="target" viewBox="0 0 24 24"><path d="M21.4 10a9.5 9.5 0 1 1-7.3-7.3M17.5 11.4A5.6 5.6 0 1 1 12.6 6.5M12 12l5-5m0 0V4l4-3v3h3l-4 3z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1.5-.9l14 8a1 1 0 0 1 0 1.8l-14 8A1 1 0 0 1 5 20Z" fill="currentColor"/></symbol>
+ <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="currentColor"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .9 8"/></symbol>
+ <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+ <symbol id="steps" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M2 5l2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+ <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 17 2l5 5L9 20l-7 2zm10-10 5 5M4 15l5 5"/></symbol>
+</svg>
+<header><div class="wrap head">
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg>EIW</div>
+ <span class="code">MCU_02</span>
+ <h1><span class="vi">Nút nhấn và điều kiện if/else</span><span class="en">Push button and if/else</span></h1>
+ <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<a class="lab-back vi" href="./index.html?topic=mcu">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/index.html?topic=mcu">← All labs</a>
+<div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+</div></header>
+<main class="wrap">
+ <section class="goal card" aria-labelledby="objective">
+  <div class="task"><div class="target"><svg class="ico" aria-hidden="true"><use href="#target"/></svg></div>
+<div id="objective"><div id="lessonGoal"><h2><span class="vi">Giữ nút để <b>bật LED L</b>, thả nút để <b>tắt đèn</b>.</span><span class="en">Hold the button to <b>turn L on</b>. Release it to <b>turn L off</b>.</span></h2>
+<p><span class="vi">Bấm Chạy rồi thử nút ảo. Sau đó đảo hai lệnh trong <b>if / else</b>.</span><span class="en">Press Run and try the button. Then swap the two writes in <b>if / else</b>.</span></p></div><div id="sampleGoal" hidden></div>
+   </div>
+  </div>
+  <div class="tools">
+   <button id="run"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+   <button id="stop" disabled><svg class="ico" aria-hidden="true"><use href="#square"/></svg><span class="vi">Dừng</span><span class="en">Stop</span></button>
+   <button id="reset"><svg class="ico" aria-hidden="true"><use href="#reset-icon"/></svg><span class="vi">Đặt lại</span><span class="en">Reset</span></button>
+  </div>
+ </section>
+ <div class="lab">
+  <section class="card pane" aria-labelledby="editorName">
+   <div class="pane-head">
+    <h2 class="title" id="editorName"><svg class="ico" aria-hidden="true"><use href="#code-icon"/></svg><span class="vi">Mã Arduino</span><span class="en">Arduino sketch</span></h2>
+    <button class="mini" id="copy"><svg class="ico" aria-hidden="true"><use href="#copy-icon"/></svg><span class="vi">Chép mã</span><span class="en">Copy code</span></button>
+   </div>
+<div id="pane_code">
+   <div class="editor">
+    <div class="gutter" id="gut" aria-hidden="true"></div>
+    <div class="codebox">
+     <div id="activeLine" hidden></div><pre id="paint" aria-hidden="true"></pre>
+<textarea id="src" aria-labelledby="editorName" aria-describedby="cmsg" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" translate="no"></textarea>
+    </div>
+   </div>
+</div>
+
+<div class="pane-foot"><label class="inline" for="tpl"><span class="vi">Mẫu</span><span class="en">Example</span></label><select id="tpl" aria-label="Mẫu / Example" onchange="loadTplCode(this.value)"><option value="hold" data-vi="Bấm thì sáng" data-en="Press = light">Bấm thì sáng</option><option value="inv" data-vi="Đảo ngược" data-en="Inverted">Đảo ngược</option><option value="speed" data-vi="Bấm để nháy nhanh" data-en="Press to blink fast">Bấm để nháy nhanh</option><option value="miss" data-vi="Bấm nhanh bị lỡ (delay)" data-en="Quick press missed (delay)">Bấm nhanh bị lỡ (delay)</option><option value="nopull" data-vi="Quên INPUT_PULLUP" data-en="Forgot INPUT_PULLUP">Quên INPUT_PULLUP</option><option value="ext5v" data-vi="Nút nối 5 V" data-en="Button to 5 V">Nút nối 5 V</option><option value="swap" data-vi="Hai đèn đổi chỗ" data-en="Two LEDs swap">Hai đèn đổi chỗ</option><option value="empty" data-vi="Ô trống để tự viết" data-en="Empty to write yourself">Ô trống để tự viết</option></select><button onclick="verify()"><span class="vi">Kiểm tra</span><span class="en">Verify</span></button></div>
+<div id="cmsg" role="alert"></div><p id="copyMsg" role="status"></p>
+  </section>
+  <section class="card pane board-pane" id="sim" data-state="ready" aria-labelledby="boardName">
+   <div class="pane-head">
+    <h2 class="title" id="boardName"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Bo ảo · Uno R3</span><span class="en">Virtual board · Uno R3</span></h2>
+    <span id="status" role="status"></span>
+   </div>
+   <div class="device">
+    <div class="stage">
+     <svg id="board" viewBox="0 0 536 314" role="img" aria-labelledby="boardLabel" xmlns="http://www.w3.org/2000/svg">
+      <title id="boardLabel">Arduino Uno R3 · LED L · D13</title>
+      <defs>
+       <linearGradient id="pcb" x2=".7" y2="1"><stop stop-color="#138d99"/><stop offset=".5" stop-color="#087d88"/><stop offset="1" stop-color="#066673"/></linearGradient>
+       <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f7fafc"/><stop offset=".1" stop-color="#c3ceda"/><stop offset=".48" stop-color="#e1e8ee"/><stop offset=".8" stop-color="#aabac9"/><stop offset="1" stop-color="#8397ad"/></linearGradient>
+       <linearGradient id="plastic" x2="0" y2="1"><stop stop-color="#455566"/><stop offset=".23" stop-color="#263545"/><stop offset="1" stop-color="#132233"/></linearGradient>
+       <radialGradient id="aura"><stop stop-color="#fffa96"/><stop offset=".35" stop-color="#ffd725" stop-opacity=".94"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+       <pattern id="legs" width="13" height="8" patternUnits="userSpaceOnUse"><rect x="3" width="6" height="8" rx="1" fill="url(#steel)"/></pattern>
+       <pattern id="contacts" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#273746"/><rect x="3" y="3" width="9" height="9" fill="#0c1728" stroke="#53636f" rx="1.3"/><rect x="5" y="5" width="5" height="5" fill="#101d29" stroke="#af9658" stroke-width=".9"/></pattern>
+       <pattern id="vents" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="3" height="4" fill="#d2dce4"/></pattern>
+       <path id="outline" d="M112 21H465L479 35V120L486 127V252L473 265V280L463 290H112Q102 290 102 280V31Q102 21 112 21Z"/>
+       <g id="mount"><circle r="10" fill="#255d64"/><circle r="8.5" fill="url(#steel)"/><circle r="5.7" fill="#eaf1f6" stroke="#8aa7b7" stroke-width="2"/></g>
+       <g id="cap"><circle cy="3" r="14" fill="#093f49"/><circle r="13" fill="#25303a"/><circle r="11" fill="url(#steel)"/><path d="M-8 6a10 10 0 0 1 0-12" stroke="#7c91a7" stroke-width="2.4" fill="none"/><path d="M0-7V7M-6-3 6 3M-6 3 6-3" stroke="#8193a6"/></g>
+       <g id="smd"><rect width="15" height="6" rx="1" fill="url(#steel)"/><rect x="3" width="9" height="6" fill="#34404c"/></g>
+       <g id="icsp"><rect x="-3" y="-4" width="26" height="37" rx="2" fill="#073f4c" stroke="#9dd5d4"/><path d="M2 2h5v5H2zm11 0h5v5h-5zM2 12h5v5H2zm11 0h5v5h-5zM2 22h5v5H2zm11 0h5v5h-5z" fill="#f0c374" stroke="#a77936"/></g>
+       <filter id="shade" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <g font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#efffff">
+       <use href="#outline" y="8" filter="url(#shade)" fill="#102e42" opacity=".24"/>
+       <use href="#outline" y="4" fill="#07525e"/>
+       <use href="#outline" fill="url(#pcb)" stroke="#096877" stroke-width="1.5"/>
+       <g stroke="#96dcda" stroke-width="1.3" fill="none" opacity=".2">
+        <path d="M150 55h20l20 20v37l-21 21m-11-80h14l23 21v45l-23 23M263 46v37l-15 15v48l21 21v35m5-154v38l-17 17v34l23 23v44m10-160v46l-24 22v25l24 24v42m9-162v52l-22 22v20l26 26v42M240 276v-24l-24-24v-41l32-34m-16 122v-22l-22-22v-46l25-25M242 239h-12v-41l30-28m158 105v-25l36-36v-19m-51 82v-26l42-42v-28l-19-19h-31M438 52V95l19 19v43m-9-106v39l19 19v25M163 148h24l15 15h23m-65-10h24l15 15h26m-88 6h37l11 11v26m-53-30h36l10 10v26"/>
+        <path d="M382 49v42l-17 17h-34l-11 11v46l9 9v26m43-154v39l-18 17h-32l-11 11v56l10 10v22m75-155v54l16 16h17l12 13v40m-32-121v48l13 13h13l12 12v45"/>
+       </g>
+       <use href="#mount" x="139" y="202"/><use href="#mount" x="464" y="68"/><use href="#mount" x="457" y="250"/><use href="#mount" x="161" y="38"/>
+       <!-- Digital headers and the D13 to L signal path -->
+       <g fill="#152534">
+        <rect x="178" y="28" width="154" height="21" rx="3"/><rect x="343" y="28" width="124" height="21" rx="3"/>
+        <rect x="208" y="266" width="124" height="21" rx="3"/><rect x="358" y="266" width="94" height="21" rx="3"/>
+       </g>
+       <g fill="url(#contacts)">
+        <rect x="180" y="30" width="150" height="15"/><rect x="345" y="30" width="120" height="15"/>
+        <rect x="210" y="270" width="120" height="15"/><rect x="360" y="270" width="90" height="15"/>
+       </g>
+       <rect x="241" y="31" width="13" height="13" rx="2" stroke="#ffe178" stroke-width="2" fill="none"/>
+       <g font-size="10" font-weight="bold">
+        <g font-size="7.5"><text transform="translate(189 60) rotate(-90)">SCL</text><text transform="translate(204 61) rotate(-90)">SDA</text><text transform="translate(219 63) rotate(-90)">AREF</text><text transform="translate(234 61) rotate(-90)">GND</text></g>
+        <text x="247" y="62" fill="#ffe791" font-size="13">13</text>
+        <text x="262" y="61">12</text><text x="277" y="61">11</text><text x="292" y="61">10</text><text x="307 322" y="61">98</text>
+        <text x="352 367 382 397 412 427 442 457" y="61">76543210</text>
+        <text x="360" y="78" letter-spacing=".9" font-size="9">DIGITAL (PWM~)</text>
+        <text x="276" y="262" letter-spacing="1">POWER</text><text x="405" y="262" letter-spacing="1">ANALOG IN</text>
+       </g>
+       <!-- USB, reset button and barrel jack -->
+       <rect x="111" y="30" width="35" height="31" rx="4" fill="url(#steel)" stroke="#526b79"/>
+       <path d="M113 34h4m22 0h4m-30 23h4m22 0h4" stroke="#455665" stroke-width="3"/>
+       <circle cx="128.5" cy="46" r="10" fill="#7b1923"/><circle cx="128.5" cy="44" r="9" fill="#e84640" stroke="#a3292e"/>
+       <text x="129" y="73" font-size="9">RESET</text>
+       <g transform="translate(72,103)">
+        <rect y="5" width="85" height="66" rx="5" fill="#073c4f" opacity=".55"/>
+        <rect width="85" height="66" rx="5" fill="url(#steel)" stroke="#8296a8"/>
+        <rect x="4" y="6" width="78" height="54" rx="3" fill="none" stroke="#f7fbff" stroke-opacity=".75"/>
+        <path d="M0 2v62m6-62v62" stroke="#718599" stroke-width="2"/>
+        <rect x="25" y="12" width="16" height="5" rx="1.5" fill="#546779"/><rect x="25" y="49" width="16" height="5" rx="1.5" fill="#546779"/>
+        <path d="M57 8v50m6-49v48" stroke="#61778a" stroke-width="1" opacity=".6"/>
+        <text x="35" y="36" font-weight="bold" font-size="11" fill="#607387">USB</text>
+       </g>
+       <g transform="translate(88 232)">
+        <rect x="2" y="4" width="73" height="46" rx="4" fill="#064452"/>
+        <rect width="74" height="46" rx="4" fill="url(#plastic)" stroke="#122333"/>
+        <rect x="1" y="1" width="16" height="44" rx="2" fill="#1a2736"/>
+        <path d="M4 5h9m9 2h42M22 39h42" stroke="#556271" stroke-width="2"/>
+        <path d="M49 15h12v17H49Z" fill="#0d1722"/>
+       </g>
+       <use href="#cap" x="185" y="228"/><use href="#cap" x="185" y="261"/>
+       <use href="#smd" x="168" y="180"/><use href="#smd" x="168" y="191"/>
+       <use href="#smd" x="202" y="111"/><use href="#smd" x="202" y="121"/>
+       <use href="#smd" x="236" y="146"/><use href="#smd" x="236" y="157"/>
+       <use href="#icsp" x="450" y="143"/>
+       <g transform="translate(194 149) rotate(45)">
+        <rect x="-22" y="-16" width="44" height="32" fill="url(#vents)"/><rect x="-21" y="-15" width="42" height="30" transform="rotate(90)" fill="url(#vents)"/>
+        <rect x="-16" y="-16" width="32" height="32" fill="url(#plastic)" rx="2"/>
+        <circle cx="-11" cy="-11" r="2" fill="#718695"/>
+       </g>
+       <rect x="216" y="184" width="17" height="47" rx="8" fill="url(#steel)" stroke="#7a99ad"/>
+       <path d="M220 192v30" stroke="white" stroke-width="2"/>
+       <g transform="translate(254 185)">
+        <rect x="-3" y="4" width="187" height="50" rx="4" fill="#034856"/>
+        <rect width="182" height="49" fill="url(#legs)"/>
+        <rect x="-2" y="6" width="186" height="37" rx="3" fill="#121c29"/>
+        <rect y="6" width="182" height="34" rx="3" fill="url(#plastic)"/>
+        <circle cx="10" cy="16" r="3" fill="#0b1520"/><path d="M1 17a6 6 0 0 1 0 12" fill="#0e1c27"/>
+        <text x="91" y="27" font-family="Consolas,monospace" font-size="13" letter-spacing="1" fill="#e0e8ed">ATmega328P</text>
+       </g>
+       <g transform="translate(318 129)" fill="none" stroke="#f1ffff" stroke-width="4.3">
+        <path d="M0 0C-10-14-15-18-23-18a18 18 0 1 0 0 36C-8 18 8-18 23-18a18 18 0 1 1 0 36C15 18 10 14 0 0Z"/>
+        <path d="M-31 0h15M16 0h15M23-7v14" stroke-width="3"/>
+       </g>
+       <rect x="371" y="110" width="61" height="37" rx="7" fill="#edfafa"/>
+       <text x="401.5" y="136" font-weight="bold" font-size="22" fill="#087786">UNO</text>
+       <text x="402" y="163" letter-spacing="2" font-weight="700">R3</text>
+       <text x="319" y="163" letter-spacing="1.3" font-weight="bold">ARDUINO</text>
+       <path d="M247 66v10l-15 15h-15" stroke="#ffe089" stroke-width="2.3" fill="none"/>
+       <g transform="translate(205 91)">
+        <circle r="16.5" fill="#035662" stroke="#c1f7ec" stroke-width="1.2"/>
+        <circle r="11.5" stroke="#eabb48" stroke-width="2" fill="#1c3546"/>
+        <circle id="shine" r="36" fill="url(#aura)"/>
+        <circle id="light" r="9.2"/>
+        <ellipse cx="-2.8" cy="-3.5" rx="4" ry="2.2" fill="white" opacity=".29"/>
+       </g>
+       <path d="M87 91H187" stroke="#0a4757" stroke-width="4"/>
+       <path d="M87 91H187" stroke="#f3ca58" stroke-width="2"/>
+       <rect x="15" y="75" width="78" height="31" rx="8" fill="#fff7d9" stroke="#e7b743"/>
+       <text x="54" y="96" font-size="16" font-weight="700" fill="#724a00">LED L</text>
+      </g>
+<g id="pinMarks" pointer-events="none"></g>
+     </svg>
+    </div>
+    <div class="live"><span class="led-state"><span class="bulb" aria-hidden="true"></span><span id="led"></span></span>
+<div class="pin-label"><strong id="buttonState"></strong><span class="externalLamp" id="externalLamp"></span><span id="externalName"></span></div>
+    </div>
+   </div>
+<div class="pane-foot push"><button id="pushb" aria-pressed="false"><span class="vi">Bấm giữ</span><span class="en">Hold button</span></button><label class="inline"><input type="checkbox" id="lockb"><span class="vi">Khóa nút</span><span class="en">Lock button</span></label><span id="pressValue"></span></div>
+  </section>
+ </div>
+<div class="card bar">
+
+<label class="inline"><span class="vi">Tốc độ</span><span class="en">Speed</span><select id="spd" style="width:auto"><option value="0.25">0.25x</option><option value="1" selected>1x</option><option value="4">4x</option></select></label>
+<label class="inline"><input id="auto" type="checkbox"><span class="vi">Tự chạy khi sửa mã</span><span class="en">Run on edit</span></label><span id="dirty" class="hide badge"><span class="vi">Chưa chạy</span><span class="en">Not run yet</span></span>
+<button onclick="openSchem()"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Sơ đồ bo</span><span class="en">Board diagram</span></button>
+<button class="real" onclick="showPanel('uploadPanel')"><span class="vi">Nạp qua USB</span><span class="en">USB upload</span></button>
+</div>
+<div id="msg" role="status"></div>
+<section class="guide card">
+<details id="guide"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#steps"/></svg><span class="vi">Hướng dẫn từng bước</span><span class="en">Step-by-step guide</span></span></summary><div class="extra"><ol class="steps"><li><span class="vi">Bấm Chạy rồi giữ nút ảo. Quan sát đèn L và mức điện áp tại D2.</span><span class="en">Press Run and hold the virtual button. Watch L and the level on D2.</span></li><li><span class="vi">Thả nút. Với INPUT_PULLUP, chân D2 trở về HIGH. Đèn L tắt.</span><span class="en">Release the button. With INPUT_PULLUP, D2 returns to HIGH and L turns off.</span></li><li><span class="vi">Đổi HIGH và LOW trong hai lệnh digitalWrite rồi bấm Chạy lại.</span><span class="en">Swap HIGH and LOW in the two digitalWrite calls and press Run again.</span></li></ol><details><summary><span class="vi">Chuẩn bị và thực hành trên bo thật</span><span class="en">Preparing and using a real board</span></summary><div class="step"><div class="no">0</div><div><h3><span class="vi">Ôn lại và chuẩn bị</span><span class="en">Recap and gear</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi">Bài 1 bạn đã làm: <b>ra lệnh</b> cho chân (OUTPUT) bật tắt đèn. Bài này làm ngược lại: để chân <b>lắng nghe</b> (INPUT) rồi quyết định.</span><span class="en">In lesson 1 you gave <b>orders</b> to a pin (OUTPUT) to switch a LED. This lesson goes the other way: let a pin <b>listen</b> (INPUT) and then decide.</span></li><li><span class="vi">Với bo thật cần thêm: 1 <b>nút nhấn</b> (loại 4 chân hoặc 2 chân) và 2 dây cắm. Nếu chưa có, cứ làm trên bo ảo trước, không mất gì cả.</span><span class="en">For a real board add: 1 <b>push button</b> (4-pin or 2-pin) and 2 jumper wires. If you have none yet, start on the virtual board first, you lose nothing.</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Chưa cần mắc dây nào để làm Bước 1 đến Bước 4.</span><span class="en">No wiring needed yet for Steps 1 to 4.</span></div></div></div><div class="step"><div class="no">1</div><div><h3><span class="vi">Hiểu ngõ vào: chân chỉ đọc được HIGH hoặc LOW</span><span class="en">Understand inputs: a pin only reads HIGH or LOW</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi">Chân <b>OUTPUT</b>: chip ra lệnh, chân thành 5 V hoặc 0 V.</span><span class="en">An <b>OUTPUT</b> pin: the chip commands it to be 5 V or 0 V.</span></li><li><span class="vi">Chân <b>INPUT</b>: chip chỉ <b>đo</b> điện áp bên ngoài. Trên 3 V đọc là <b>HIGH</b> (1), dưới 1,5 V đọc là <b>LOW</b> (0).</span><span class="en">An <b>INPUT</b> pin: the chip only <b>measures</b> the outside voltage. Above 3 V it reads <b>HIGH</b> (1), below 1.5 V it reads <b>LOW</b> (0).</span></li><li><span class="vi">Lệnh đọc: <code>digitalRead(2)</code> cho kết quả HIGH hoặc LOW tại thời điểm đó.</span><span class="en">The read command: <code>digitalRead(2)</code> gives HIGH or LOW at that moment.</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Một chân INPUT mà không nối vào đâu cả gọi là <b>thả nổi</b>: điện áp không xác định, đọc ra lung tung. Vì vậy ta luôn phải "kéo" chân về một mức rõ ràng bằng điện trở. Đây là điều quan trọng nhất của bài này.</span><span class="en">An INPUT pin connected to nothing is <b>floating</b>: its voltage is undefined and reads randomly. So we always "pull" the pin to a clear level with a resistor. This is the most important idea of the lesson.</span></div></div></div><div class="step"><div class="no">2</div><div><h3><span class="vi">Mắc nút bấm vào bo</span><span class="en">Wire the button to the board</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi">Nút 4 chân: hai chân cùng cạnh luôn nối sẵn với nhau. Hãy dùng hai chân <b>chéo nhau</b> (một ở trên trái, một ở dưới phải) để chắc chắn là hai đầu của công tắc.</span><span class="en">A 4-pin button: the two pins on the same side are already joined. Use two pins <b>diagonally</b> opposite (top-left and bottom-right) so you are sure they are the two ends of the switch.</span></li><li><span class="vi">Một chân nút &rarr; chân <b>D2</b> của bo.</span><span class="en">One button pin &rarr; board pin <b>D2</b>.</span></li><li><span class="vi">Chân nút còn lại &rarr; chân <b>GND</b> của bo. Không cần điện trở: bo đã có sẵn điện trở kéo lên bên trong chip (bật bằng <code>INPUT_PULLUP</code> ở Bước 3).</span><span class="en">The other button pin &rarr; board pin <b>GND</b>. No resistor needed: the chip has a built-in pull-up resistor (enabled by <code>INPUT_PULLUP</code> in Step 3).</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Hình "Mạch nút bấm" ở mục Sơ đồ nối dây vẽ đúng cách mắc này. Thả nút: điện trở kéo lên đưa chân D2 lên 5 V. Bấm nút: chân D2 nối thẳng xuống GND = 0 V.</span><span class="en">The "Push button circuit" drawing in the Virtual board area shows exactly this wiring. Released: the pull-up takes pin D2 to 5 V. Pressed: pin D2 is tied straight to GND = 0 V.</span></div><details><summary><span class="vi">Nếu không được thì sao?</span><span class="en">If it does not work?</span></summary><span class="vi">Kiểu mắc thứ hai (nút nối 5 V và điện trở 10 k&Omega; kéo xuống) cũng dùng được: chọn trong khu Thông số, rồi nhớ đổi chương trình cho khớp (xem Thí nghiệm 6).</span><span class="en">A second wiring (button to 5 V plus a 10 k&Omega; pull-down) works too: choose it in Parameters, then remember to adapt the program (see Experiment 6).</span></details></div></div><div class="step"><div class="no">3</div><div><h3><span class="vi">Viết phần chuẩn bị trong setup()</span><span class="en">Write the preparation in setup()</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi">Trên cùng, đặt tên cho hai chân: <code>#define BTN 2</code> và <code>#define LED 13</code>.</span><span class="en">At the top, name the two pins: <code>#define BTN 2</code> and <code>#define LED 13</code>.</span></li><li><span class="vi">Trong <code>setup()</code> viết <code>pinMode(BTN, INPUT_PULLUP);</code>: chân nút là ngõ vào, bật điện trở kéo lên.</span><span class="en">Inside <code>setup()</code> write <code>pinMode(BTN, INPUT_PULLUP);</code>: the button pin is an input with the pull-up on.</span></li><li><span class="vi">Vẫn trong <code>setup()</code> viết <code>pinMode(LED, OUTPUT);</code> như bài 1.</span><span class="en">Still in <code>setup()</code> write <code>pinMode(LED, OUTPUT);</code> like lesson 1.</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Chọn mẫu "Ô trống" trong hộp Chương trình mẫu rồi tự gõ, hoặc chọn mẫu "Bấm thì sáng" để xem bài làm hoàn chỉnh.</span><span class="en">Pick the "Empty" sample and type it yourself, or pick "Press = light" to see the finished program.</span></div></div></div><div class="step"><div class="no">4</div><div><h3><span class="vi">Viết câu hỏi if / else trong loop()</span><span class="en">Write the if / else question in loop()</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi">Trong <code>loop()</code> hỏi bo: <code>if (digitalRead(BTN) == LOW) { ... }</code> nghĩa là "<b>nếu</b> nút đang bấm thì làm các lệnh trong { }".</span><span class="en">Inside <code>loop()</code> ask the board: <code>if (digitalRead(BTN) == LOW) { ... }</code> meaning "<b>if</b> the button is pressed then do the commands inside { }".</span></li><li><span class="vi">Viết thêm <code>else { ... }</code> ngay sau dấu } để nói "<b>nếu không</b> thì làm việc này".</span><span class="en">Add <code>else { ... }</code> right after the } to say "<b>otherwise</b> do this".</span></li><li><span class="vi">Vì sao <code>== LOW</code>? Nút nối GND nên lúc bấm chân xuống 0 V. Chú ý <b>hai dấu bằng ==</b> để so sánh.</span><span class="en">Why <code>== LOW</code>? The button ties the pin to GND so pressed means 0 V. Note the <b>double equals ==</b> for comparing.</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Ô mã cho thấy dòng lệnh đang chạy tô vàng. Bo ảo chạy ngay: bấm giữ nút ảo và nhìn đèn L.</span><span class="en">The code box highlights the running line in yellow. The virtual board runs at once: hold the virtual button and watch LED L.</span></div><details><summary><span class="vi">Nếu không được thì sao?</span><span class="en">If it does not work?</span></summary><span class="vi">Báo lỗi dòng có <code>if</code>: kiểm tra dấu ngoặc tròn ( ) bao quanh điều kiện và dấu { } sau nó. Hay quên nhất: chỉ gõ một dấu = thay vì hai.</span><span class="en">Error on the <code>if</code> line: check the round ( ) around the condition and the { } after it. Most often forgotten: typing one = instead of two.</span></details></div></div><div class="step"><div class="no">5</div><div><h3><span class="vi">Kiểm tra lỗi rồi nạp xuống bo</span><span class="en">Check for errors, then upload to the board</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi"><b>Cách A (khuyên dùng):</b> bấm <b>"Nạp xuống bo thật"</b> (Chrome hoặc Edge). Chọn cổng của bo rồi chờ thanh tiến trình chạy hết.</span><span class="en"><b>Route A (recommended):</b> press <b>"Upload to the real board"</b> (Chrome or Edge). Choose the board port and wait for the progress bar.</span></li><li><span class="vi"><b>Cách B:</b> bấm Tải file .hex rồi nạp bằng công cụ khác, hoặc chép mã sang Arduino IDE.</span><span class="en"><b>Route B:</b> press Download .hex and flash it with another tool, or copy the code into the Arduino IDE.</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Đèn L trên bo sáng khi bạn giữ nút và tắt khi thả.</span><span class="en">LED L on the board lights while you hold the button and goes off when you release it.</span></div><details><summary><span class="vi">Nếu không được thì sao?</span><span class="en">If it does not work?</span></summary><span class="vi">Không phản ứng: kiểm tra dây nút ở D2 và GND, và dòng <code>pinMode(BTN, INPUT_PULLUP)</code>. Phản ứng ngược (thả mới sáng): bạn đã đổi chỗ hai nhánh hoặc nút mắc kiểu 5 V.</span><span class="en">No reaction: check the button wires at D2 and GND, and the <code>pinMode(BTN, INPUT_PULLUP)</code> line. Reversed reaction (lights when released): the branches are swapped or the button is wired to 5 V.</span></details></div></div><div class="step"><div class="no">6</div><div><h3><span class="vi">Thay đổi và quan sát</span><span class="en">Change things and observe</span></h3><h4><span class="vi">Việc cần làm</span><span class="en">What to do</span></h4><div class="todo"><ul><li><span class="vi">Đổi <code>LOW</code> thành <code>HIGH</code> trong điều kiện: điều gì xảy ra?</span><span class="en">Change <code>LOW</code> to <code>HIGH</code> in the condition: what happens?</span></li><li><span class="vi">Xóa chữ <code>_PULLUP</code>: đèn chập chờn vì chân thả nổi (Thí nghiệm 5).</span><span class="en">Delete <code>_PULLUP</code>: the LED flickers because the pin floats (Experiment 5).</span></li><li><span class="vi">Thử Thí nghiệm 4: vì sao bấm nhanh đôi khi bo không thấy?</span><span class="en">Try Experiment 4: why does the board sometimes miss a quick press?</span></li></ul></div><h4><span class="vi">Bạn sẽ thấy</span><span class="en">You will see</span></h4><div class="see"><span class="vi">Làn dao động ký của chân nút cho thấy chính xác lúc nào bạn bấm và lúc nào bo phản ứng.</span><span class="en">The button-pin trace on the scope shows exactly when you press and when the board reacts.</span></div></div></div></details></div></details>
+<details id="explain"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span class="vi">Nút bấm, INPUT_PULLUP và if / else</span><span class="en">Buttons, INPUT_PULLUP and if / else</span></span></summary><div class="extra"><h3 style="margin:12px 0 4px;color:var(--accent)"><span class="vi">Khung chương trình: viết lệnh vào đâu?</span><span class="en">Program skeleton: where do commands go?</span></h3><div class="skel">
+<div class="zone z1"><span class="tag">1</span><b><span class="vi">Vùng khai báo: đặt tên cho các chân</span><span class="en">Declaration zone: name the pins</span></b>
+<div>#define BTN 2</div><div>#define LED 13</div></div>
+<div class="zone z2"><span class="tag">2</span><b>void setup() {</b> <span class="why">&larr; <span class="vi">chạy <b>một lần</b>: khai báo chân nào là ngõ vào, chân nào là ngõ ra</span><span class="en">runs <b>once</b>: declare which pins are inputs and which are outputs</span></span>
+<div>&nbsp;&nbsp;pinMode(BTN, INPUT_PULLUP);</div><div>&nbsp;&nbsp;pinMode(LED, OUTPUT);</div><b>}</b></div>
+<div class="zone z3"><span class="tag">3</span><b>void loop() {</b> <span class="why">&larr; <span class="vi">chạy <b>lặp mãi</b>: đọc nút rồi quyết định</span><span class="en">runs <b>forever</b>: read the button, then decide</span></span>
+<div class="here">&#9998; <span class="vi">Viết ở đây: câu hỏi if / else</span><span class="en">Write here: the if / else question</span></div>
+<div>&nbsp;&nbsp;<b>if (digitalRead(BTN) == LOW) {</b> <span class="why">&larr; <span class="vi">NẾU nút đang bấm (chân = LOW)</span><span class="en">IF the button is pressed (pin = LOW)</span></span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;digitalWrite(LED, HIGH);</div>
+<div>&nbsp;&nbsp;<b>} else {</b> <span class="why">&larr; <span class="vi">NẾU KHÔNG (nút thả)</span><span class="en">OTHERWISE (button released)</span></span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;digitalWrite(LED, LOW);</div>
+<div>&nbsp;&nbsp;<b>}</b></div><b>}</b></div>
+</div>
+<ol class="rules note" style="margin-top:10px"><li><span class="vi">Điều kiện của <b>if</b> nằm trong ngoặc tròn ( ), các lệnh nằm trong ngoặc nhọn { }.</span><span class="en">The <b>if</b> condition goes in round brackets ( ), the commands go in curly braces { }.</span></li><li><span class="vi">So sánh dùng <b>hai</b> dấu bằng <code>==</code>. Một dấu <code>=</code> là phép gán, không phải so sánh.</span><span class="en">Comparison uses <b>two</b> equals signs <code>==</code>. A single <code>=</code> is assignment, not comparison.</span></li><li><span class="vi"><b>else</b> là tùy chọn: bỏ đi thì khi điều kiện sai bo không làm gì thêm.</span><span class="en"><b>else</b> is optional: leave it out and the board does nothing extra when the condition is false.</span></li><li><span class="vi">Bo hỏi nút <b>mỗi lần</b> chạy qua dòng if. Trong lúc <code>delay</code> bo không hỏi gì cả.</span><span class="en">The board asks about the button <b>each time</b> it passes the if line. During a <code>delay</code> it asks nothing.</span></li></ol><p class="note"><span class="vi">Sửa mã sẽ dừng mô phỏng. Bấm Chạy hoặc bật Tự chạy khi sửa mã. Chỉ các lệnh trong bài được hỗ trợ.</span><span class="en">Editing stops the simulation. Press Run or enable Run on edit. Only this lesson’s commands are supported.</span></p></div></details>
+
+<details id="circuits"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Sơ đồ nối dây và thông số</span><span class="en">Wiring diagrams and settings</span></span></summary><div class="extra"><div class="grid">
+<div><label for="wire"><span class="vi">Cách mắc nút bấm</span><span class="en">Button wiring</span></label><select id="wire" onchange="hwChanged()"><option value="gnd" data-vi="Nút nối GND (dùng INPUT_PULLUP)" data-en="Button to GND (use INPUT_PULLUP)">Nút nối GND (dùng INPUT_PULLUP)</option><option value="vcc" data-vi="Nút nối 5 V + điện trở 10 kΩ kéo xuống" data-en="Button to 5 V + 10 kΩ pull-down">Nút nối 5 V + điện trở 10 kΩ kéo xuống</option></select></div>
+<div><label for="bp"><span class="vi">Chân nối nút bấm</span><span class="en">Button pin</span></label><select id="bp" onchange="hwChanged('bp')"></select></div>
+<div><label for="R"><span class="vi">Điện trở nối tiếp LED ngoài</span><span class="en">Series resistor of external LED</span></label><select id="R" onchange="render()"><option value="100" data-vi="100 Ω" data-en="100 Ω">100 Ω</option><option value="220" data-vi="220 Ω" data-en="220 Ω" selected>220 Ω</option><option value="330" data-vi="330 Ω" data-en="330 Ω">330 Ω</option><option value="470" data-vi="470 Ω" data-en="470 Ω">470 Ω</option><option value="1000" data-vi="1 kΩ" data-en="1 kΩ">1 kΩ</option><option value="4700" data-vi="4,7 kΩ" data-en="4,7 kΩ">4,7 kΩ</option></select></div>
+<div><label for="col"><span class="vi">Màu LED ngoài</span><span class="en">External LED colour</span></label><select id="col" onchange="render()"><option value="red" data-vi="Đỏ (Vf 1,9 V)" data-en="Red (Vf 1.9 V)">Đỏ (Vf 1,9 V)</option><option value="yellow" data-vi="Vàng (Vf 2,1 V)" data-en="Yellow (Vf 2.1 V)">Vàng (Vf 2,1 V)</option><option value="green" data-vi="Xanh lá (Vf 2,2 V)" data-en="Green (Vf 2.2 V)">Xanh lá (Vf 2,2 V)</option><option value="blue" data-vi="Xanh dương (Vf 3,0 V)" data-en="Blue (Vf 3.0 V)">Xanh dương (Vf 3,0 V)</option><option value="white" data-vi="Trắng (Vf 3,0 V)" data-en="White (Vf 3.0 V)">Trắng (Vf 3,0 V)</option></select></div>
+<div><label for="ep"><span class="vi">Chân nối LED ngoài</span><span class="en">External LED pin</span></label><select id="ep" onchange="hwChanged('ep')"></select></div>
+<div><label for="win"><span class="vi">Cửa sổ dao động ký</span><span class="en">Oscilloscope time span</span></label><select id="win" onchange="render()"><option value="200000">200 ms</option><option value="2000000">2 s</option><option value="10000000" selected>10 s</option></select></div>
+</div><div class="circuit-grid"><div class="circuit"><h3><span class="vi">Mạch nút bấm</span><span class="en">Push button circuit</span></h3><p id="buttonHelp"></p><svg id="schemB" viewBox="0 0 450 196" role="img" aria-label="Nút bấm / Push button"></svg></div><div class="circuit "><div><h3><span class="vi">Mạch LED ngoài</span><span class="en">External LED circuit</span></h3><p><span class="vi">Chân D đã chọn nối qua điện trở đến cực A của LED. Cực K nối GND.</span><span class="en">Connect the selected pin through the resistor to anode A. Connect cathode K to GND.</span></p><p id="si"></p></div><svg id="schem" viewBox="0 0 450 162" role="img" aria-label="LED · A → K · GND"></svg></div></div><div id="wiringWarning"></div>
+<p class="note"><span class="vi">Vòng xanh lam đánh dấu chân LED ngoài. Vòng cam đánh dấu chân nút. Khi đổi chân nối, hãy sửa số chân trong mã cho khớp.</span><span class="en">Blue marks the external LED pin. Orange marks the button pin. If you move a wire, update the pin number in your sketch too.</span></p>
+<button onclick="openSchem()"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Xem sơ đồ khối Uno R3</span><span class="en">Uno R3 block diagram</span></button></div></details>
+<details id="measure"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#code-icon"/></svg><span class="vi">Kết quả đo, thanh ghi và dao động ký</span><span class="en">Measurements, registers and oscilloscope</span></span></summary><div class="extra"><div class="tiles" id="tiles"></div><div class="sub"><span class="vi">Thanh ghi của vi điều khiển (ATmega328P)</span><span class="en">Microcontroller registers (ATmega328P)</span></div><div id="regs"></div>
+<p class="note"><span class="vi">PIND/PINB cho biết mức logic mô phỏng của các chân. Bấm nút và nhìn bit của chân nút đổi. digitalRead chính là đọc một bit của thanh ghi này.</span><span class="en">PIND/PINB show the simulated logic level of each pin. Press the button and watch the button pin bit change. digitalRead simply reads one bit of this register.</span></p><h3><span class="vi">Dao động ký</span><span class="en">Oscilloscope</span></h3><canvas id="cv" width="760" height="300"></canvas><p class="note" id="scnote"></p>
+<p class="note"><span class="vi">Các giá trị được tính theo thời gian mô phỏng của mã AVR do bài này tạo ở 16 MHz. Tốc độ hiển thị có thể chậm hơn trên máy bận.</span><span class="en">Values use simulated time for this lesson’s AVR output at 16 MHz. A busy computer may display it more slowly.</span></p></div></details>
+<details id="experiments"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Thí nghiệm mở rộng</span><span class="en">More experiments</span></span></summary><div class="extra"><div id="exps"></div></div></details>
+<details id="uploadPanel"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Nạp xuống bo thật và tải HEX</span><span class="en">Upload to a real board and download HEX</span></span></summary><div class="extra"><p><span class="vi">Nạp qua USB sẽ ghi đè chương trình trên bo. Chỉ dùng ATmega328P. Cắm cáp dữ liệu, đóng Serial Monitor và chọn đúng cổng vừa xuất hiện khi cắm bo.</span><span class="en">Uploading via USB replaces the sketch on the board. Use an ATmega328P only. Connect a data cable, close Serial Monitor and select the port that appears when you connect the board.</span></p>
+<p><span class="vi">Với mã mẫu, nối nút giữa D2 và GND. Nếu đổi kiểu mắc, đối chiếu sơ đồ và mã trước khi nạp.</span><span class="en">For the default sketch, connect the button between D2 and GND. If you change the wiring, compare it with the diagram and code before uploading.</span></p>
+<label for="btype"><span class="vi">Loại bo và bootloader</span><span class="en">Board and bootloader</span></label>
+<select id="btype"><option value="uno">Uno R3 · ATmega328P · 115200</option><option value="nano">Nano · ATmega328P · 115200</option><option value="old">Nano · ATmega328P · Old Bootloader · 57600</option></select>
+<div class="row"><button id="rbtn" aria-describedby="usb-status" onclick="realUpload()"><span class="vi">Nạp xuống bo thật</span><span class="en">Upload to the real board</span></button><button id="download" onclick="dlHex()"><span class="vi">Tải tệp .hex</span><span class="en">Download .hex</span></button></div>
+<p id="usb-status" role="note" style="margin:8px 0;padding:9px 12px;background:#fff6df;border-left:3px solid #bf7713;color:#674006;font-size:14px;line-height:1.5"><span class="vi">Chức năng nạp USB chưa được xác nhận trên bo Uno R3 thật. Bạn có thể hoàn thành bài bằng bo ảo.</span><span class="en">USB upload has not yet been verified on a physical Uno R3. You can complete this lesson using the virtual board.</span></p>
+<p class="note" id="rsup"></p><progress id="rprog" value="0" max="100" aria-label="Nạp / Upload"></progress>
+<pre id="rlog" role="log" aria-live="polite"></pre>
+<p class="note"><span class="vi">Bộ dịch của bài chỉ hỗ trợ các lệnh đã học. Nạp dùng Web Serial và STK500v1, kiểm tra chữ ký 1E 95 0F rồi đọc lại từng trang flash đã ghi. Nếu không bắt tay được, kiểm tra đúng cổng COM, cáp và loại bootloader trước khi thử lại.</span><span class="en">This lesson translates only the commands covered here. Upload uses Web Serial and STK500v1, checks the 1E 95 0F signature, then reads back each written flash page. If synchronization fails, check the COM port, cable and bootloader before retrying.</span></p></div></details>
+<details id="stm"><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span class="vi">Từ Arduino sang STM32</span><span class="en">From Arduino to STM32</span></span></summary><div class="extra"><div class="tw"><table>
+<tr><th><span class="vi">Việc cần làm</span><span class="en">Task</span></th><th>Arduino (AVR)</th><th>STM32</th></tr>
+<tr><td><span class="vi">Đặt chân làm ngõ vào có điện trở kéo lên</span><span class="en">Make a pin an input with pull-up</span></td><td>pinMode(2, INPUT_PULLUP) &rarr; DDRD &amp;= ~(1&lt;&lt;PD2); PORTD |= (1&lt;&lt;PD2)</td><td>GPIOx-&gt;MODER: 00 = input; GPIOx-&gt;PUPDR: 01 = pull-up (HAL: GPIO_PULLUP)</td></tr>
+<tr><td><span class="vi">Đọc mức của chân</span><span class="en">Read the pin level</span></td><td>digitalRead(2) &rarr; PIND &amp; (1&lt;&lt;PD2)</td><td>GPIOx-&gt;IDR (HAL_GPIO_ReadPin)</td></tr>
+<tr><td><span class="vi">Rẽ nhánh</span><span class="en">Branching</span></td><td>if (...) { } else { }</td><td>if (...) { } else { } (<code>C</code> giống hệt)</td></tr>
+</table></div><p class="note"><span class="vi">Cách nghĩ giống hệt nhau: cấu hình chân, đọc một bit, so sánh bằng if. Chỉ khác tên thanh ghi và bước bật clock cho cổng GPIO.</span><span class="en">The way of thinking is identical: configure the pin, read one bit, compare with if. Only register names and the GPIO clock-enable step differ.</span></p></div></details>
+</section>
+<section class="card exercise">
+<h2 class="exercise-top"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Bài tự luyện</span><span class="en">Try it yourself</span></h2>
+<p><span class="vi">Hãy làm cho LED L sáng khi thả nút và tắt khi bấm. Giữ cách mắc nút xuống GND.</span><span class="en">Make LED L light when released and go dark when pressed. Keep the button connected to GND.</span></p>
+<details class="answer"><summary><span class="show"><span class="vi">Xem đáp án</span><span class="en">Show answer</span></span><span class="conceal"><span class="vi">Ẩn đáp án</span><span class="en">Hide answer</span></span></summary>
+<p><span class="vi">Từ mẫu ban đầu, đổi điều kiện thành <code>digitalRead(BTN) == HIGH</code>. Khi thả nút, điện trở kéo lên giữ chân ở HIGH.</span><span class="en">In the original example change the test to <code>digitalRead(BTN) == HIGH</code>. When released, the pull-up holds the pin HIGH.</span></p></details>
+<a href="#src" onclick="showCode()"><span class="vi">Quay lại ô mã ↑</span><span class="en">Back to the editor ↑</span></a></section>
+</main>
+<div id="modal" class="modal hide" role="dialog" aria-modal="true" aria-label="Uno R3" onclick="if(event.target===this)closeSchem()"><div class="mbox">
+<div class="mh"><b style="font-size:17px"><span class="vi">Sơ đồ khối Arduino Uno R3</span><span class="en">Arduino Uno R3 block diagram</span></b><button id="closeBoard" onclick="closeSchem()">&#10005; <span class="vi">Đóng</span><span class="en">Close</span></button></div>
+<p class="note"><span class="vi">Bấm vào từng khối để biết nó làm gì. Đường cam là đường đi của tín hiệu từ chân D13 tới đèn L.</span><span class="en">Click any block to see what it does. The orange line is the path of the signal from pin D13 to LED L.</span></p>
+<label style="display:flex;gap:6px;align-items:center;font-weight:600;margin:4px 0"><input type="checkbox" id="hl13" style="width:auto" onchange="applyHl()"><span class="vi">Tô sáng đường đi của chân D13 tới đèn L</span><span class="en">Highlight the path from pin D13 to LED L</span></label>
+<div class="schema-window"><svg id="fsvg" viewBox="0 0 1000 620" width="100%" role="group" aria-label="Uno R3"></svg></div>
+<div id="binfo" aria-live="polite"></div>
+<div class="row" id="legend"></div>
+</div></div>
+<footer class="wrap">EIW Electronics Lab · MCU_02 · Arduino Uno R3 · <span class="vi">Mô phỏng ngoại tuyến</span><span class="en">Offline simulation</span></footer>
+<script>
+
+"use strict";
+const BUTTON=true;
+var LANG='vi';
+try{LANG=localStorage.getItem('eiw_lang')||'vi'}catch(e){}
+if(LANG!=='en')LANG='vi';
+if(/^#(en|vi)$/.test(location.hash))LANG=location.hash.slice(1);
+function T(a,b){return LANG==='en'?b:a}
+function g(id){return document.getElementById(id)}
+function num(id){return parseFloat(String(g(id).value).replace(',','.'))}
+function fmt(x,d){if(x===Infinity)return '\u221e';if(!isFinite(x))return '\u2014';if(x===0)return '0';
+  var a=Math.abs(x);if(a>=1e9||a<1e-4)return x.toExponential((d||4)-1);return String(+x.toPrecision(d||4))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tile(l,v,big){return '<div class="tile'+(big?' big':'')+'"><b>'+l+'</b><span>'+v+'</span></div>'}
+var VF={red:1.9,yellow:2.1,green:2.2,blue:3.0,white:3.0},COL={red:'#ef4444',yellow:'#eab308',green:'#22c55e',blue:'#3b82f6',white:'#e5e7eb'};
+var PINS=[];for(var i=2;i<=13;i++)PINS.push(i);
+var S={run:false,t:0,next:0,phase:'setup',pc:0,iter:0,ddr:[],port:[],ev:{},last:{},prog:null,started:false,curLine:0,pressed:false,bev:[],bl:-1,per:0,iterT:0};
+var snapSrc='',errLines={},tmr=null;
+function BP(){return +g('bp').value}
+function WIRE(){return g('wire').value}
+function fl(t){var x=Math.sin(Math.floor(t/25)*12.9898)*43758.5453;return (x-Math.floor(x))>0.5?1:0}
+function codeOf(p){return S.ddr[p]?(S.port[p]?1:0):(S.port[p]?3:2)}
+function readPin(p,t){
+  if(S.ddr[p])return S.port[p]?1:0;
+  if(p===BP()){
+    if(WIRE()==='gnd')return S.pressed?0:(S.port[p]?1:fl(t));
+    return S.pressed?1:0}
+  return S.port[p]?1:fl(t)}
+function btnCode(){var p=BP();
+  if(S.ddr[p])return S.port[p]?1:0;
+  if(WIRE()==='gnd')return S.pressed?0:(S.port[p]?1:2);
+  return S.pressed?1:0}
+function recB(t){var c=btnCode();if(c!==S.bl){S.bl=c;S.bev.push([t,c])}}
+function setPress(v){S.pressed=!!v;S.stable=false;recB(S.t);var b=g('pushb');if(b){b.classList.toggle('down',S.pressed);b.setAttribute('aria-pressed',String(S.pressed))}}
+function rec(p,t){var c=codeOf(p);if(S.last[p]!==c){S.changed=true;S.last[p]=c;S.ev[p].push([t,c])}}
+function resetSim(){S.t=0;S.next=0;S.phase='setup';S.pc=0;S.iter=0;S.curLine=0;S.per=0;S.sampleCount=0;S.lastReads=0;S.stable=false;S.changed=false;S.noise=false;S.iterT=0;S.bev=[];S.bl=-1;
+  for(var p=0;p<=13;p++){S.ddr[p]=0;S.port[p]=0;S.ev[p]=[];S.last[p]=undefined}
+  for(var q=2;q<=13;q++)rec(q,0);recB(0)}
+// One microsecond contains 16 cycles. Both digitalWrite and PORT use SBI/CBI here.
+function stepDur(s){
+ if(s.t==='delay')return s.ms ? (16001*s.ms+8)/16 : 0;
+ if(s.t==='mode'&&s.mode!=='OUTPUT')return 4/16;
+ return 2/16;
+}
+
+function stepOnce(){
+  var arr=S.phase==='setup'?S.prog.setup:S.prog.loop;
+  if(S.pc>=arr.length){
+    if(S.phase==='setup'){
+      S.phase='loop';S.pc=0;S.iterT=S.next;S.sampleCount=0;S.changed=false;S.noise=false;return;
+    }
+    if(!arr.length){S.per=0;S.lastReads=0;S.next=Infinity;return;}
+    S.next+=2/16; // RJMP loop
+    S.iter++;S.per=S.next-S.iterT;S.iterT=S.next;S.pc=0;
+    S.lastReads=S.sampleCount;S.sampleCount=0;
+    S.stable=!S.changed&&!S.noise;S.changed=false;S.noise=false;
+    return;
+  }
+  var s=arr[S.pc];S.curLine=s.line||0;var d=stepDur(s),p=s.pin;
+    if(s.t==='mode'){if(s.mode==='OUTPUT')S.ddr[p]=1;else{S.ddr[p]=0;S.port[p]=s.mode==='INPUT_PULLUP'?1:0}rec(p,S.next);if(p===BP())recB(S.next);S.pc++}
+  else if(s.t==='write'){S.port[p]=s.v?1:0;rec(p,S.next);if(p===BP())recB(S.next);S.pc++}
+  else if(s.t==='brf'){
+    // Count executed reads of the selected input. UI and PINx refreshes do not count.
+    if(p===BP())S.sampleCount++;
+    if(!S.ddr[p]&&!S.port[p]&&(p!==BP()||WIRE()==='gnd'&&!S.pressed))S.noise=true;
+    var pass=readPin(p,S.next)===s.lv;
+    S.pc=pass?S.pc+1:s.to;d=(pass?2:3)/16;
+  }else if(s.t==='jmp')S.pc=s.to;
+  else S.pc++;
+  S.next+=d;
+}
+function advance(us){
+  if(!S.run)return;
+  var target=S.t+us,n=0;
+  while(S.next<=target && n++<400000){
+    // Skip whole identical loops only while all reads are stable and no pin changes.
+    if(S.stable&&S.pc===0&&S.per>0){
+      var k=Math.floor((target-S.next)/S.per);
+      S.iter+=k;S.next+=k*S.per;S.iterT=S.next;
+    }
+    stepOnce();
+  }
+  S.t=Math.min(S.next,target);var cut=S.t-12e6;
+    for(var p=2;p<=13;p++){var ev=S.ev[p];if(ev.length>4000&&ev[0][0]<cut){var i=0;while(i<ev.length-1&&ev[i+1][0]<cut)i++;S.ev[p]=ev.slice(i)}if(S.ev[p].length>60000)S.ev[p]=S.ev[p].slice(-60000)}
+  if(S.bev.length>4000)S.bev=S.bev.slice(-4000)}
+function ledI(code,R,vf){if(code===1)return Math.max(0,(5-vf)/R)*1000;if(code===3)return Math.max(0,(5-vf)/(R+35000))*1000;return 0}
+function bri(I){return I<=0?0:Math.min(1,Math.pow(I/10,0.6))}
+function curP(){return {R:+g('R').value,vf:VF[g('col').value],ep:+g('ep').value}}
+function avgBri(p,R,vf){
+  var ev=S.ev[p],W=20000,t1=S.t,t0=Math.max(0,t1-W);
+  if(t1<=0)return lampBri(p,codeOf(p),R,vf);
+  var acc=0,i=ev.length-1,end=t1;
+  while(i>=0){var st=Math.max(ev[i][0],t0);if(end>st)acc+=(end-st)*lampBri(p,ev[i][1],R,vf);end=st;if(ev[i][0]<=t0)break;i--}
+  return acc/(t1-t0)}
+
+function stripComments(s){var out='',i=0,n=s.length;
+  while(i<n){var c=s.charAt(i),d=s.charAt(i+1);
+    if(c==='/'&&d==='/'){while(i<n&&s.charAt(i)!=='\n'){out+=' ';i++}}
+    else if(c==='/'&&d==='*'){out+='  ';i+=2;while(i<n&&!(s.charAt(i)==='*'&&s.charAt(i+1)==='/')){out+=s.charAt(i)==='\n'?'\n':' ';i++}out+='  ';i+=2}
+    else{out+=c;i++}}
+  return out}
+function evalExpr(str,consts,line,errs){
+  var s2=String(str).trim(),toks=[],i=0,bad=null,k=0;
+  while(i<s2.length){var mm=/^\s*(0x[0-9a-fA-F]+|0b[01]+|\d+|[A-Za-z_]\w*|[()+\-*\/%])/.exec(s2.slice(i));
+    if(!mm){var ch=s2.slice(i).trim().charAt(0);errs.push({line:line,msg:T('Ký tự lạ "'+ch+'" trong biểu thức.','Unexpected character "'+ch+'" in expression.')});return null}
+    toks.push(mm[1]);i+=mm[0].length;if(/^\s*$/.test(s2.slice(i)))break}
+  function fail(vi,en){if(!bad)bad={line:line,msg:T(vi,en)};throw 0}
+  function prim(){var tk=toks[k++];if(tk===undefined)fail('Biểu thức bị thiếu giá trị.','Expression is missing a value.');
+    if(tk==='('){var v=add();if(toks[k++]!==')')fail('Thiếu dấu ) trong biểu thức.','Missing ) in expression.');return v}
+    if(/^0x/i.test(tk))return parseInt(tk,16);if(/^0b/i.test(tk))return parseInt(tk.slice(2),2);if(/^\d/.test(tk))return parseInt(tk,10);
+    if(tk==='HIGH')return 1;if(tk==='LOW')return 0;
+    if(Object.prototype.hasOwnProperty.call(consts,tk))return consts[tk];
+    fail("'"+tk+"' chưa được khai báo (gõ sai tên? chữ hoa/thường khác nhau).","'"+tk+"' was not declared in this scope (typo? upper/lower case matter).")}
+  function un(){if(toks[k]==='-'){k++;return -un()}if(toks[k]==='+'){k++;return un()}return prim()}
+  function mul(){var v=un();while(toks[k]==='*'||toks[k]==='/'||toks[k]==='%'){var o=toks[k++],r=un();if(o==='*')v=v*r;else{if(r===0)fail('Chia cho 0.','Division by zero.');v=o==='/'?Math.trunc(v/r):v%r}}return v}
+  function add(){var v=mul();while(toks[k]==='+'||toks[k]==='-'){var o=toks[k++],r=mul();v=o==='+'?v+r:v-r}return v}
+  if(!toks.length){errs.push({line:line,msg:T('Thiếu giá trị.','A value is missing.')});return null}
+  try{var res=add();if(k<toks.length)fail('Biểu thức có phần thừa: "'+toks[k]+'". Thiếu dấu phẩy hoặc gõ thừa?','Extra "'+toks[k]+'" in expression. Missing comma or typo?');return res}
+  catch(e){if(bad){errs.push(bad);return null}throw e}}
+function splitArgs(s){var a=[],d=0,cur='';for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c==='(')d++;if(c===')')d--;if(c===','&&d===0){a.push(cur);cur=''}else cur+=c}a.push(cur);return a}
+function checkPin(v,line,errs){
+  if(v===null)return false;
+  if(v!==Math.floor(v)||v<0||v>13){errs.push({line:line,msg:T('Bo Uno chỉ có chân số từ 0 đến 13 (chân A0-A5 sẽ học ở bài sau). Bạn đã viết '+v+'.','The Uno only has pins 0 to 13 here (A0-A5 come in a later lesson). You wrote '+v+'.')});return false}
+  if(v<2){errs.push({line:line,msg:T('Chân D0 và D1 dành cho cổng USB (nạp chương trình và nối tiếp), bài này chưa dùng. Hãy chọn chân từ 2 đến 13.','Pins D0 and D1 are used by the USB serial link, not used in this lesson. Pick a pin from 2 to 13.')});return false}
+  return true}
+
+function scan(tx){
+  var items=[],buf='',bl=1,line=1,pd=0;
+  for(var i=0;i<tx.length;i++){var c=tx.charAt(i);
+    if(c==='\n'){line++;buf+=' ';continue}
+    if(buf.trim()===''&&!/\s/.test(c))bl=line;
+    if(c==='(')pd++;if(c===')')pd--;
+    if(c===';'&&pd<=0){items.push({k:'s',x:buf.trim(),line:bl});buf='';pd=0}
+    else if(c==='{'){items.push({k:'o',x:buf.trim(),line:bl});buf='';pd=0}
+    else if(c==='}'){if(buf.trim())items.push({k:'s',x:buf.trim(),line:bl,nosemi:true});items.push({k:'c',line:line});buf='';pd=0}
+    else buf+=c}
+  if(buf.trim())items.push({k:'s',x:buf.trim(),line:bl,nosemi:true,tail:true});
+  return items}
+function parseSource(src){
+  var errs=[],consts={HIGH:1,LOW:0},prog={setup:null,loop:null},clean=stripComments(src).split('\n');
+  function E(line,vi,en){errs.push({line:line,msg:T(vi,en)})}
+  for(var i=0;i<clean.length;i++){var L=clean[i],m;
+    if(m=/^\s*#define\s+([A-Za-z_]\w*)\s+(.+?)\s*$/.exec(L)){var v=evalExpr(m[2],consts,i+1,errs);if(v!==null)consts[m[1]]=v;clean[i]=''}
+    else if(/^\s*#/.test(L)){if(!/^\s*#include\s*<Arduino\.h>\s*$/.test(L))E(i+1,'Bài này chỉ hỗ trợ #define và Arduino.h. Không hỗ trợ thư viện khác.','This lesson only supports #define and Arduino.h. Other libraries are unsupported.');clean[i]=''}}
+  var items=scan(clean.join('\n')),pos=0;
+  function pin(expr,line){var v=evalExpr(expr,consts,line,errs);return checkPin(v,line,errs)?v:null}
+  function parseCond(s,line){
+    s=s.trim();var m;
+    if(m=/^!\s*digitalRead\s*\(([^()]*)\)$/.exec(s)){var p0=pin(m[1],line);return p0===null?null:{pin:p0,lv:0}}
+    if(m=/^digitalRead\s*\(([^()]*)\)$/.exec(s)){var p1=pin(m[1],line);return p1===null?null:{pin:p1,lv:1}}
+    if(m=/^digitalRead\s*\(([^()]*)\)\s*(==|!=)\s*([A-Za-z0-9_]+)$/.exec(s)){
+      var p2=pin(m[1],line),val=evalExpr(m[3],consts,line,errs);if(p2===null||val===null)return null;
+      if(val!==0&&val!==1){E(line,'So sánh với HIGH hoặc LOW (hoặc 1 / 0). Bạn viết: '+m[3]+'.','Compare with HIGH or LOW (or 1 / 0). You wrote: '+m[3]+'.');return null}
+      return {pin:p2,lv:m[2]==='=='?val:1-val}}
+    if(/digitalRead\s*\([^()]*\)\s*=\s*[^=]/.test(s)){E(line,'Muốn SO SÁNH phải viết hai dấu bằng:  ==  (một dấu = là phép gán).','To COMPARE you need two equals signs:  ==  (a single = is assignment).');return null}
+    E(line,'Điều kiện chưa hiểu: "'+s+'". Bài này chỉ dùng dạng  digitalRead(chân) == LOW  (hoặc HIGH, hoặc !=).','Condition not understood: "'+s+'". This lesson only uses  digitalRead(pin) == LOW  (or HIGH, or !=).');return null}
+  function simple(it){
+    var st=it.x,line=it.line,m;
+    if(/\)\s*[A-Za-z_]\w*\s*\(/.test(st)){E(line,'Có vẻ thiếu dấu ; ở cuối lệnh (ngay trước lệnh kế tiếp).','It looks like a ; is missing at the end of a command (right before the next one).');return null}
+    if(/^(if|else)\b/.test(st)){E(line,'Sau if / else phải dùng dấu { } bao quanh các lệnh, kể cả khi chỉ có một lệnh.','After if / else the commands must be wrapped in { }, even if there is only one command.');return null}
+    if(/^(for|while|do|switch)\b/.test(st)){E(line,'Lệnh "'+st.split(/[\s(]/)[0]+'" chưa dùng ở bài này (sẽ học ở bài sau).','"'+st.split(/[\s(]/)[0]+'" is not used in this lesson (a later lesson covers it).');return null}
+    if(/^(int|long|byte|bool|boolean|float|char|unsigned)\b/.test(st)){E(line,'Biến chưa dùng ở bài này (sẽ học ở bài 3). Muốn đặt tên cho một con số cố định, hãy dùng #define ở đầu chương trình.','Variables are not used in this lesson (lesson 3 covers them). To name a fixed number use #define at the top.');return null}
+    if(!(m=/^([A-Za-z_]\w*)\s*\(([\s\S]*)\)$/.exec(st))){E(line,'Bo ảo chưa hiểu lệnh: "'+st.replace(/\s+/g,' ')+'".','The virtual board does not understand: "'+st.replace(/\s+/g,' ')+'".');return null}
+    var fn=m[1],args=splitArgs(m[2]);
+    if(fn==='pinMode'){
+      if(args.length!==2){E(line,'pinMode cần đúng 2 giá trị: pinMode(chân, kiểu).','pinMode needs exactly 2 values: pinMode(pin, mode).');return null}
+      var p=pin(args[0],line),md=args[1].trim();if(p===null)return null;
+      if(md!=='OUTPUT'&&md!=='INPUT'&&md!=='INPUT_PULLUP'){E(line,'Kiểu chân phải là OUTPUT, INPUT hoặc INPUT_PULLUP (viết hoa hết). Bạn viết: "'+md+'".','Pin mode must be OUTPUT, INPUT or INPUT_PULLUP (all capitals). You wrote: "'+md+'".');return null}
+      return {t:'mode',pin:p,mode:md,line:line}}
+    if(fn==='digitalWrite'){
+      if(args.length!==2){E(line,'digitalWrite cần đúng 2 giá trị: digitalWrite(chân, mức).','digitalWrite needs exactly 2 values: digitalWrite(pin, level).');return null}
+      var p3=pin(args[0],line),v=evalExpr(args[1],consts,line,errs);if(p3===null||v===null)return null;
+      if(v!==0&&v!==1){E(line,'Mức phải là HIGH hoặc LOW (hoặc 1 / 0).','The level must be HIGH or LOW (or 1 / 0).');return null}
+      return {t:'write',pin:p3,v:v,line:line}}
+    if(fn==='delay'){
+      if(args.length!==1||args[0].trim()===''){E(line,'delay cần đúng 1 giá trị: delay(thời gian tính bằng ms).','delay needs exactly 1 value: delay(time in ms).');return null}
+      var ms=evalExpr(args[0],consts,line,errs);if(ms===null)return null;
+      if(!Number.isSafeInteger(ms)||ms<0){E(line,'Thời gian delay không được âm.','delay time cannot be negative.');return null}
+      if(ms>60000){E(line,'delay('+ms+') quá lớn cho bo ảo (tối đa 60000 ms).','delay('+ms+') is too long for the virtual board (max 60000 ms).');return null}
+      return {t:'delay',ms:ms,line:line}}
+    if(fn==='digitalRead'){E(line,'digitalRead chỉ dùng trong điều kiện của if: if (digitalRead(chân) == LOW) { ... }','digitalRead is only used in the condition of an if: if (digitalRead(pin) == LOW) { ... }');return null}
+    var KN=['pinMode','digitalWrite','digitalRead','delay'];
+    for(var k=0;k<KN.length;k++)if(KN[k].toLowerCase()===fn.toLowerCase()){E(line,'Không có lệnh "'+fn+'". Chữ hoa/thường phải đúng: có phải bạn muốn viết '+KN[k]+' ?','There is no command "'+fn+'". Upper/lower case must match: did you mean '+KN[k]+' ?');return null}
+    E(line,'Bo ảo chưa hiểu lệnh "'+fn+'". Bài này dùng pinMode, digitalWrite, digitalRead, delay và if / else.','The virtual board does not know "'+fn+'". This lesson uses pinMode, digitalWrite, digitalRead, delay and if / else.');return null}
+  var unclosed=false;
+  function block(){
+    var out=[];
+    while(pos<items.length){var it=items[pos];
+      if(it.k==='c'){pos++;return out}
+      if(it.k==='s'){pos++;
+        if(it.nosemi)E(it.line,'Thiếu dấu ; ở cuối lệnh "'+it.x.replace(/\s+/g,' ')+'".','Missing ; at the end of "'+it.x.replace(/\s+/g,' ')+'".');
+        else{var n=simple(it);if(n)out.push(n)}
+        continue}
+      var h=it.x;
+      if(/^if\b/.test(h))out.push(ifNode());
+      else if(/^else\b/.test(h)){E(it.line,'else phải đứng ngay sau dấu } của khối if.','else must come right after the } of an if block.');pos++;block()}
+      else if(/^(for|while|do|switch)\b/.test(h)){E(it.line,'Lệnh "'+h.split(/[\s(]/)[0]+'" chưa dùng ở bài này (sẽ học ở bài sau).','"'+h.split(/[\s(]/)[0]+'" is not used in this lesson (a later lesson covers it).');pos++;block()}
+      else{E(it.line,'Khối { } lạ: "'+h+'".','Unknown { } block: "'+h+'".');pos++;block()}}
+    if(!unclosed){unclosed=true;E(items.length?items[items.length-1].line:1,'Thiếu dấu } để đóng khối (các dấu { } phải đi thành cặp).','Missing } to close a block (every { needs a }).')}
+    return out}
+  function ifNode(){
+    var it=items[pos],m=/^if\s*\(([\s\S]*)\)$/.exec(it.x);pos++;
+    var cond=null;
+    if(m)cond=parseCond(m[1],it.line);else E(it.line,'if phải viết dạng:  if (điều kiện) { ... }','An if must look like:  if (condition) { ... }');
+    var th=block(),node={t:'if',cond:cond,then:th,else:null,line:it.line};
+    if(pos<items.length&&items[pos].k==='o'&&/^else\b/.test(items[pos].x)){
+      var e=items[pos],rest=e.x.replace(/^else\s*/,'');
+      if(rest===''){pos++;node.else=block()}
+      else if(/^if\b/.test(rest)){items[pos]={k:'o',x:rest,line:e.line};node.else=[ifNode()]}
+      else{E(e.line,'Sau else chỉ có dấu { (hoặc else if).','After else there should only be { (or else if).');pos++;block()}}
+    return node}
+  while(pos<items.length){var it=items[pos];
+    if(it.k==='s'){pos++;
+      var gm=/^(?:const\s+)?(?:unsigned\s+)?(?:int|long|byte|short|uint8_t|uint16_t|uint32_t)\s+([A-Za-z_]\w*)\s*=\s*([\s\S]+)$/.exec(it.x);
+      if(it.nosemi)E(it.line,'Có chữ nằm ngoài hàm: "'+it.x+'".','Stray text outside any function: "'+it.x+'".');
+      else if(gm){var gv=evalExpr(gm[2],consts,it.line,errs);if(gv!==null)consts[gm[1]]=gv}
+      else E(it.line,'Khai báo ngoài hàm chỉ hỗ trợ dạng: const int TÊN = giá_trị;','Declarations outside functions only support: const int NAME = value;')}
+    else if(it.k==='o'){pos++;var hm=/^void\s+(setup|loop)\s*\(\s*(void)?\s*\)$/.exec(it.x);
+      if(!hm){E(it.line,'Chỉ hỗ trợ hai hàm: void setup() và void loop(). Gặp: "'+it.x+'".','Only two functions are supported: void setup() and void loop(). Found: "'+it.x+'".');block()}
+      else{var body=block();if(prog[hm[1]]){E(it.line,'Hàm '+hm[1]+'() bị viết hai lần.',hm[1]+'() is defined twice.')}else prog[hm[1]]=body}}
+    else{E(it.line,'Dấu } thừa (không có { tương ứng).','Extra } (no matching {).');pos++}}
+  if(!prog.setup)E(0,'Thiếu hàm void setup() { }.','Missing function void setup() { }.');
+  if(!prog.loop)E(0,'Thiếu hàm void loop() { }.','Missing function void loop() { }.');
+  errs.sort(function(a,b){return a.line-b.line});
+  if(errs.length)return {errs:errs,prog:null};
+  function flat(nodes,out){nodes.forEach(function(n){
+    if(n.t==='if'){var i0=out.length;out.push({t:'brf',pin:n.cond.pin,lv:n.cond.lv,to:0,line:n.line});flat(n.then,out);
+      if(n.else){var j=out.length;out.push({t:'jmp',to:0,line:n.line});out[i0].to=out.length;flat(n.else,out);out[j].to=out.length}else out[i0].to=out.length}
+    else out.push(n)});return out}
+  return {errs:errs,prog:{setup:flat(prog.setup,[]),loop:flat(prog.loop,[])}}}
+
+/* ================= templates ================= */
+function C(vi,en){return T(vi,en)}
+var TPL={
+ inv:function(){return '#define BTN 2\n#define LED 13\n\nvoid setup() {\n  pinMode(BTN, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BTN) == LOW) {\n    digitalWrite(LED, LOW);        // '+C('bấm nút: TẮT đèn','pressed: LED OFF')+'\n  } else {\n    digitalWrite(LED, HIGH);       // '+C('thả nút: đèn SÁNG','released: LED ON')+'\n  }\n}\n'},
+ speed:function(){return '#define BTN 2\n#define LED 13\n\nvoid setup() {\n  pinMode(BTN, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  if (digitalRead(BTN) == LOW) {\n    delay(100);  // '+C('đang bấm: nháy nhanh','pressed: blink fast')+'\n  } else {\n    delay(500);  // '+C('thả nút: nháy chậm','released: blink slowly')+'\n  }\n  digitalWrite(LED, LOW);\n  if (digitalRead(BTN) == LOW) {\n    delay(100);\n  } else {\n    delay(500);\n  }\n}\n'},
+ miss:function(){return '#define BTN 2\n#define LED 13   // '+C('đèn L cứ nháy mỗi giây','LED L just blinks every second')+'\n#define EXT 8    // '+C('LED ngoài: sáng khi bấm nút','external LED: on while pressed')+'\n\nvoid setup() {\n  pinMode(BTN, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  pinMode(EXT, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  delay(1000);                     // '+C('trong lúc chờ, bo KHÔNG đọc nút','while waiting the board does NOT read the button')+'\n  digitalWrite(LED, LOW);\n  delay(1000);\n  if (digitalRead(BTN) == LOW) {\n    digitalWrite(EXT, HIGH);\n  } else {\n    digitalWrite(EXT, LOW);\n  }\n}\n'},
+ nopull:function(){return '#define BTN 2\n#define LED 13\n\nvoid setup() {\n  pinMode(BTN, INPUT);             // '+C('quên INPUT_PULLUP: chân thả nổi khi không bấm','forgot INPUT_PULLUP: the pin floats when not pressed')+'\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BTN) == LOW) {\n    digitalWrite(LED, HIGH);\n  } else {\n    digitalWrite(LED, LOW);\n  }\n}\n'},
+ ext5v:function(){return '#define BTN 2\n#define LED 13\n\nvoid setup() {\n  pinMode(BTN, INPUT);             // '+C('có điện trở kéo xuống bên ngoài nên dùng INPUT','an external pull-down resistor exists, so plain INPUT')+'\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BTN) == HIGH) {  // '+C('kiểu nối này: bấm = HIGH','this wiring: pressed = HIGH')+'\n    digitalWrite(LED, HIGH);\n  } else {\n    digitalWrite(LED, LOW);\n  }\n}\n'},
+ swap:function(){return '#define BTN 2\n#define LED 13\n#define EXT 8\n\nvoid setup() {\n  pinMode(BTN, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  pinMode(EXT, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BTN) == LOW) {\n    digitalWrite(LED, LOW);        // '+C('bấm: L tắt, LED ngoài sáng','pressed: L off, external LED on')+'\n    digitalWrite(EXT, HIGH);\n  } else {\n    digitalWrite(LED, HIGH);       // '+C('thả: L sáng, LED ngoài tắt','released: L on, external LED off')+'\n    digitalWrite(EXT, LOW);\n  }\n}\n'},
+ empty:function(){return '// '+C('Bài 2: đọc nút bấm','Lesson 2: reading a push button')+'\n#define BTN 2\n#define LED 13\n\nvoid setup() {\n  // '+C('viết lệnh chuẩn bị ở đây','preparation commands go here')+'\n}\n\nvoid loop() {\n  // '+C('viết việc chính ở đây (nhớ dùng if / else)','the main job goes here (use if / else)')+'\n}\n'}
+};
+function compile(src){
+  try{
+    const comments=/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g;
+    let c;
+    while((c=comments.exec(src)))if(c[0].startsWith('/*')&&(!c[0].endsWith('*/')||c[0].length<4)){
+      return {prog:null,errs:[{line:src.slice(0,c.index).split('\n').length,msg:T('Thiếu */ để đóng chú thích.','Unclosed comment. Add */.')}]}
+    }
+    return parseSource(src)
+  }catch(e){return {prog:null,errs:[{line:0,msg:T('Không thể đọc mã. Hãy kiểm tra cấu trúc và độ dài biểu thức.','Could not parse the sketch. Check syntax and expression length.')}]} }}
+
+
+TPL.hold=()=>"#define BTN 2\n#define LED 13\n\nvoid setup() {\n  pinMode(BTN, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BTN) == LOW) {\n    digitalWrite(LED, HIGH);\n  } else {\n    digitalWrite(LED, LOW);\n  }\n}";
+
+
+function msgsHtml(r,manual){
+  if(r.errs.length){var h='<div class="err"><b>'+T('Lỗi biên dịch: ','Compile error: ')+r.errs.length+'</b><br>';
+    r.errs.forEach(function(e){h+=(e.line?T('Dòng ','Line ')+e.line+': ':'')+esc(e.msg)+'<br>'});
+    return h+'</div>'}
+  if(manual){var cnt=function(a){return a.filter(function(x){return x.t!=='jmp'}).length};return '<div class="ok">&#10003; '+T('Biên dịch thành công (bo ảo): setup() có '+cnt(r.prog.setup)+' bước, loop() có '+cnt(r.prog.loop)+' bước.','Compiled successfully (virtual board): setup() has '+cnt(r.prog.setup)+' steps, loop() has '+cnt(r.prog.loop)+'.')+'</div>'}
+  return ''}
+function stTxt(c){return c===1?'OUTPUT, HIGH (5 V)':c===0?'OUTPUT, LOW (0 V)':c===3?T('INPUT_PULLUP (5 V yếu)','INPUT_PULLUP (weak 5 V)'):T('INPUT (thả nổi)','INPUT (floating)')}
+var DOT={0:'#111827',1:'#ef4444',2:'#6b7280',3:'#fca5a5'};
+function fq(t){if(!isFinite(t))return '\u2014';if(t<1)return fmt(t*1000)+' ns';if(t<1000)return fmt(t)+' \u00b5s';if(t<1e6)return fmt(t/1000)+' ms';return fmt(t/1e6)+' s'}
+function bitsRow(nm,getv,labels){var v=0,h='';for(var b=7;b>=0;b--){var on=getv(b);v|=on<<b;h+='<div class="bit'+(on?' on':'')+'"><b>'+on+'</b><i>'+labels[7-b]+'</i></div>'}
+  return '<div class="regrow"><span class="nm">'+nm+'</span><div class="bits">'+h+'</div><span class="mono">0x'+(v<16?'0':'')+v.toString(16).toUpperCase()+'</span></div>'}
+function regsHtml(){
+  var lb=['-','-','D13','D12','D11','D10','D9','D8'],ld=['D7','D6','D5','D4','D3','D2','D1','D0'],t=S.t;
+  return bitsRow('DDRD',function(b){return b>=2?S.ddr[b]|0:0},ld)+bitsRow('PORTD',function(b){return b>=2?S.port[b]|0:0},ld)+bitsRow('PIND',function(b){return b>=2?readPin(b,t):0},ld)+
+    bitsRow('DDRB',function(b){return b<=5?S.ddr[8+b]|0:0},lb)+bitsRow('PORTB',function(b){return b<=5?S.port[8+b]|0:0},lb)+bitsRow('PINB',function(b){return b<=5?readPin(8+b,t):0},lb)}
+function drawScope(ep){
+  var c=g('cv');if(!c||!c.getContext)return;var x=c.getContext('2d');if(!x)return;
+  var W=c.width,H=c.height,span=+g('win').value,L=46,R=W-28,wd=R-L,t1=S.t,t0=t1-span;
+  x.clearRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.strokeStyle='#e3e8f0';x.lineWidth=1;x.font='12px system-ui,sans-serif';x.fillStyle='#556';
+  for(var i=0;i<=10;i++){var gx=L+wd*i/10;x.beginPath();x.moveTo(gx,6);x.lineTo(gx,H-24);x.stroke()}
+  function lane(y0,ph,ev,col,name){
+    var yh=y0+21,yl=y0+ph-6;x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(L,yh);x.lineTo(R,yh);x.moveTo(L,yl);x.lineTo(R,yl);x.stroke();
+    x.fillStyle='#334155';x.fillText('5 V',8,yh+4);x.fillText('0 V',8,yl+4);x.fillStyle=col;x.font='bold 13px system-ui,sans-serif';x.fillText(name,L+4,yh-6);x.font='12px system-ui,sans-serif';
+    var k=0,cur=2;while(k<ev.length&&ev[k][0]<t0){cur=ev[k][1];k++}
+    x.strokeStyle=col;x.lineWidth=2;
+    for(var px=0;px<wd;px++){var tb=t0+span*(px+1)/wd;if(tb<=0)continue;
+      var hi=false,lo=false,lv=(cur===1||cur===3);if(lv)hi=true;else lo=true;var weak=(cur===2||cur===3);
+      while(k<ev.length&&ev[k][0]<tb){cur=ev[k][1];var l2=(cur===1||cur===3);if(l2)hi=true;else lo=true;if(cur===2||cur===3)weak=true;k++}
+      var endHi=(cur===1||cur===3);x.globalAlpha=weak?0.55:1;
+      if(hi&&lo&&cur!==2){x.beginPath();x.moveTo(L+px+.5,yh);x.lineTo(L+px+.5,yl);x.stroke()}
+      var yy=cur===2?(yh+yl)/2:(endHi?yh:yl);x.beginPath();x.moveTo(L+px,yy);x.lineTo(L+px+1,yy);x.stroke();x.globalAlpha=1}
+    x.lineWidth=1}
+  lane(6,90,S.bev,'#b45309','D'+BP()+' ('+T('chân nút bấm','button pin')+')');lane(98,90,S.ev[13],'#2563eb','D13 (L)');lane(190,90,S.ev[ep],'#ea580c','D'+ep+' ('+T('LED ngoài','ext. LED')+')');
+  x.fillStyle='#556';x.font='12px system-ui,sans-serif';
+  for(var j=0;j<=10;j+=2){var tv=(span*(10-j)/10)/1e6,lab=span>=2e6?fmt(tv,3)+' s':fmt(tv*1000,3)+' ms';x.fillText(tv?'−'+lab:'0',L+wd*j/10-14,H-8)}
+  g('scnote').textContent=T('Mép phải là thời điểm hiện tại. Đường giữa mỗi kênh biểu thị chân thả nổi, chưa xác định mức logic. Hãy bấm nút và xem ba đường thay đổi.','The right edge is "now". A trace in the middle of a channel marks a floating pin with an undefined logic level. Press the button and watch all three traces.');
+}
+var BI={
+ usb:{vi:['Cổng USB-B','Nối bo với máy tính. Cấp nguồn 5 V cho bo và mang dữ liệu: dây D+ và D- chính là đường nạp chương trình và đường truyền nối tiếp.'],en:['USB-B connector','Connects the board to the computer. It supplies 5 V and carries data: the D+ and D- wires are the program upload path and the serial link.']},
+ jack:{vi:['Jack nguồn DC','Cấp nguồn ngoài 7-12 V khi không dùng USB (ví dụ chạy bo độc lập bằng adapter hoặc pin).'],en:['DC power jack','External 7-12 V supply when USB is not used (e.g. running the board standalone from an adapter or battery).']},
+ u2:{vi:['ATmega16U2','Chip "phiên dịch" USB sang cổng nối tiếp UART. Nó nhận chương trình từ máy tính và đẩy vào ATmega328P; nó cũng kéo chân DTR để tự reset bo khi nạp. Người dùng không lập trình chip này.'],en:['ATmega16U2','A USB-to-serial (UART) "translator" chip. It takes the program from the computer and feeds it to the ATmega328P; it also pulls DTR to auto-reset the board when uploading. You never program this chip.']},
+ x1:{vi:['Thạch anh 16 MHz (cho chip USB)','Tạo nhịp xung chuẩn cho chip USB hoạt động.'],en:['16 MHz crystal (USB chip)','Provides the precise clock for the USB chip.']},
+ pwr:{vi:['Mạch nguồn','Từ USB 5 V hoặc jack 7-12 V tạo ra hai mức 5 V và 3,3 V ổn định (IC ổn áp NCP1117 cho 5 V, LP2985 cho 3,3 V) nuôi toàn bộ bo. Có cầu chì tự phục hồi bảo vệ cổng USB.'],en:['Power section','From USB 5 V or the 7-12 V jack it makes steady 5 V and 3.3 V rails (NCP1117 regulator for 5 V, LP2985 for 3.3 V) for the whole board. A resettable fuse protects the USB port.']},
+ mcu:{vi:['ATmega328P: bộ não của bo','Đây là vi điều khiển chạy chương trình bạn viết. Bên trong có CPU, bộ nhớ chương trình (flash), RAM và các khối ngoại vi. Mỗi chân ra ngoài thuộc một cổng (PORT B, C, D) và điều khiển bằng các thanh ghi DDR/PORT.'],en:['ATmega328P: the brain','The microcontroller that runs your program. Inside are the CPU, program memory (flash), RAM and peripherals. Each pin belongs to a port (PORT B, C, D) controlled by the DDR/PORT registers.']},
+ x2:{vi:['Bộ cộng hưởng gốm 16 MHz','Trên Uno R3, bộ cộng hưởng gốm tạo xung cho ATmega328P. Thạch anh của khối USB là linh kiện riêng.'],en:['16 MHz ceramic resonator','The Uno R3 uses a ceramic resonator for its ATmega328P. The USB controller has its own crystal.']},
+ rst:{vi:['Mạch Reset','Nút RESET kéo chân RESET xuống 0 V để chạy lại chương trình từ đầu. Điện trở 10 k&Omega; giữ chân ở 5 V bình thường. Tụ 100 nF nối từ DTR của chip USB giúp bo tự reset khi nạp chương trình.'],en:['Reset circuit','The RESET button pulls the RESET pin to 0 V to restart the program from the beginning. A 10 k&Omega; resistor holds it at 5 V normally. A 100 nF capacitor from the USB chip DTR line auto-resets the board during upload.']},
+ portD:{vi:['PORTD: chân D0-D7','Cổng D điều khiển các chân số 0 đến 7. D0 và D1 còn là đường nối tiếp (RX/TX) với chip USB nên hạn chế dùng.'],en:['PORTD: pins D0-D7','Port D drives digital pins 0 to 7. D0 and D1 are also the serial (RX/TX) lines to the USB chip, so avoid them.']},
+ portB:{vi:['PORTB: chân D8-D13','Cổng B điều khiển các chân số 8 đến 13. Bit PB5 là chân D13, nối tới đèn L. Trong bài này DDRB và PORTB là hai thanh ghi bạn thấy bit đổi.'],en:['PORTB: pins D8-D13','Port B drives digital pins 8 to 13. Bit PB5 is pin D13, connected to LED L. In this lesson DDRB and PORTB are the two registers whose bits you see changing.']},
+ portC:{vi:['PORTC: chân A0-A5','Cổng C là các chân tương tự A0-A5 (đọc điện áp bằng bộ ADC), cũng dùng được như chân số. Sẽ học ở bài sau.'],en:['PORTC: pins A0-A5','Port C holds the analog pins A0-A5 (voltage reading with the ADC), also usable as digital pins. Covered in a later lesson.']},
+ hD:{vi:['Hàng chân D0-D7','Các lỗ cắm trên bo để nối dây ra mạch ngoài, tương ứng cổng D.'],en:['Header D0-D7','Sockets on the board for wiring to external circuits, matching port D.']},
+ hB:{vi:['Hàng chân D8-D13','Các lỗ cắm tương ứng cổng B. LED ngoài ở thí nghiệm nối vào D8 ở cấu hình ban đầu (qua điện trở).'],en:['Header D8-D13','Sockets matching port B. The external LED of the experiments connects to D8 by default (through a resistor).']},
+ hC:{vi:['Hàng chân A0-A5','Các lỗ cắm tương ứng cổng C, dùng nối cảm biến tương tự.'],en:['Header A0-A5','Sockets matching port C, used for analog sensors.']},
+ hP:{vi:['Hàng chân nguồn','VIN dùng cho nguồn vào chưa ổn áp. Chân 5V và 3V3 cấp điện áp đã ổn áp. GND là điểm 0 V chung.'],en:['Power header','VIN is the unregulated supply input. 5V and 3V3 provide regulated voltages. GND is the common 0 V reference.']},
+ buf:{vi:['Bộ đệm (op-amp LMV358)','Trên Uno R3, chân D13 đi qua một mạch đệm trước khi tới đèn L, để đèn không kéo bớt dòng của chân D13 khi bạn dùng chân đó cho việc khác.'],en:['Buffer (LMV358 op-amp)','On the Uno R3, pin D13 goes through a buffer before the L LED so the LED does not load pin D13 when you use it for something else.']},
+ r1k:{vi:['Điện trở 1 k&Omega;','Hạn chế dòng qua đèn L. Dòng = (5 V - điện áp LED) chia cho điện trở. Đèn nào cũng cần điện trở như vậy.'],en:['1 k&Omega; resistor','Limits the current through LED L. Current = (5 V - LED voltage) divided by the resistance. Every LED needs one like this.']},
+ ledL:{vi:['Đèn L (LED trên bo)','LED nhỏ bạn thấy nháy trong bài 1. Sáng khi chân D13 ở mức HIGH. Trong hình, độ sáng của khối này thay đổi theo bo ảo đang chạy.'],en:['LED L (on-board LED)','The small LED you see blinking in lesson 1. It lights when pin D13 is HIGH. In this picture the block\'s brightness follows the running virtual board.']}
+};
+function wireSvg(pts,col,id,w,lbl,lx,ly){return '<polyline'+(id?' id="'+id+'"':'')+' points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linejoin="round"/>'+(lbl?'<text x="'+lx+'" y="'+ly+'" font-size="10" fill="'+col+'">'+lbl+'</text>':'')}
+function dotSvg(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+c+'" stroke="#fff" stroke-width="1"/>'}
+
+function fullSvg(){
+ const P='#ba3331',D='#2563a3',R='#7951b9',O='#d5620a',G='#087970',ink='#163450';
+ let h='';
+ const line=(pts,color,id)=>h+=wireSvg(pts,color,id||'',id?3:2);
+ const label=(x,y,str,color=ink,size=12,anchor='middle')=>{h+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+str+'</text>'};
+ function box(id,x,y,w,ht,name,info,fill){
+   const desc=info?info.split('|'):[];
+   h+='<g class="blk" tabindex="0" role="button" data-k="'+id+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" rx="9" stroke="#81a0ae" stroke-width="1.4" fill="'+fill+'"/>';
+   if(id==='ledL')h+='<rect id="ledLfill" x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(ht-4)+'" rx="8" fill="#ffcd2b" opacity=".08"/>';
+   const first=y+ht/2+5-desc.length*9;
+   h+='<text x="'+(x+w/2)+'" y="'+first+'" text-anchor="middle" font-weight="700" font-size="14" fill="'+ink+'">'+name+'</text>';
+   desc.forEach((v,k)=>label(x+w/2,first+18*(k+1),v));
+   h+='</g>'
+ }
+ function ground(x,y){
+   h+='<path transform="translate('+x+' '+y+')" stroke="#43566a" stroke-width="2" d="M-15 0h30M-10 6h20M-5 12h10"/>';
+   label(x,y+31,'GND')
+ }
+ h+='<rect x="501" y="22" width="254" height="409" rx="13" fill="#e4f6f3" stroke="#529b99" stroke-width="1.5"/>';
+ box('mcu',526,33,204,40,'ATmega328P','','#c3ece5');
+ line('142,65 222,65',D);label(182,57,'D+ / D−',D);
+ line('142,101 175,101 175,315 222,315',P);label(181,130,'USB 5 V',P,11,'start');
+ line('142,350 222,350',P);label(182,342,'7–12 V',P);
+ line('304,117 304,135',G);
+ line('386,68 423,68 423,96 501,96',D);label(460,87,'TX → RX',D);
+ line('386,92 405,92 405,125 501,125',D);label(455,117,'RX ← TX',D);
+ line('360,117 396,117 396,185 310,185 310,202',R);label(405,163,'DTR',R,12,'start');
+ line('386,235 501,235',R);label(442,226,'RESET',R);
+ line('483,282 501,282',G);
+ line('386,368 501,368',P);label(443,358,'5 V',P);
+ line('290,411 290,451',P);
+ line('556,431 556,460','#43566a');ground(556,460);
+ for(const [a,y] of [['PD0 / RX',96],['PD1 / TX',125],['RESET',235],['XTAL1/2',282],['VCC · AVCC',368],['GND',417]])label(518,y+4,a,ink,12,'start');
+ box('usb',15,40,127,82,'USB-B','5 V · D+ · D−','#e3ecf4');
+ box('u2',222,30,164,87,'ATmega16U2','USB ↔ UART','#dbeaff');
+ box('x1',224,135,160,39,T('Thạch anh','Crystal')+' 16 MHz','','#ede4fa');
+ box('rst',211,202,175,64,T('Mạch reset','Reset circuit'),'10 kΩ · DTR 100 nF','#eee5fa');
+ box('x2',388,264,95,45,'16 MHz',T('Cộng hưởng','Resonator'),'#eee5fa');
+ box('jack',15,314,127,72,T('Jack nguồn','DC jack'),'7–12 V','#fce8e5');
+ box('pwr',222,310,164,101,T('Mạch nguồn','Power section'),'NCP1117 · 5 V|LP2985 · 3.3 V|USB / VIN','#fce6e3');
+ box('hP',187,451,206,55,T('Chân nguồn','Power header'),'VIN · 5V · 3V3 · GND','#e3ecf4');
+ for(const [port,y,bits,pins] of [['D',123,'PD0–PD7','D0–D7'],['C',223,'PC0–PC5','A0–A5'],['B',323,'PB0–PB5','D8–D13']]){
+   line('733,'+y+' 847,'+y,G);
+   box('port'+port,612,y-30,121,60,'PORT'+port,bits,'#bbebda');
+   box('h'+port,847,y-29,130,58,pins,port==='B'?'D13 = PB5':port==='D'?(BP()<=7?'D'+BP()+' = PD'+BP():'D2 = PD2'):'SDA · SCL','#e4edf4')
+ }
+ line('796,323 796,479 676,479 676,521',O,'w13a');h+=dotSvg(796,323,O);
+ label(732,471,'PB5 · D13',O);
+ line('741,550 775,550',O,'w13b');line('849,550 876,550',O,'w13c');line('952,550 972,550 972,572',O,'w13d');
+ box('buf',611,521,130,58,T('Bộ đệm','Buffer'),'LMV358','#ffe7c9');
+ box('r1k',775,525,74,50,'1 kΩ','','#ffe7c9');box('ledL',876,525,76,50,'LED L','','#fff');
+ ground(972,572);
+ if(BUTTON){
+   let y=BP()<=7?123:323;
+   line('977,'+y+' 989,'+y+' 989,430 973,430','#ad600d');
+   h+='<rect x="815" y="400" width="158" height="60" rx="8" fill="#fff4d9" stroke="#cc8f31"/>';
+   label(894,422,(BP()>=8?'PB'+(BP()-8):'PD'+BP())+' · '+T('Nút bấm','Button')+' · '+(WIRE()==='gnd'?'GND':'5 V'),'#94490c');
+   h+='<text id="pathButton" x="894" y="445" font-size="13" text-anchor="middle" fill="#703c08"></text>';
+ }
+ label(22,551,T('Sơ đồ chức năng rút gọn của Uno R3','Simplified Uno R3 functional diagram'),ink,14,'start');
+ label(22,576,T('AREF là chân tham chiếu ADC riêng.','AREF is a separate ADC reference pin.'),ink,13,'start');
+ g('fsvg').innerHTML=h;
+ g('fsvg').querySelectorAll('[data-k]').forEach(el=>{
+   el.onclick=()=>showBlk(el.dataset.k);
+   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showBlk(el.dataset.k)}}
+ });
+ g('legend').innerHTML=[[P,T('Nguồn','Power')],[D,'USB / UART'],[R,'Reset'],[G,'I/O · CLK'],[O,'D13 → LED L']].map(a=>'<span style="border-left:12px solid '+a[0]+';padding-left:6px;font-size:14px">'+a[1]+'</span>').join('');
+ g('binfo').textContent=T('Chọn một khối để xem chức năng.','Select a block to find out what it does.');
+ applyHl();update()
+}
+function showBlk(k){
+ const block=BI[k];if(!block)return;
+ const info=g('binfo'),a=block[LANG];
+ info.innerHTML='<b>'+a[0]+'</b><br>'+a[1];
+ info.scrollIntoView({block:'nearest'})
+}
+function applyHl(){
+ const on=g('hl13').checked;
+ for(const id of ['w13a','w13b','w13c','w13d'])g(id).setAttribute('stroke-width',on?'6':'3');
+ for(const k of ['portB','buf','r1k','ledL','hB']){
+   const r=document.querySelector('#fsvg g[data-k="'+k+'"] rect');
+   r.setAttribute('stroke',on?'#cf5911':'#81a0ae');r.setAttribute('stroke-width',on?'3':'1.4')
+ }
+}
+let lastFocus=null;
+function openSchem(){
+ lastFocus=document.activeElement;fullSvg();g('modal').classList.remove('hide');g('modal').scrollTop=0;
+ document.querySelector('main').inert=true;document.querySelector('header').inert=true;
+ g('closeBoard').focus()
+}
+function closeSchem(){
+ g('modal').classList.add('hide');document.querySelector('main').inert=false;document.querySelector('header').inert=false;
+ if(lastFocus)lastFocus.focus()
+}
+
+var EXPS=[
+ {id:'hold',cfg:{wire:'gnd',bp:'2'},vi:['Thí nghiệm 1: Bấm thì sáng','Bấm giữ nút "Bấm giữ" ở khu Bo ảo (hoặc tích "Khóa nút") và nhìn đèn L. Xem làn dao động ký của chân nút: bấm thì xuống 0 V.','Bấm nút: chân D2 xuống LOW, điều kiện digitalRead(BTN) == LOW đúng nên đèn L sáng. Thả nút: chân lên HIGH (nhờ INPUT_PULLUP), chạy nhánh else nên đèn tắt. Lưu ý: nút nối GND nên BẤM = LOW, dễ nhầm lúc đầu.'],
+  en:['Experiment 1: Press = light','Hold the "Hold to press" button in the Virtual board area (or tick "Lock button") and watch LED L. See the button-pin trace on the scope: pressed goes down to 0 V.','Pressed: pin D2 goes LOW, the condition digitalRead(BTN) == LOW is true so LED L lights. Released: the pin goes HIGH (thanks to INPUT_PULLUP), the else branch runs and the LED goes off. Note: the button connects to GND so PRESSED = LOW, easy to mix up at first.']},
+ {id:'inv',cfg:null,vi:['Thí nghiệm 2: Đảo ngược','Chương trình này làm ngược lại: đèn sáng khi thả nút. Chỉ hoán đổi hai khối lệnh trong if và else. Thử tự đổi lại cho bấm thì sáng.','Đèn L sáng liên tục, tắt khi bấm. Điều kiện vẫn là == LOW (nút đang bấm) nhưng việc làm trong hai nhánh đã đổi chỗ. Bạn quyết định điều gì xảy ra ở mỗi nhánh.'],
+  en:['Experiment 2: Inverted','This program does the opposite: the LED is on while released. Only the two command blocks inside if and else are swapped. Try swapping them back.','LED L stays on and goes off while pressed. The condition is still == LOW (button pressed) but the work in the two branches is swapped. You decide what happens in each branch.']},
+ {id:'speed',cfg:null,vi:['Thí nghiệm 3: Bấm để nháy nhanh','Thả nút để đèn sáng 500 ms, tắt 500 ms. Giữ nút để mỗi pha còn 100 ms.','Mỗi vòng có hai lần đọc nút. Khi thả, một vòng mất khoảng 1 giây nên có 2 lần đọc/giây. Khi giữ, một vòng mất khoảng 0,2 giây nên có 10 lần đọc/giây. Nếu bấm giữa lúc chờ, bo có thể mất tới nửa giây mới thấy nút.'],
+  en:['Experiment 3: Press to blink fast','Release for 500 ms on and 500 ms off. Hold the button for 100 ms on and 100 ms off.','Each loop reads the button twice. A 1 s loop gives 2 reads per second when released. A 0.2 s loop gives 10 reads per second when held. A press during a delay can take up to half a second to register.']},
+ {id:'miss',cfg:{ep:'8'},vi:['Thí nghiệm 4: Bấm nhanh mà bo không thấy','Đèn L nháy mỗi giây, LED ngoài (D8) phải sáng khi bấm nút. Thử bấm nhanh (một cái chạm) ở nhiều thời điểm khác nhau. Dùng "Tốc độ mô phỏng" 0.25x cho dễ.','Bấm ngắn thường KHÔNG làm LED ngoài sáng. Trong lúc chạy delay(1000), bo đứng chờ và không đọc nút. Chỉ bấm đúng lúc bo vừa đọc mới thấy. Một vòng loop kéo dài 2 giây nên bo đọc nút chỉ 0,5 lần/giây. Bài sau sẽ học cách khắc phục (ngắt, millis).'],
+  en:['Experiment 4: A quick press the board never sees','LED L blinks every second, the external LED (D8) should light while the button is pressed. Try short taps at different moments. Use Sim speed 0.25x to make it easy.','A short tap usually does NOT light the external LED. During delay(1000) the board just waits and does not read the button. Only a press at the right moment is seen. One loop lasts 2 s so the board reads the button just 0.5 times per second. Later lessons fix this (interrupts, millis).']},
+ {id:'nopull',cfg:{wire:'gnd'},vi:['Thí nghiệm 5: Quên INPUT_PULLUP','Chương trình dùng INPUT thường. Đừng bấm nút và nhìn đèn L cùng làn D2 trên dao động ký.','Chân bị "thả nổi" (floating) khi không bấm: không nối với 5 V hay GND, nên đọc ra giá trị ngẫu nhiên do nhiễu. Đèn chập chờn dù bạn không chạm gì. Đây là lỗi rất hay gặp ở người mới. Cách sửa: INPUT_PULLUP hoặc thêm điện trở kéo bên ngoài.'],
+  en:['Experiment 5: Forget INPUT_PULLUP','The program uses a plain INPUT. Do not press the button and watch LED L and the D2 trace on the scope.','The pin "floats" when not pressed: it is tied to neither 5 V nor GND, so it reads random values caused by noise. The LED flickers although you touch nothing. A very common beginner bug. Fix: INPUT_PULLUP or add an external pull resistor.']},
+ {id:'ext5v',cfg:{wire:'vcc'},vi:['Thí nghiệm 6: Nút nối 5 V và điện trở kéo xuống','Cách nối thứ hai: nút nối chân với 5 V, điện trở 10 k&Omega; kéo chân xuống GND. Xem hình mạch nút bấm đã đổi theo.','Lúc này BẤM = HIGH, thả = LOW, ngược với cách nối GND. Chương trình phải so sánh với HIGH. Hai cách nối đều đúng, miễn là chương trình khớp với mạch.'],
+  en:['Experiment 6: Button to 5 V with a pull-down resistor','The second wiring: the button ties the pin to 5 V and a 10 k&Omega; resistor pulls the pin down to GND. The button circuit drawing changes accordingly.','Now PRESSED = HIGH, released = LOW, the opposite of the GND wiring. The program must compare with HIGH. Both wirings are right as long as the program matches the circuit.']},
+ {id:'swap',cfg:{ep:'8',wire:'gnd'},vi:['Thí nghiệm 7: Hai đèn đổi chỗ','Một lệnh if / else điều khiển cả hai đèn: thả nút thì L sáng, bấm nút thì LED ngoài sáng.','Mỗi nhánh có thể chứa nhiều lệnh. Hai đèn luôn ngược nhau, giống đèn báo luân phiên.'],
+  en:['Experiment 7: Two LEDs swap','One if / else controls both LEDs: released lights L, pressed lights the external LED.','Each branch may hold several commands. The two LEDs are always opposite, like an alternating indicator.']}
+];
+function buildExps(){var h='';EXPS.forEach(function(e,i){var a=LANG==='en'?e.en:e.vi;
+  h+='<div class="exp"><h3>'+a[0]+'</h3><div>'+a[1]+'</div><div class="row"><button class="btn" onclick="runExp('+i+')">'+T('Thử ngay','Try it')+'</button></div><details><summary>'+T('Xem gợi ý kết quả','Show expected result')+'</summary><p>'+a[2]+'</p></details></div>'});
+  g('exps').innerHTML=h}
+
+let view='ready',lastLang=null,lastT=0,copyTimer,edited=false,wireNote='',invalid=false;
+const DEFAULT=BUTTON?'hold':'blink';
+function BPOrNone(){return BUTTON?BP():-1}
+function setLang(l){
+  LANG=l==='en'?'en':'vi';
+  try{localStorage.setItem('eiw_lang',LANG)}catch(e){}
+  applyLang()
+}
+function applyLang(){
+  document.documentElement.lang=LANG;document.body.classList.toggle('en',LANG==='en');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  document.querySelectorAll('[data-vi]').forEach(o=>o.textContent=o.getAttribute('data-'+LANG));
+  document.title='EIW MCU_0'+(BUTTON?'2':'1')+' · '+document.querySelector('h1 .'+LANG).textContent;
+  g('run').title=T('Chạy từ đầu (Ctrl + Enter)','Run from the start (Ctrl + Enter)');
+  g('reset').title=T('Dừng và khôi phục mã mẫu','Stop and restore the example');
+  g('rsup').textContent=navigator.serial?T('Chọn cổng của bo mỗi lần nạp. Không dùng cổng Bluetooth.','Choose the board port each time. Avoid Bluetooth ports.'):
+    T('Web Serial không khả dụng. Thử Chrome hoặc Edge trên máy tính, hoặc tải HEX.','Web Serial is unavailable. Try desktop Chrome or Edge, or download HEX.');
+  g('copyMsg').textContent='';
+  if(!S.started){init();return;}
+  const pristine=!edited&&g('src').value===currentTemplate;
+  if(pristine){currentTemplate=TPL[g('tpl').value]();setSrc(currentTemplate);if(view!=='edit')snapSrc=currentTemplate}
+  if(invalid)validate(false);
+  else g('cmsg').textContent='';
+  if(!BUTTON&&tab==='blocks')refreshBlocks();
+  setGoal(g('tpl').value);buildExps();if(!g('modal').classList.contains('hide'))fullSvg();
+  render()
+}
+function setSrc(s){g('src').value=s;gutter()}
+function showCode(){if(!BUTTON)setTab('code')}
+function showPanel(id){const p=g(id);p.open=true;p.scrollIntoView({block:'start'});update()}
+function syncEditor(){
+  const ta=g('src'),line=(S.run&&!S.fast&&S.curLine&&(!BUTTON||S.iter===0||S.per>3000))?S.curLine:0;
+  g('paint').style.transform='translate('+(-ta.scrollLeft)+'px,'+(-ta.scrollTop)+'px)';
+  g('gut').scrollTop=ta.scrollTop;
+  const active=g('activeLine'),bad=Number(Object.keys(errLines)[0])||0;
+  const n=bad||line;
+  active.hidden=!n;
+  if(n){const css=getComputedStyle(ta);
+   active.style.top=(parseFloat(css.paddingTop)+(n-1)*parseFloat(css.lineHeight)-ta.scrollTop)+'px';
+   active.className=bad?'bad':'';
+  }
+}
+function gutter(){
+  const ta=g('src'),arr=ta.value.split('\n');
+  g('gut').innerHTML=arr.map((_,j)=>'<div'+(errLines[j+1]?' class="el"':'')+'>'+(j+1)+'</div>').join('');
+  g('paint').innerHTML=ta.value.split(/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|#define|\b[A-Za-z_]\w*\b|\b\d+\b)/g).map(s=>{
+    const kind=/^\/[/*]/.test(s)?'comment':/^(void|int|const|unsigned|byte|if|else|#define)$/.test(s)?'kw':
+     /^(digitalWrite|digitalRead|pinMode|delay|setup|loop)$/.test(s)?'fn':/^[A-Z][A-Z_0-9]*$/.test(s)?'fixed':/^\d+$/.test(s)?'num':'';
+    return kind?'<span class="'+kind+'">'+esc(s)+'</span>':esc(s);
+  }).join('');syncEditor()
+}
+function markDirty(){g('dirty').classList.toggle('hide',view!=='edit')}
+function clearRun(next){
+  clearTimeout(tmr);S.run=false;S.prog=null;
+  if(BUTTON){g('lockb').checked=false;setPress(false)}
+  resetSim();view=next;lastT=0;markDirty()
+}
+function stopRun(){
+  clearRun('stop');render()
+}
+function clearUploadReport(){
+ if(realBusy)return;
+ g('rlog').textContent='';rprog(0)
+}
+function onSrc(){
+  clearUploadReport();
+  edited=true;invalid=false;errLines={};g('cmsg').textContent='';g('copyMsg').textContent='';
+  clearRun('edit');gutter();update();
+  tmr=setTimeout(()=>{const r=validate(false);if(r.prog&&g('auto').checked)doUpload(r.prog)},400)
+}
+function validate(manual){
+  clearTimeout(tmr);
+  var r=compile(g('src').value);invalid=!r.prog;errLines={};
+  r.errs.forEach(e=>{if(e.line)errLines[e.line]=1});
+  if(!r.prog){
+    clearRun('error');showCode();update();
+    const n=r.errs[0].line||1;
+    if(manual)g('src').scrollTop=Math.max(0,n-3)*parseFloat(getComputedStyle(g('src')).lineHeight)
+  }
+  g('cmsg').innerHTML=msgsHtml(r,manual);g('src').setAttribute('aria-invalid',String(invalid));gutter();return r
+}
+function verify(){validate(true)}
+function upload(){const r=validate(false);if(r.prog)doUpload(r.prog)}
+function doUpload(p){
+  clearTimeout(tmr);snapSrc=g('src').value;S.prog=p;
+  resetSim();S.run=true;view='run';lastT=0;invalid=false;
+  advance(0);markDirty();update()
+}
+function setGoal(name){
+ const ex=EXPS.find(e=>e.id===name);
+ const normal=name===DEFAULT;
+ g('lessonGoal').hidden=!normal;g('sampleGoal').hidden=normal;
+ if(normal)return;
+ const title=ex?ex[LANG][0]:name==='empty'?T('Tự viết chương trình','Write your own sketch'):T('Điều khiển LED bằng thanh ghi','Use registers to drive the LED');
+ const task=ex?ex[LANG][1]:name==='empty'?T('Viết mã trong setup() và loop(), rồi bấm Chạy.','Fill in setup() and loop(), then press Run.'):T('Quan sát các bit DDRB và PORTB khi LED L nháy.','Watch the DDRB and PORTB bits as LED L blinks.');
+ g('sampleGoal').innerHTML='<h2>'+title+'</h2><p>'+task+'</p>';
+}
+function loadTplCode(name,cfg,ready){
+  clearUploadReport();setGoal(name);g('wiringWarning').textContent='';
+  clearRun('ready');showCode();g('tpl').value=name;g('R').value='220';g('ep').value='8';
+  g('win').value=BUTTON?'10000000':(name==='pwm'?'20000':name==='regnodelay'||name==='nodelay'?'200000':'2000000');
+  if(BUTTON){g('bp').value='2';g('wire').value=name==='ext5v'?'vcc':'gnd'}
+  if(name==='lowR')g('R').value='10';
+  if(cfg)Object.keys(cfg).forEach(k=>{if(g(k))g(k).value=cfg[k]});
+  edited=false;invalid=false;errLines={};currentTemplate=TPL[name]();
+  g('cmsg').textContent='';g('copyMsg').textContent='';g('src').setAttribute('aria-invalid','false');
+  setSrc(currentTemplate);g('src').scrollTop=0;g('src').scrollLeft=0;
+  resetSim();render();if(!ready)upload()
+}
+function resetLesson(){
+  g('col').value='red';g('spd').value='1';g('auto').checked=false;
+  loadTplCode(DEFAULT,{},true)
+}
+function hwChanged(changed){
+  if(BUTTON&&BP()===+g('ep').value){
+    const other=changed==='bp'?'ep':'bp';
+    const available=other==='bp'?[2,3]:[8,9];
+    g(other).value=String(available.find(v=>v!==BP()));
+    g('wiringWarning').textContent=T('Hai linh kiện cần hai chân khác nhau. Đã chuyển ','The parts need different pins. Moved ')+
+       (other==='bp'?T('nút','the button'):T('LED ngoài','the external LED'))+T(' sang D',' to D')+g(other).value+'.';
+  }else g('wiringWarning').textContent='';
+  const resume=S.run;
+  if(BUTTON){clearRun(invalid?'error':resume?'run':view);resetSim()}
+  render();if(resume&&BUTTON)upload()
+}
+function runExp(i){
+  const e=EXPS[i];loadTplCode(e.id,e.cfg||{});
+  document.querySelector('.goal').scrollIntoView({block:'start',behavior:'smooth'})
+}
+async function copyCode(){
+  const text=g('src').value,el=g('src');let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    if(el.value!==text)return;
+    showCode();el.focus();el.select();try{ok=document.execCommand('copy')}catch(ignore){}
+  }
+  clearTimeout(copyTimer);
+  g('copyMsg').textContent=ok?T('Đã chép mã Arduino.','Arduino sketch copied.'):T('Đã chọn mã. Nhấn Ctrl + C để chép.','Sketch selected. Press Ctrl + C to copy.');
+  copyTimer=setTimeout(()=>g('copyMsg').textContent='',3500)
+}
+let currentTemplate='';
+function init(){
+  S.started=true;
+  for(const id of BUTTON?['ep','bp']:['ep']){
+    for(let p=2;p<=12;p++)g(id).add(new Option('D'+p,String(p)))
+  }
+  g('run').onclick=upload;g('stop').onclick=stopRun;g('reset').onclick=resetLesson;g('copy').onclick=copyCode;
+  g('src').oninput=onSrc;g('src').onscroll=syncEditor;
+  g('auto').onchange=()=>{if(g('auto').checked&&view==='edit')upload()};
+  g('measure').ontoggle=update;g('btype').onchange=clearUploadReport;
+  g('src').addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();upload()}
+    if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target;t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end');onSrc()}
+  });
+  document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>setLang(el.dataset.lang));
+  if(BUTTON){
+    const pb=g('pushb'),lock=g('lockb');
+    const release=()=>{if(!lock.checked)setPress(false);update()};
+    pb.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();pb.setPointerCapture(e.pointerId);setPress(true);update()};
+    pb.onpointerup=pb.onpointercancel=pb.onlostpointercapture=release;
+    pb.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setPress(true);update()}};
+    pb.onkeyup=e=>{if(e.key===' '||e.key==='Enter')release()};
+    window.addEventListener('blur',release);pb.onblur=release;
+    lock.onchange=()=>{setPress(lock.checked);update()}
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!g('modal').classList.contains('hide'))closeSchem()});
+  window.addEventListener('resize',syncEditor);
+  buildExps();resetLesson();requestAnimationFrame(frame)
+}
+let lastPaint=-Infinity;
+function frame(ts){
+  let dt=lastT?Math.min(100,ts-lastT):0;lastT=ts;
+  if(S.run){advance(dt*1000*(+g('spd').value));if(ts-lastPaint>=30){lastPaint=ts;update()}}
+  requestAnimationFrame(frame)
+}
+function render(){boardSvg();schemSvg();if(BUTTON)btnSvg();update()}
+window.addEventListener('DOMContentLoaded',applyLang);
+
+
+function lampBri(pin,code,R,vf){
+  // The LMV358 isolates the L LED from PB5. A floating input is not a defined LOW.
+  if(pin===13)return code===1||code===3?1:0;
+  return bri(ledI(code,R,vf))
+}
+function boardSvg(){
+  let shapes='';
+  for(let pin=2;pin<=13;pin++){
+    const x=pin>=8?247.5+(13-pin)*15:352.5+(7-pin)*15;
+    let mark=pin===BPOrNone()?'#ff9d1b':pin===+g('ep').value?'#73bcff':'';
+    if(mark) shapes+='<rect x="'+(x-7)+'" y="30.5" width="14" height="14" rx="2" stroke="'+mark+'" stroke-width="2.6" fill="none"/>';
+    shapes+='<circle id="pd'+pin+'" cx="'+x+'" cy="37.5" r="3.5" fill="#162330"><title>D'+pin+' · P'+(pin>7?'B'+(pin-8):'D'+pin)+'</title></circle>';
+  }
+  g('pinMarks').innerHTML=shapes
+}
+function schemSvg(){
+  g('schem').innerHTML='<g stroke="#27415a" stroke-width="2.5" fill="none" stroke-linejoin="round">'+
+    '<path d="M51 82H98M183 82H241M285 82H383V110M362 110H404M369 118H397M376 126H390"/>'+
+    '<rect x="98" y="69" width="85" height="26" rx="2" fill="white"/><circle cx="51" cy="82" r="4" fill="#147ab7"/>'+
+    '<circle id="glow" cx="263" cy="82" r="40" fill="#ffbe18" stroke="none" opacity="0"/>'+
+    '<path id="ledDie" d="M241 60V104L285 82Z" fill="#fff"/><path d="M285 60V104"/>'+
+    '<path d="M254 48l21-21m-10 1 10-1-1 10m1 18 21-21m-10 1 10-1-1 10" stroke="#087f77"/>'+
+    '</g><g text-anchor="middle" font-size="15" fill="#23415a" font-weight="600">'+
+    '<text id="spin" x="29" y="87"></text><text id="sr" x="141" y="58"></text>'+
+    '<text x="226" y="71">A</text><text x="300" y="71">K</text><text x="383" y="148">GND</text>'+
+    '<text id="amp" x="177" y="139" font-size="14"></text></g>'
+}
+function btnSvg(){
+ const pull=WIRE()==='gnd',node=pull?107:95,y=pull?126:39;
+ g('schemB').innerHTML='<g stroke="#27415a" stroke-width="2.5" fill="none" stroke-linecap="round">'+
+ '<path d="M139 25V'+(pull?36:39)+'M139 '+(pull?80:69)+'V'+(pull?126:111)+'M139 '+(pull?156:155)+'V167M121 167H157M127 175H151M133 183H145M139 '+node+'H61"/>'+
+ '<circle cx="139" cy="'+node+'" r="4" fill="#27415a"/>'+
+ '<rect id="resistor" x="128" y="'+(pull?36:111)+'" width="22" height="44" fill="white"/>'+
+ '<path id="swl" stroke-width="3.5" stroke="#ad600d"/><circle cx="139" cy="'+y+'" r="3.5" fill="white"/><circle cx="139" cy="'+(y+30)+'" r="3.5" fill="white"/></g>'+
+ '<g font-size="15" fill="#23415a" font-weight="600"><text x="139" y="17" text-anchor="middle" fill="#b4402e">5 V</text>'+
+ '<text x="53" y="'+(node+5)+'" text-anchor="end">D'+BP()+'</text><text x="170" y="184">GND</text>'+
+ '<text id="pushLabel" x="184" y="'+(y+21)+'"></text><text id="pullLabel" x="171" y="'+(pull?64:138)+'"></text>'+
+ '<text id="pinSense" x="184" y="'+(node+5)+'" fill="#08736a"></text></g>'
+}
+function putText(id,value){
+ const el=g(id);if(el.textContent!==value)el.textContent=value
+}
+function updateSwitch(bp){
+ const pull=WIRE()==='gnd',y=pull?126:39,lvl=btnCode(),ipu=!S.ddr[bp]&&S.port[bp];
+ const signal=lvl===2?T('Thả nổi','Floating'):lvl?'HIGH':'LOW';
+ g('swl').setAttribute('d','M139 '+y+' L'+(S.pressed?139:163)+' '+(y+(S.pressed?30:19)));
+ g('resistor').setAttribute('stroke-dasharray',pull&&!ipu?'5 4':'none');
+ putText('pullLabel',pull?(!S.run?T('Kéo lên nội · chưa chạy','Internal pull-up · idle'):ipu?T('Kéo lên nội ≈ 35 kΩ','Internal pull-up ≈ 35 kΩ'):T('Kéo lên nội đã tắt','Internal pull-up off')):T('Kéo xuống 10 kΩ','10 kΩ pull-down'));
+ putText('pushLabel',S.pressed?T('Đóng · đang bấm','Closed · pressed'):T('Mở · đã thả','Open · released'));
+ putText('pinSense',S.run?signal:'—');
+ putText('buttonHelp',!S.run?T('Bấm Chạy để thực hiện pinMode() và xem mức điện áp tại chân nút.','Press Run to execute pinMode() and see the button input level.'):S.ddr[bp]?T('Chân nút đang là OUTPUT. Hãy sửa sang ngõ vào trước khi mắc mạch.','The button pin is an OUTPUT. Set it to input before wiring.'):
+    !pull?T('Thả nút cho mức LOW qua điện trở ngoài. Bấm nút nối chân lên 5 V.','Released is LOW through the external resistor. Press to connect to 5 V.'):
+    ipu?T('Thả nút cho mức HIGH nhờ điện trở kéo lên nội. Bấm nút nối chân xuống GND.','Released is HIGH through the internal pull-up. Press to connect to GND.'):
+    T('Khi chưa bật kéo lên, chân thả nổi lúc nhả nút. Bấm nút nối chân xuống GND.','Without the pull-up, the pin floats when released. Press to connect to GND.'));
+ putText('pressValue',S.pressed?T('Đang bấm','Pressed'):T('Đã thả','Released'));
+ putText('buttonState','D'+bp+' · '+(S.run?signal:'—'));
+}
+function update(){
+ const P=curP(),ep=P.ep,bp=BPOrNone(),run=S.run,t=S.t,pr=S.pressed;
+ const sim=g('sim'),raw=codeOf(13),b13=run?avgBri(13,1000,2.1):0,be=run?avgBri(ep,P.R,P.vf):0;
+ const Ih=(5-P.vf)/P.R*1000, color=COL[g('col').value];
+ sim.dataset.state=view;
+ g('stop').disabled=!run||realBusy;
+ putText('status',{ready:T('Sẵn sàng','Ready'),edit:T('Đã sửa mã','Edited'),error:T('Lỗi mã','Code error'),stop:T('Đã dừng','Stopped'),run:T('Đang chạy','Running')}[view]);
+ sim.classList.toggle('lit',b13>0.03);
+ sim.style.setProperty('--glow',String(Math.min(1,Math.sqrt(b13))));
+ sim.style.setProperty('--lens',b13>0?'rgb('+(84+171*b13)+','+(74+174*b13)+','+(54+111*b13)+')':'#544a36');
+ sim.style.setProperty('--lamp',b13>0.01?'#ffcf29':'#c1cdd8');
+ putText('led',run&&raw===2&&!(S.fast&&S.an.rise[13])?T('LED L · thả nổi','LED L · floating'):
+   b13>0.01&&b13<0.99?('LED L · '+Math.round(b13*100)+'%'):b13>=0.99?T('LED L sáng','LED L on'):T('LED L tắt','LED L off'));
+ PINS.forEach(p=>{
+   const lvl=BUTTON&&p===bp?btnCode():codeOf(p);
+   g('pd'+p).setAttribute('fill',!run?'#101d29':lvl===1?'#ff695a':lvl===3?'#ffb1aa':lvl===2?'#7a8da0':'#0a1220');
+ });
+ if(BUTTON)updateSwitch(bp);
+ else {
+   putText('pin13','D13 · '+(!run?'—':S.fast&&S.an.rise[13]?T('Xung nhanh','Fast'):raw===1?'HIGH':raw===0?'LOW':raw===3?'PULLUP':T('Thả nổi','Floating')));
+   const an=S.an;
+   putText('period',T('Chu kỳ ','Period ')+(an?fq(an.T):'—'));
+   putText('duty',an?hz(an.rise[13]*1e6/an.T)+' · '+fmt(an.hi[13]*100/an.T,3)+'%':T('Tần số và tỷ lệ sáng','Frequency and duty cycle'));
+ }
+ putText('externalName',T('LED ngoài · D','Ext. LED · D')+ep);
+ g('externalLamp').style.background=be>.01?color:'#c4cfda';
+ g('externalLamp').style.boxShadow=be>.01?'0 0 '+(5+be*7)+'px '+color:'';
+ g('glow').setAttribute('fill',color);g('glow').setAttribute('opacity',be*.5);
+ g('ledDie').setAttribute('fill',be>.01?color:'white');
+ putText('spin','D'+ep);putText('sr',g('R').options[g('R').selectedIndex].text);
+ putText('si',T('Ước tính khi ngõ ra HIGH · ','Estimated at output HIGH · ')+fmt(Ih,3)+' mA');
+ putText('amp',run?T('Dòng ước tính ','Estimated current ')+fmt(ledI(codeOf(ep),P.R,P.vf),3)+' mA':'');
+ if(g('ledLfill'))g('ledLfill').setAttribute('opacity',0.08+0.92*b13);
+ if(g('pathButton'))putText('pathButton','D'+bp+' · '+(run?btnLevel():'—'));
+ let message='';
+ if(Ih>20)message+='<div class="err">'+T('Nếu chân D','If D')+ep+T(' ở HIGH, dòng tính theo mô hình lý tưởng là ',' goes HIGH, the ideal model predicts ')+fmt(Ih,3)+T(' mA, vượt 20 mA. Chỉ mô phỏng. Tăng điện trở trước khi nối bo thật.',' mA, above 20 mA. Simulation only. Increase the resistor before wiring a board.')+'</div>';
+ if(run&&raw===2&&!(S.fast&&S.an.rise[13]))message+='<div class="warn">'+T('D13 đang thả nổi. Mô phỏng tắt đèn khi mức điện áp chưa xác định. Muốn điều khiển LED L, hãy đặt D13 làm OUTPUT.','D13 is floating. The simulator leaves L off when the voltage is undefined. Set D13 to OUTPUT to control it.')+'</div>';
+ if(run&&raw===3)message+='<div class="warn">'+T('D13 là ngõ vào đang bật kéo lên. Bộ đệm của Uno R3 vẫn có thể làm LED L sáng. Dùng OUTPUT để đặt mức chắc chắn.','D13 is an input with its pull-up enabled. The Uno R3 buffer may still light L. Use OUTPUT for a defined level.')+'</div>';
+ if(run&&S.fast&&(S.an.rise[13]||S.an.rise[ep]))message+='<div class="note">'+T('Hiển thị độ sáng trung bình cho các xung rất nhanh.','Very fast pulses are shown as average brightness.')+'</div>';
+ if(BUTTON&&S.ddr[bp])message+='<div class="err">'+T('Chân nút không được là OUTPUT. Có nguy cơ chập khi bấm.','Do not drive the button pin as OUTPUT. Pressing could short it.')+'</div>';
+ if(BUTTON&&run&&!S.ddr[bp]&&WIRE()==='gnd'&&!S.port[bp]&&S.phase==='loop')message+='<div class="warn">'+T('D'+bp+' thả nổi khi nhả nút. Hãy dùng INPUT_PULLUP.','D'+bp+' floats when released. Use INPUT_PULLUP.')+'</div>';
+ if(BUTTON&&run&&!S.prog.loop.some(op=>op.t==='brf'&&op.pin===bp))message+='<div class="warn">'+T('loop() không đọc chân nút D','loop() does not read the button on D')+bp+T('. Kiểm tra số chân trong mã.','. Check the pin number in the sketch.')+'</div>';
+ if(g('msg').innerHTML!==message)g('msg').innerHTML=message;
+ syncEditor();
+ if(!g('measure').open)return;
+ var an=S.an,tl=[],status=!S.run?g('status').textContent:(S.phase==='setup'?'setup()':'loop() #'+(S.iter+1));
+ tl.push(tile(T('Thời gian mô phỏng','Simulated time'),fq(t),true));tl.push(tile(T('Trạng thái','Status'),status));
+ if(BUTTON){
+   tl.push(tile(T('Nút bấm','Push button'),pr?T('Đang bấm','Pressed'):T('Đã thả','Released')));
+   tl.push(tile(T('Tín hiệu nút D','Button input D')+bp,run?btnLevel():'—'));
+   tl.push(tile(T('Một vòng loop()','One loop()'),S.per?fq(S.per):'—'));
+   tl.push(tile(T('Đọc nút / giây','Button reads / second'),S.per?fmt(S.lastReads*1e6/S.per,3):'—'));
+   tl.push(tile(T('Lần đọc nút ở vòng vừa xong','Button reads in last loop'),S.per?String(S.lastReads):'—'))
+ }else tl.push(tile(T('Chu kỳ loop()','Loop period'),an?fq(an.T):'—'));
+ for(const p of [13,ep]){
+   const name=p===13?'D13 (L)':'D'+p;
+   tl.push(tile(name,run?(S.fast&&an.rise[p]?T('Xung nhanh','Fast pulses'):stTxt(codeOf(p))):'—'));
+   if(an)tl.push(tile(name+T(' · tần số và tỷ lệ HIGH',' · frequency and HIGH duty'),hz(an.rise[p]*1e6/an.T)+' / '+fmt(an.hi[p]*100/an.T,3)+'%'))
+ }
+ tl.push(tile(T('Độ sáng LED L','L brightness'),fmt(b13*100,3)+'%'));
+ tl.push(tile(T('Độ sáng LED ngoài','External LED brightness'),fmt(be*100,3)+'%'));
+ const tiles=tl.join(''),regs=regsHtml();
+ if(g('tiles').innerHTML!==tiles)g('tiles').innerHTML=tiles;
+ if(g('regs').innerHTML!==regs)g('regs').innerHTML=regs;
+ drawScope(ep)
+}
+function btnLevel(){return btnCode()===2?T('Thả nổi','Floating'):btnCode()?'HIGH':'LOW'}
+
+function avrAssemble(p){
+  var w=[];function emit(x){w.push(x&0xFFFF)}
+  function reg(n){return n>=8?{pin:0x03,ddr:0x04,port:0x05,b:n-8}:{pin:0x09,ddr:0x0A,port:0x0B,b:n}}
+  function sbi(a,b){emit(0x9A00|(a<<3)|b)}function cbi(a,b){emit(0x9800|(a<<3)|b)}
+  function ldi(d,k){emit(0xE000|((k&0xF0)<<4)|((d-16)<<4)|(k&0x0F))}
+  function out(a,r){emit(0xB800|((a&0x30)<<5)|(r<<4)|(a&0x0F))}
+  emit(0);
+  var N=3999;ldi(26,N&255);ldi(27,N>>8);emit(0x9711);emit(0xF7F1);emit(0x9701);emit(0xF7D1);emit(0x9508);
+  w[0]=0xC000|((w.length-1)&0xFFF);
+  ldi(16,0x08);out(0x3E,16);ldi(16,0xFF);out(0x3D,16);
+  function gen(ops){var pos=[],fix=[];
+    ops.forEach(function(s,i){pos[i]=w.length;var q=s.pin!==undefined?reg(s.pin):null;
+      if(s.t==='delay'){var ms=Math.max(0,Math.floor(+s.ms||0));if(ms){ldi(24,ms&255);ldi(25,ms>>8);emit(0xD000|rel12(-w.length))}}
+      else if(s.t==='mode'){if(s.mode==='OUTPUT')sbi(q.ddr,q.b);else{cbi(q.ddr,q.b);if(s.mode==='INPUT_PULLUP')sbi(q.port,q.b);else cbi(q.port,q.b)}}
+      else if(s.t==='write'){if(s.v)sbi(q.port,q.b);else cbi(q.port,q.b)}
+      else if(s.t==='brf'){emit((s.lv?0x9B00:0x9900)|(q.pin<<3)|q.b);fix.push({at:w.length,to:s.to});emit(0xC000)}
+      else if(s.t==='jmp'){fix.push({at:w.length,to:s.to});emit(0xC000)}});
+    pos[ops.length]=w.length;
+    fix.forEach(function(f){w[f.at]=0xC000|rel12(pos[f.to]-(f.at+1))})}
+  gen(p.setup);var L=w.length;gen(p.loop);emit(0xC000|rel12(L-(w.length+1)));
+  var bytes=[];w.forEach(function(x){bytes.push(x&255,x>>8)});return bytes}
+function toHex(bytes){var o='';for(var i=0;i<bytes.length;i+=16){var ch=bytes.slice(i,i+16),sum=ch.length+((i>>8)&255)+(i&255),l=':'+h2(ch.length)+h2((i>>8)&255)+h2(i&255)+'00';
+  ch.forEach(function(b){l+=h2(b);sum+=b});o+=l+h2((256-(sum&255))&255)+'\n'}return o+':00000001FF\n'}
+function h2(n){return (n<16?'0':'')+n.toString(16).toUpperCase()}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function rlog(t,clr){var e=g('rlog');if(!e)return;e.textContent+=t+'\n';e.scrollTop=e.scrollHeight}
+function rprog(v){var e=g('rprog');if(e)e.value=v}
+function stkErr(vi,en){var e=new Error(T(vi,en));e.stk=1;return e}
+async function stkCmd(io,cmd,n,ms,what){
+  io.flush();await io.write(cmd);var r=await io.readN(n+2,ms||1000);
+  if(!r)throw stkErr('Bo không trả lời ở bước "'+explainSTK(what)+'".','The board did not answer at step "'+explainSTK(what)+'".');
+  if(r[0]!==0x14||r[r.length-1]!==0x10)throw stkErr('Bo trả lời sai ở bước "'+explainSTK(what)+'".','Unexpected reply at step "'+explainSTK(what)+'".');
+  return r.slice(1,r.length-1)}
+async function stkUpload(io,bytes,opt){
+  opt=opt||{};var PAGE=128,synced=false,tries=opt.tries||25;
+  if(!bytes.length||Math.ceil(bytes.length/PAGE)*PAGE>(opt.max||32256))throw stkErr('Kích thước flash không hợp lệ.','Invalid flash size.');
+  for(var i=0;i<tries&&!synced;i++){io.flush();await io.write([0x30,0x20]);var r=await io.readN(2,opt.syncMs||120);if(r&&r[0]===0x14&&r[1]===0x10)synced=true}
+  if(!synced)throw stkErr('Không bắt tay được với bootloader. Kiểm tra: đúng loại bo (Uno 115200 / Nano cũ 57600), cáp USB có dữ liệu, rút cắm lại bo rồi thử lại.','Could not sync with the bootloader. Check: right board type (Uno 115200 / old Nano 57600), a data USB cable, replug the board and retry.');
+  rlog(T('✓ Đã bắt tay với bootloader','✓ Synced with the bootloader'));
+  var sig=await stkCmd(io,[0x75,0x20],3,500,'signature');
+  rlog(T('Chữ ký chip · ','Chip signature · ')+sig.map(h2).join(' '));
+  if(sig.length!==3||sig[0]!==0x1e||sig[1]!==0x95||sig[2]!==0x0f)
+    throw stkErr('Cần ATmega328P (1E 95 0F). Sai chữ ký, chưa ghi flash.','Expected ATmega328P (1E 95 0F). Signature mismatch. Flash was not written.');
+  await stkCmd(io,[0x50,0x20],0,500,'enter programming');
+  var pages=Math.ceil(bytes.length/PAGE);
+  for(var pg=0;pg<pages;pg++){
+    var page=Array.from(bytes).slice(pg*PAGE,pg*PAGE+PAGE);while(page.length<PAGE)page.push(0xFF);
+    var wa=(pg*PAGE)>>1;
+    await stkCmd(io,[0x55,wa&255,(wa>>8)&255,0x20],0,500,'address');
+    await stkCmd(io,[0x64,0x00,PAGE,0x46].concat(page,[0x20]),0,1500,'write');
+    opt.progress&&opt.progress((pg+1)/pages*50)}
+  rlog(T('✓ Đã ghi '+bytes.length+' byte','✓ Wrote '+bytes.length+' bytes'));
+  for(var pv=0;pv<pages;pv++){
+    var wa2=(pv*PAGE)>>1;await stkCmd(io,[0x55,wa2&255,(wa2>>8)&255,0x20],0,500,'address');
+    var rd=await stkCmd(io,[0x74,0x00,PAGE,0x46,0x20],PAGE,1500,'verify');
+    var ex=Array.from(bytes).slice(pv*PAGE,pv*PAGE+PAGE);while(ex.length<PAGE)ex.push(0xFF);
+    for(var k=0;k<PAGE;k++)if(rd[k]!==ex[k])throw stkErr('Kiểm tra lại bộ nhớ thấy khác nhau ở byte '+(pv*PAGE+k)+'.','Read-back check found a difference at byte '+(pv*PAGE+k)+'.');
+    opt.progress&&opt.progress(50+(pv+1)/pages*49)}
+  rlog(T('✓ Kiểm tra lại từng byte: khớp','✓ Read-back check of every byte: OK'));
+  await stkCmd(io,[0x51,0x20],0,500,'leave programming')}
+
+function rel12(n){
+ if(!Number.isInteger(n)||n< -2048||n>2047)throw new Error(T('Lệnh nhảy vượt phạm vi của bộ dịch bài học. Hãy rút ngắn chương trình.','A jump exceeds this lesson compiler’s range. Shorten the sketch.'));
+ return n&0xfff
+}
+function profile(){
+ const id=g('btype').value;
+ return {baud:id==='old'?57600:115200,max:id==='uno'?32256:30720}
+}
+function hexBytes(){
+ const source=g('src').value;
+ const result=validate(false);
+ if(!result.prog){rlog(T('Mã còn lỗi. Sửa các dòng được đánh dấu trong ô mã.','Fix the marked lines in the editor first.'));return null}
+ try{
+   const bytes=avrAssemble(result.prog);
+   if(bytes.length>profile().max)throw new Error(T('Chương trình vượt vùng flash ứng dụng.','Program exceeds available application flash.'));
+   return {source,bytes,prog:result.prog}
+ }catch(e){rlog('✗ '+e.message);return null}
+}
+function dlHex(){
+ const r=hexBytes();if(!r)return;
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([toHex(r.bytes)],{type:'text/plain'}));
+ a.download=BUTTON?'eiw_mcu02.hex':'eiw_mcu01.hex';a.href=url;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ rlog(T('Đã tạo ','Created ')+a.download+' · '+r.bytes.length+' bytes')
+}
+function explainSTK(step){
+ const names={'address':['địa chỉ','address'],'signature':['chữ ký','signature'],'enter programming':['vào chế độ nạp','enter programming'],'write':['ghi flash','write flash'],'verify':['đọc lại','read back'],'leave programming':['kết thúc','finish']};
+ return names[step]?T(...names[step]):step
+}
+async function openIO(port,baud){
+ await port.open({baudRate:baud});
+ let reader,writer,pump,done=false,problem=null,queue=[];
+ async function close(){
+   done=true;
+   try{if(reader)await reader.cancel()}catch(e){}
+   try{await pump}catch(e){}
+   try{if(reader)reader.releaseLock()}catch(e){}
+   try{if(writer)writer.releaseLock()}catch(e){}
+   try{await port.close()}catch(e){rlog(T('Không đóng được cổng. Rút cáp và kiểm tra lại.','Could not close port. Reconnect and check the board.'))}
+ }
+ try{
+   writer=port.writable.getWriter();reader=port.readable.getReader();
+   pump=(async function(){
+    try{
+     while(!done){
+      const pkt=await reader.read();
+      if(pkt.done){if(!done)problem=stkErr('Mất kết nối với bo.','Board disconnected.');break}
+      for(const b of pkt.value)queue.push(b);
+      if(queue.length>8192)queue.splice(0,queue.length-2048)
+     }
+    }catch(e){if(!done)problem=e}
+   })();
+   return {
+     flush(){queue.length=0},
+     async write(bytes){if(problem)throw problem;await writer.write(new Uint8Array(bytes))},
+     async readN(n,ms){
+       const end=performance.now()+ms;
+       while(queue.length<n){if(problem)throw problem;if(performance.now()>end)return null;await sleep(3)}
+       return queue.splice(0,n)
+     },
+     close
+   }
+ }catch(e){await close();throw e}
+}
+let realBusy=false;
+function wiringCheck(prog){
+ const ops=prog.setup.concat(prog.loop);
+ if(BUTTON&&ops.some(s=>s.pin===BP()&&s.t==='mode'&&s.mode==='OUTPUT'))
+   throw stkErr('Không nạp khi chân nút được đặt làm ngõ ra. Kiểm tra chân và cách mắc để tránh chập.','The button pin is driven as an output. Check pin assignments and wiring to prevent a short.');
+ const P=curP();
+ if(ops.some(s=>s.pin===P.ep)&&ledI(1,P.R,P.vf)>20)
+   throw stkErr('Mạch LED ngoài đã chọn vượt 20 mA khi HIGH. Tăng điện trở trên mạch và trong Thông số trước khi nạp.','The selected LED circuit exceeds 20 mA at HIGH. Increase resistance on the board and in Settings before uploading.')
+}
+async function realUpload(){
+ if(realBusy)return;
+ g('rlog').textContent='';rprog(0);
+ if(!navigator.serial){rlog(T('Trình duyệt chưa hỗ trợ Web Serial. Hãy thử Chrome hoặc Edge trên máy tính.','Web Serial unavailable. Try Chrome or Edge on a computer.'));return}
+ const r=hexBytes();if(!r)return;
+ const board=profile();
+ let io=null,locked=[];
+ try{
+   wiringCheck(r.prog);
+   realBusy=true;
+   locked=Array.from(document.querySelectorAll('header button,main button,main select,main input,main textarea')).filter(e=>!e.disabled);
+   locked.forEach(e=>e.disabled=true);
+   rlog(T('Chọn đúng cổng của bo. Chương trình gồm ','Select the correct port. Program size ')+r.bytes.length+' bytes.');
+   const port=await navigator.serial.requestPort();
+   if(g('src').value!==r.source)throw stkErr('Mã đã thay đổi. Hãy nạp lại.','Sketch changed. Start a new upload.');
+   rlog(T('Mở cổng · ','Opening port · ')+board.baud+' baud');
+   io=await openIO(port,board.baud);
+   try{
+     await port.setSignals({dataTerminalReady:false,requestToSend:false});await sleep(250);
+     await port.setSignals({dataTerminalReady:true,requestToSend:true});await sleep(65)
+   }catch(e){rlog(T('Không tự reset được. Thử nút RESET khi bắt tay.','Automatic reset unavailable. Try RESET during sync.'))}
+   await stkUpload(io,r.bytes,{progress:rprog,max:board.max});
+   rprog(100);rlog(T('✓ Đã ghi và xác minh. Quan sát chương trình trên bo.','✓ Written and verified. Check the sketch on the board.'));
+   if(g('src').value===r.source)doUpload(r.prog)
+ }catch(e){
+   rprog(0);
+   const cancelled=e.name==='NotFoundError';
+   rlog('✗ '+(cancelled?T('Bạn chưa chọn cổng.','No port selected.'):
+      e.stk?e.message:T('Lỗi cổng USB. ','USB port error. ')+(e.message||e)));
+   if(!cancelled&&!e.stk)rlog(T('Kiểm tra cáp, đóng Serial Monitor rồi chọn lại COM.','Check the cable, close Serial Monitor and select the COM port again.'))
+ }finally{
+   try{if(io)await io.close()}finally{locked.forEach(e=>e.disabled=false);realBusy=false;update()}
+ }
+}
+
+</script>
+<script>
+if(location.protocol==='file:'){
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/?topic=mcu');
+}
+</script>
+</body></html>
