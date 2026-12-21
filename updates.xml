@@ -30,6 +30,18 @@
     <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
   </entry>
   <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf</id>
+    <title>Điện tử số và Arduino Uno R3 (PDF)</title>
+    <updated>2026-12-21T11:22:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf</id>
+    <title>Digital electronics and Arduino Uno R3 (PDF)</title>
+    <updated>2026-12-21T11:22:02+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html</id>
     <title>EIW MCU_06 · UART · Xem số đo và gửi lệnh đến Uno</title>
     <updated>2026-12-21T11:09:18+07:00</updated>
@@ -166,18 +178,6 @@
     <title>Filters and signal processing (PDF)</title>
     <updated>2026-12-20T14:10:27+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf</id>
-    <title>Điện tử số và Arduino Uno R3 (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf</id>
-    <title>Digital electronics and Arduino Uno R3 (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf</id>
