@@ -235,6 +235,9 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_13_CamBien_LM358.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Filter_08_LocNhieu_LM358.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_01_Nhay_LED.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_02_Nut_Bam_If.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_03_Bien_va_vong_lap_for.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_19_SRAM_AS6C62256.html
