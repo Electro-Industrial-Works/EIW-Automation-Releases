@@ -2,18 +2,107 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-22T10:15:39+07:00</updated>
+  <updated>2026-12-22T10:31:08+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
   <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/</id>
+    <title>Microcontroller Practice – 8 Interactive Lessons | EIW Electronics Lab</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/" rel="alternate" />
+    <summary>Open a lesson, edit the code or change a setting and watch the simulation in your browser. Learn for free without an account or a physical board.</summary>
+  </entry>
+  <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
     <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
+    <updated>2026-12-22T10:31:08+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
     <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/</id>
+    <title>Thực hành vi điều khiển – 8 bài tương tác | EIW Electronics Lab</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/" rel="alternate" />
+    <summary>Mở bài, sửa mã hoặc thay đổi tham số theo hướng dẫn và xem mô phỏng ngay trong trình duyệt. Học miễn phí, không cần tài khoản hay bo vật lý.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf</id>
+    <title>Thực hành vi điều khiển · v1.2 (PDF)</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf</id>
+    <title>Microcontroller Practice · v1.2 (PDF)</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html</id>
+    <title>EIW MCU_08 · Nháy LED đầu tiên trên STM32</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html" rel="alternate" />
+    <summary>EIW Electronics Lab · STM32duino trên NUCLEO-F401RE. Nhận biết LD2, PA5 và thử thay đổi thời gian nháy.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html</id>
+    <title>EIW MCU_07 · Ngắt ngoài và bộ định thời</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html" rel="alternate" />
+    <summary>EIW Electronics Lab · So sánh đọc nút D2 và ngắt ngoài, thử ngắt định kỳ Timer1 trên Uno R3.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html</id>
+    <title>EIW MCU_06 · UART · Xem số đo và gửi lệnh đến Uno</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Giao tiếp UART với Arduino Uno R3, đọc A0 và gửi lệnh bật tắt LED qua Serial Monitor ảo.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html</id>
+    <title>EIW MCU_05 · ADC · Đọc tín hiệu analog</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Đọc điện áp biến trở tại A0 trên Arduino Uno R3. Mô phỏng ADC 10 bit ngoại tuyến.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html</id>
+    <title>EIW MCU_04 · PWM · LED sáng dần và tối dần</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Thử PWM trên chân D9 và dùng vòng lặp for để thay đổi độ sáng LED trên Arduino Uno R3. Bài thực hành ngoại tuyến, có tiếng Việt và tiếng Anh.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_03_Bien_va_vong_lap_for.html</id>
+    <title>EIW MCU_03 · Biến và vòng lặp for</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_03_Bien_va_vong_lap_for.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Học biến và vòng lặp for với LED L trên Arduino Uno R3. Bài thực hành ngoại tuyến, có tiếng Việt và tiếng Anh.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_02_Nut_Bam_If.html</id>
+    <title>EIW MCU_02 · Nút bấm và điều kiện if / else</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_02_Nut_Bam_If.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Arduino Uno R3 · Nút bấm và điều kiện if / else</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_01_Nhay_LED.html</id>
+    <title>EIW MCU_01 · Nháy LED đầu tiên</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_01_Nhay_LED.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Arduino Uno R3 · Nháy LED đầu tiên</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2026-12-22T10:31:08+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_08_O_nho_SRAM_6T_R01.html</id>
@@ -64,13 +153,6 @@
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_01_NMOS_PMOS_Cong_tac_R02.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
-  </entry>
-  <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/</id>
     <title>WC-01 · Start–Stop có khóa khởi động lại · EIW Automation Community</title>
     <updated>2026-12-22T09:39:49+07:00</updated>
@@ -113,18 +195,6 @@
     <summary>Practise PLCWork and RelayWork with a new challenge each week. Briefs, practice files and solutions appear on the dates below.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-ARDUINO-VI.pdf</id>
-    <title>Vi điều khiển Arduino Uno R3 (PDF)</title>
-    <updated>2026-12-21T15:29:40+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-ARDUINO-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-ARDUINO-EN.pdf</id>
-    <title>Arduino Uno R3 microcontrollers (PDF)</title>
-    <updated>2026-12-21T15:29:40+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-ARDUINO-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-VI.pdf</id>
     <title>Điện tử số (PDF)</title>
     <updated>2026-12-21T11:31:53+07:00</updated>
@@ -135,72 +205,5 @@
     <title>Digital electronics (PDF)</title>
     <updated>2026-12-21T11:31:53+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-DIGITAL-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html</id>
-    <title>EIW MCU_07 · Ngắt ngoài và bộ định thời</title>
-    <updated>2026-12-21T11:25:12+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html" rel="alternate" />
-    <summary>EIW Electronics Lab · So sánh đọc nút D2 và ngắt ngoài, thử ngắt định kỳ Timer1 trên Uno R3.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html</id>
-    <title>EIW MCU_06 · UART · Xem số đo và gửi lệnh đến Uno</title>
-    <updated>2026-12-21T11:09:18+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Giao tiếp UART với Arduino Uno R3, đọc A0 và gửi lệnh bật tắt LED qua Serial Monitor ảo.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html</id>
-    <title>EIW MCU_05 · ADC · Đọc tín hiệu analog</title>
-    <updated>2026-12-21T11:09:18+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Đọc điện áp biến trở tại A0 trên Arduino Uno R3. Mô phỏng ADC 10 bit ngoại tuyến.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html</id>
-    <title>EIW MCU_04 · PWM · LED sáng dần và tối dần</title>
-    <updated>2026-12-21T11:09:18+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Thử PWM trên chân D9 và dùng vòng lặp for để thay đổi độ sáng LED trên Arduino Uno R3. Bài thực hành ngoại tuyến, có tiếng Việt và tiếng Anh.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_03_Bien_va_vong_lap_for.html</id>
-    <title>EIW MCU_03 · Biến và vòng lặp for</title>
-    <updated>2026-12-21T11:09:18+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_03_Bien_va_vong_lap_for.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Học biến và vòng lặp for với LED L trên Arduino Uno R3. Bài thực hành ngoại tuyến, có tiếng Việt và tiếng Anh.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_02_Nut_Bam_If.html</id>
-    <title>EIW MCU_02 · Nút nhấn và điều kiện if/else</title>
-    <updated>2026-12-21T11:09:18+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_02_Nut_Bam_If.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Arduino Uno R3 · Nút nhấn và điều kiện if/else</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_01_Nhay_LED.html</id>
-    <title>EIW MCU_01 · Nháy LED đầu tiên</title>
-    <updated>2026-12-21T11:09:18+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_01_Nhay_LED.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Arduino Uno R3 · Nháy LED đầu tiên</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf</id>
-    <title>Nguồn điện · 01–17 (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf</id>
-    <title>Power supplies · 01–17 (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-SUPPLIES-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-VI.pdf</id>
-    <title>Mạch tạo xung (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-PULSE-VI.pdf" rel="alternate" />
   </entry>
 </feed>
