@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMOS-05 · Thiết kế cổng XOR và XNOR bằng transistor | EIW Electronics Lab</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#afc0d5;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}
+body{margin:auto;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;max-width:1440px;padding:0 clamp(10px,2vw,32px) 24px}
+button,select,input{font:inherit;color:inherit;min-height:39px;border:1px solid #465b75;border-radius:8px;background:#101b2b;padding:5px 11px;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover,a:hover{color:white;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#163e58;color:#9de5ff;border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+button.primary{background:#79d7ff;color:#07243a;border-color:#79d7ff}
+button.primary:hover:not(:disabled){background:#b9eaff;color:#07243a}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,nav,.row,.spread,.pair,.pins,footer{display:flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--line);font-size:14px}
+header small,.idx{font:700 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}
+.idx{margin-right:8px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:6px 9px}
+.push{margin-left:auto}
+nav{gap:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,2.05vw,31px);line-height:1.2;letter-spacing:-.025em}
+h2,h3,summary{font-size:16px;font-weight:650}
+h2,summary,.good{color:var(--green)}
+.mute,small,footer{color:var(--mute)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+.blue{color:var(--blue)}
+.row,footer,.spread{flex-wrap:wrap}
+.spread{justify-content:space-between}
+main,.stack{display:grid;gap:12px;min-width:0}
+main{margin-top:14px}
+.intro{display:grid;gap:5px}
+.kicker{color:var(--blue);font-weight:650;font-size:15px}
+.card,.branch,.meter{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px}
+.note{font-size:14px;line-height:1.45}
+figure{background-color:var(--dark);background-image:radial-gradient(#273646 0.8px,transparent 1px);background-size:16px 16px;flex:1;display:grid;place-items:center;border-block:1px solid var(--line)}
+svg .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lcd{display:grid;background:#09191d;color:#a0f5cf;border:1px solid #326861;border-radius:10px;padding:10px 14px;box-shadow:inset 0 3px 14px #0004}
+.lcd span{font-size:13px;letter-spacing:.07em;font-weight:600}
+.lcd output{font:600 clamp(32px,3vw,46px)/1.24 Consolas,monospace;text-align:right;letter-spacing:.02em}
+.pins{gap:5px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:50%;font:bold 16px Arial;margin-right:4px}
+.plus{background:#8c2531;border-color:#ff9395}
+.minus{background:#030811;border-color:#b4ccdf}
+details{font-size:14px}
+summary{color:var(--blue)}
+ 
+
+[hidden]{display:none!important}
+main>*,section,aside{min-width:0}
+h1{text-wrap:balance;font-size:clamp(21px,1.85vw,28px)}
+.intro{gap:3px}
+.start,.practice,.bench{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.card{padding:12px 14px}
+.start .card,.practice .card,.meter,.panel{display:grid;align-content:start;gap:9px}
+.start .row,.choices{gap:6px}
+.start button,.start select{min-height:35px;font-size:14px;padding:4px 9px}
+#guess .choosePair{font-size:14px;color:var(--blue)}
+#guess .choosePair select{min-height:31px;padding:3px 6px}
+#guess label{display:flex;align-items:center;gap:5px;font-weight:650}
+#guess .row button{flex:auto}
+#guess select{min-width:63px}
+#hint,.note{font-size:14px}
+.chips{display:flex;gap:4px;align-items:center}
+.chips button{font-family:Consolas,monospace}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls.card{padding:9px 14px}
+.controls h2{margin-right:auto}
+.switch{display:flex;align-items:center;gap:5px}
+.switch strong{color:var(--blue);margin-right:3px;font-size:18px}
+.switch button{min-width:75px;min-height:38px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";background:currentColor;width:15px;height:4px;border-radius:8px}
+#mobileSum{display:none}
+.bench{grid-template-columns:1fr 1fr minmax(294px,.82fr)}
+.branch{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.branch .spread{padding:8px 12px}
+.branch h3{color:var(--ink);font-size:19px;letter-spacing:.02em}
+.tag{font-size:15px;font-weight:700;background:#0d1928;padding:4px 10px;border-radius:7px;border:1px solid #39526b}
+#XOR.selected,#XNOR.selected{border-color:#5389a5}
+.branch svg{display:block;width:100%;max-height:445px}
+svg text{fill:var(--ink);font:600 16px "Segoe UI",sans-serif;user-select:none}
+svg .gate{fill:var(--blue)}
+svg .node{fill:var(--gold);font-weight:700}
+svg .id{font:700 18px Consolas,monospace}
+svg .status{font-weight:750;font-size:15px}
+svg .probe{font:750 16px Arial}
+svg .device{cursor:pointer}
+svg .device:hover rect{stroke:var(--blue)}
+svg .active rect{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 4;fill:#1c507325}
+svg .green{fill:var(--green)}
+svg .amber{fill:var(--gold)}
+svg .red{fill:var(--red)}
+svg .gray{fill:var(--mute)}
+.branch .trace{padding:8px 9px 6px;display:grid;gap:2px;text-align:center;font-size:14px}
+.trace b{font-size:15px;color:var(--green)}
+.trace .bad{color:var(--red)}
+.probeLine{text-align:center;background:#132f44;padding:5px 9px;color:#bbe3ff;font-size:13px}
+.stack{grid-template-rows:auto 1fr;align-items:stretch}
+.panel,.meter{padding:12px}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:650}
+td{border-top:1px solid var(--line);padding:4px 2px}
+td button{width:100%;padding:2px 9px;min-height:30px;font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#203649}
+tr.current{background:#173d52;color:#b6e7ff;box-shadow:inset 3px 0 var(--blue)}
+tr.current td{font-weight:700}
+tr.current button{background:#255a77;border-color:var(--blue)}
+#progress{font-size:14px;color:var(--blue);font-weight:650}
+.meter{display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.meter .pair{gap:5px}
+.meter button{font-size:14px;padding:5px 6px;min-height:37px}
+.pair button{flex:auto}
+.lcd{padding:8px 12px}
+.lcd output{font-size:clamp(29px,2.65vw,39px)}
+.lcd output.z{color:var(--gold);font-size:27px}
+#meterHelp{color:var(--mute);font-size:14px;min-height:41px}
+#insight{padding:10px 14px;background:#222c39;border-left:4px solid var(--gold);border-radius:4px 9px 9px 4px}
+.practice .row select{flex:1;min-width:130px}
+.practice .row label{display:grid;gap:4px;flex:auto;color:var(--mute);font-size:14px}
+.practice .row label select{color:var(--ink)}
+.reply:not(:empty),.log{font-size:14px;background:#0f1927;border-radius:8px;padding:8px 10px}
+.reply:empty{display:none}
+.log{display:grid;gap:4px}
+#cases button{min-width:48px;padding:5px}
+#cases button.done{color:var(--green);border-color:#458a7d}
+#cases button[aria-pressed=true]{border-color:var(--blue)}
+details p{margin-top:6px}
+footer{justify-content:space-between;flex-wrap:wrap;font-size:13px;margin-top:13px;color:var(--mute)}
+@media(min-width:1021px) and (max-height:845px){
+ main{margin-top:7px;gap:8px}
+ .start,.practice,.bench,.stack{gap:9px}
+ .intro{gap:0}
+ .start .card,.practice .card,.meter,.panel{padding:8px 11px;gap:6px}
+ .start .card{align-content:center}
+ .controls.card{padding:6px 12px}
+ h1{font-size:23px}
+ .branch .spread{padding:5px 11px}
+ .branch svg{max-height:355px}
+ .branch .trace{padding:5px}
+ .probeLine{padding:3px 7px}
+ td{padding:2px}
+ td button{min-height:27px;padding:1px 6px}
+ .lcd output{font-size:30px}
+ .lcd{padding:4px 10px}
+ .meter button{min-height:32px;padding:4px}
+ #meterHelp{min-height:39px;font-size:13px}
+}
+@media(max-width:1190px){
+ .start .spread{gap:6px}
+ .controls{gap:10px}
+ .legend{gap:7px}
+ .start .card{gap:7px}
+ .switch button{min-width:61px;padding:4px 6px}
+}
+@media(max-width:1020px){
+ .bench{grid-template-columns:1fr 1fr}
+ .stack{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+ .practice .row select{flex-basis:100%}
+ .legend{flex-basis:100%}
+ .controls .legend{justify-content:center}
+ .start .spread{display:grid}
+ .chips button{flex:auto}
+ #guess label{flex:auto}
+ #guess select{flex:auto}
+}
+@media(max-width:780px){
+ .start,.practice{grid-template-columns:minmax(0,1fr)}
+ .controls h2{flex-basis:100%}
+ #guess .spread{display:flex}
+ .controls .switch{flex:auto}
+ .switch button{flex:auto}
+ .start .spread{display:flex}
+ .chips{flex:auto}
+ .start button,.start select,.practice button,.practice select,.meter button{min-height:40px}
+}
+@media(max-width:700px){
+ main,.bench,.stack,.practice,.start{gap:9px}
+ .bench,.stack{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+ .start .card,.practice .card{padding:10px}
+ .branch svg{max-height:430px}
+ #switchbar{position:sticky;top:96px;z-index:11;box-shadow:0 4px 12px #0005;padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #switchbar .legend,#switchbar h2{display:none}
+ #mobileSum{display:flex;justify-content:space-around;gap:5px;grid-column:1/-1;font-size:13px}
+ .switch{gap:3px}
+ .switch strong{font-size:16px}
+ .switch button{font-size:14px;padding:4px 3px;min-width:0;min-height:40px}
+ #mobileLegend{display:flex;margin:2px 0 0}
+ #section3{display:block}
+ #lab{display:grid;gap:8px;min-width:0}
+ figure,section{scroll-margin-top:88px}
+ .practice .row select{width:100%}
+ .practice .row button{flex:auto}
+ td button{min-height:38px}
+ .probeLine{font-size:13px}
+ .branch .spread{padding:7px 10px}
+}
+@media(min-width:701px){#mobileLegend,#section3{display:none}#lab{display:contents}}
+@media(max-height:555px){#switchbar{position:static}}
+@media(max-width:380px){
+ .switch button{font-size:12px}
+ #mobileSum{font-size:12px}
+ .meter button{font-size:13px}
+ .start button,.start select{padding:4px 6px}
+ .branch .trace b{font-size:14px}
+}
+@media(max-width:520px){
+ html body>header{grid-template-columns:18% 21% 21% 6% 34%;grid-template-areas:"brand code home home home" "labs labs language language reset";column-gap:0;row-gap:5px}
+ html body>header .logo{font-size:13px;padding:6px 8px}
+ html body>header small{justify-self:start;font-size:12px}
+ html body>header #eiw-return{padding:0 8px;font-size:13px;gap:4px}
+ html body>header nav{justify-self:start}
+ html body>header button{font-size:13px;padding:4px 8px}
+ html body>header a.push{font-size:13px}
+}
+@media(max-width:359px){
+ html body>header #eiw-return{font-size:12px!important;gap:3px}
+ html body>header #eiw-return svg{width:15px}
+ html body>header a.push{font-size:12px}
+ html body>header small{font-size:11px;letter-spacing:0}
+ html body>header button{padding:4px 6px}
+ .branch .spread{gap:3px}
+ h3 small{font-size:13px}
+ .meter .pair button{padding:5px 4px}
+
+}
+
+#learn select,#design select{min-width:0}
+#learn .chips{gap:6px}
+#learn .chips select{flex:1}
+#learn .chips select:first-child{min-width:94px}
+#hint{min-height:40px}
+#switchbar h2{font-size:15px}
+#lab .flip{color:var(--blue);font:600 15px Consolas,monospace}
+#lab .controls .switch button{min-width:65px}
+.legend{gap:8px}
+.branch h3 small{font-size:13px;font-weight:500;letter-spacing:0}
+.branch svg{max-height:485px}
+.branch .trace{padding:6px 4px}
+.branch .trace b{font-size:16px}
+svg .id{font-size:18px}
+#meter .pair{display:grid;grid-template-columns:1fr 1fr}
+#meter .pair button{padding:4px;min-height:34px}
+#meter .lcd{padding:6px 11px}
+#meterHelp{min-height:41px}
+#inverters{padding:10px 14px}
+.invLayout{margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px;align-items:center}
+.invLayout figure{background:var(--dark);border:1px solid var(--line);border-radius:9px}
+.invLayout svg{width:100%;max-height:234px}
+#application{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#application p{margin:6px 0}
+#application button{min-height:34px;font-size:14px}
+#design .goal{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#goal{color:var(--blue);font-weight:700}
+#design .row label{width:44%}
+#design .row label select{width:100%}
+#faultLab .pair{flex-wrap:wrap;gap:5px}
+#faultLab .pair button{padding:5px;font-size:14px}
+#showHint{margin-top:4px}
+#meter .probeSel{gap:5px}
+#legendText{color:var(--mute)}
+#lab svg .sig{font:600 16px "Segoe UI",sans-serif}
+#lab svg .device .status{font-size:14px}
+#mobileSum{font-variant-numeric:tabular-nums}
+@media(min-width:1021px) and (max-height:845px){
+ .branch svg{max-height:393px}
+ #meter .pair button{min-height:31px}
+ #hint{min-height:0}
+ #switchbar .legend{font-size:12px}
+ .panel td button{min-height:24px}
+ .meter,.panel{gap:5px}
+}
+@media(max-width:1220px){#switchbar .legend{font-size:12px}.controls{gap:8px}.switch{gap:4px}#lab .controls .switch button{min-width:55px}}
+@media(max-width:1120px){#switchbar .legend{flex-basis:100%;justify-content:center}#lab .controls .switch button{min-width:62px}}
+@media(max-width:1020px){
+ .invLayout{grid-template-columns:1fr 1fr}
+ .invLayout div{grid-column:1/-1}
+ .start #learn .spread{display:flex}
+ #meter .pair button{min-height:38px}
+}
+@media(max-width:780px){
+ #application{grid-template-columns:minmax(0,1fr);gap:9px}
+ #learn .chips{flex:0 1 auto}
+ #lab .controls .switch button{min-width:0}
+ #lab .flip{font-size:13px}
+ .switch button{padding:4px 6px}
+}
+@media(max-width:700px){
+ #lab .flip{display:none}
+ #learn .chips{flex:auto}
+ #inverters{padding:10px}
+ #inverters summary{font-size:14px}
+ .branch svg{max-height:487px}
+ #lab svg .device .status{font-size:15px}
+ #lab svg .sig{font-size:17px}
+ .invLayout{gap:8px}
+}
+@media(max-width:480px){
+ .invLayout{grid-template-columns:1fr}
+ #switchbar .switch button{padding:4px}
+ #learn select{min-height:39px}
+ #meter .pair button{min-height:40px}
+}
+@media(max-width:400px){.branch .trace .mute{font-size:12px}.branch h3 small{font-size:12px}.branch .spread{padding:7px}.branch .tag{font-size:14px}}
+</style>
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+
+#stepGuide{flex:1 1 248px;min-width:0}
+#stepGuide h2{font-size:15px}
+#stepText{text-wrap:balance;font-size:14px;line-height:1.35;margin:2px 0 0}
+#stepText:empty{display:none}
+#stepText b{color:var(--blue)}
+@media(max-width:700px){
+ #stepGuide{grid-column:1/-1}
+ #stepGuide:has(#stepText:empty){display:none}
+ #stepText{margin:0;font-size:13px}
+}
+
+</style>
+</head>
+<body>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),home='https://electro-industrial-works.github.io/EIW-Automation-Releases/';
+let en=false;
+try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(vi,eng)=>en?eng:vi, fmt=x=>String(+x.toFixed(2)).replace('.',en?'.':',').replace('-','−');
+const V=x=>fmt(x)+' V',mA=x=>fmt(x)+' mA';
+
+const gates=['XOR','XNOR'],pairs=['00','01','10','11'],parts=['P1','P2','P3','P4','N1','N2','N3','N4'];
+// With A and ¬A fixed on positions 1 and 3, the B signals set the function.
+const structures={XOR:['reverse','direct'],XNOR:['direct','reverse']};
+const fresh=()=>({pair:'01',live:false,part:'P2',focus:'XOR',guess:['',''],grade:'',visited:[],probe:'xor',fault:false,tests:[],readX:false,cause:'',diagnosis:'',fixed:false,pnet:'',nnet:'',goal:'XOR',design:'',trials:[]});
+let s=fresh();
+function signals(ab){
+ const a=+ab[0],b=+ab[1];
+ return {A:a,B:b,'¬A':1-a,'¬B':1-b};
+}
+function network(pnet,nnet,ab,broken=false){
+ const edges=[],pins=signals(ab);
+ function add(t,mode,from,to,left,right){
+  const inputs=mode==='direct'?['A','B','¬A','¬B']:['A','¬B','¬A','B'];
+  const ends=[[from,left],[left,to],[from,right],[right,to]];
+  inputs.forEach((gate,j)=>{
+   const name=t+(j+1),bit=pins[gate],open=broken&&name==='P2';
+   edges.push({name,gate,bit,open,on:!open&&bit===(t==='P'?0:1),u:ends[j][0],v:ends[j][1]});
+  })
+ }
+ add('P',pnet,'VDD','Y','X','W'); add('N',nnet,'Y','GND','M','L');
+ function resolve(node){
+  const paths=[];
+  function trace(at,visited,used){
+   if(at==='VDD'||at==='GND'){paths.push({rail:at,via:used});return}
+   for(const e of edges){
+    if(!e.on)continue;
+    const next=e.u===at?e.v:e.v===at?e.u:null;
+    if(next&&!visited.includes(next))trace(next,[...visited,next],[...used,e.name]);
+   }
+  }
+  trace(node,[node],[]);
+  const hi=paths.some(p=>p.rail==='VDD'),lo=paths.some(p=>p.rail==='GND');
+  return {value:hi&&lo?'!':hi?1:lo?0:'Z',paths};
+ }
+ const Y=resolve('Y'),X=resolve('X'),active=new Set(Y.paths.flatMap(p=>p.via));
+ return {edges,pins,Y,X,active};
+}
+const circuit=(g,pair=s.pair)=>network(...structures[g],pair,g==='XOR'&&s.fault);
+const value=v=>v==='Z'?T('Z · Thả nổi','Z · Floating'):v+' · '+V(5*v);
+const voltage=v=>v==='Z'?'Z':V(5*v);
+const probes={xor:['XOR','Y'],xnor:['XNOR','Y'],mid:['XOR','X'],rightX:['XNOR','X']};
+const types=()=>[['',T('Chọn tín hiệu','Select signals')],['direct','B, ¬B'],['reverse','¬B, B']];
+function legend(){return `<div class="legend"><span class="good">${T('Đường Y – VDD/GND','Y to rail')}</span><span class="warn">${T('Dẫn, nhánh chưa thông','On, incomplete path')}</span><span class="mute">${T('Ngắt','Off')}</span></div>`}
+function pathNames(b){
+ return b.Y.paths.map(p=>p.rail==='VDD'?['VDD',...p.via.slice().reverse(),'Y']:['Y',...p.via,'GND']);
+}
+function pathText(b){
+ const list=pathNames(b);
+ if(!list.length)return T('Y thả nổi, không nối tới VDD hay GND','Y floating, isolated from both rails');
+ if(list.length===1)return list[0].join(' → ');
+ return list[0][0]+' → ('+list.map(row=>row[1]).join(' ∥ ')+') → '+list[0][2];
+}
+function options(list,val){return list.map(([id,label])=>`<option value="${id}" ${id==val?'selected':''}>${label}</option>`).join('')}
+function heading(n,title){return `<h2><span class="idx">0${n}</span>${title}</h2>`}
+function layout(){
+ const expanded=$('model')?.open,invOpen=$('inverters')?.open;
+ document.documentElement.lang=en?'en':'vi';
+ const title=T('Thiết kế cổng XOR và XNOR bằng transistor','Designing XOR and XNOR gates with transistors');
+ document.title='CMOS-05 · '+title+' | EIW Electronics Lab';
+ const online=T('trực tuyến','online'),lab=home+(en?'en/':'')+'electronics-lab/';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>CMOS-05</small>
+ <a class="push" href="${lab}" target="_blank" rel="noopener">Lab ↗ · ${online}</a>
+ <nav><button id="vi" lang="vi" aria-pressed="${!en}">VI</button><button id="en" lang="en" aria-pressed="${en}">EN</button></nav>
+ <button id="reset">↺ ${T('Đặt lại','Reset')}</button>
+ <a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')} · ${online} ↗</a></header>
+ <main>
+ <div class="intro"><div class="kicker">${title}</div>
+ <h1>${T('Làm sao để biết hai bit A và B giống nhau hay khác nhau?','How can a circuit tell whether bits A and B match?')}</h1></div>
+ <div class="start">
+ <section class="card" id="learn">
+ <div class="spread">${heading(1,T('Chọn transistor','Select a transistor'))}
+ <div class="chips"><select id="focus" aria-label="${T('Chọn cổng','Select gate')}">${options(gates.map(k=>[k,k]),s.focus)}</select><select id="part" aria-label="Transistor">${options(parts.map(k=>[k,k]),s.part)}</select></div></div>
+ <p id="hint"></p></section>
+ <section class="card" id="guess">
+ <div class="spread">${heading(2,T('Dự đoán hai đầu ra','Predict both outputs'))}<label class="choosePair">A/B <select id="guessPair">${options(pairs.map(v=>[v,v]),s.pair)}</select></label></div>
+ <div class="row">${gates.map((g,j)=>`<label>${g}<select id="pred${j}">${options([['','?'],['0','0'],['1','1']],s.guess[j])}</select></label>`).join('')}
+ <button class="primary" id="check">${T('Kiểm tra','Check')}</button><button id="skip"></button></div>
+ <p id="grade" class="reply" role="status"></p>
+ </section></div>
+ <details class="card" id="inverters" ${invOpen?'open':''}><summary id="invTitle"></summary><div class="invLayout"><figure id="invA"></figure><figure id="invB"></figure><div>
+ <h2>${T('Hai bộ đảo dùng chung','Two shared inverters')}</h2>
+ <p>${T('Dấu ¬ nghĩa là đảo. Khi A = 0, PMOS dẫn và kéo ¬A lên 1. Khi A = 1, NMOS dẫn và kéo ¬A xuống 0. Bộ đảo B hoạt động tương tự.','The ¬ sign means NOT. When A = 0 the PMOS pulls ¬A up to 1. When A = 1 the NMOS pulls ¬A down to 0. B works the same way.')}</p>
+ <p>${T('Các điểm cùng nhãn A, ¬A, B, ¬B được nối với nhau. Một cổng độc lập cần 8 transistor cho mạng chính và 4 cho hai bộ đảo. Hai cổng dùng chung bộ đảo nên toàn bài có 20 transistor.','Matching A, ¬A, B and ¬B labels are connected. A standalone gate uses eight core transistors and four in the inverters. Sharing both inverters gives 20 transistors in total.')}</p>
+ </div></div></details>
+ <div id="lab">
+ <div id="section3">${heading(3,T('Mô phỏng · Chung đầu vào A và B','Simulate · Shared inputs A and B'))}<div id="mobileLegend">${legend()}</div></div>
+ <div class="card controls" id="switchbar">
+ <div id="stepGuide">${heading(3,T('Mô phỏng · A và B','Simulate · A and B'))}<p id="stepText"></p></div>
+ ${['A','B'].map(i=>`<div class="switch" role="group" aria-label="${i}"><strong>${i}</strong><button id="${i}0" aria-label="${i} = 0">0 · 0 V</button><button id="${i}1" aria-label="${i} = 1">1 · 5 V</button><span class="flip" id="not${i}"></span></div>`).join('')}
+ ${legend()}<div id="mobileSum"></div>
+ </div>
+ <div class="bench">
+ <section id="XOR" class="branch"></section><section id="XNOR" class="branch"></section>
+ <aside class="stack">
+ <section class="card panel">
+ <div class="spread"><h2>${T('Bảng chân lý','Truth table')}</h2><span id="progress"></span></div>
+ <table><thead><tr><th>A</th><th>B</th><th>XOR</th><th>XNOR</th><th>${T('Thử','Try')}</th></tr></thead><tbody>
+ ${pairs.map(ab=>`<tr id="row${ab}"><td>${ab[0]}</td><td>${ab[1]}</td><td id="xor${ab}">—</td><td id="xnor${ab}">—</td><td><button id="try${ab}">${ab}</button></td></tr>`).join('')}
+ </tbody></table>
+ <p class="note mute" id="tableNote"></p>
+ </section>
+ <section class="meter" id="meter">
+ ${heading(4,T('Đo kiểm · Vôn kế DC','Measure · DC voltmeter'))}
+ <div class="pair"><button id="xor">XOR · Y</button><button id="xnor">XNOR · Y</button><button id="mid">XOR · X</button><button id="rightX">XNOR · X</button></div>
+ <div class="lcd"><span id="displayMode"></span><output id="volts" aria-live="polite"></output></div>
+ <div class="pins" id="probes"></div>
+ <p id="meterHelp"></p>
+ <button id="locate">${T('Xem hai que đo trên sơ đồ ↑','Find probes on diagram ↑')}</button>
+ </section></aside></div>
+ <div id="insight" role="status"></div>
+ </div>
+ <div class="practice">
+ <section id="faultLab" class="card">
+ <div class="spread">${heading(5,T('Chẩn đoán · XOR mất mức 1','Diagnose · Missing HIGH on XOR'))}<button id="inject">${T('Tạo lỗi','Inject fault')}</button></div>
+ <p class="note mute">${T('Giả sử một kênh PMOS bị hở. Ở 01, đo Y rồi đo X giữa P1 và P2. Đổi sang 10 để thử nhánh còn lại. Chọn linh kiện hỏng rồi đo lại.','Assume one PMOS channel is open. At 01 measure Y, then X between P1 and P2. Switch to 10 to test the other branch. Identify the failed device and retest.')}</p>
+ <div class="pair"><button id="test01">01 · Y</button><button id="testX">01 · X</button><button id="test10">10 · Y</button></div>
+ <div id="results" class="log" hidden></div>
+ <div class="row"><select id="cause" aria-label="${T('Kênh bị hở','Open channel')}">${options([['',T('Chọn transistor hỏng','Select faulty transistor')],...parts.slice(0,4).map(k=>[k,k])],s.cause)}</select>
+ <button id="fix">${T('Sửa và đo lại','Repair and retest')}</button></div>
+ <div id="diagnosis" class="reply" role="status"></div>
+ </section>
+ <section class="card" id="design">
+ <div class="spread">${heading(6,T('Thử thách thiết kế','Design challenge'))}
+ <select id="goal" aria-label="${T('Cổng cần thiết kế','Target gate')}">${options(gates.map(k=>[k,k]),s.goal)}</select></div>
+ <p id="task"></p>
+ <p class="note mute">${T('Giữ P1, N1 nối Gate với A và P3, N3 nối Gate với ¬A. Chọn tín hiệu Gate cho từng cặp còn lại theo đúng thứ tự, rồi thử cả bốn tổ hợp.','P1 and N1 gates stay at A. P3 and N3 gates stay at ¬A. Assign the remaining gate signals in the order shown, then test all four input pairs.')}</p>
+ <div class="row">
+ <label>P2, P4 · PMOS<select id="pnet">${options(types(),s.pnet)}</select></label>
+ <label>N2, N4 · NMOS<select id="nnet">${options(types(),s.nnet)}</select></label></div>
+ <div class="row"><button id="verify" class="primary">${T('Kiểm tra thiết kế','Check design')}</button><button id="again">${T('Làm lại','Retry')}</button></div>
+ <div id="designMsg" class="reply" role="status"></div>
+ <div class="row" id="cases" hidden>${pairs.map(ab=>`<button id="run${ab}">${ab}</button>`).join('')}<b id="count"></b></div>
+ <div id="testLog" class="log" hidden></div>
+ </section></div>
+ <section id="application">
+ <div class="card"><h2>${T('Ứng dụng XOR · Cộng hai bit','XOR application · Add two bits')}</h2>
+ <p>${T('Trong bộ bán cộng, XOR cho bit tổng S, còn AND cho bit nhớ C. Ví dụ 1 + 1 = 10₂. XOR chỉ tạo số 0 ở hàng đơn vị.','In a half adder, XOR produces sum bit S and AND produces carry bit C. For example, 1 + 1 = 10₂. XOR produces only the rightmost 0.')}</p>
+ <p class="blue" id="sum"></p><button id="add11">${T('Thử 1 + 1 trên XOR','Try 1 + 1 on XOR')}</button></div>
+ <div class="card"><h2>${T('Ứng dụng XNOR · So khớp hai bit','XNOR application · Compare two bits')}</h2>
+ <p>${T('A là bit dữ liệu gửi đi, B là bit đọc lại. XNOR = 1 khi hai bit trùng nhau. Nếu cần so khớp cả một từ, nối các kết quả XNOR qua cổng AND.','A is the transmitted bit and B the read-back bit. XNOR is 1 for a match. To compare full words, combine all the XNOR results with AND.')}</p>
+ <p class="blue" id="compare"></p><button id="flipB">${T('Đảo B và xem XNOR','Flip B and view XNOR')}</button></div>
+ </section>
+ <details class="card" id="model" ${expanded?'open':''}><summary>${T('Ghi nhớ · Phương trình và giới hạn mô hình','Key ideas · Equations and model limits')}</summary>
+ <p class="blue">XOR = (¬A · B) + (A · ¬B) &nbsp; | &nbsp; XNOR = (¬A · ¬B) + (A · B)</p>
+ <p>${T('Dấu · là AND, dấu + là OR. Trong mỗi mạng, hai kênh nối tiếp đều phải dẫn. Hai nhánh song song chỉ cần một nhánh thông. Đọc hai nhánh PMOS để tìm các cặp cho Y = 1. Đọc hai nhánh NMOS để tìm các cặp cho Y = 0.','The dot means AND and + means OR. Both channels in a series pair must conduct. In parallel, one complete branch is enough. Read the PMOS branches to find the inputs that produce 1 and the NMOS branches to find those that produce 0.')}</p>
+ <p>${T('Vòng tròn ở Gate là ký hiệu PMOS. Mỗi cổng đánh số transistor riêng. X là điểm đo giữa P1 và P2 của cổng đang chọn. Vôn kế đo so với GND và không lấy dòng. Z là nút thả nổi có điện áp chưa xác định.','A gate bubble marks a PMOS. Devices are numbered separately in each gate. X is the midpoint between P1 and P2 in the selected gate. The ideal voltmeter measures relative to GND and draws no current. Z indicates a floating node of undefined voltage.')}</p>
+ <p>${T('Mô hình công tắc lý tưởng, nguồn 5 V. Mức 0 là 0 V và mức 1 là 5 V. Kênh dẫn có điện trở 0 Ω, kênh ngắt là hở mạch. Chỉ xét trạng thái xác lập không tải, bỏ qua dòng rò, điện tích lưu và trễ của các bộ đảo. Đường xanh cho biết kết nối tới thanh nguồn, mũi tên trong lời giải chỉ thứ tự các nút.','Ideal switches with a 5 V supply. Logic 0 is 0 V and 1 is 5 V. A closed channel has 0 Ω resistance, an open channel breaks the path. Only unloaded steady states are modeled. Leakage, stored charge and inverter delay are ignored. Green traces show connections to a rail and arrows in the explanation list the nodes in order.')}</p>
+ </details>
+ </main><footer><span>EIW Electronics Lab · EIW-EDU-01 / CMOS-05</span><span>${T('Bản xem trước · Dùng được ngoại tuyến','Preview · Works offline')}</span></footer>`;
+ bind();update();
+}
+function draw(g,b){
+ const run=s.live,box=$(g),[meter,test]=probes[s.probe],measured=g===meter;
+ const color={green:'#68e3ba',amber:'#ffca69',gray:'#97a9c1',red:'#ff988d'},gate='#63ccff',gold='#ffca69';
+ const ink=on=>on&&run?color.green:color.gray;
+ const line=(d,c,w=2.6)=>`<path class="wire" stroke="${c}" stroke-width="${w}" d="${d}"/>`;
+ const dot=(x,y,c,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const label=(x,y,t,cls='',a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${t}</text>`;
+ const highlight=e=>run&&b.active.has(e.name);
+ function transistor(e,x,y,start,end){
+  const {name,bit,on,open}=e,p=name[0]==='P',pin=e.gate,full=highlight(e);
+  const type=!run?'gray':open?'red':full?'green':on?'amber':'gray';
+  const state=!run?'—':open?T('HỞ','OPEN'):on?T('DẪN','ON'):T('NGẮT','OFF');
+  const status=full?'path':run&&on?'on':open?'open':'off';
+  const gap=open&&run;
+  const wire=ink(full);
+  return `<g class="device${s.part===name&&s.focus===g?' active':''}" data-part="${name}" data-state="${status}" role="button" tabindex="0" aria-label="${g+' '+name+', '+pin+' = '+bit+', '+state}">
+   <rect x="${x-111}" y="${y-31}" width="196" height="62" rx="9" stroke="none" fill="transparent"/>
+   ${line(`M${x} ${start}V${y-20}h-18M${x-18} ${y+20}h18V${end}`,wire,full?3.8:2.6)}
+   ${line(`M${x-18} ${y-20}`+(gap?'v10m0 20v10':'v40'),color[type],run&&on?5:3)}
+   ${gap?dot(x-18,y-10,color.red,3)+dot(x-18,y+10,color.red,3):''}
+   ${line(`M${x-30} ${y-21}v42M${x-60} ${y}H${x-(p?44:30)}`,gate,2.8)}
+   ${p?`<circle cx="${x-37}" cy="${y}" r="7" stroke="${gate}" stroke-width="2.5" fill="#0b121c"/>`:''}
+   ${dot(x-60,y,gate,3.3)}${label(x-67,y+5,pin+'='+bit,'gate sig','end')}
+   ${label(x+12,y-4,name,'id')}${label(x+12,y+17,state,'status '+type)}
+   </g>`;
+ }
+
+ function group(p){
+  const [first,top,base,last]=p?[19,34,181,214]:[214,247,394,409];
+  const nodes=b.edges.slice(p?0:4,p?4:8),any=nodes.some(highlight);
+  const link=(d,on)=>line(d,ink(on),on?4:2.5);
+  return link(`M210 ${first}V${top}M210 ${base}V${last}`,any)+
+   [119,326].map((x,j)=>{
+    const a=nodes[2*j],c=nodes[2*j+1],y=top+74;
+    return link(`M210 ${top}H${x}M210 ${base}H${x}`,highlight(a))+
+     transistor(a,x,top+36,top,y)+transistor(c,x,base-36,y,base);
+   }).join('')+dot(210,top,ink(any))+dot(210,base,ink(any));
+ }
+ function probe(x,y,pos){
+  const c=pos?'#ff9999':'#c6d5e3';
+  return `<g data-probe="${pos?'red':'black'}" data-node="${pos?test:'GND'}" transform="translate(${x} ${y})">
+   <circle r="7.5" stroke-width="2" stroke="${c}" fill="none"/>
+   ${line('M8 0h14',c,2)}
+   <g transform="translate(${'23 0'})"><circle r="11" stroke="${c}" stroke-width="1.8" fill="${pos?'#ae293e':'#03070f'}"/>${label(0,5.5,pos?'+':'−','probe','middle')}</g></g>`;
+ }
+
+ const yv=b.Y.value,mv=b.X.value;
+ const pp=b.Y.paths.some(x=>x.rail==='VDD'),nn=b.Y.paths.some(x=>x.rail==='GND');
+ const info=run?value(yv):'—';
+ const about=g==='XOR'?T('1 khi A ≠ B','1 when A ≠ B'):T('1 khi A = B','1 when A = B');
+ const chain=b.edges.filter(e=>b.active.has(e.name));
+ const reason=chain.map(e=>e.name+'('+e.gate+'='+e.bit+')').join(T(' và ',' and '));
+ box.classList.toggle('selected',measured);
+ box.innerHTML=`<div class="spread"><h3>${g} <small>${run&&!s.fault?about:''}</small></h3><span class="tag ${yv==='Z'?'warn':'blue'}">Y = ${info}</span></div>
+ <figure><svg viewBox="0 0 420 434" role="group" aria-label="${g+' · '+about}">
+ ${group(true)}${group(false)}
+ ${line('M194 19H226',ink(pp),3)}${label(181,23,'VDD · 5 V','','end')}
+ ${line('M195 409H225M200 415H220M205 421H215',ink(nn),2.6)}${label(181,416,'GND','','end')}
+ ${line('M210 214H344',ink(yv!=='Z'),run&&yv!=='Z'?3.8:2.6)}
+ ${dot(210,214,gold,4.6)}${dot(344,214,gold,4.6)}
+ ${label(296,206,'Y · '+(run?voltage(yv):'—'),'node','middle')}
+ ${line('M119 108H176',gold,2.1)}${dot(119,108,gold)}${dot(176,108,gold)}
+ ${label(104,113,'X · '+(run?voltage(mv):'—'),'node','end')}
+ ${measured?(test==='X'?probe(176,108,true):probe(344,214,true))+probe(210,409,false):''}
+ </svg></figure>
+ <div class="trace"><b class="${run&&yv==='Z'?'bad':''}">${run?pathText(b):T('Dự đoán rồi bấm Kiểm tra','Predict, then press Check')}</b>
+ <span class="mute">${run?(chain.length?reason+' · ':('X = '+voltage(mv)+' · '))+T('I nguồn','Supply I')+' = 0 mA':T('Xem mức Y ở đầu sơ đồ.','Read Y at the top of the circuit.')}</span></div>
+ <div class="probeLine">${measured?'⊕ '+test+' &nbsp; ⊖ GND &nbsp; · &nbsp; '+(run?voltage(b[test].value):'—'):
+ (run?'X = '+voltage(mv)+' · ':'')+T('Chọn transistor để xem Gate','Select a device to inspect its gate')}</div>`;
+}
+function inverters(){
+ const pins=signals(s.pair);
+ $('invTitle').textContent=T('Hai tín hiệu đảo','Complementary inputs')+' · ¬A = '+pins['¬A']+' · ¬B = '+pins['¬B']+'  —  '+T('Xem hai mạch đảo CMOS','View both CMOS inverters');
+ for(const k of ['A','B']){
+  const bit=pins[k],out=pins['¬'+k],pc=out?'#68e3ba':'#94a7bd',nc=bit?'#68e3ba':'#94a7bd';
+  $('not'+k).textContent='¬'+k+'='+out;
+  $('inv'+k).innerHTML=`<svg viewBox="0 0 304 226" role="img" aria-label="${k} → ¬${k}">
+  <g class="wire" stroke-width="3">
+  <path stroke="${pc}" d="M145 23h30M160 23V43H140V85H160V112"/>
+  <path stroke="${nc}" d="M160 112V139H140V181H160V203M145 203h30m-24 6h18m-13 6h8"/>
+  <path stroke="#63ccff" d="M34 112H90M110 64H90V160H125M125 43V85M125 139V181"/>
+  <circle cx="117.5" cy="64" r="7.5" stroke="#63ccff"/>
+  <path stroke="#68e3ba" d="M160 112H261"/>
+  </g>
+  <circle cx="90" cy="112" r="4" fill="#63ccff"/><circle cx="160" cy="112" r="4" fill="#ffca69"/>
+  <text x="47" y="27">VDD · 5 V</text><text x="78" y="207">GND</text>
+  <text x="25" y="102" class="gate">${k} = ${bit}</text>
+  <text x="178" y="55" class="id">P_${k}</text><text x="178" y="78" class="status ${out?'green':'gray'}">${out?T('DẪN','ON'):T('NGẮT','OFF')}</text>
+  <text x="178" y="153" class="id">N_${k}</text><text x="178" y="176" class="status ${bit?'green':'gray'}">${bit?T('DẪN','ON'):T('NGẮT','OFF')}</text>
+  <text x="182" y="105" class="node">¬${k} = ${out} · ${V(out*5)}</text></svg>`;
+ }
+}
+function meter(models){
+ const [g,key]=probes[s.probe],v=models[g][key].value;
+ $('displayMode').textContent=g+' · '+key+' ⎓';
+ $('volts').classList.toggle('z',s.live&&v==='Z');
+ $('volts').textContent=!s.live?'— V':v==='Z'?T('Z · Thả nổi','Z · Floating'):V(v*5);
+ $('probes').innerHTML=`<span><i class="pin plus">+</i>${T('Đỏ','Red')} → <b>${key}</b></span><span><i class="pin minus">−</i>${T('Đen','Black')} → <b>GND</b></span>`;
+ $('meterHelp').textContent=!s.live?T('Chọn điểm đo rồi xem hai que trên sơ đồ.','Choose a test point to locate the probes.'):
+ v==='Z'?T('Nút thả nổi, điện áp chưa xác định. Z khác 0 V.','The node floats. Its voltage is undefined. Z differs from 0 V.'):
+ key==='X'?T('X nằm giữa P1 và P2. Với XOR, thử 10 để thấy X thả nổi.','X lies between P1 and P2. Try XOR at 10 to see X float.'):
+ T('Đo Y so với GND. Thử X để xem nút giữa P1 và P2.','Read Y relative to GND. Try X between P1 and P2.');
+}
+function explain(m){
+ const b=m[s.focus],e=b.edges.find(x=>x.name===s.part),p=e.name[0]==='P';
+ $('hint').innerHTML=`<b class="blue">${s.focus} · ${e.name}</b> · Gate = ${e.gate} = ${e.bit} (${V(5*e.bit)}). ${e.open?T('Kênh bị hở dù có tín hiệu điều khiển.','The channel is open despite its gate drive.'):p?T('PMOS dẫn khi Gate ở 0 V.','PMOS turns on at 0 V.'):T('NMOS dẫn khi Gate ở 5 V.','NMOS turns on at 5 V.')}`;
+ const x=m.XOR.Y.value,z=m.XNOR.Y.value;
+ $('stepText').innerHTML=s.fault?'':s.pair==='01'?
+ (!s.live?T('Bấm <b>Chạy ngay</b>. ','Press <b>Run now</b>. '):'')+
+ T('Giữ <b>A = 0</b>. Đổi <b>B từ 1 sang 0</b> rồi so sánh hai đầu ra.','Keep <b>A = 0</b>. Change <b>B from 1 to 0</b> and compare the two outputs.'):
+ s.live?T('<b>XOR = 1</b> khi hai đầu vào khác nhau. <b>XNOR = 1</b> khi chúng giống nhau.','<b>XOR = 1</b> when the inputs differ. <b>XNOR = 1</b> when they match.'):'';
+
+ const why=!s.live?T('Chọn mức cho XOR và XNOR rồi bấm Kiểm tra. Dấu ¬ nghĩa là đảo.','Choose both outputs and press Check. The ¬ sign means NOT.'):
+ x==='Z'?T('XOR không còn đường nối từ Y tới VDD hoặc GND. Đo X ở 01 để tìm điểm đứt.','XOR Y has lost both rail paths. Measure X at 01 to locate the break.'):
+ s.fault?T('Thử 01 và 10. Hai cặp này dùng hai nhánh PMOS khác nhau của XOR.','Try 01 and 10. These pairs use different PMOS branches of XOR.'):
+ (x===1?T('Hai bit khác nhau. XOR nối Y lên VDD, XNOR nối Y xuống GND.','The bits differ. XOR pulls Y up to VDD and XNOR pulls Y down to GND.'):T('Hai bit giống nhau. XOR nối Y xuống GND, XNOR nối Y lên VDD.','The bits match. XOR pulls Y down to GND and XNOR pulls Y up to VDD.'))+
+ T(' Hai PMOS cùng nhận 0 mới kéo lên. Hai NMOS cùng nhận 1 mới kéo xuống. Kênh màu vàng dẫn nhưng kênh cùng nhánh đang ngắt.',' Both PMOS gates in a branch must be 0 to pull up. Both NMOS gates must be 1 to pull down. An amber channel is on but its partner is off.');
+ $('insight').innerHTML=`<b class="warn">${s.fault?T('Có lỗi','Fault'):T('Quan sát','Observe')} · ${s.pair}</b> &nbsp; ${why}`;
+ const message=T('Hãy chạy thử mạch.','Run the circuits first.');
+ $('sum').textContent=!s.live?message:x==='Z'?T('XOR thả nổi. Chưa xác định được tổng.','XOR floats. The sum is undefined.'):s.pair[0]+' + '+s.pair[1]+' → S = '+x+' · C = '+Number(s.pair==='11');
+ $('compare').textContent=!s.live?message:'A = '+s.pair[0]+' · B = '+s.pair[1]+' → XNOR = '+z+' · '+(z?T('Trùng khớp','Match'):T('Khác nhau','Mismatch'));
+ $('add11').disabled=$('flipB').disabled=s.fault;
+}
+function historyTable(){
+ const progress=!s.live?[]:s.fault?s.tests:s.visited;
+ $('progress').textContent=(s.fault?T('Có lỗi · ','Fault · '):'')+progress.length+'/4';
+ for(const ab of pairs){
+  const row=$('row'+ab);
+  row.classList.toggle('current',ab===s.pair);
+  row.setAttribute('aria-current',ab===s.pair?'true':'false');
+  for(const g of gates){
+   const cell=$(g.toLowerCase()+ab);
+   cell.textContent=s.live&&progress.includes(ab)?circuit(g,ab).Y.value:'—';
+   cell.classList.toggle('warn',cell.textContent==='Z');
+  }
+ }
+ $('tableNote').textContent=s.fault?T('Đang đo mạch lỗi. Bấm hàng 01 và 10 để so sánh.','Fault active. Compare rows 01 and 10.'):
+ progress.length===4&&s.live?T('Đã thử đủ 4 cặp. Bấm một hàng để xem lại.','All four tested. Select a row to revisit it.'):T('Bấm từng hàng để chạy và điền kết quả.','Select each row to run it and fill the table.');
+}
+
+function faultUI(m){
+ const ready=s.tests.includes('01')&&s.tests.includes('10')&&s.readX;
+ for(const id of ['test01','test10','testX'])$(id).disabled=!s.fault;
+ $('cause').disabled=$('fix').disabled=!s.fault||!ready;
+ $('cause').value=s.cause;
+ $('results').hidden=!s.fault&&!s.fixed;
+ $('results').innerHTML=[['01','Y'],['01','X'],['10','Y']].map(([ab,k])=>{
+  const a=network(...structures.XOR,ab,true),done=k==='X'?s.readX:s.tests.includes(ab);
+  return `<span>${T('Khi lỗi','Fault')} · ${ab} &nbsp; ${k} = ${done?value(a[k].value):'—'}</span>`
+ }).join('');
+ let msg='';
+ if(s.fixed)msg=`<b class="good">${T('Đã sửa P2, giữ','P2 repaired, kept')} A/B = ${s.pair}.</b> XOR · Y = ${value(m.XOR.Y.value)}. ${pathText(m.XOR)}. ${T('Thử lại 01 để kiểm tra nhánh P1 và P2.','Retest 01 to verify the P1 and P2 branch.')}`;
+ else if(s.fault){
+  if(s.diagnosis==='choose')msg=T('Chọn một PMOS rồi sửa.','Select a PMOS before repairing.');
+  else if(s.diagnosis==='P1')msg=T('Ở 01, X ở 5 V chứng tỏ P1 nối được X với VDD. Hãy xét đoạn từ X tới Y.','At 01, X is at 5 V. P1 connects it to VDD. Inspect the channel from X to Y.');
+  else if(s.diagnosis)msg=T('Ở 10, nhánh P3 và P4 vẫn kéo Y lên 5 V. Hãy kiểm tra nhánh bên trái.','At 10, P3 and P4 still pull Y up to 5 V. Check the left branch.');
+  else msg=ready?T('Ở 01, X ở 5 V nhưng Y thả nổi. Kênh nào nằm giữa X và Y?','At 01, X is at 5 V but Y floats. Which channel lies between X and Y?'):T('Đo đủ ba điểm bằng các nút trên để mở bước sửa lỗi.','Take all three readings above to unlock repair.');
+ }
+ $('diagnosis').innerHTML=msg;
+}
+function evaluateDesign(){
+ if(!s.pnet||!s.nnet)return 'missing';
+ const out=pairs.map(ab=>network(s.pnet,s.nnet,ab).Y.value);
+ if(out.includes('!'))return 'short';
+ if(out.includes('Z'))return 'floating';
+ return out.every((v,j)=>v===Number((pairs[j][0]!==pairs[j][1])===(s.goal==='XOR')))?'ok':'other';
+}
+function designUI(){
+ const ok=s.design==='ok',blocked=s.fault,x=s.goal==='XOR';
+ for(const id of ['pnet','nnet','goal','verify','again'])$(id).disabled=blocked;
+ $('task').innerHTML=x?T('Thiết kế <b>XOR</b>. Y = 1 khi hai bit khác nhau.','Design <b>XOR</b>. Y = 1 when the bits differ.'):T('Thiết kế <b>XNOR</b>. Y = 1 khi hai bit giống nhau.','Design <b>XNOR</b>. Y = 1 when the bits match.');
+ let msg='';
+ if(blocked)msg=T('Hoàn tất sửa lỗi ở bước 05 trước.','Finish step 05 first.');
+ else if(s.design==='missing')msg=T('Chọn cả hai cặp tín hiệu.','Choose both signal pairs.');
+ else if(s.design==='short'){
+  const ab=pairs.find(v=>network(s.pnet,s.nnet,v).Y.value==='!');
+  msg=T('Không chạy. Tại ','Run blocked. At ')+ab+T(', cả hai mạng cùng thông, nối tắt VDD với GND. Các cặp còn lại có thể làm Y thả nổi.',', both networks conduct, shorting VDD to GND. Other inputs can leave Y floating.');
+ }
+ else if(s.design==='other')msg=T('Đây là ','This implements ')+(x?'XNOR':'XOR')+T('. Hãy đổi thứ tự B và ¬B ở cả hai mạng.','. Swap B and ¬B in both networks.');
+ else if(ok)msg=(x?T('Đúng. PMOS kéo lên ở 01, 10. NMOS kéo xuống ở 00, 11.','Correct. PMOS pulls up at 01 and 10. NMOS pulls down at 00 and 11.'):T('Đúng. PMOS kéo lên ở 00, 11. NMOS kéo xuống ở 01, 10.','Correct. PMOS pulls up at 00 and 11. NMOS pulls down at 01 and 10.'))+T(' Thử từng cặp bên dưới.',' Test each pair below.');
+ $('designMsg').textContent=msg;
+ $('cases').hidden=$('testLog').hidden=!ok||blocked;
+ if(!ok||blocked)return;
+ for(const ab of pairs){
+  const key=$('run'+ab);
+  key.classList.toggle('done',s.trials.includes(ab));key.setAttribute('aria-pressed',String(s.trials.includes(ab)&&s.pair===ab));
+  key.textContent=(s.trials.includes(ab)?'✓ ':'')+ab;
+ }
+ $('count').textContent=s.trials.length+'/4';
+ const b=network(s.pnet,s.nnet,s.pair);
+ $('testLog').innerHTML=s.trials.includes(s.pair)?`<span>${s.goal} · ${s.pair} &nbsp; Y = ${value(b.Y.value)} · ${pathText(b)}</span>`:'';
+ $('testLog').innerHTML+=`<span>${pairs.map(ab=>ab+' → '+(s.trials.includes(ab)?network(s.pnet,s.nnet,ab).Y.value:'?')).join(' &nbsp;·&nbsp; ')}</span>`+
+ (s.trials.length===4?`<b class="good">${T('Hoàn thành','Complete')} · ${s.goal}</b>`:'');
+}
+function update(){
+ const m={XOR:circuit('XOR'),XNOR:circuit('XNOR')};
+ for(const [j,k] of ['A','B'].entries())for(const bit of [0,1])$(k+bit).setAttribute('aria-pressed',String(Number(s.pair[j])===bit));
+ $('part').value=s.part;$('focus').value=s.focus;
+ inverters();
+ for(const k of Object.keys(probes))$(k).setAttribute('aria-pressed',String(s.probe===k));
+ $('guessPair').value=s.pair;$('guessPair').disabled=s.fault;
+ for(const j of [0,1])$('pred'+j).value=s.guess[j];
+ for(const k of ['pred0','pred1','check','skip','inject'])$(k).disabled=s.fault;
+ $('skip').textContent=s.live?T('Đoán lại','Predict again'):T('Chạy ngay','Run now');
+ $('grade').innerHTML=s.grade==='missing'?T('Chọn cả hai đầu ra hoặc bấm Chạy ngay.','Select both outputs or press Run now.'):
+ s.grade?`<b class="${s.grade==='ok'?'good':'warn'}">${s.grade==='ok'?T('Đúng cả hai!','Both correct!'):T('Chưa đúng.','Not quite.')}</b> XOR = ${m.XOR.Y.value} · XNOR = ${m.XNOR.Y.value}.`:'';
+ $('mobileSum').innerHTML=gates.map(g=>`<b class="${m[g].Y.value==='Z'?'warn':'blue'}">${g} · ${s.live?value(m[g].Y.value):'?'}</b>`).join('');
+ for(const g of gates)draw(g,m[g]);
+ explain(m);meter(m);historyTable();faultUI(m);designUI();
+}
+function addOnce(arr,x){if(!arr.includes(x))arr.push(x)}
+function run(ab,probe=null,keepGrade=false){
+ if(s.pair!==ab||!keepGrade){s.grade='';s.guess=['','']}
+ s.pair=ab;s.live=true;s.fixed=false;
+ if(probe)s.probe=probe;
+ if(s.fault){s.cause='';s.diagnosis='';addOnce(s.tests,ab)}
+ else{
+  addOnce(s.visited,ab);
+  if(s.design==='ok')addOnce(s.trials,ab);
+ }
+ update();
+}
+function choosePart(k){
+ s.part=k;update();
+}
+function bind(){
+ for(const id of ['en','vi'])$(id).onclick=()=>{
+  en=id==='en';try{localStorage.setItem('eiw-lang',id)}catch{}
+  try{history.replaceState(null,'','#'+id)}catch{}
+  layout();$(id).focus({preventScroll:true});
+ };
+ $('reset').onclick=()=>{s=fresh();layout();$('model').open=false;$('inverters').open=false;window.scrollTo(0,0)};
+ $('part').onchange=e=>choosePart(e.target.value);
+ $('focus').onchange=e=>{s.focus=e.target.value;update()};
+ $('add11').onclick=()=>{run('11','xor');$('XOR').scrollIntoView({block:'start'})};
+ $('flipB').onclick=()=>{run(s.pair[0]+(s.pair[1]==='0'?'1':'0'),'xnor');$('XNOR').scrollIntoView({block:'start'})};
+ for(const g of gates){
+  $(g).onclick=e=>{const k=e.target.closest('[data-part]');if(k){s.focus=g;choosePart(k.dataset.part)}};
+  $(g).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const k=e.target.closest('[data-part]');if(k){e.preventDefault();s.focus=g;choosePart(k.dataset.part);$(g).querySelector('[data-part="'+s.part+'"]').focus({preventScroll:true})}}};
+ }
+ for(const [j,k] of ['A','B'].entries())for(const bit of [0,1])$(k+bit).onclick=()=>run(j===0?bit+s.pair[1]:s.pair[0]+bit);
+ for(const j of [0,1])$('pred'+j).onchange=e=>{s.guess[j]=e.target.value;s.grade='';update()};
+ $('check').onclick=()=>{
+  if(s.guess.includes('')){s.grade='missing';update();return}
+  s.grade=gates.every((g,j)=>Number(s.guess[j])===circuit(g).Y.value)?'ok':'wrong';run(s.pair,null,true);
+ };
+ $('guessPair').onchange=e=>{s.pair=e.target.value;s.live=false;s.grade='';s.guess=['',''];s.fixed=false;s.trials=[];s.design='';update()};
+ $('skip').onclick=()=>{
+  if(!s.live){run(s.pair);return}
+  s.live=false;s.grade='';s.guess=['',''];s.fixed=false;s.design='';s.trials=[];update();
+ };
+ for(const ab of pairs){
+  $('row'+ab).onclick=()=>run(ab,s.fault?'xor':null);
+  $('run'+ab).onclick=()=>run(ab,s.goal.toLowerCase());
+ }
+ for(const k of Object.keys(probes))$(k).onclick=()=>{s.probe=k;if(s.fault&&k==='mid'&&s.pair==='01')s.readX=true;if(s.live)update();else run(s.pair,k)};
+ $('locate').onclick=()=>$(probes[s.probe][0]).scrollIntoView({block:'start'});
+ $('inject').onclick=()=>{s.fault=true;s.readX=false;s.tests=[];s.design='';s.trials=[];run('01','xor')};
+ $('testX').onclick=()=>{s.readX=true;run('01','mid')};
+ for(const ab of ['01','10'])$('test'+ab).onclick=()=>run(ab,'xor');
+ $('cause').onchange=e=>{s.cause=e.target.value;s.diagnosis='';update()};
+ $('fix').onclick=()=>{
+  if(s.cause==='P2'){Object.assign(s,{fixed:true,fault:false,cause:'',diagnosis:'',probe:'xor'});addOnce(s.visited,s.pair)}
+  else s.diagnosis=s.cause||'choose';
+  update()
+ };
+ for(const k of ['goal','pnet','nnet'])$(k).onchange=e=>{s[k]=e.target.value;s.design='';s.trials=[];update()};
+ $('verify').onclick=()=>{s.design=evaluateDesign();s.trials=[];update()};
+ $('again').onclick=()=>{s.pnet=s.nnet=s.design='';$('pnet').value=$('nnet').value='';s.trials=[];update()};
+}
+window.addEventListener('hashchange',()=>{if(/^#(vi|en)$/.test(location.hash)){en=location.hash==='#en';layout()}});
+layout();
+</script>
+</body>
+</html>

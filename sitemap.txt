@@ -65,9 +65,7 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/p
 https://electro-industrial-works.github.io/EIW-Automation-Releases/products/password-vault/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/password-vault/
 https://eiwtools.com/electronics-lab/
-https://eiwtools.com/electronics-lab/mcu/
 https://eiwtools.com/en/electronics-lab/
-https://eiwtools.com/en/electronics-lab/mcu/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-03_HoiTiepCucC_v1.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-04_RE_CE_v1.html
@@ -240,7 +238,6 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Filter_08_LocNhieu_LM358.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html
-https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html
@@ -251,3 +248,11 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_19_SRAM_AS6C62256.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_20_ROM_AT28C64B.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_01_NMOS_PMOS_Cong_tac_R02.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_02_Cong_dao_CMOS.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_03_Dac_tuyen_truyen_dat_va_bien_chong_nhieu_R02.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_04_Cong_NAND_NOR_bang_transistor_R03.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_05_Cong_XOR_XNOR_bang_transistor_R02.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_06_Cong_truyen_CMOS_R01.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_07_Thoi_gian_tre_va_cong_suat_CMOS_R01.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_08_O_nho_SRAM_6T_R01.html
