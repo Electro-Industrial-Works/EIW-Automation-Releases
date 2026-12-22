@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMOS-08 · Ô nhớ SRAM 6T | 6T SRAM cell | EIW Electronics Lab</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#afc0d5;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}
+body{margin:auto;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;max-width:1440px;padding:0 clamp(10px,2vw,32px) 24px}
+button,select,input{font:inherit;color:inherit;min-height:39px;border:1px solid #465b75;border-radius:8px;background:#101b2b;padding:5px 11px;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover,a:hover{color:white;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#163e58;color:#9de5ff;border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+button.primary{background:#79d7ff;color:#07243a;border-color:#79d7ff}
+button.primary:hover:not(:disabled){background:#b9eaff;color:#07243a}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,nav,.row,.spread,.pair,.pins,footer{display:flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--line);font-size:14px}
+header small,.idx{font:700 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}
+.idx{margin-right:8px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:6px 9px}
+.push{margin-left:auto}
+nav{gap:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,2.05vw,31px);line-height:1.2;letter-spacing:-.025em}
+h2,h3,summary{font-size:16px;font-weight:650}
+h2,summary,.good{color:var(--green)}
+.mute,small,footer{color:var(--mute)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+.blue{color:var(--blue)}
+.row,footer,.spread{flex-wrap:wrap}
+.spread{justify-content:space-between}
+main,.stack{display:grid;gap:12px;min-width:0}
+main{margin-top:14px}
+.intro{display:grid;gap:5px}
+.kicker{color:var(--blue);font-weight:650;font-size:15px}
+.card,.branch,.meter{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px}
+.note{font-size:14px;line-height:1.45}
+figure{background-color:var(--dark);background-image:radial-gradient(#273646 0.8px,transparent 1px);background-size:16px 16px;flex:1;display:grid;place-items:center;border-block:1px solid var(--line)}
+svg .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .moving{stroke-dasharray:3 15;animation:down 1s linear infinite;stroke:#d1ffeb;stroke-linecap:round;stroke-width:3.5;fill:none}
+@keyframes down{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){svg .moving{animation:none}}
+
+[hidden]{display:none!important}
+main>*,section,article,aside{min-width:0}
+main{gap:14px}
+h1{font-size:clamp(21px,1.95vw,29px);text-wrap:balance}
+h2{font-size:17px}
+summary{color:var(--blue)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.hero{grid-template-columns:minmax(0,1.34fr) minmax(390px,1fr);align-items:stretch}
+.card{padding:13px;display:flex;flex-direction:column;gap:10px}
+#schematic{padding:0;overflow:hidden}
+#schematic .spread{padding:10px 13px 0}
+#schematic .pair{padding:0 12px;gap:6px}
+#schematic .pair button{flex:1;padding-inline:6px}
+#role{padding:0 14px 12px}
+#sch svg{width:100%;max-height:390px;display:block}
+#sch .part{cursor:pointer;outline:none}
+#sch .part:focus-visible rect.pick,#sch .part:hover rect.pick{stroke:var(--blue)}
+#sch text{font:600 18px "Segoe UI",sans-serif;user-select:none;pointer-events:none}
+#sch .bit{font-size:21px;font-weight:700}
+#sch .sym{font:bold 18px Consolas,monospace}
+#sch .st{font-size:16px}
+#sch .moving{stroke-width:3;animation-duration:1.5s}
+#board{justify-content:space-between}
+#core,#extra{display:contents}
+#predict{justify-content:space-between}
+#predTrack b{font-size:15px}
+#predTrack div{font-size:13px}
+#supply{font-size:14px;color:var(--green);font-weight:600}
+#supply:before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 8px #68e3ba66}
+.steps{display:grid;grid-template-columns:1fr 1.52fr 1fr;gap:7px}
+.steps button{font-size:15px;min-height:46px;padding:5px;line-height:1.25}
+.steps button.current,.pills .current{color:var(--green);background:#0e302e;border-color:#4fb99a}
+.steps .primary{font-weight:750}
+.words,.hint,.reply,#role{font-size:14px;line-height:1.48}
+.hint{color:#c2d2e7}
+.readings,.signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:9px;text-align:center;background:var(--dark);border:1px solid #384c64}
+.readings{background:#0b1d23;border-color:#326861}
+.readings div,.signals div{padding:7px 3px;min-width:0;color:var(--mute);font-size:14px}
+.readings div+div,.signals div+div{border-left:1px solid var(--line)}
+.readings b,.signals b{display:block;font-size:18px;color:var(--blue)}
+.readings b{font:700 clamp(24px,2.4vw,34px)/1.15 Consolas,monospace;color:var(--green)}
+.readings div:first-child b{color:var(--gold)}
+.readings div:last-child b{color:var(--blue)}
+.signals .drop{color:var(--gold)}
+.callout,.reply:not(:empty),#status{padding:9px 11px;background:#101b2b;border-radius:6px;border-left:3px solid var(--blue)}
+#status{border-color:var(--gold);font-size:15px}
+.reply:empty{display:none}
+#status b{color:var(--gold)}
+.pair,.mini,.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pair button,.mini button{flex:auto;font-size:14px}
+.pills span{flex:1;text-align:center;padding:5px;border-radius:7px;color:var(--mute);background:#0e1826;border:1px solid var(--line);font-size:14px}
+button{line-height:1.22}
+#board .caption{color:var(--blue);font-weight:650}
+#startInfo{font-size:14px}
+#signalPath{display:grid;gap:6px}
+#measure .pair button{padding:6px;font-size:14px}
+#measure .pair{flex-wrap:nowrap}
+#measure table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+#measure th{color:var(--mute);font-weight:600}
+#measure td,#measure th{padding:5px 3px;border-bottom:1px solid var(--line)}
+#measure th:first-child,#measure td:first-child{text-align:left}
+#measure tr.current{background:#153e50;color:#adf1ff;font-weight:700}
+#measure td.drop{color:var(--gold);font-weight:bold}
+#fault select{flex:auto;min-width:100px}
+#fault .row button{flex:auto}
+.log{font-variant-numeric:tabular-nums;font-size:14px;padding:7px 10px;background:#0d1825;border-radius:7px}
+#challenge ol{display:grid;gap:3px;margin:0;padding:0;list-style:none;font-size:14px}
+#challenge li{border-radius:6px;padding:4px 8px;color:var(--mute);background:#101b2b}
+#challenge li.done{color:var(--green)}
+#challenge li.next{color:var(--gold);background:#2a2a28}
+#challenge .mini button{padding:6px 9px}
+details p{margin-top:8px}
+footer{justify-content:space-between;font-size:13px;margin-top:14px}
+button:disabled{opacity:.57}
+@media(min-width:961px) and (max-height:840px){
+ main{margin-top:8px;gap:9px}.grid{gap:10px}
+ .card{gap:7px;padding:10px 12px}h1{font-size:24px}
+ #sch svg{max-height:337px}
+ #role{padding-bottom:9px}
+ .steps button{min-height:40px}
+ .readings b{font-size:28px}
+ .readings div,.signals div{padding:5px}
+}
+@media(max-width:960px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(350px,1fr)}
+ .card{gap:8px;padding:10px}
+ main,.grid{gap:9px}
+ .steps button,.pair button{font-size:14px}
+ #schematic .pair button{font-size:13px}
+}
+@media(max-width:780px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #board{display:contents}
+ #core,#extra{display:grid;gap:8px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
+ #core{order:-1}
+ #extra{order:1}
+ #board #status{font-size:14px}
+ #schematic .spread{padding:7px 9px 0}
+ section#schematic{gap:7px}
+ #supply{font-size:13px}
+ .steps button{min-height:43px}
+ main button,select{min-height:40px}
+ .intro{gap:3px}
+ .readings div,.signals div{padding:5px 2px}
+ #sch svg{max-height:420px}
+ h1{font-size:21px}
+ h2{font-size:16px}
+ #status{font-size:14px}
+ #role{padding:0 10px 10px}
+ #schematic .pair{padding:0 8px}
+ .kicker{font-size:14px}
+}
+@media(max-width:420px){
+ .steps{gap:4px;grid-template-columns:.87fr 1.45fr .95fr}
+ .pills,.pair,.mini{gap:5px}
+ .steps button,.pair button,#measure .pair button,.mini button{padding:5px;font-size:13px}
+ #measure table{font-size:13px}
+ #sch .st{font-size:17px}
+ #measure th,#measure td{padding:6px 2px}
+ #measure .pair button{flex:1}
+ #sch text{font-size:19px}
+ #sch .bit{font-size:22px}
+ .card{padding:9px}
+}
+@media(max-width:520px){
+ html body>header{grid-template-columns:18% 21% 21% 6% 34%;grid-template-areas:"brand code home home home" "labs labs language language reset";column-gap:0;row-gap:5px}
+ html body>header .logo{font-size:13px;padding:6px 8px}
+ html body>header small{justify-self:start;font-size:12px}
+ html body>header #eiw-return{padding:0 8px;font-size:13px;gap:4px}
+ html body>header nav{justify-self:start}
+ html body>header button{font-size:13px;padding:4px 8px}
+ html body>header a.push{font-size:13px}
+}
+@media(max-width:359px){
+ html body>header #eiw-return{font-size:12px!important;gap:3px}
+ html body>header #eiw-return svg{width:15px}
+ html body>header a.push{font-size:12px}
+ html body>header small{font-size:11px;letter-spacing:0}
+ html body>header button{padding:4px 6px}
+ .branch .spread{gap:3px}
+ h3 small{font-size:13px}
+ .meter .pair button{padding:5px 4px}
+
+}
+</style>
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style>
+</head>
+<body>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),home='https://electro-industrial-works.github.io/EIW-Automation-Releases/';
+let en=false;
+try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(vi,eng)=>en?eng:vi;
+
+const fresh=()=>({q:0,d:0,phase:'idle',prev:0,bit:null,focus:'',frames:{},history:[],readView:'sense',pred:null,answer:false,mode:'free',faultStep:0,cause:'',feedback:'',target:1,step:0,fail:'',done:false});
+let s=fresh();
+const readPhases=['pre','release','sense'];
+const writing=a=>a==='w0'||a==='w1',outside=a=>a==='d0'||a==='d1';
+function signals(x,ph=x.phase){
+ if(readPhases.includes(ph)&&x.frames[ph])return x.frames[ph];
+ const cmd=Number(ph==='write'||ph==='sense'),wl=x.mode==='fault'?0:cmd;
+ const driven=['idle','write','hold','wait'].includes(ph);
+ const from=x.frames[ph==='sense'?'release':'pre'];
+ let bl=driven?x.d:ph==='pre'?1:from?.bl;
+ let bb=driven?1-x.d:ph==='pre'?1:from?.bb;
+ if(ph==='sense'&&wl){
+  if(x.q===0&&bl===1)bl='↓';
+  if(x.q===1&&bb===1)bb='↓'
+ }
+ return {cmd,wl,q:x.q,qb:1-x.q,bl,bb,driven,pre:ph==='pre'}
+}
+function cycle(x,a){
+ const prev=x.q;
+ x.frames={};x.prev=prev;x.bit=null;x.focus='';x.readView='sense';
+ if(writing(a)){
+  x.d=+a[1];x.phase='write';
+  const z=signals(x);
+  if(z.wl&&z.driven&&z.bl!==z.bb)x.q=z.bl;
+ }else if(a==='hold'){x.phase='hold'}
+ else if(outside(a)){x.phase='wait';x.d=+a[1]}
+ else if(a==='read'){
+  for(const ph of readPhases){x.phase=ph;x.frames[ph]=signals(x)}
+  const z=x.frames.sense;
+  x.bit=z.bl==='↓'?0:z.bb==='↓'?1:null
+ }
+ if(writing(a))x.history=[];
+ if(x.history.at(-1)!==a)x.history.push(a);
+ x.history=x.history.slice(-6)
+}
+function targetSeq(x){return ['w'+x.target,'hold','d'+(1-x.target),'read']}
+const retestOp=x=>['','w1','hold','read'][x.faultStep];
+function step(x,a){
+ if(x.mode==='task'&&(x.fail||x.done))return;
+ if(x.mode==='fault'&&a!=='w1')return;
+ if(x.mode==='retest'&&a!==retestOp(x))return;
+ const required=targetSeq(x)[x.step];
+ if(outside(a)&&!['hold','wait','idle'].includes(x.phase)){
+  if(x.mode==='task')x.fail=required;
+  return
+ }
+ cycle(x,a);
+ if(x.mode==='fault'){x.faultStep=1;x.feedback='';x.cause=''}
+ else if(x.mode==='retest'){
+  if(a==='w1')x.faultStep=2;
+  else if(a==='hold'&&x.faultStep>=2)x.faultStep=3;
+  else if(a==='read'&&x.faultStep===3&&x.bit===1&&x.q===1){x.mode='free';x.faultStep=4}
+  else x.faultStep=1;
+ }else if(x.mode==='task'){
+  if(required!==a||x.q!==x.target||(a==='read'&&(x.bit!==x.target||x.prev!==x.target)))x.fail=required;
+  else{x.step++;if(x.step===4)x.done=true}
+ }
+}
+function inject(x){
+ Object.assign(x,fresh(),{mode:'fault'})
+}
+function repair(x){
+ if(x.mode!=='fault'||!x.faultStep)return;
+ if(x.cause!=='wl'){x.feedback=x.cause||'choose';return}
+ Object.assign(x,{mode:'retest',phase:'hold',faultStep:1,cause:'',feedback:'',history:[],focus:''})
+}
+function startTask(x,target){
+ Object.assign(x,fresh(),{mode:'task',target})
+}
+const btn=(id,vi,eng,cls='')=>`<button id="${id}" class="${cls}">${T(vi,eng)}</button>`;
+const actionName=a=>({w1:T('Ghi 1','Write 1'),w0:T('Ghi 0','Write 0'),hold:T('Ngắt đường ghi','Disconnect write path'),d0:T('Dữ liệu chờ 0','Set external 0'),d1:T('Dữ liệu chờ 1','Set external 1'),read:T('Đọc lại','Read back')})[a];
+const actions=(prefix,list)=>list.map(a=>`<button id="${prefix+a}" data-op="${a}">${actionName(a)}</button>`).join('');
+const phaseName=k=>({idle:T('Sẵn sàng','Ready'),write:T('Ghi','Write'),hold:T('Giữ','Hold'),wait:T('Giữ','Hold'),pre:T('Nạp trước','Precharge'),release:T('Nhả nạp','Release'),sense:T('Đọc','Read')})[k];
+const showPhase=()=>s.phase==='sense'?s.readView:s.phase;
+const wires=()=>signals(s,showPhase());
+function heading(n,title){return `<h2><span class="idx">0${n}</span>${title}</h2>`}
+function layout(){
+ const expanded=$('model')?.open;
+ document.documentElement.lang=en?'en':'vi';
+ const title=T('Một ô SRAM 6 transistor nhớ một bit như thế nào?','How does a six-transistor SRAM cell store one bit?');
+ document.title='CMOS-08 · '+title+' | EIW Electronics Lab';
+ const online=T('trực tuyến','online'),lab=home+(en?'en/':'')+'electronics-lab/';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>CMOS-08</small>
+ <a class="push" href="${lab}" target="_blank" rel="noopener">Lab ↗ · ${online}</a>
+ <nav><button id="vi" lang="vi" aria-pressed="${!en}">VI</button><button id="en" lang="en" aria-pressed="${en}">EN</button></nav>
+ <button id="reset">↺ ${T('Đặt lại','Reset')}</button>
+ <a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')} · ${online} ↗</a></header>
+ 
+<main>
+ <div class="intro"><div class="kicker">${title}</div>
+ <h1>${T('Sau khi ngắt đường ghi, vì sao mạch vẫn nhớ số 1?','Why does the cell remember 1 after the write path is disconnected?')}</h1></div>
+ <div class="grid hero">
+ <section id="schematic" class="card">
+ <div class="spread">${heading(1,T('Theo vòng hồi tiếp','Follow the feedback loop'))}<span id="supply">${T('Đang cấp VDD','VDD on')}</span></div>
+ <figure id="sch"></figure>
+ <div class="pair">${btn('invR','Q → Q̅','Q → Q̅')}${btn('invL','Q̅ → Q','Q̅ → Q')}${btn('access','Cặp truy cập','Access pair')}</div>
+ <p id="role" aria-live="polite"></p>
+ </section>
+ <section class="card" id="board"><div id="core">
+ <div class="spread"><h2>${T('Thử ghi và đọc một bit','Write and read one bit')}</h2><span id="startInfo" class="mute">${T('Ví dụ bắt đầu với bit 0','This example starts at 0')}</span></div>
+ <div class="steps">${actions('first',['w1','hold','read'])}</div>
+ <div class="readings" aria-live="polite">
+ <div>Q<b id="q"></b></div><div>Q̅<b id="qb"></b></div><div>${T('Bit đọc','Bit read')}<b id="bit"></b></div></div>
+ <p id="status" role="status"></p>
+ <div id="lastRead" class="good note" hidden></div>
+ <p class="hint">${T('<b class="blue">WL</b> là đường chọn ô nhớ. <b class="blue">BL và BL̅</b> là hai đường dùng để ghi và đọc.','<b class="blue">WL</b> is the word line that selects the cell. <b class="blue">BL and BL̅</b> are the bit lines used to write and read.')}</p>
+ </div><div id="extra"><div id="signalPath">
+ <div class="spread"><span id="now" class="caption"></span><span class="note" id="writer"></span></div>
+ <div class="signals"><div>WL<b id="wl"></b></div><div>BL<b id="bl"></b></div><div>BL̅<b id="bb"></b></div></div>
+ <p id="connect" class="hint"></p></div>
+ <div class="pair">${btn('other','Ghi 0','Write 0')}${btn('toMeter','Xem các pha đọc ↓','Inspect read phases ↓')}</div></div>
+ </section></div>
+ <div class="grid">
+ <section class="card" id="predict">
+ ${heading(2,T('Đổi dữ liệu ngoài, Q có đổi theo?','Does Q follow external data?'))}
+ <p>${T('Sau khi ghi 1 và hạ WL về 0, ta đổi dữ liệu chờ thành 0. Bạn dự đoán Q sẽ thế nào?','Write 1, lower WL to 0, then change the external data to 0. What will happen to Q?')}</p>
+ <div class="pair">${btn('keep','Giữ 1','Stay at 1')}${btn('flip','Đổi thành 0','Change to 0')}${btn('testPred','Thử dự đoán','Test prediction','primary')}</div>
+ <div id="predTrack" class="signals"></div><div id="prediction" class="reply" role="status"></div>
+ <p class="hint">${T('Khi thử, nhìn BL và Q. BL nằm ngoài ô, Q nằm sau transistor truy cập.','Compare BL and Q. BL is outside the cell. Q is on the other side of the access transistor.')}</p>
+ </section>
+ <section class="card" id="practice">
+ ${heading(3,T('Ghi, giữ rồi đọc cả hai bit','Write, hold and read both bits'))}
+ <div class="pills">${['write','hold','sense'].map((k,j)=>`<span id="phase${j}">${j+1} · ${phaseName(k)}</span>`).join('')}</div>
+ <div class="mini">${actions('sim',['w0','w1','hold','read'])}</div>
+ <div class="pair">${actions('sim',['d0','d1'])}</div>
+ <div id="simNote" class="log" role="status"></div>
+ <p class="hint" id="simHelp"></p>
+ </section>
+ <section id="measure" class="card">
+ ${heading(4,T('Đường bit nào giảm trước?','Which bit line falls first?'))}
+ <p class="hint">${T('Đọc bit đang lưu. Bấm từng pha để xem lại trạng thái trên sơ đồ. Dấu ↓ nghĩa là điện áp bắt đầu giảm từ mức cao.','Read the stored bit. Select a phase to inspect the circuit. A ↓ means the voltage starts to fall from high.')}</p>
+ <div class="pair">${actions('scope',['read'])}${btn('view','Xem sơ đồ ↑','View circuit ↑')}</div>
+ <table><thead><tr><th>${T('Pha','Phase')}</th><th>WL</th><th>Q</th><th>Q̅</th><th>BL</th><th>BL̅</th></tr></thead><tbody id="samples"></tbody></table>
+ <div class="pair">${readPhases.map((k,j)=>`<button id="stage${j}">${j+1} · ${phaseName(k)}</button>`).join('')}</div>
+ <p id="readWhy" class="reply" role="status"></p>
+ </section>
+ <section class="card" id="fault">
+ <div class="spread">${heading(5,T('Vì sao ghi 1 không được?','Why did the write fail?'))}${btn('inject','Tạo lỗi','Inject fault')}</div>
+ <p class="hint" id="diagIntro">${T('Bấm Tạo lỗi để bắt đầu từ Q = 0, rồi bấm Ghi 1. So sánh lệnh chọn ô với WL thực đo.','Press Inject fault to start at Q = 0, then Write 1. Compare the requested and actual WL levels.')}</p>
+ <div class="mini">${actions('diag',['w1','hold','read'])}</div>
+ <div class="log" id="faultData"></div>
+ <div class="row"><select id="cause" aria-label="${T('Chọn nguyên nhân','Choose a cause')}">
+ <option value="">${T('Chọn nguyên nhân','Choose a cause')}</option>
+ <option value="bl">${T('BL bị giữ ở 0','BL stuck at 0')}</option>
+ <option value="wl">${T('WL thực tế bị giữ ở 0','Actual WL stuck at 0')}</option>
+ <option value="read">${T('Bộ đọc trả sai bit','Incorrect sense output')}</option></select>
+ ${btn('fix','Sửa lỗi','Repair')}</div>
+ <div id="faultResult" class="reply" role="status"></div>
+ ${btn('quit','Thoát chẩn đoán','Exit diagnosis')}</section>
+ <section class="card" id="challenge">
+ <div class="spread">${heading(6,T('Giữ bit khi dữ liệu ngoài đổi','Keep the bit as external data changes'))}<b class="warn" id="target"></b></div>
+ <p class="hint">${T('Bấm Bắt đầu để đặt Q = 0, rồi thực hiện đúng thứ tự. Bài chấm cả bốn thao tác và bit đọc được.','Press Start to set Q = 0, then follow the steps in order. All four actions and the read result count.')}</p>
+ <div class="pair">${btn('go','Bắt đầu','Start','primary')}${btn('swap','Đổi bit đích','Switch target')}${btn('leave','Thoát','Exit')}</div>
+ <ol id="todo"></ol>
+ <div class="mini">${actions('task',['w0','w1','hold','d0','d1','read'])}</div>
+ <p id="score" class="reply" role="status"></p>
+ </section>
+ <section class="card" id="use">
+ <h2>${T('Ứng dụng · Bộ nhớ đệm của bộ xử lý','Application · Processor cache')}</h2>
+ <p>${T('Bộ nhớ đệm dùng nhiều ô SRAM để giữ dữ liệu mà bộ xử lý cần truy cập nhanh. Mỗi ô lưu một bit. WL chọn hàng, còn cặp đường bit đưa dữ liệu vào hoặc ra khỏi cột.','Caches use many SRAM cells to keep frequently used data close to the processor. Each cell stores one bit. WL selects a row and the bit-line pair carries data into or out of a column.')}</p>
+ <p class="callout">${T('<b>Điểm cần nhớ.</b> Hạ WL chỉ tách ô khỏi hai đường bit. Khi còn nguồn, vòng hồi tiếp giữ dữ liệu mà không cần làm tươi định kỳ. Khi mất nguồn, SRAM không giữ được bit một cách tin cậy.','<b>Key point.</b> Lowering WL disconnects the bit lines. Powered feedback holds the data without periodic refresh. SRAM cannot reliably retain its bit after power is removed.')}</p>
+ <details id="model"><summary>${T('Giả thiết và giới hạn mô hình','Model assumptions and limits')}</summary>
+ <p>${T('Q = 0 là trạng thái đặt sẵn cho ví dụ. Với SRAM thật, không thể mặc định ô vừa cấp nguồn đã chứa 0. Bài dùng 0 và 1 cho mức thấp và cao, luôn giữ VDD.','Q = 0 is a teaching preset. A real SRAM cell does not necessarily power up at 0. Here 0 and 1 denote low and high, with VDD always on.')}</p>
+ <p>${T('Mô hình chức năng giả thiết ghi thành công khi WL hoạt động và đọc ổn định. Không tính kích thước transistor, điện dung, thời gian hay độ nhạy bộ đọc. Ký hiệu ↓ chỉ xu hướng. Bộ ghi, mạch nạp trước và bộ đọc nằm ngoài sáu transistor.','This functional model assumes successful writes with WL active and stable reads. Device sizing, capacitance, timing and sense amplifier sensitivity are omitted. The ↓ is qualitative. Write, precharge and sense circuits are outside the six-transistor cell.')}</p>
+ <p>${T('BL̅ là tên đường bit phía Q̅. Khi hạ WL, bài giữ cặp dữ liệu chờ trên hai đường bit để bạn thử thay đổi chúng. Khi nạp trước, cả hai cùng ở mức cao.','BL̅ names the bit line on the Q̅ side. After WL goes low, this example keeps the two external data levels driven so you can change them. Precharge brings both lines high.')}</p>
+ </details></section></div>
+</main>
+<footer><span>EIW Electronics Lab · CMOS-08</span><a href="${lab}" target="_blank" rel="noopener">Electronics Lab ↗ · ${online}</a></footer>`;
+ $('model').open=!!expanded;bind();update()
+}
+
+const mint='#68e3ba',gold='#ffca69',cyan='#63ccff',muted='#91a5c1',white='#edf5ff',violet='#d0b0ff';
+const line=(d,c,w=2.6,extra='')=>`<path d="${d}" class="wire" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const dot=(x,y,c,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const txt=(x,y,t,c=white,k='',a='middle')=>`<text x="${x}" y="${y}" fill="${c}" class="${k}" text-anchor="${a}">${t}</text>`;
+function circuit(){
+ const z=wires(),focus=s.focus,reading=showPhase()==='sense'&&z.wl;
+ const {wl,q,qb,bl,bb}=z;
+ const wlColor=s.mode==='fault'?'#ff988d':wl?mint:cyan;
+ const accessColor=wl?mint:muted;
+ const box=(id,x,y,w,h)=>`<rect class="pick" x="${x}" y="${y}" width="${w}" height="${h}" rx="11" stroke="${focus===id?cyan:'transparent'}" stroke-width="1.6" fill="${focus===id?'#2483b4':'#0e141e'}" fill-opacity="${focus===id?.12:0}" stroke-dasharray="5 4"/>`;
+ const group=(key,label,content)=>`<g class="part" data-pair="${key}" tabindex="0" role="button" aria-pressed="${focus===key}" aria-label="${label}">${content}</g>`;
+ const falling=reading?(q?'BL̅':'BL'):'';
+ function side(left){
+  const x=left?158:342,dir=left?1:-1,bit=left?q:qb,i=left?1:2,id=left?'invL':'invR',inX=left?223:277;
+  function mos(p){
+   const y=p?112:286,on=p?bit===1:bit===0;
+   const ch=x+dir*16,gate=x+dir*28,col=on?mint:muted;
+   const start=p?60:199,end=p?199:338;
+   const a=left?'end':'start',labelX=x-dir*10,name=(p?'P':'N')+i;
+   return `<g data-device="${name}" data-on="${on}">
+    ${line(`M${x} ${start}V${y-20}H${ch}M${ch} ${y+20}H${x}V${end}`,col,on?3.6:2.4)}
+    ${line(`M${ch} ${y-20}v40`,col,on?5:3)}
+    ${line(`M${gate} ${y-20}v40M${inX} ${y}H${gate+dir*(p?14:0)}`,left?violet:gold)}
+    ${p?`<circle cx="${gate+dir*7}" cy="${y}" r="7" fill="#0b121c" stroke="${left?violet:gold}" stroke-width="2.6"/>`:''}
+    ${txt(labelX,y-3,name,white,'sym',a)}${txt(labelX,y+17,on?T('Dẫn','On'):T('Ngắt','Off'),col,'st',a)}
+   </g>`
+  }
+  return group(id,left?'Q̅ → Q · P1, N1':'Q → Q̅ · P2, N2',box(id,left?100:270,74,130,248)+mos(true)+mos(false)+
+   line(`M${inX} 112V286`,left?violet:gold,focus===id?4:2.6));
+ }
+ function access(left){
+  const x=left?76:424,label=left?'BL':'BL̅',v=left?bl:bb,drop=falling===label;
+  const bx=left?24:476,cell=left?158:342,c=drop?gold:cyan;
+  const start=x-22,end=x+22;
+  return `<g data-device="${left?'M5':'M6'}" data-on="${!!wl}">
+   ${box('access',x-38,137,76,113)}
+   ${line(`M${x} 33V171M${start} 171h44`,wlColor,3)}
+   ${line(`M${bx} 100V314`,c,3)}
+   ${txt(bx,67,label,cyan,'bit')}${txt(bx,91,v,c,'bit')}
+   ${line(`M${bx} 199H${left?start:end}V183M${left?end:start} 183V199H${cell}`,accessColor,wl?3.8:2.4)}
+   ${line(`M${start} 183h44`,accessColor,wl?5:3)}
+   ${dot(bx,199,c)}${txt(x,221,left?'M5':'M6',white,'sym')}
+   ${txt(x,241,wl?T('Nối','Linked'):T('Tách','Isolated'),accessColor,'st')}
+  </g>`
+ }
+ const loop=(d,c,k)=>line(d,'#0b121c',9)+line(d,c,focus===k?4:2.7);
+ const qWire='M158 234H214a9 9 0 0 1 18 0H277',bWire='M342 164H286a9 9 0 0 1 -18 0H223';
+ const readPath=reading?`<g data-drop="${falling}" pointer-events="none" transform="${q?'translate(500,0) scale(-1,1)':'translate(0,0)'}">
+ ${line('M24 103V199H54V183H98V199H158V266H174V306H158V338',gold,4.5)}
+ <path class="moving" d="M24 103V199H54V183H98V199H158V266H174V306H158V338"/>
+ <path d="M17 141H31L24 154Z M115 192V206L128 199Z M151 316H165L158 328Z" fill="${gold}"/></g>`:'';
+ $('sch').innerHTML=`<svg viewBox="0 0 500 367" role="group" aria-label="${T('Ô SRAM sáu transistor','Six-transistor SRAM cell')}">
+ ${txt(250,24,'WL = '+wl,wlColor,'bit')}${line('M48 33H452',wlColor,3)}${dot(76,33,wlColor)}${dot(424,33,wlColor)}
+ ${line('M135 60H365M135 338H365M250 338V346M235 346H265M240 352H260M245 358H255',muted)}
+ ${txt(250,55,'VDD',white)}${txt(300,359,'GND',white)}
+ ${side(true)}${side(false)}
+ ${group('access',T('Hai NMOS truy cập M5 và M6','Access transistors M5 and M6'),access(true)+access(false))}
+ <g pointer-events="none">
+ ${readPath}${loop(qWire,gold,'invR')}${loop(bWire,violet,'invL')}
+ ${dot(223,164,violet)}${dot(342,164,violet)}${dot(158,234,gold)}${dot(277,234,gold)}
+ ${dot(158,199,gold,5)}${dot(342,199,violet,5)}
+ ${txt(190,205,'Q='+q,gold,'bit')}${txt(309,205,'Q̅='+qb,violet,'bit')}
+ ${focus==='invR'?'<path d="M247 227L260 234L247 241Z" fill="#ffca69"/>':focus==='invL'?'<path d="M252 157L239 164L252 171Z" fill="#d0b0ff"/>':''}
+ </g></svg>`;
+ for(const k of ['invL','invR','access'])$(k).setAttribute('aria-pressed',String(focus===k));
+ $('role').innerHTML=focus==='invR'?T('Q = '+q+' điều khiển P2 và N2. '+(q?'N2 nối Q̅ xuống GND':'P2 nối Q̅ lên VDD')+' nên Q̅ = '+qb+'. Bấm Q̅ → Q để khép vòng.','Q = '+q+' drives P2 and N2. '+(q?'N2 pulls Q̅ down':'P2 pulls Q̅ up')+' to '+qb+'. Press Q̅ → Q to close the loop.'):
+ focus==='invL'?T('Q̅ = '+qb+' điều khiển P1 và N1. '+(qb?'N1 kéo Q xuống 0':'P1 kéo Q lên 1')+'. Hai lần đảo duy trì bit ban đầu khi còn nguồn.','Q̅ = '+qb+' drives P1 and N1. '+(qb?'N1 pulls Q down to 0':'P1 pulls Q up to 1')+'. Two inversions maintain the original bit while powered.'):
+ focus==='access'?T('M5 nối BL với Q, M6 nối BL̅ với Q̅. Cả hai NMOS dùng chung WL. Hiện WL = '+wl+' nên hai đường truy cập đều '+(wl?'mở cho tín hiệu đi qua.':'bị ngắt.'),'M5 links BL to Q and M6 links BL̅ to Q̅. Both NMOS gates share WL. At WL = '+wl+' both paths are '+(wl?'connected.':'isolated.')):
+ T('Bấm <b class="warn">Q → Q̅</b>, rồi <b style="color:#d0b0ff">Q̅ → Q</b>. Theo dây hồi tiếp giữa hai bộ đảo. Hai dây giao nhau tại nét cong không nối điện.','Press <b class="warn">Q → Q̅</b>, then <b style="color:#d0b0ff">Q̅ → Q</b>. Follow the feedback wires. A wire crossing with a bridge is not a junction.')
+}
+
+function readNote(){
+ const which=signals(s).bb==='↓'?'BL̅':'BL',node=s.q?'Q̅':'Q';
+ return T(which+' giảm trước vì '+node+' = 0. Đọc được <b>'+s.bit+'</b>. Q trước và sau đọc đều bằng '+s.q+'.',which+' falls first because '+node+' = 0. The sense circuit reads <b>'+s.bit+'</b>. Q stays at '+s.q+' before and after the read.')
+}
+function explain(){
+ const z=wires(),ph=showPhase(),q=s.q,d=s.d;
+ const reason=ph==='idle'?T('Bấm <b>Ghi 1</b>. Nhìn Q và Q̅ ở giữa sơ đồ. Hai nút luôn giữ hai mức ngược nhau khi ô ổn định.','Press <b>Write 1</b>. Watch Q and Q̅ in the middle of the circuit. These two nodes hold opposite levels in a stable cell.'):
+ ph==='write'&&!z.wl?T('Lệnh ghi 1 yêu cầu WL = 1 nhưng WL thực tế bằng 0. M5 và M6 vẫn ngắt nên Q giữ 0.','Write 1 requests WL = 1, but actual WL is 0. M5 and M6 stay off, so Q remains 0.'):
+ ph==='write'?T('Bộ ghi đặt BL = '+d+', BL̅ = '+(1-d)+' rồi nâng WL. '+(s.prev===q?'Q vẫn bằng '+q:'Q đổi từ '+s.prev+' sang '+q)+' vì M5 và M6 đã nối hai đường bit vào ô.','The driver sets BL = '+d+' and BL̅ = '+(1-d)+', then raises WL. '+(s.prev===q?'Q stays at '+q:'Q changes from '+s.prev+' to '+q)+' as M5 and M6 connect the bit lines.'):
+ ph==='hold'?T('WL = 0 tách hai đường bit. <b>VDD vẫn còn</b> nên hai bộ đảo hồi tiếp giữ Q = '+q+'. Ngắt đường ghi không làm mất nguồn.','WL = 0 isolates both bit lines. <b>VDD is still on</b>, so the feedback loop holds Q = '+q+'. Disconnecting the write path leaves power on.'):
+ ph==='wait'?T('BL = '+d+' ở ngoài ô. Q vẫn bằng '+q+' vì WL = 0 giữ M5 và M6 ngắt.','External BL is '+d+'. Q stays at '+q+' because WL = 0 keeps M5 and M6 off.'):
+ ph==='pre'?T('Hạ WL và tắt bộ ghi. Mạch nạp trước đưa cả BL lẫn BL̅ lên mức cao. Q vẫn bằng '+q+'.','WL is low and the writer is off. Precharge brings both bit lines high. Q stays at '+q+'.'):
+ ph==='release'?T('Mạch nạp trước đã nhả. BL và BL̅ ban đầu vẫn ở mức cao, WL chưa nối ô với hai đường bit.','Precharge is released. Both bit lines initially remain high and WL still isolates the cell.'):
+ readNote();
+ $('status').innerHTML=s.mode==='retest'?retestHint():reason;
+ $('lastRead').hidden=!reading();
+ $('lastRead').textContent=reading()?T('Kết quả lần đọc vừa hoàn thành','Result of the last completed read')+' · '+s.bit:'';
+ for(const [k,v] of Object.entries({q,qb:1-q,bit:s.bit??'—',bl:z.bl,bb:z.bb,wl:z.wl})){
+  $(k).textContent=v;$(k).classList.toggle('drop',v==='↓')
+ }
+ if(s.phase==='sense'&&ph!=='sense')$('bit').textContent='—';
+ $('now').textContent=phaseLabel();
+ $('writer').textContent=z.driven?T('Bộ ghi đặt dữ liệu ngoài','External data driven'):T('Bộ ghi tắt','Writer off');
+ $('connect').textContent=ph==='sense'?T('Sau khi nhả nạp trước, WL lên 1. Đường xả','After precharge is released, WL goes high. Discharge path')+' · '+(q?'BL̅ → M6 → Q̅ → N2':'BL → M5 → Q → N1')+' → GND.':
+ z.wl?T('WL = 1 nối ô với BL và BL̅. Bấm Ngắt đường ghi để hạ WL.','WL = 1 connects the cell to BL and BL̅. Press Disconnect write path to lower WL.'):
+ T('WL = 0. Hai transistor truy cập tách ô khỏi BL và BL̅.','WL = 0. Both access transistors isolate the cell from BL and BL̅.');
+}
+const reading=()=>s.phase==='sense';
+const phaseLabel=()=>T('Pha đang xem','Viewing phase')+' · '+phaseName(showPhase());
+const summary=()=>{
+ const z=wires();
+ return phaseLabel()+' · WL = '+z.wl+' · Q = '+z.q+' · Q̅ = '+z.qb+' · BL = '+z.bl+' · BL̅ = '+z.bb;
+};
+const retestHint=()=>[
+ '',
+ T('Đã sửa WL. Q vẫn là 0. Bấm Ghi 1.','WL is repaired. Q is still 0. Press Write 1.'),
+ T('Q đã lên 1. Bấm Ngắt đường ghi để hạ WL.','Q is now 1. Press Disconnect write path to lower WL.'),
+ T('WL = 0, Q vẫn là 1. Bấm Đọc lại để xác nhận.','WL = 0 and Q is still 1. Press Read back to verify.')
+][s.faultStep];
+function simulation(){
+ const ph=s.phase,z=wires(),retest=s.mode==='retest';
+ const last=s.history.at(-1);
+ const next=retest?retestOp(s):ph==='write'?'hold':['hold','wait'].includes(ph)?'read':ph==='idle'?'w1':'';
+ const task=s.mode==='task',fail=s.fail||s.done;
+ for(const b of document.querySelectorAll('[data-op]')){
+  const a=b.dataset.op,isDiag=b.id.startsWith('diag'),isTask=b.id.startsWith('task');
+  const outsideLocked=outside(a)&&!['hold','wait','idle'].includes(ph);
+  b.disabled=(retest&&a!==next)||(isTask&&!task)||(!isTask&&task)||(task&&!!fail)||(isDiag&&s.mode!=='fault'&&s.mode!=='retest')||
+    (s.mode==='fault'&&a!=='w1')||(!task&&outsideLocked);
+  b.classList.toggle('current',last===a&&!b.disabled);
+  b.classList.toggle('primary',(retest?a===next:b.id==='first'+next)&&!b.disabled)
+ }
+ $('other').disabled=task||s.mode==='fault'||retest;
+ $('other').classList.toggle('current',last==='w0');
+ const index=ph==='write'?0:ph==='hold'||ph==='wait'?1:reading()?2:-1;
+ for(let j=0;j<3;j++)$('phase'+j).classList.toggle('current',index===j);
+ const trace=s.history.map(a=>actionName(a)).join(' → ');
+ $('simNote').innerHTML=(trace?'<span class="mute">'+trace+'</span><br>':'')+'<b>'+summary()+'</b>';
+ $('simHelp').textContent=retest?retestHint():task?T('Dùng các nút ở bước 06 hoặc thoát thử thách.','Use the controls in step 06 or exit the challenge.'):
+ s.mode==='fault'?T('WL đang bị giữ ở 0. Sửa lỗi tại bước 05.','WL is stuck at 0. Repair it in step 05.'):
+ ph==='idle'?T('Bấm Ghi 0 → Ngắt đường ghi → Đọc lại. Lặp lại với Ghi 1.','Press Write 0 → Disconnect write path → Read back. Repeat with Write 1.'):
+ ph==='write'?T('Q = '+z.q+'. Bấm Ngắt đường ghi để chuyển sang giữ bit.','Q = '+z.q+'. Disconnect the write path to hold the bit.'):
+ reading()?$('status').textContent:
+ T('WL = 0. BL = '+z.bl+' và Q = '+z.q+'. Thử đổi dữ liệu chờ rồi đọc lại, Q vẫn được giữ nhờ hồi tiếp.','WL = 0. BL = '+z.bl+' and Q = '+z.q+'. Change the external data and read back. Feedback holds Q.');
+ for(const id of ['keep','flip','testPred'])$(id).disabled=s.mode!=='free'||(id==='testPred'&&s.pred===null);
+ $('keep').setAttribute('aria-pressed',String(s.pred===1));$('flip').setAttribute('aria-pressed',String(s.pred===0));
+ $('predTrack').innerHTML= [T('Ghi 1','Write 1'),T('Giữ','Hold'),T('Đổi BL','Change BL')].map((t,i)=>`<div>${t}<b>${i===2?'BL = 0':'BL = 1'}</b><span>WL = ${+!i} · Q = ${i===2&&!s.answer?'?':1}</span></div>`).join('');
+ $('prediction').innerHTML=!s.answer?'':(s.pred?T('<b class="good">Đúng.</b> ','<b class="good">Correct.</b> '):T('<b class="warn">Thử nhìn lại WL.</b> ','<b class="warn">Check WL again.</b> '))+
+ T('Lần thử vừa rồi có BL = 0 nhưng Q = 1. WL = 0 đã tách BL khỏi Q nên dữ liệu chờ không ghi đè lên ô.','In that trial BL was 0 but Q stayed at 1. WL = 0 isolated Q from BL, preventing an overwrite.');
+}
+function scope(){
+ const row=(k,label,active)=>{const z=signals(s,k);return `<tr id="row${k}" class="${active?'current':''}"><td>${label}</td>${[z.wl,z.q,z.qb,z.bl,z.bb].map(v=>`<td class="${v==='↓'?'drop':''}">${v}</td>`).join('')}</tr>`};
+ $('samples').innerHTML=reading()?readPhases.map(k=>row(k,phaseName(k),s.readView===k)).join(''):row(s.phase,phaseName(s.phase),true);
+ readPhases.forEach((k,j)=>{const b=$('stage'+j);b.disabled=!reading();b.setAttribute('aria-pressed',String(reading()&&s.readView===k))});
+ $('readWhy').innerHTML=s.mode==='retest'?retestHint():reading()?$('status').innerHTML:
+ s.mode==='fault'?T('WL bị giữ ở 0. Hãy sửa ở bước 05 trước khi đọc.','WL is stuck at 0. Repair it in step 05 before reading.'):
+ s.mode==='task'?T('Hoàn thành chuỗi ở bước 06.','Complete the sequence in step 06.'):
+ T('Bấm Đọc lại để xem ba pha. Khi đọc, bộ ghi luôn tắt.','Press Read back to inspect the three phases. The writer stays off throughout the read.')
+}
+function diagnosis(){
+ const fault=s.mode==='fault',retest=s.mode==='retest',ready=fault&&s.faultStep===1,z=wires();
+ $('diagIntro').hidden=retest||fault||s.mode==='task';
+ $('inject').disabled=s.mode==='task'||fault||retest;$('quit').hidden=!fault&&!retest;
+ $('cause').value=s.cause;$('cause').disabled=$('fix').disabled=!ready;
+ $('faultData').innerHTML=fault||retest?`${s.phase==='write'?T('Lệnh ghi','Write command')+' '+s.d:phaseName(s.phase)} · BL = ${z.bl} · BL̅ = ${z.bb}<br>${T('Lệnh WL','WL command')} = ${z.cmd} · <b class="${z.cmd!==z.wl?'bad':'blue'}">${T('WL thực đo','Actual WL')} = ${z.wl}</b> · Q = ${s.q}`:
+ s.faultStep===4?T('Sau sửa · Ghi 1 → giữ → đọc 1 · Q = 1','After repair · Write 1 → hold → read 1 · Q = 1'):T('Chưa tạo lỗi. Phép thử sẽ đặt Q về 0.','No fault applied. The test will initialize Q to 0.');
+ $('faultResult').textContent=fault?(!ready?T('Bấm Ghi 1 để thử đường chọn ô.','Press Write 1 to test the word line.'):
+ s.feedback==='choose'?T('Chọn nguyên nhân trước khi sửa.','Choose a cause first.'):
+ s.feedback==='bl'?T('BL đã lên 1. So sánh hai số đo WL.','BL reached 1. Compare the two WL values.'):
+ s.feedback==='read'?T('Q đã không đổi ngay khi ghi, trước khi bộ đọc hoạt động.','Q failed to change during writing, before sensing began.'):
+ T('WL được lệnh lên 1 nhưng đo được 0. Hai NMOS truy cập có nối ô với đường bit không?','WL was commanded high but measures 0. Can the access transistors connect the cell?')):
+ retest?retestHint():
+ s.faultStep===4?T('Đã xác nhận. Bộ đọc trả 1 và Q vẫn bằng 1.','Verified. The circuit read 1 and Q stayed at 1.'):s.mode==='task'?T('Thoát thử thách trước khi tạo lỗi.','Exit the challenge before injecting a fault.'):''
+}
+function challenge(){
+ const active=s.mode==='task',seq=targetSeq(s),locked=s.mode==='fault'||s.mode==='retest';
+ $('target').textContent=T('Bit đích','Target')+' = '+s.target;
+ $('leave').hidden=!active;$('go').disabled=locked;$('swap').disabled=locked;
+ $('go').textContent=active?T('Làm lại','Retry'):T('Bắt đầu','Start');
+ $('todo').innerHTML=seq.map((a,i)=>`<li class="${!active?'':i<s.step?'done':i===s.step?'next':''}">${active&&i<s.step?'✓':i+1+' ·'} ${actionName(a)}</li>`).join('');
+ $('score').innerHTML=locked?T('Hoàn tất hoặc thoát bước 05 trước.','Finish or exit step 05 first.'):!active?'':summary()+'<br>'+
+ (s.done?T('<b class="good">Đạt 4/4.</b> BL đã đổi khi WL = 0. Bộ đọc vẫn trả bit '+s.target+' và Q không đổi.','<b class="good">Passed 4/4.</b> BL changed while WL was 0. The read returned '+s.target+' and Q was preserved.'):
+ s.fail?T('Chưa đạt. Bước '+(s.step+1)+' cần “'+actionName(s.fail)+'”. Bấm Làm lại.','Not yet. Step '+(s.step+1)+' requires “'+actionName(s.fail)+'”. Press Retry.'):
+ T('Bước tiếp theo · ','Next · ')+actionName(seq[s.step]))
+}
+function update(){explain();circuit();simulation();scope();diagnosis();challenge()}
+function act(a){
+ step(s,a);
+ update()
+}
+function bind(){
+ const on=(id,fn)=>$(id).onclick=fn;
+ for(const lang of ['vi','en'])on(lang,()=>{
+  const here=[...document.querySelectorAll('main section')].find(el=>el.getBoundingClientRect().top<innerHeight*.46&&el.getBoundingClientRect().bottom>innerHeight*.46);
+  const y=here?.getBoundingClientRect().top;
+  en=lang==='en';try{localStorage.setItem('eiw-lang',lang)}catch{}
+  try{history.replaceState(null,'','#'+lang)}catch{}
+  layout();if(here&&scrollY>20)window.scrollBy(0,$(here.id).getBoundingClientRect().top-y);
+  $(lang).focus({preventScroll:true})
+ });
+ on('reset',()=>{s=fresh();layout();$('model').open=false;window.scrollTo(0,0)});
+ for(const b of document.querySelectorAll('[data-op]'))b.onclick=()=>act(b.dataset.op);
+ on('other',()=>act('w0'));
+ for(const id of ['access','invL','invR'])on(id,()=>{s.focus=id;circuit()});
+ const pick=(e,keyboard)=>{const g=e.target.closest('[data-pair]');if(!g)return;const k=g.dataset.pair;$(k).click();if(keyboard)$('sch').querySelector('[data-pair="'+k+'"]').focus({preventScroll:true})};
+ $('sch').onclick=e=>pick(e,false);$('sch').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e,true)}};
+ on('toMeter',()=>$('measure').scrollIntoView({block:'start'}));on('view',()=>$('schematic').scrollIntoView({block:'start'}));
+ for(const k of ['keep','flip'])on(k,()=>{s.pred=Number(k==='keep');s.answer=false;simulation()});
+ on('testPred',()=>{for(const a of ['w1','hold','d0'])step(s,a);s.answer=true;update()});
+ readPhases.forEach((k,j)=>on('stage'+j,()=>{s.readView=k;update()}));
+ on('inject',()=>{inject(s);update()});on('quit',()=>{s=fresh();update()});
+ $('cause').onchange=e=>{s.cause=e.target.value;s.feedback='';diagnosis()};
+ on('fix',()=>{repair(s);update()});
+ on('go',()=>{startTask(s,s.target);update()});on('swap',()=>{if(s.mode==='task')startTask(s,1-s.target);else s.target=1-s.target;update()});
+ on('leave',()=>{s.mode='free';s.step=0;s.done=false;s.fail='';update()});
+}
+window.addEventListener('hashchange',()=>{if(/^#(vi|en)$/.test(location.hash)){en=location.hash==='#en';layout()}});
+layout();
+</script>
+</body>
+</html>

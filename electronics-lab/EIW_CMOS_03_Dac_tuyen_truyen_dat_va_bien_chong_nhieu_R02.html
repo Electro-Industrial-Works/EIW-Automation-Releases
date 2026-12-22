@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMOS-03 · Đặc tuyến truyền đạt và biên chống nhiễu CMOS | EIW Electronics Lab</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#afc0d5;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}
+body{margin:auto;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;max-width:1440px;padding:0 clamp(10px,2vw,32px) 24px}
+button,select,input{font:inherit;color:inherit;min-height:39px;border:1px solid #465b75;border-radius:8px;background:#101b2b;padding:5px 11px;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover,a:hover{color:white;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#163e58;color:#9de5ff;border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+button.primary{background:#79d7ff;color:#07243a;border-color:#79d7ff}
+button.primary:hover:not(:disabled){background:#b9eaff;color:#07243a}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,nav,.row,.spread,.pair,.pins,footer{display:flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--line);font-size:14px}
+header small,.idx{font:700 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}
+.idx{margin-right:8px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:6px 9px}
+.push{margin-left:auto}
+nav{gap:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,2.05vw,31px);line-height:1.2;letter-spacing:-.025em}
+h2,h3,summary{font-size:16px;font-weight:650}
+h2,summary,.good{color:var(--green)}
+.mute,small,footer{color:var(--mute)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+.blue{color:var(--blue)}
+.row,footer,.spread{flex-wrap:wrap}
+.spread{justify-content:space-between}
+main,.stack{display:grid;gap:12px;min-width:0}
+main{margin-top:14px}
+.intro{display:grid;gap:5px}
+.kicker{color:var(--blue);font-weight:650;font-size:15px}
+.card,.branch,.meter{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px}
+.note{font-size:14px;line-height:1.45}
+.lcd{display:grid;background:#09191d;color:#a0f5cf;border:1px solid #326861;border-radius:10px;padding:10px 14px;box-shadow:inset 0 3px 14px #0004}
+.lcd span{font-size:13px;letter-spacing:.07em;font-weight:600}
+.lcd output{font:600 clamp(32px,3vw,46px)/1.24 Consolas,monospace;text-align:right;letter-spacing:.02em}
+.pins{gap:5px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:50%;font:bold 16px Arial;margin-right:4px}
+.plus{background:#8c2531;border-color:#ff9395}
+.minus{background:#030811;border-color:#b4ccdf}
+details{font-size:14px}
+summary{color:var(--blue)}
+ 
+
+.idx{margin-right:8px}
+[hidden]{display:none!important}
+main>*{min-width:0}
+.intro h1{font-size:clamp(21px,1.6vw,26px);text-wrap:balance}
+.mute,.guide,.reply{font-size:14px}
+.intro{gap:4px}
+.board,.tasks,.start{display:grid;grid-template-columns:1.86fr 1fr;gap:12px;min-width:0}
+.start,.tasks{grid-template-columns:1fr 1fr}
+.start .card{padding:10px 14px}
+.start h2,.tasks h2{margin-bottom:6px}
+.start .row button{font-size:14px;min-height:35px}
+.start .row span{flex:1 1 190px}
+.card .pair{flex-wrap:wrap}
+.pair button{flex:auto}
+#scope,.meter{display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+#scope{padding:11px 14px}
+#marks{display:flex;gap:10px;flex-wrap:wrap}
+#marks label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--blue);margin:0;width:17px;height:17px;min-height:0}
+#plot,.schem{background:var(--dark);border:1px solid #3c506a;border-radius:10px}
+#noiseTip{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;background:#0f1b2c;border-left:3px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px}
+#noiseWhy{flex:1 1 265px}
+#noiseTip b{color:var(--gold)}
+#scope{scroll-margin-top:110px}
+#plot{touch-action:pan-y;overflow:hidden;cursor:crosshair;user-select:none}
+#plot svg,.schem svg{display:block;width:100%}
+#plot svg{max-height:400px}
+svg text{font:600 14px "Segoe UI",sans-serif;fill:#d8e5f5}
+svg .tick{fill:#afc0d5;font-weight:500;font-size:13px}
+svg .mint{fill:var(--green)}
+svg .gold{fill:var(--gold)}
+svg .aqua{fill:var(--blue)}
+svg .wire{stroke:#c1d2e8;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.schem{display:grid;place-items:center;background-image:radial-gradient(#233449 0.8px,transparent 1px);background-size:14px 14px}
+#gate svg{max-height:137px}
+#link svg{max-height:143px}
+#gate text,#link text{font-size:16px}
+#link text{font-size:17px}
+.range{display:flex;align-items:center;gap:10px;min-width:0}
+input[type=range]{padding:0;min-height:36px;width:100%;min-width:0;cursor:ew-resize;accent-color:var(--blue);margin:0;flex:1}
+.measure{font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blue)}
+#vinText{min-width:112px}
+#compact{display:none}
+#measure .explain{background:#111d2d;border-radius:8px;border-left:3px solid #d4acf9;padding:9px 11px;font-size:14px;margin-top:auto}
+@media(max-width:870px){#compact{display:flex;justify-content:space-between;font-size:14px;gap:6px;flex-wrap:wrap}}
+@media(max-width:420px){#compact{font-size:13px}}
+
+.controls,.jumps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.controls{justify-content:space-between}
+.jumps button,.controls button{font-size:14px;min-height:35px;padding:4px 10px}
+.bubble{background:#0f1b29;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:14px;font-weight:600}
+.guide{color:var(--mute)}
+.lcd output{font-size:clamp(30px,2.7vw,41px)}
+.meter .pair button{flex:1}
+.meter .lcd{padding:8px 12px}
+#live{padding:9px 11px;border-left:3px solid currentColor;background:#101b2b;border-radius:4px 8px 8px 4px}
+#live p{color:var(--ink);font-size:14px;margin-top:3px}
+#reading{display:flex;justify-content:space-between;gap:5px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+#slope{font-weight:700;color:#debcff;font-variant-numeric:tabular-nums}
+.tasks{align-items:stretch}
+.tasks section{display:flex;flex-direction:column;gap:9px}
+.tasks h2{margin:0}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.data div,#values span{border:1px solid var(--line);background:#101b2b;border-radius:8px;padding:8px 10px;display:grid;gap:2px;font-size:14px;color:var(--mute)}
+.data b,#values b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+#values{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#values span:last-child b{color:var(--gold)}
+#values span{padding:6px 8px}
+.solve label{display:flex;align-items:center;gap:5px}
+.solve input{width:84px;font-variant-numeric:tabular-nums}
+.reply:not(:empty){padding:8px 10px;border-radius:8px;background:#0f1b29}
+.reply:empty{display:none}
+#quiz .row select{flex:auto;min-width:0}
+#quiz .pair{margin-top:auto}
+#example p+p,details p{margin-top:7px}
+#example b{color:var(--gold)}
+details{font-size:15px}
+details p{line-height:1.55}
+footer{justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:14px}
+@media(min-width:1000px) and (max-height:840px){
+ main{gap:8px;margin-top:9px}
+ .board,.tasks,.start{gap:9px}
+ #scope,.meter{gap:6px;padding:10px 12px}
+ .start .card{padding:7px 12px}
+ .intro h1{font-size:22px}
+ .start h2{margin-bottom:4px}
+ #plot svg{max-height:320px}
+ #gate svg{max-height:105px}
+ .meter button{min-height:34px}
+ .meter .lcd{padding:6px 10px}
+ .lcd output{font-size:32px}
+ .pins{font-size:14px}
+ #live{padding:6px 9px}
+}
+@media(max-width:1060px){
+ .board{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr)}
+ #scope{justify-content:center}
+ .tasks{grid-template-columns:1fr 1fr}
+ .start .row span{flex-basis:100%}
+}
+@media(max-width:870px){
+ .board,.tasks,.start{grid-template-columns:minmax(0,1fr)}
+ .meter{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .meter h2,#live,#reading{grid-column:1/-1}
+ #gate{grid-area:2/1/5/2}
+ .start .row span{flex-basis:220px}
+ #scope{gap:8px}
+ #plot svg{max-height:none}
+}
+@media(max-width:590px){
+ .intro h1{font-size:20px;line-height:1.3}
+ .start .card,.card,#scope{padding:10px}
+ main,.board,.start,.tasks{gap:9px}
+ .start .row span{flex-basis:100%}
+ .meter{display:flex}
+ .meter .pair{flex-wrap:nowrap}
+ .meter h2{margin-bottom:0}
+ .start .row{gap:6px}
+ .start .row button{flex:1}
+ .controls{display:grid;grid-template-columns:1fr}
+ .jumps button{flex:auto;padding:5px 7px}
+ .controls .bubble{text-align:center}
+ .range{gap:6px}
+ #plot{margin:0 -5px}
+ .guide,.reply,.start .row span{font-size:14px}
+ #vinText{min-width:109px;font-size:14px}
+ #marks label{min-height:31px}
+ #marks{gap:15px}
+ .data div,#values span{font-size:13px;padding:6px}
+ #values b,.data b{font-size:15px}
+ .solve input{width:76px}
+ .solve label{font-size:14px}
+ #quiz select{flex-basis:100%}
+ main button,main select,.jumps button{min-height:40px}
+}
+@media(max-width:370px){
+ #values span{font-size:12px;padding:4px}
+ #values b{font-size:13px}
+ .jumps{gap:4px}
+ .jumps button{padding:4px;font-size:13px}
+}
+@media(max-width:520px){
+ html body>header{grid-template-columns:18% 21% 21% 6% 34%;grid-template-areas:"brand code home home home" "labs labs language language reset";column-gap:0;row-gap:5px}
+ html body>header .logo{font-size:13px;padding:6px 8px}
+ html body>header small{justify-self:start;font-size:12px}
+ html body>header #eiw-return{padding:0 8px;font-size:13px;gap:4px}
+ html body>header nav{justify-self:start}
+ html body>header button{font-size:13px;padding:4px 8px}
+ html body>header a.push{font-size:13px}
+}
+@media(max-width:359px){
+ html body>header #eiw-return{font-size:12px!important;gap:3px}
+ html body>header #eiw-return svg{width:15px}
+ html body>header a.push{font-size:12px}
+ html body>header small{font-size:11px;letter-spacing:0}
+ html body>header button{padding:4px 6px}
+ .branch .spread{gap:3px}
+ h3 small{font-size:13px}
+ .meter .pair button{padding:5px 4px}
+ .stats b{font-size:14px}
+}
+</style>
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style>
+</head>
+<body>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),home='https://electro-industrial-works.github.io/EIW-Automation-Releases/';
+let en=false;
+try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+
+const T=(vi,eng)=>en?eng:vi;
+const fmt=(n,d=4)=> (Math.abs(n)<0.5*10**-d?0:n).toFixed(d).replace('.',en?'.':',').replace('-','−');
+const V=(x,d=4)=>fmt(x,d)+' V';
+// Static response, VIN and VOUT expressed in volts.
+const D=5;
+function transfer(x){return D*(D-x)**2/(x*x+(D-x)**2)}
+function slope(x){return -2*D*D*x*(D-x)/(x*x+(D-x)**2)**2}
+function root(fn,left,right){
+ const negative=fn(left)<0;
+ for(let j=0;j<60;j++){
+  const m=(left+right)/2,v=fn(m);
+  if(v===0)return m;
+  if((v<0)===negative)left=m;else right=m;
+ }
+ return (left+right)/2;
+}
+const il=root(x=>slope(x)+1,0,D/2),ih=root(x=>slope(x)+1,D/2,D);
+const vm=root(x=>transfer(x)-x,0,D),oh=transfer(il),ol=transfer(ih),ml=il-ol,mh=oh-ih;
+function zone(x){return x<=il?'L':x>=ih?'H':'T'}
+const cases=[[.80,.60],[.50,.90],[.70,.65],[.82,.92]];
+const fresh=()=>({x:0,probe:'out',marks:{il:true,vm:true,ih:true},pred:'',tried:false,ansL:'',ansH:'',checked:false,noise:0,trial:0,choice:'',tested:false});
+let s=fresh(),geom;
+const clip=x=>Math.min(D,Math.max(0,x));
+const marks={il,vm,ih},names={il:'VIL',vm:'VM',ih:'VIH'};
+function options(list,val){return list.map(([id,label])=>`<option value="${id}" ${id==val?'selected':''}>${label}</option>`).join('')}
+function heading(n,title){return `<h2><span class="idx">0${n}</span>${title}</h2>`}
+function layout(){
+ const expanded=$('model')?.open;
+ document.documentElement.lang=en?'en':'vi';
+ const title=T('Đặc tuyến truyền đạt và biên chống nhiễu CMOS','CMOS transfer curve and noise margins');
+ document.title='CMOS-03 · '+title+' | EIW Electronics Lab';
+ const online=T('trực tuyến','online'),lab=home+(en?'en/':'')+'electronics-lab/';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>CMOS-03</small>
+ <a class="push" href="${lab}" target="_blank" rel="noopener">Lab ↗ · ${online}</a>
+ <nav><button id="vi" lang="vi" aria-pressed="${!en}">VI</button><button id="en" lang="en" aria-pressed="${en}">EN</button></nav>
+ <button id="reset">↺ ${T('Đặt lại','Reset')}</button>
+ <a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')} · ${online} ↗</a></header>
+ <main>
+ <div class="intro"><div class="kicker">${title} · VDD = 5 V</div>
+ <h1>${T('Nếu tín hiệu LOW bị nhiễu đẩy điện áp lên cao hơn 0 V, đến mức nào tầng CMOS kế tiếp vẫn được bảo đảm nhận đúng LOW?','If noise raises a LOW above 0 V, how high can it go while the next CMOS stage is still guaranteed to read LOW?')}</h1></div>
+ <div class="start">
+ <section class="card">${heading(1,T('Từ hai mức logic đến đường cong','From two logic levels to a curve'))}
+ <div class="row"><span class="mute">${T('Bấm HIGH rồi LOW. So sánh VOUT trên vôn kế.','Press HIGH, then LOW. Compare VOUT on the meter.')}</span><button id="low">LOW · 0 V</button><button id="high">HIGH · 5 V</button></div></section>
+ <section class="card">${heading(2,T('Dự đoán trước khi kéo','Predict before sliding'))}
+ <div class="row"><span class="mute">${T('Khi VIN tăng, VOUT sẽ tăng hay giảm?','When VIN increases, does VOUT rise or fall?')}</span>
+ <button id="rise">${T('Tăng','Rise')}</button><button id="fall">${T('Giảm','Fall')}</button></div><p id="predictMsg" class="reply" role="status"></p></section>
+ </div>
+ <div class="board">
+ <section class="card" id="scope">
+ <div class="spread">${heading(3,T('Quét VIN · Đặc tuyến DC','Sweep VIN · DC transfer curve'))}
+ <div id="marks">${Object.keys(marks).map(k=>`<label><input type="checkbox" id="show${k}" ${s.marks[k]?'checked':''}>${names[k]}</label>`).join('')}</div></div>
+ <div id="plot"></div>
+ <div id="noiseTip"><button id="quickNoise" class="primary"></button><span id="noiseWhy" role="status"></span></div>
+ <div class="range"><label for="vin" class="measure" id="vinText"></label><input id="vin" type="range" min="0" max="5" step="0.0001" aria-label="VIN (V)"><span class="note">5 V</span></div>
+ <div id="compact"></div><div class="controls">
+ <div class="jumps"><button id="minus">−1 mV</button><button id="il">VIL</button><button id="vm">VM</button><button id="ih">VIH</button><button id="plus">+1 mV</button></div>
+ <span class="bubble" id="slope"></span></div>
+ <p class="guide" id="curveHelp"></p>
+ </section>
+ <section class="meter card">
+ <div class="spread"><h2>${T('Vôn kế DC','DC voltmeter')}</h2><span class="mute">VDD = 5 V</span></div>
+ <div class="schem" id="gate"></div>
+ <div class="pair"><button id="in">VIN</button><button id="out">VOUT</button></div>
+ <div class="lcd"><span id="mode"></span><output id="volts"></output></div>
+ <div class="pins" id="probes"></div>
+ <div id="reading"></div>
+ <div id="live" role="status"></div>
+ </section></div>
+ <div class="tasks">
+ <section class="card" id="measure">${heading(4,T('Đo ngưỡng và tính biên chống nhiễu','Measure thresholds and calculate margins'))}
+ <p class="guide">${T('Tìm hai vị trí có độ dốc −1. Bấm VIL hoặc VIH để đặt con trỏ chính xác, rồi đọc VOUT. Dùng ±1 mV để thử hai phía.','Find both slopes of −1. Press VIL or VIH to place the cursor exactly, then read VOUT. Use ±1 mV to test either side.')}</p>
+ <div class="data"><div>VIL<b>${V(il)}</b></div><div>VOH(min) = VOUT(VIL)<b>${V(oh)}</b></div><div>VIH<b>${V(ih)}</b></div><div>VOL(max) = VOUT(VIH)<b>${V(ol)}</b></div></div>
+ <p>${T('Hai tầng giống nhau, không tải. Biên nhiễu là khoảng cách từ mức ra xấu nhất của tầng trước đến giới hạn nhận của tầng sau.','For identical unloaded stages, a noise margin is the distance from the worst-case output of one stage to the input limit of the next.')}</p>
+ <div class="note blue">NML = VIL − VOL(max)<br>NMH = VOH(min) − VIH</div>
+ <div class="row solve"><label>NML <input id="ansL" inputmode="decimal" maxlength="10" placeholder="?"> V</label>
+ <label>NMH <input id="ansH" inputmode="decimal" maxlength="10" placeholder="?"> V</label>
+ <button class="primary" id="grade">${T('Kiểm tra','Check')}</button></div>
+ <p class="guide">${T('Nhập theo V, chấp nhận sai số ±0,001 V.','Use volts. Tolerance ±0.001 V.')}</p>
+ <p id="gradeMsg" class="reply" role="status"></p>
+ <div class="explain">${T('<b>Vì sao chọn độ dốc −1?</b> Gần điểm này, tăng VIN một lượng rất nhỏ làm VOUT giảm gần bằng lượng đó. Giữa VIL và VIH, biến thiên ở đầu ra lớn hơn ở đầu vào. VM là nơi VIN = VOUT, khác với giới hạn nhận LOW và HIGH.','<b>Why a slope of −1?</b> Near this point, a small rise in VIN produces an almost equal fall in VOUT. Between VIL and VIH the output change is larger. VM is where VIN = VOUT. VIL and VIH define the guaranteed input limits.')}</div>
+ </section>
+ <section class="card" id="diagnosis">${heading(5,T('Chẩn đoán · Nhiễu giữa hai tầng','Diagnose · Noise between stages'))}
+ <p class="guide">${T('U1 đã đặt ở VIH nên A = VOL(max). Bấm VIL rồi VIL + 1 mV. So sánh số đo B sau mỗi lần bấm.','U1 is set to VIH, so A = VOL(max). Press VIL, then VIL + 1 mV. Compare the two readings at B.')}</p>
+ <div class="schem" id="link"></div>
+ <div id="values"><span>${T('A · Ban đầu','A · Original')}<b id="base"></b></span><span>${T('Nhiễu +ΔV','Noise +ΔV')}<b id="dv"></b></span><span>${T('B · Sau nhiễu','B · With noise')}<b id="after"></b></span></div>
+ <div class="range"><label for="noise" class="measure">+ΔV</label><input type="range" min="0" max="${D-ol}" step="any" id="noise"><button id="zero">0 V</button></div>
+ <div class="jumps"><button id="under">VIL − 1 mV</button><button id="edge">VIL</button><button id="over">VIL + 1 mV</button><button id="upper">VIH</button></div>
+ <p class="guide">${T('U2 nhận điện áp tại B, gồm điện áp ban đầu ở A cộng với nhiễu ΔV.','U2 sees the voltage at B, the original voltage at A plus noise ΔV.')}</p>
+ <p class="reply" role="status" id="diag"></p>
+ <button id="viewB">${T('Đưa B lên đồ thị VIN ↑','Show B on the VIN plot ↑')}</button>
+ </section>
+ <section class="card" id="example"><h2>${T('Ứng dụng · Dây tín hiệu cảm biến','Application · Sensor signal wiring')}</h2>
+ <p>${T('Một cảm biến qua cổng đảo U1 báo LOW cho đầu vào U2. Dây chạy gần động cơ có thể bị nhiễu. Đo tại chân nhận B so với GND của U2 để biết điện áp mà U2 thực sự nhận.','An inverter U1 sends a sensor LOW to U2. A cable near a motor can pick up noise. Measure B relative to the ground of U2 to see what the receiver actually sees.')}</p>
+ <p>${T('Nếu A đang ở 0 V, B có thể tăng tới VIL. Nếu A bắt đầu ở VOL(max), phần tăng cho phép chỉ còn NML.','If A starts at 0 V, B can rise to VIL. If A starts at VOL(max), only NML of extra voltage is allowed.')}</p>
+ <p class="guide">${T('Thử ΔV = 0,5 V bằng nút bên dưới. Trên mạch thật, cần tra ngưỡng và mức ra được bảo đảm của chính các IC ở tải, nguồn và nhiệt độ sử dụng.','Try ΔV = 0.5 V below. In a real circuit, check guaranteed input and output levels in the actual IC data sheets for the load, supply and temperature in use.')}</p>
+ <button id="tryNoise">${T('Thử nhiễu +0,5 V','Try +0.5 V noise')}</button></section>
+ <section class="card" id="quiz">${heading(6,T('Thử thách · Tín hiệu nào còn đúng?','Challenge · Which level is still guaranteed?'))}
+ <p class="guide">${T('Hai phép thử độc lập. LOW bị đẩy lên, HIGH bị kéo xuống. Hãy tính điện áp đến chân nhận trước khi chọn.','Two independent tests. LOW rises and HIGH falls. Calculate each voltage at the receiver before choosing.')}</p>
+ <div class="data" id="cases"></div>
+ <div class="row"><select id="choice" aria-label="${T('Trường hợp còn được bảo đảm','Which cases are guaranteed')}">${options([['',T('Chọn đáp án','Select an answer')],['L',T('Chỉ A · LOW','Only A · LOW')],['H',T('Chỉ B · HIGH','Only B · HIGH')],['LH',T('Cả hai','Both')],['X',T('Không trường hợp nào','Neither')]],s.choice)}</select>
+ <button id="check" class="primary">${T('Kiểm tra','Check')}</button><button id="again">${T('Làm lại','Retry')}</button></div>
+ <p class="reply" id="quizMsg" role="status"></p>
+ <button id="next">${T('Đổi cặp nhiễu','New noise pair')}</button>
+ </section></div>
+ <details class="card" id="model" ${expanded?'open':''}><summary>${T('Phương trình, quy ước và giới hạn mô hình','Equation, conventions and model limits')}</summary>
+ <p>${T('Mô hình học tập DC đối xứng, không đại diện cho IC thương mại. Đặt x = VIN, D = VDD = 5 V, 0 ≤ x ≤ D.','Symmetric educational DC model, independent of any commercial IC. Let x = VIN, D = VDD = 5 V, 0 ≤ x ≤ D.')}</p>
+ <p class="blue">VOUT = f(x) = D(D − x)² / [x² + (D − x)²]<br>f′(x) = −2D²x(D − x) / [x² + (D − x)²]²</p>
+ <p>${T('Độ dốc âm trong khoảng 0 < VIN < 5 V nên đường cong giảm liên tục. VIL và VIH là hai nghiệm của f′(x) = −1. VM thỏa f(x) = x. Chương trình tìm nghiệm bằng phương pháp chia đôi, so sánh trước khi làm tròn.','The slope is negative for 0 < VIN < 5 V, giving a continuously decreasing curve. VIL and VIH solve f′(x) = −1. VM solves f(x) = x. Bisection finds these points. Comparisons use unrounded values.')}</p>
+ <p>${T('VIN ≤ VIL được nhận LOW, VIN ≥ VIH được nhận HIGH. Giữa hai ngưỡng, điện áp vẫn xác định theo mô hình nhưng không bảo đảm mức logic. Với hai tầng giống nhau không tải, quy ước VOH(min) = f(VIL) và VOL(max) = f(VIH).','VIN ≤ VIL is guaranteed LOW and VIN ≥ VIH is guaranteed HIGH. Between them the model gives a voltage without a guaranteed logic level. For two identical unloaded stages we use VOH(min) = f(VIL) and VOL(max) = f(VIH).')}</p>
+ <p>${T('Vòng tròn nhỏ ở đầu ra tam giác biểu thị phép đảo. Các cổng dùng chung VDD và GND, chân nguồn được lược bỏ. Nguồn áp nối tiếp ±ΔV biểu diễn nhiễu DC. Không mô phỏng tải, dòng điện, trễ, xung nhiễu ngắn, nhiệt độ hay sai lệch chế tạo.','A small circle at the triangle output indicates inversion. Supply pins are omitted. Both gates share VDD and GND. The series voltage source represents a DC disturbance. Loads, currents, delays, short glitches, temperature and process spread are outside this model.')}</p></details>
+ </main><footer><span>EIW Electronics Lab · EIW-EDU-01 / CMOS-03</span><span>${T('Bản xem trước · Dùng được ngoại tuyến','Preview · Works offline')}</span></footer>`;
+ $('ansL').value=s.ansL;$('ansH').value=s.ansH;
+ bind();drawPlot();read();diagnose();grade();quiz();
+}
+
+const tx=(x,y,t,cls='',anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+const path=(d,c,w=1,dash='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const circle=(x,y,r,c,edge='none',w=1.7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`;
+function drawPlot(){
+ const w=Math.max(370,$('plot').clientWidth),short=matchMedia('(min-width:1000px) and (max-height:840px)').matches;
+ const h=w<510?292:short?310:350,L=33,R=w-18,A=50,B=h-43;
+ const X=x=>L+(R-L)*x/D,Y=y=>B-(B-A)*y/D;
+ geom={w,h,L,R,A,B,X,Y};
+ let lines='',refs='',curve='',zones='';
+ for(const [a,b,c,name,cls] of [[0,il,'#12342f','LOW','mint'],[il,ih,'#342c23',T('Chuyển tiếp','Transition'),'gold'],[ih,D,'#102f45','HIGH','aqua']]){
+  zones+=`<rect x="${X(a)}" y="${A}" width="${X(b)-X(a)}" height="${B-A}" fill="${c}"/>`+tx(X((a+b)/2),17,name,cls)
+ }
+ for(let j=0;j<=D;j++){
+  lines+=path(`M${L} ${Y(j)}H${R}M${X(j)} ${A}V${B}`,'#465462',.85)+tx(X(j),B+18,j,'tick')+tx(L-10,Y(j)+5,j,'tick','end')
+ }
+ for(let j=0;j<=500;j++){const x=j/100;curve+=(j?'L':'M')+X(x).toFixed(3)+' '+Y(transfer(x)).toFixed(3)}
+ for(const [k,x] of Object.entries(marks)){
+  if(!s.marks[k])continue;
+  const mid=k==='vm',c=mid?'#e4c4ff':'#b7cada',y=transfer(x);
+  refs+=`<g id="mark${k}">`+tx(X(x),40,names[k])+path(`M${X(x)} 44V${B}`,c,1.4,'4 5')+
+  (mid?path(`M${L} ${B}L${R} ${A}`,c,1.25,'7 6'):path(`M${L} ${Y(y)}H${X(x)}`,c,1.1,'3 5'))+circle(X(x),Y(y),4.6,'#101620',c,2.2)+'</g>';
+ }
+ $('plot').innerHTML=`<svg id="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${T('Đặc tuyến VOUT theo VIN từ 0 đến 5 V','VOUT versus VIN from zero to five volts')}">
+ <defs><clipPath id="clipGraph"><rect x="${L}" y="${A}" width="${R-L}" height="${B-A}"/></clipPath></defs>
+ ${zones}${lines}${tx(6,39,'VOUT (V)','tick','start')}${tx(X(2.5),h-6,'VIN (V)','tick')}
+ ${path(`M${L} ${A}V${B}H${R}`,'#b4c9de',1.4)}
+ <path id="vtc" d="${curve}" stroke="#76e5cc" stroke-width="3.5" fill="none"/>${refs}
+ <g id="cursor"></g></svg>`;
+ cursor();
+}
+function cursor(){
+ const {X,Y,L,B}=geom,x=s.x,y=transfer(x),m=slope(x);
+ $('cursor').innerHTML=path(`M${X(x)} ${B}V${Y(y)}H${L}`,'#ffcb68',1.7,'4 3')+
+ `<g clip-path="url(#clipGraph)">${path(`M${X(x-.53)} ${Y(y-.53*m)}L${X(x+.53)} ${Y(y+.53*m)}`,'#e4b8ff',2.7)}</g>`+
+ circle(X(x),Y(y),9,'#ffca6926','#ffca6955')+`<circle id="point" cx="${X(x)}" cy="${Y(y)}" r="6" stroke="#111b26" stroke-width="2" fill="#ffcb68"/>`;
+}
+const sym=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -24V24L44 0Z" stroke="#b6d5f2" stroke-width="2.6" fill="#173657"/>${circle(51,0,6.5,'#0b121c','#b6d5f2',2.4)}</g>`;
+function schematic(){
+ const isIn=s.probe==='in',x=isIn?57:263;
+ const tag=(x,y,red)=>circle(x,y,10,red?'#9b263e':'#05090e',red?'#ff8791':'#cad7e4')+tx(x,y+5,red?'+':'−');
+ $('gate').innerHTML=`<svg viewBox="0 0 320 119" role="img" aria-label="${T('Cổng đảo CMOS, que đỏ ở ','CMOS inverter, red probe at ')}${isIn?'VIN':'VOUT'} · (−) GND">
+ <path class="wire" d="M25 45H131M188 45H295M160 79V99M146 99H174M151 105H169M156 111H164"/>
+ ${sym(131,45)}${tx(57,29,'VIN','aqua')}${tx(263,29,'VOUT','gold')}
+ ${circle(57,45,4,'#63ccff')}${circle(263,45,4,'#ffca69')}
+ ${path(`M${x} 45v19`,'#ff8791',2)}${tag(x,72,true)}
+ ${path('M160 83h23','#cbd5e1',2)}${circle(160,83,3.5,'#cbd5e1')}${tag(189,83,false)}${tx(127,91,'GND')}
+ </svg>`;
+}
+function read(){
+ const v=s.x,y=transfer(v),m=slope(v),z=zone(v),out=s.probe==='out';
+ $('vin').value=v;$('vinText').textContent='VIN = '+V(v);
+ $('vin').setAttribute('aria-valuetext',V(v));
+ $('slope').textContent=T('Độ dốc ','Slope ')+fmt(m,4)+' V/V';
+ $('curveHelp').innerHTML=T('Chấm vàng là điểm đo. Tiếp tuyến tím càng dốc thì VOUT đổi càng nhanh. ','The amber dot is the reading. A steeper purple tangent means VOUT changes faster. ')+(s.marks.vm?T('Đường chéo nét đứt là VOUT = VIN.','The dashed diagonal is VOUT = VIN.'):'');
+ const at=v===il,over=v===il+.001;
+ $('quickNoise').textContent=over?T('Trở về VIL','Back to VIL'):T('Thử VIL + 1 mV','Try VIL + 1 mV');
+ $('noiseWhy').innerHTML=over?
+ `<b>${V(il)} → ${V(v)}</b> · ${T('Vượt VIL chỉ 1 mV, ta không còn chắc U2 sẽ nhận LOW. Muốn chắc chắn nhận HIGH, điện áp vào phải đạt ít nhất VIH','Just 1 mV above VIL, LOW is no longer guaranteed. HIGH is only guaranteed from VIH')} (${V(ih)}).`:
+ at?`<b>VIN = VIL = ${V(il)}</b> · ${T('U2 vẫn nhận đúng LOW. Thử tăng nhiễu thêm 1 mV.','U2 still reads LOW. Try adding 1 mV of noise.')}`:
+ T('VIL là điện áp vào cao nhất vẫn bảo đảm LOW. Bấm thử rồi so sánh hai số ngay tại đây.','VIL is the highest input guaranteed to read LOW. Try the button and compare the two readings here.');
+ $('minus').disabled=v<=0;$('plus').disabled=v>=D;
+ for(const [k,b] of Object.entries({low:v===0,high:v===D,il:v===il,vm:v===vm,ih:v===ih,out,'in':!out,rise:s.pred==='rise',fall:s.pred==='fall'}))$(k).setAttribute('aria-pressed',String(b));
+ $('mode').textContent=(out?'VOUT':'VIN')+'  ⎓';
+ $('volts').textContent=V(out?y:v);
+ $('probes').innerHTML=`<span><i class="pin plus">+</i> ${T('Đỏ','Red')} → <b>${out?'VOUT':'VIN'}</b></span><span><i class="pin minus">−</i> ${T('Đen','Black')} → <b>GND</b></span>`;
+ $('reading').innerHTML=`<b class="blue">VIN · ${V(v)}</b><b class="warn">VOUT · ${V(y)}</b>`;
+ $('live').className=z==='T'?'warn':z==='L'?'good':'blue';$('live').dataset.zone=z;
+ const status=z==='L'?T('Bảo đảm LOW','Guaranteed LOW'):z==='H'?T('Bảo đảm HIGH','Guaranteed HIGH'):T('Chuyển tiếp','Transition');
+ const msg=z==='L'?T('VIN ≤ VIL. Đầu ra ở mức HIGH.','VIN ≤ VIL. The output is HIGH.'):z==='H'?T('VIN ≥ VIH. Đầu ra ở mức LOW.','VIN ≥ VIH. The output is LOW.'):
+ T('VIL < VIN < VIH. Mức logic vào không được bảo đảm. VOUT vẫn tính được.','VIL < VIN < VIH. Input logic is not guaranteed. VOUT is still defined.');
+ $('compact').innerHTML=`<b class="${z==='T'?'warn':z==='L'?'good':'blue'}">VIN · ${status}</b><b>VOUT · ${V(y)}</b>`;
+ $('live').innerHTML=`<b>VIN · ${status}</b><p>${msg} ${v===vm?T('Tại VM, VIN = VOUT. Độ dốc có độ lớn cực đại.','At VM, VIN = VOUT. The slope magnitude peaks here.'):v===il?'VOUT = VOH(min).':v===ih?'VOUT = VOL(max).':''}</p>`;
+ $('predictMsg').textContent=!s.pred?'':s.tried?
+ (s.pred==='fall'?T('Đúng. ','Correct. '):T('Thử lại. ','Try again. '))+T('Khi VIN tăng, VOUT giảm.','As VIN increases, VOUT falls.'):
+ v===D?T('Bấm LOW để chuẩn bị, sau đó bấm HIGH để thử dự đoán.','Press LOW to prepare, then press HIGH to test your prediction.'):
+ T('Bấm HIGH hoặc kéo VIN sang phải để thử dự đoán.','Press HIGH or drag VIN to the right to test your prediction.');
+ cursor();schematic();
+}
+function setX(v){
+ const x=clip(v);
+ if(s.pred)s.tried=x>s.x;
+ s.x=x;read();
+}
+
+function grade(){
+ const val=str=>/^(?:\d+([.,]\d*)?|[.,]\d+)$/.test(str.trim())?Number(str.trim().replace(',','.')):NaN;
+ const a=val(s.ansL),b=val(s.ansH),okL=Math.abs(a-ml)<=.001,okH=Math.abs(b-mh)<=.001;
+ $('gradeMsg').innerHTML=!s.checked?'':!Number.isFinite(a+b)?T('Nhập hai kết quả bằng số, đơn vị V.','Enter both numeric results in volts.'):
+ `<b class="${okL&&okH?'good':'warn'}">${okL&&okH?T('Đúng cả hai biên.','Both margins are correct.'):T('Tính lại ','Recalculate ')+[okL?'':'NML',okH?'':'NMH'].filter(Boolean).join(', ')+'.'}</b> ${okL&&okH?'NML ≈ '+V(ml)+', NMH ≈ '+V(mh)+'.':T('LOW dùng VIL trừ VOL(max). HIGH dùng VOH(min) trừ VIH.','For LOW subtract VOL(max) from VIL. For HIGH subtract VIH from VOH(min).')}`;
+}
+function diagnose(){
+ const b=ol+s.noise,z=zone(b);
+ $('noise').value=s.noise;$('noise').setAttribute('aria-valuetext',V(s.noise));
+ $('base').textContent=V(ol);$('dv').textContent='+'+V(s.noise);$('after').textContent=V(b);
+ $('link').innerHTML=`<svg viewBox="0 0 460 115" role="img" aria-label="${T('Hai cổng đảo nối tiếp. Nhiễu nâng điện áp từ A lên B.','Two cascaded inverters. Noise raises the voltage from A to B.')}">
+ <path class="wire" d="M12 55H63M120 55H209M251 55H318M375 55H446"/>
+ ${sym(63,55)}${sym(318,55)}${circle(230,55,21,'#142032','#ffce7d',2.3)}
+ ${path('M214 55h9M236 55h10M241 50v10','#ffce7d',2)}
+ ${circle(155,55,4,'#63ccff')}${circle(292,55,4,'#ffca69')}
+ ${tx(31,43,'VIH')}${tx(85,19,'U1')}${tx(155,40,'A','aqua')}${tx(230,22,'ΔV','gold')}${tx(292,40,'B','gold')}${tx(338,19,'U2')}${tx(415,42,'OUT')}
+ ${tx(155,96,'VOL(max)','aqua')}${tx(285,96,'A + ΔV','gold')}${tx(410,96,V(transfer(b),3))}
+ </svg>`;
+ const msg=z==='L'?T('LOW vẫn được bảo đảm.','LOW is still guaranteed.'):z==='T'?T('Đã ra khỏi vùng bảo đảm LOW. Đang ở vùng chuyển tiếp.','Outside the guaranteed LOW range. The input is in transition.'):T('Đã đạt vùng bảo đảm HIGH. Tín hiệu LOW ban đầu đã bị đọc sai.','Guaranteed HIGH reached. The original LOW is misread.');
+ $('diag').dataset.zone=z;
+ $('diag').innerHTML=`<b class="${z==='L'?'good':z==='T'?'warn':'bad'}">${msg}</b> ${z==='L'?'B ≤ VIL.':z==='H'?'B ≥ VIH.':'VIL < B < VIH.'} ${b===il?T('Đúng tại VIL, ΔV = NML.','Exactly at VIL, ΔV = NML.'):''}`;
+}
+function setB(x){s.noise=Math.min(D,Math.max(ol,x))-ol;diagnose()}
+function quiz(){
+ const [u,d]=cases[s.trial],a=ol+u,b=oh-d,okA=zone(a)==='L',okB=zone(b)==='H';
+ const answer=((okA?'L':'')+(okB?'H':''))||'X',ok=s.choice===answer;
+ $('cases').innerHTML=`<div>A · LOW<b>VOL(max) + ${V(u,2)}</b></div><div>B · HIGH<b>VOH(min) − ${V(d,2)}</b></div>`;
+ $('quizMsg').innerHTML=!s.tested?'':!s.choice?T('Chọn một đáp án trước.','Select an answer first.'):
+ `<b class="${ok?'good':'warn'}">${ok?T('Chính xác.','Correct.'):T('Chưa đúng.','Not quite.')}</b><br>A · ${V(a)} ${okA?'≤':'>'} VIL (${V(il)}). ${okA?T('Vẫn bảo đảm LOW.','LOW guaranteed.'):T('Không còn bảo đảm LOW.','LOW no longer guaranteed.')}<br>B · ${V(b)} ${okB?'≥':'<'} VIH (${V(ih)}). ${okB?T('Vẫn bảo đảm HIGH.','HIGH guaranteed.'):T('Không còn bảo đảm HIGH.','HIGH no longer guaranteed.')}`;
+}
+function bind(){
+ for(const id of ['en','vi'])$(id).onclick=()=>{
+  en=id==='en';try{localStorage.setItem('eiw-lang',id)}catch{}
+  try{history.replaceState(null,'','#'+id)}catch{}
+  layout();$(id).focus({preventScroll:true});
+ };
+ $('reset').onclick=()=>{s=fresh();layout();$('model').open=false;window.scrollTo(0,0)};
+ for(const id of ['rise','fall'])$(id).onclick=()=>{s.pred=id;s.tried=false;read()};
+ for(const [id,x] of Object.entries({low:0,high:D,...marks}))$(id).onclick=()=>setX(x);
+ for(const k of Object.keys(marks))$('show'+k).onchange=e=>{s.marks[k]=e.target.checked;drawPlot()};
+ for(const id of ['in','out'])$(id).onclick=()=>{s.probe=id;read()};
+ $('vin').oninput=e=>setX(+e.target.value);
+ $('plus').onclick=()=>setX(s.x+.001);$('minus').onclick=()=>setX(s.x-.001);
+ const drag=e=>{
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('chart').getScreenCTM().inverse());
+  setX(Math.round((p.x-geom.L)*D/(geom.R-geom.L)*10000)/10000)
+ };
+ $('plot').onpointerdown=e=>{if(e.button!==0)return;$('plot').setPointerCapture(e.pointerId);drag(e)};
+ $('plot').onpointermove=e=>{if($('plot').hasPointerCapture(e.pointerId))drag(e)};
+ for(const k of ['ansL','ansH'])$(k).oninput=e=>{s[k]=e.target.value;s.checked=false;grade()};
+ $('grade').onclick=()=>{s.checked=true;grade()};
+ $('noise').oninput=e=>{s.noise=+e.target.value;diagnose()};
+ for(const [id,x] of Object.entries({under:il-.001,edge:il,over:il+.001,upper:ih,zero:ol}))$(id).onclick=()=>setB(x);
+ $('quickNoise').onclick=()=>{setB(s.x===il+.001?il:il+.001);setX(ol+s.noise)};
+ $('viewB').onclick=()=>{setX(ol+s.noise);$('scope').scrollIntoView({block:'start'})};
+ $('tryNoise').onclick=()=>{s.noise=.5;diagnose();$('diagnosis').scrollIntoView({block:'start'})};
+ $('choice').onchange=e=>{s.choice=e.target.value;s.tested=false;quiz()};
+ $('check').onclick=()=>{s.tested=true;quiz()};
+ $('again').onclick=()=>{s.choice='';$('choice').value='';s.tested=false;quiz()};
+ $('next').onclick=()=>{s.trial=(s.trial+1)%cases.length;$('again').click()};
+}
+window.addEventListener('hashchange',()=>{if(/^#(vi|en)$/.test(location.hash)){en=location.hash==='#en';layout()}});
+window.addEventListener('resize',drawPlot);
+layout();
+</script>
+</body>
+</html>

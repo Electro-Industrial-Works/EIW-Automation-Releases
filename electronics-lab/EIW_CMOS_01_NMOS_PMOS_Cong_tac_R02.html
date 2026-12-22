@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMOS-01 · NMOS và PMOS hoạt động như công tắc | EIW Electronics Lab</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#afc0d5;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}
+body{margin:auto;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;max-width:1440px;padding:0 clamp(10px,2vw,32px) 24px}
+button,select,input{font:inherit;color:inherit;min-height:39px;border:1px solid #465b75;border-radius:8px;background:#101b2b;padding:5px 11px;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover,a:hover{color:white;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#163e58;color:#9de5ff;border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+button.primary{background:#79d7ff;color:#07243a;border-color:#79d7ff}
+button.primary:hover:not(:disabled){background:#b9eaff;color:#07243a}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,nav,.row,.spread,.pair,.pins,footer{display:flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--line);font-size:14px}
+header small,.idx{font:700 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}
+.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:6px 9px}
+.push{margin-left:auto}
+nav{gap:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,2.05vw,31px);line-height:1.2;letter-spacing:-.025em}
+h2,h3,summary{font-size:16px;font-weight:650}
+h2,summary,.good{color:var(--green)}
+.mute,small,footer{color:var(--mute)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+.blue{color:var(--blue)}
+.row,footer,.spread{flex-wrap:wrap}
+.spread{justify-content:space-between}
+main,.stack{display:grid;gap:12px;min-width:0}
+main{margin-top:14px}
+.intro{display:grid;gap:5px}
+.kicker{color:var(--blue);font-weight:650;font-size:15px}
+.card,.branch,.meter{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px}
+.prelab,.practice{display:grid;grid-template-columns:1fr 1.22fr;gap:12px}
+.prelab .card{padding:11px 14px}
+.card p{margin-top:5px}
+.idx{margin-right:8px}
+.predict{margin-top:7px}
+.predict input{width:68px;text-align:center}
+.predict label{display:flex;gap:6px;align-items:center}
+.predict button{flex-grow:1}
+.note{font-size:14px;line-height:1.45}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.controls label{display:flex;align-items:center;gap:9px}
+.controls select{font-weight:700}
+.controls h2{margin-right:auto}
+#low,#high{min-width:104px}
+.pair>*{flex:auto}
+.testbench{display:grid;grid-template-columns:1fr 1fr minmax(300px,.8fr);gap:12px;align-items:stretch}
+.branch{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.branch.measured{border-color:#5584a4}
+.branch .spread{padding:9px 13px;gap:4px}
+h3{font-size:18px;display:flex;align-items:baseline;gap:9px}
+h3 small{font-size:14px;font-weight:500}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:750;letter-spacing:.04em;border:1px solid #445367;border-radius:30px;padding:4px 10px;color:var(--mute);background:#101c2b}
+.tag:before{content:"";width:8px;height:8px;border:1.6px solid currentColor;border-radius:50%}
+.tag.active{background:#123e39;border-color:#307365;color:var(--green)}
+.tag.active:before{background:var(--green);box-shadow:0 0 7px #68e3ba88}
+figure{background-color:var(--dark);background-image:radial-gradient(#273646 0.8px,transparent 1px);background-size:16px 16px;flex:1;display:grid;place-items:center;border-block:1px solid var(--line)}
+figure svg{width:100%;max-height:316px;display:block}
+svg text{fill:var(--ink);font:600 14px "Segoe UI",sans-serif}
+svg text.dim{fill:var(--mute);font-size:13px}
+svg text.gate{fill:var(--blue)}
+svg text.output{fill:var(--gold);font-weight:700}
+svg text.flow{fill:var(--green)}
+svg text.probe{font:800 14px Arial}
+svg .wire{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+svg .moving{stroke-dasharray:3 15;animation:down 1s linear infinite;stroke:#d1ffeb;stroke-linecap:round;stroke-width:3.5;fill:none}
+@keyframes down{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){svg .moving{animation:none}}
+.stats{display:grid;grid-template-columns:1.52fr .83fr 1fr;padding:10px 0;text-align:center;font-size:13px;color:var(--mute)}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(15px,1.23vw,19px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats div:first-child b{color:var(--ink)}
+.stats div:nth-child(2) b{color:var(--gold)}
+.probeResult{font-size:13px;padding:4px 8px;background:#152e42;text-align:center;color:#a8e5ff}
+.meter{display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.meter .pair{gap:5px}
+.meter button{font-size:14px;padding:5px 7px}
+.lcd{display:grid;background:#09191d;color:#a0f5cf;border:1px solid #326861;border-radius:10px;padding:10px 14px;box-shadow:inset 0 3px 14px #0004}
+.lcd span{font-size:13px;letter-spacing:.07em;font-weight:600}
+.lcd output{font:600 clamp(32px,3vw,46px)/1.24 Consolas,monospace;text-align:right;letter-spacing:.02em}
+.pins{gap:5px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:50%;font:bold 16px Arial;margin-right:4px}
+.plus{background:#8c2531;border-color:#ff9395}
+.minus{background:#030811;border-color:#b4ccdf}
+#meterHow{color:var(--mute);font-size:14px;min-height:42px}
+#insight{border-left:4px solid var(--gold);background:#232b36;padding:12px 15px;border-radius:4px 10px 10px 4px}
+.practice{grid-template-columns:1.12fr 1fr}
+.practice .row{margin-top:10px}
+.practice select{min-width:0;flex:1}
+.practice .reply,.reply:not(:empty){margin-top:6px}
+.reply:empty{display:none}
+details{font-size:14px}
+summary{color:var(--blue)}
+.references{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px 18px;flex-wrap:wrap}
+footer{justify-content:space-between;font-size:13px}
+#report{font-size:14px}
+#caseData{margin-top:9px;color:var(--gold)}
+#readFault{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:1110px){
+ .prelab{grid-template-columns:.87fr 1.13fr}
+ .testbench{grid-template-columns:1fr 1fr}
+ .meter{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 18px}
+ .meter h2{grid-column:1/-1}
+ .lcd{grid-area:2/2/4/3}
+ .controls{gap:8px}
+ .controls h2{flex-basis:100%}
+}
+@media(max-width:850px){
+ .prelab,.practice{grid-template-columns:1fr}
+ .controls .note{display:none}
+ .controls label{margin-left:auto}
+}
+@media(max-width:690px){
+ .testbench,.meter{display:flex;flex-direction:column;align-items:stretch}
+ .controls label{margin:0;flex:1}
+ .controls select{flex:1}
+ .controls .pair{flex:auto}
+ .branch h3{font-size:17px}
+ main,.stack,.testbench,.practice,.prelab{gap:9px}
+ .predict button{min-width:85px}
+ .card,.prelab .card{padding:11px}
+ .stats b{font-size:16px}
+ .intro p{font-size:14px}
+ #meterHow{min-height:0}
+ .practice select{flex-basis:100%}
+ .meter button,main select,main button,main input{min-height:43px}
+ #sim{position:sticky;top:98px;z-index:10;box-shadow:0 4px 10px #0003;display:grid;grid-template-columns:1.5fr 1fr;padding:7px 8px}
+ #sim h2,#sim label span{display:none}
+ #sim label:before{content:"R"}
+ #sim label{gap:4px}
+ #sim select,#low,#high{min-width:0;padding:4px;font-size:14px}
+ #sim .pair{gap:4px}
+ #sim select{width:80px}
+ #sim .pair button{white-space:nowrap}
+ #sim+.testbench{scroll-margin-top:65px}
+ #bench:before{content:"03  ·  " attr(data-title);font-weight:650;color:var(--green)}
+ section,button,summary{scroll-margin-top:68px}
+}
+@media(max-height:550px){#sim{position:static!important}}
+@media(max-width:375px){.stats b{font-size:14px}.tag{font-size:12px;padding:4px 7px}.predict label{gap:4px}.predict select{max-width:140px}.predict input{width:54px}.branch .spread{padding:9px}.controls{gap:4px}body>header #eiw-return{font-size:13px!important;padding:0 7px!important}header{font-size:13px}}
+#quick{display:none}
+.pinbar{display:flex;gap:6px;margin:6px 0 5px}
+.pinbar button{flex:auto;font-size:14px;min-height:36px;padding:4px 6px}
+@media(max-width:780px){.pinbar button{min-height:42px}}
+svg .spot{fill:#755613;stroke:#ffda83;stroke-width:1.8}
+svg text.lit{fill:white}
+#pinHelp{font-size:14px}
+@media(min-width:1111px) and (max-height:850px){.pinbar{margin:4px 0}}
+@media(min-width:1111px) and (max-height:850px){
+ main,.stack,.testbench,.prelab{gap:8px}
+ main{margin-top:7px}
+ .prelab .card,.controls{padding:7px 12px}
+ .intro{gap:0}h1{font-size:24px}
+ .card p{margin-top:2px}
+ .branch .spread{padding:6px 12px}
+ figure svg{max-height:clamp(245px,34vh,286px)}
+ .meter{gap:6px;padding:10px 12px}
+ .lcd{padding:5px 12px}
+ .lcd output{font-size:32px}
+ .stats{padding:6px 0}
+ .predict{margin-top:4px}
+ #insight{padding:8px 12px}
+}
+@media(max-width:690px){
+ #quick:not(:empty){display:flex;justify-content:space-around;gap:5px;grid-column:1/-1;font-size:13px;font-variant-numeric:tabular-nums}
+ #sim{row-gap:4px}
+}
+@media(max-width:520px){
+ html body>header{grid-template-columns:18% 21% 21% 6% 34%;grid-template-areas:"brand code home home home" "labs labs language language reset";column-gap:0;row-gap:5px}
+ html body>header .logo{font-size:13px;padding:6px 8px}
+ html body>header small{justify-self:start;font-size:12px}
+ html body>header #eiw-return{padding:0 8px;font-size:13px;gap:4px}
+ html body>header nav{justify-self:start}
+ html body>header button{font-size:13px;padding:4px 8px}
+ html body>header a.push{font-size:13px}
+}
+@media(max-width:359px){
+ html body>header #eiw-return{font-size:12px!important;gap:3px}
+ html body>header #eiw-return svg{width:15px}
+ html body>header a.push{font-size:12px}
+ html body>header small{font-size:11px;letter-spacing:0}
+ html body>header button{padding:4px 6px}
+ .branch .spread{gap:3px}
+ h3 small{font-size:13px}
+ .meter .pair button{padding:5px 4px}
+ .stats b,#quick:not(:empty){font-size:12px}
+}
+</style>
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+
+#gateGuide{flex:1 1 300px}
+#gateGuide p{font-size:14px;margin:2px 0 0;color:var(--ink)}
+#sim #gateGuide strong{color:var(--blue)}
+#insight:empty{display:none}
+@media(max-width:690px){
+ #gateGuide{grid-column:1/-1}
+ #gateGuide p{font-size:13px;margin:0}
+ #quick:not(:empty){justify-content:space-between}
+ #quick span{flex:1;text-align:center}
+ #quick span+span{border-left:1px solid var(--line)}
+ #quick b{display:block;color:var(--ink)}
+ #gateGuide:has(#highTip[hidden]){display:none}
+}
+
+</style>
+</head>
+<body>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),home='https://electro-industrial-works.github.io/EIW-Automation-Releases/';
+let en=false;
+try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(vi,eng)=>en?eng:vi, fmt=x=>String(+x.toFixed(2)).replace('.',en?'.':',').replace('-','−');
+const V=x=>fmt(x)+' V',mA=x=>fmt(x)+' mA',ohm=r=>r<1000?r+' Ω':fmt(r/1000)+' kΩ';
+const rail=5,choices=[470,680,1000,1500,2200,3300,4700];
+const initial=()=>({cmd:5,r:1000,live:false,pin:'',channel:'p',mode:'gs',guess:'',estimate:'',grade:'',fault:false,read:false,cause:'',diagnosis:'',fixed:false,challenge:null});
+let s=initial();
+// The two circuits share a command, not a drain. Only the NMOS gate can be clamped.
+function model(p){
+ const vs=p?rail:0,vg=!p&&s.fault?0:s.cmd,gs=vg-vs,on=p?gs===-rail:gs===rail;
+ const out=on?vs:(p?0:rail),drop=p?out:rail-out,i=1000*drop/s.r;
+ return {p,vs,vg,gs,on,out,drop,i};
+}
+function measurement(b){
+ if(s.mode==='gs')return ['G','S',b.gs,'VGS'];
+ if(s.mode==='out')return ['D','GND',b.out,'VOUT'];
+ return b.p?['D','GND',b.drop,'VR']:['VDD','D',b.drop,'VR'];
+}
+function options(list,val){return list.map(([id,label])=>`<option value="${id}" ${id==val?'selected':''}>${label}</option>`).join('')}
+function heading(n,title){return `<h2><span class="idx">0${n}</span>${title}</h2>`}
+function layout(){
+ const expanded=$('model')?.open;
+ document.documentElement.lang=en?'en':'vi';
+ const title=T('NMOS và PMOS hoạt động như công tắc','NMOS and PMOS as switches');
+ document.title='CMOS-01 · '+title+' | EIW Electronics Lab';
+ const online=T('trực tuyến','online'),lab=home+(en?'en/':'')+'electronics-lab/';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>CMOS-01</small>
+ <a class="push" href="${lab}" target="_blank" rel="noopener">Lab ↗ · ${online}</a>
+ <nav><button id="vi" lang="vi" aria-pressed="${!en}">VI</button><button id="en" lang="en" aria-pressed="${en}">EN</button></nav>
+ <button id="reset">↺ ${T('Đặt lại','Reset')}</button>
+ <a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')} · ${online} ↗</a></header>
+ <main>
+ <div class="intro"><div class="kicker">${title}</div>
+ <h1>${T('Cùng đưa Gate lên 5 V, vì sao NMOS dẫn còn PMOS ngắt?','With both gates at 5 V, why is the NMOS on and the PMOS off?')}</h1></div>
+ <div class="prelab">
+ <section class="card">${heading(1,T('Chọn chân để tìm trên hai sơ đồ','Select a terminal to find it on both circuits'))}
+ <div class="pinbar"><button id="pinG">G · Gate</button><button id="pinD">D · Drain</button><button id="pinS">S · Source</button></div>
+ <p id="pinHelp" aria-live="polite"></p></section>
+ <section class="card">${heading(2,T('Dự đoán khi HIGH · 5 V, 1 kΩ','Predict at HIGH · 5 V, 1 kΩ'))}
+ <p class="note mute">${T('Nhánh nào dẫn và dòng qua tải đó là bao nhiêu?','Which branch conducts and how much current flows through its load?')}</p>
+ <div class="row predict"><select id="guess" aria-label="${T('Nhánh dẫn','Conducting branch')}">${options([['',T('Chọn nhánh','Pick a branch')],['n','NMOS'],['p','PMOS'],['both',T('Cả hai','Both')],['none',T('Không nhánh nào','Neither')]],s.guess)}</select>
+ <label>I ≈ <input id="estimate" inputmode="decimal" maxlength="8" placeholder="?" aria-label="${T('Dòng dự đoán (mA)','Estimated current (mA)')}"> mA</label>
+ <button id="predict" class="primary">${T('Thử HIGH','Test HIGH')}</button></div>
+ <div class="reply note" id="grade" role="status"></div></section></div>
+ <div id="bench" class="stack" data-title="${T('Mô phỏng · Lệnh chung và tải mỗi nhánh','Simulate · Shared command and load per branch')}">
+ <div class="card controls" id="sim"><div id="gateGuide">${heading(3,T('Mô phỏng · Lệnh Gate chung','Simulate · Shared gate command'))}
+ <p id="highTip">${T('Bấm <strong>HIGH</strong>. Nhìn VGS và dòng tải của từng transistor: nhánh nào có dòng?','Press <strong>HIGH</strong>. Compare VGS and load current for each transistor. Which branch carries current?')}</p></div>
+ <div class="pair"><button id="low">LOW · 0 V</button><button id="high">HIGH · 5 V</button></div>
+ <label><span>${T('R mỗi nhánh','R per branch')}</span><select id="load" aria-label="${T('Điện trở mỗi nhánh','Resistance per branch')}">${options(choices.map(r=>[r,ohm(r)]),s.r)}</select></label>
+ <span class="note mute">VDD = 5 V</span><div id="quick"></div></div>
+ <div class="testbench" id="circuits"><section class="branch" id="n"></section><section class="branch" id="p"></section>
+ <section class="meter" id="meter">${heading(4,T('Đo kiểm · Vôn kế DC','Measure · DC voltmeter'))}
+ <div class="pair"><button id="mn">NMOS</button><button id="mp">PMOS</button></div>
+ <div class="pair"><button id="gs">VGS</button><button id="out">VOUT</button><button id="drop">${T('V tải','V load')} (VR)</button></div>
+ <div class="lcd"><span id="displayMode"></span><output id="volts" aria-live="polite"></output></div>
+ <div class="pins" id="probes"></div><p id="meterHow"></p>
+ <button id="locate">${T('Xem que đo trên sơ đồ ↑','Locate probes on circuit ↑')}</button>
+ </section></div>
+ <div id="insight" role="status"></div></div>
+ <div class="practice">
+ <section class="card" id="trouble">${heading(5,T('Xử lý sự cố · Tải NMOS mất dòng','Troubleshoot · No NMOS load current'))}
+ <p class="note mute" id="faultGuide"></p>
+ <div class="row"><button id="inject">${T('Tạo lỗi','Inject fault')}</button><button id="readFault">${T('Đo VGS tại NMOS','Measure NMOS VGS')}</button></div>
+ <div id="caseData"></div>
+ <div class="row"><select id="cause" aria-label="${T('Nguyên nhân','Cause')}">${options([['',T('Chọn nguyên nhân','Choose the cause')],['load',T('Điện trở tải bị đứt','Open load resistor')],['gate',T('Gate NMOS bị giữ ở 0 V','NMOS gate held at 0 V')],['short',T('D và S bị nối tắt','D and S shorted')]],s.cause)}</select>
+ <button id="fix">${T('Sửa và đo lại','Repair & retest')}</button></div>
+ <div class="reply note" id="diagnosis" role="status"></div></section>
+ <section class="card" id="task">${heading(6,T('Thử thách · Chọn điện trở tải','Challenge · Pick a load resistor'))}
+ <p>${T('Một ngõ ra cảm biến cần dòng từ <b>2 đến 2,5 mA</b>. Hãy chọn R để NMOS dẫn trong khoảng đó khi lệnh là HIGH.','A sensor output needs <b>2 to 2.5 mA</b>. Choose R to put the NMOS current in that range at HIGH.')}</p>
+ <p class="note mute">${T('Dùng I = 5 V / R. Nút kiểm tra sẽ đặt HIGH và dùng R đã chọn cho cả hai mạch.','Use I = 5 V / R. Checking applies HIGH and the selected R to both circuits.')}</p>
+ <div class="row"><select id="target" aria-label="${T('Tải thử thách','Challenge load')}">${options(choices.map(r=>[r,ohm(r)]),s.r)}</select><button class="primary" id="check">${T('Kiểm tra','Check')}</button><button id="again">${T('Làm lại','Try again')}</button></div>
+ <div class="reply note" id="report" role="status"></div></section></div>
+ <details id="model" class="card" ${expanded?'open':''}><summary>${T('Mô hình, ví dụ tính và cách đọc datasheet','Model, worked example and reading a datasheet')}</summary>
+ <p>${T('Hai mạch dùng MOSFET tăng cường, mỗi thân nối với Source. Vòng tròn nhỏ ở Gate là ký hiệu PMOS. Chỉ xét hai mức xác lập 0 V và 5 V. Khi VGS = +5 V với NMOS hoặc −5 V với PMOS, coi D–S nối tắt (R<sub>on</sub> = 0 Ω). Khi VGS = 0 V, coi D–S hở. Bỏ qua dòng Gate, dòng rò, quá trình chuyển mạch và diode thân trong hai cách mắc này. Vôn kế lý tưởng không lấy dòng.','Both enhancement MOSFETs have their bodies tied to their sources. The small gate bubble identifies the PMOS. Only 0 V and 5 V steady states are modeled. At VGS = +5 V for the NMOS or −5 V for the PMOS, D–S is shorted (R<sub>on</sub> = 0 Ω). At VGS = 0 V, D–S is open. Gate current, leakage, transients and body diodes are ignored for these connections. The ideal meter draws no current.')}</p>
+ <p>${T('Ví dụ HIGH, 1 kΩ. NMOS có VGS = 5 − 0 = 5 V nên I = 5 V / 1 kΩ = 5 mA. PMOS có VGS = 5 − 5 = 0 V nên I = 0 mA.','Example at HIGH, 1 kΩ. NMOS VGS = 5 − 0 = 5 V, so I = 5 V / 1 kΩ = 5 mA. PMOS VGS = 5 − 5 = 0 V, so I = 0 mA.')}</p>
+ <p>${T('VGS(th) là ngưỡng bắt đầu dẫn tại dòng thử do nhà sản xuất quy định. Muốn biết MOSFET thực có dẫn mạnh không, hãy xem RDS(on) được bảo đảm ở mức VGS dự định dùng.','VGS(th) marks the onset of conduction at a specified test current. To check for strong conduction, look for a guaranteed RDS(on) at the intended gate drive.')}</p>
+ <a href="https://www.ti.com/lit/an/slpa021/slpa021.pdf#page=5" target="_blank" rel="noopener">Texas Instruments · SLPA021 (PDF, ${online}) ↗</a></details>
+ <div class="references"><b>${T('Học tiếp · trực tuyến','Related labs · online')}</b>
+ <a href="${home}electronics-lab/EIW_FET_09_PWM_2N7000.html#${en?'en':'vi'}" target="_blank" rel="noopener">FET-09 · ${T('Điều chỉnh độ sáng LED bằng PWM','PWM LED dimming')} ↗</a>
+ <a href="${home}electronics-lab/EIW_Digital_10_HoLogicVaGiaoTiep.html" target="_blank" rel="noopener">DIGITAL-10 · ${T('Họ logic và giao tiếp TTL, CMOS','TTL and CMOS logic families and interfacing')} ↗</a></div>
+ </main><footer><span>EIW Electronics Lab · EIW-EDU-01 / CMOS-01</span><span>${T('Bản xem trước · Dùng được ngoại tuyến','Preview · Works offline')}</span></footer>`;
+ $('estimate').value=s.estimate;
+ bind(); update();
+}
+
+function draw(b){
+ const {p,vg,vs,gs,on,out,i}=b,id=p?'p':'n',name=p?'PMOS':'NMOS',selected=s.channel===id;
+ const run=s.live,flow=run&&on,y=p?75:177,ry=p?177:75;
+ const col=flow?'#68e3ba':'#aabbcf',gate=s.fault&&!p?'#ff988d':'#63ccff',result=x=>run?x:'—';
+ const [a,k,value,quantity]=measurement(b);
+ const resistor=`M176 ${ry-28}l-10 5 20 9-20 9 20 10-20 9 20 9-10 5`;
+ const fet=`M176 ${y-24}H148v48h28`;
+ const path=p?`M176 23V51H148v48h28V149${resistor.slice(resistor.indexOf('l'))}V226`:
+ `M176 23V47${resistor.slice(resistor.indexOf('l'))}V153H148v48h28V226`;
+ const positions={G:[66,y,-21],S:[176,p?35:215,29],D:[294,126,21],GND:[176,226,22],VDD:[176,23,22]};
+ function probe(key,positive){
+  const [x,z,dx]=positions[key];
+  return `<g transform="translate(${x},${z})"><circle r="7" fill="none" stroke="${positive?'#ff8589':'#c6d5e3'}" stroke-width="2"/><path d="M${dx/3} 0H${dx}" stroke="${positive?'#ff8589':'#c6d5e3'}" stroke-width="2"/><circle cx="${dx}" r="10" fill="${positive?'#ad273c':'#030811'}" stroke="${positive?'#ff9999':'#c6d5e3'}" stroke-width="1.6"/><text class="probe" x="${dx}" y="5" text-anchor="middle">${positive?'+':'−'}</text></g>`;
+ }
+ const arrowY=p?155:50;
+ function terminal(key,x,z){
+  const active=s.pin===key;
+  return (active?`<circle class="spot" cx="${x+5}" cy="${z-5}" r="10"/>`:'')+
+    `<text class="${active?'lit':key==='G'?'gate':''}" x="${x}" y="${z}">${key}</text>`;
+ }
+ const elem=$(id);
+ elem.classList.toggle('measured',selected);
+ elem.innerHTML=`<div class="spread"><h3>${name}<small>${p?T('Phía cao','High side'):T('Phía thấp','Low side')}</small></h3>
+ <span class="tag ${flow?'active':''}">${run?(on?T('DẪN','ON'):T('NGẮT','OFF')):T('CHỜ','READY')}</span></div>
+ <figure><svg viewBox="0 0 356 252" role="img" aria-label="${name+' · '+(p?'VDD → S, D → R → GND':'VDD → R → D, S → GND')+(selected?' · (+) '+a+' (−) '+k:'')}">
+ <g class="wire" stroke="${col}">
+ <path d="M164 23h24M176 23V${p?51:47}M176 ${p?99:103}V${p?149:153}M176 ${p?205:201}V226M163 226h26m-21 5h16m-12 5h8"/>
+ <path d="${resistor}"/><path d="${fet}"/>
+ <path d="M148 ${y-24}v48" stroke-width="4"/>
+ <path d="M176 126H294" stroke="#ffca69" stroke-width="2"/>
+ <path d="M66 ${y}H${p?121:136}M136 ${y-25}v50" stroke="${gate}" stroke-width="3"/>
+ ${p?`<circle cx="128" cy="75" r="7" fill="#0b121c" stroke="${gate}"/>`:''}
+ </g>
+ ${flow?`<path class="moving" d="${path}"/><path d="M122 ${arrowY}v43m-6-8 6 9 6-9" class="wire" stroke="#68e3ba"/><text class="flow" x="109" y="${arrowY+18}" text-anchor="end">${T('I tải','I load')}</text><text class="flow" x="109" y="${arrowY+38}" text-anchor="end">${p?'S → D':'D → S'}</text>`:''}
+ <circle cx="66" cy="${y}" r="4" fill="${gate}"/><circle cx="176" cy="126" r="4" fill="#ffca69"/><circle cx="294" cy="126" r="4" fill="#ffca69"/>
+ <text x="156" y="27" text-anchor="end">VDD · 5 V</text><text x="155" y="235" text-anchor="end">GND</text>
+ ${terminal('G',100,y-10)}
+ <text x="24" y="${y+28}" class="gate" ${s.fault&&!p?'style="fill:#ff988d"':''}>VG = ${result(V(vg))}</text>
+ ${terminal('S',191,p?61:201)}<text class="dim" x="215" y="${p?56:206}">VS = ${V(vs)}</text>
+ ${terminal('D',188,p?106:154)}
+ <text x="205" y="${ry+5}">R = ${ohm(s.r)}</text>
+ <text class="output" x="215" y="116">VOUT · ${result(V(out))}</text>
+ ${selected?probe(a,true)+probe(k,false):''}
+ </svg></figure>
+ <div class="stats"><div>VGS = VG − VS<b>${result(fmt(vg)+' − '+fmt(vs)+' = '+V(gs))}</b></div><div>VOUT<b>${result(V(out))}</b></div><div>I ${T('tải','load')}<b class="${flow?'good':'mute'}">${result(mA(i))}</b></div></div>
+ <div class="probeResult">${selected?`⊕ ${a} &nbsp; ⊖ ${k} &nbsp; · &nbsp; ${quantity} = ${result(V(value))}`:run?(flow?T('Dòng quy ước','Conventional current')+' ↓ &nbsp; '+(p?'VDD → S → D → R → GND':'VDD → R → D → S → GND'):T('Hở mạch D–S · Không có dòng tải','Open D–S · No load current')):T('Bấm LOW hoặc HIGH để chạy','Press LOW or HIGH to run')}</div>`;
+}
+function meter(b){
+ const [red,black,reading,label]=measurement(b);
+ $('displayMode').textContent=(b.p?'PMOS':'NMOS')+'  ·  '+label+'   ⎓';
+ $('volts').textContent=s.live?reading.toFixed(2).replace('-', '−').replace('.',en?'.':',')+' V':'— V';
+ $('probes').innerHTML=`<span><i class="pin plus">+</i> ${T('Đỏ','Red')} → <b>${red}</b></span><span><i class="pin minus">−</i> ${T('Đen','Black')} → <b>${black}</b></span>`;
+ $('meterHow').textContent=T('Số đo = V(đỏ) − V(đen). ','Reading = V(red) − V(black). ')+
+ (!s.live?T('Bấm LOW hoặc HIGH để đo.','Press LOW or HIGH to measure.'):
+ s.mode==='gs'?(b.gs<0?T('G ở 0 V, S ở 5 V nên số đo âm.','G is 5 V below S, so the reading is negative.'):b.gs===0?T('G và S cùng điện thế.','G and S are at the same potential.'):T('G ở 5 V, S ở 0 V.','G is 5 V above S.')):
+ s.mode==='out'?T('Đo tại D so với GND, kể cả khi transistor ngắt.','Measure D relative to GND, even if the transistor is off.'):
+ T('Đo từ đầu trên đến đầu dưới của R. ','Measure from the top of R to the bottom. ')+'I = VR / R = '+mA(b.i)+'.');
+}
+function explain(n,p){
+ $('quick').innerHTML=s.live?[n,p].map(b=>`<span class="${b.on?'good':'mute'}">${b.p?'PMOS':'NMOS'} · ${b.on?T('DẪN','ON'):T('NGẮT','OFF')}<b>VGS ${V(b.gs)} · I ${mA(b.i)}</b></span>`).join(''):'';
+ $('highTip').hidden=s.fault;
+ const message=!s.live?'':
+ s.fault?T('Lệnh HIGH = 5 V nhưng VG thực đo của NMOS là 0 V. Cả hai nhánh đều ngắt. Đo VGS để tìm lỗi.','HIGH commands 5 V but the NMOS gate reads 0 V. Both branches are off. Measure VGS in step 05 to trace the fault.'):
+ s.cmd===0?T('Cả hai VOUT đều HIGH (5 V), nhưng chỉ PMOS dẫn. R kéo D của NMOS lên 5 V, hai đầu R cùng điện thế nên I = 0. PMOS có VGS = −5 V, đặt đủ 5 V lên tải.','Both outputs are HIGH (5 V), yet only the PMOS conducts. R pulls the NMOS drain up to 5 V. Both ends of R are at 5 V, so I = 0. PMOS VGS is −5 V, placing 5 V across its load.'):
+ T('Cả hai VOUT đều LOW (0 V), nhưng chỉ NMOS dẫn. VGS của NMOS là +5 V nên D nối xuống GND. PMOS có G và S cùng 5 V nên ngắt, R kéo D xuống 0 V.','Both outputs are LOW (0 V), yet only the NMOS conducts. Its VGS is +5 V, connecting D to ground. The PMOS has both G and S at 5 V, so it turns off and R pulls D down to 0 V.');
+ $('insight').innerHTML=!s.live?'':`<b class="warn">${s.live?T('Quan sát','Observe'):T('Thử ngay','Try it')} &nbsp;·&nbsp; </b>${message}${s.fault?' <a href="#trouble" id="toFix">'+T('Tới bước 05 ↓','Go to step 05 ↓')+'</a>':''}`;
+ if($('toFix'))$('toFix').onclick=e=>{e.preventDefault();$('trouble').scrollIntoView({block:'center'})};
+}
+function feedback(n){
+ const g=$('grade'),d=$('diagnosis'),q=$('report');
+ g.innerHTML=s.grade==='missing'?T('Chọn nhánh và nhập dòng bằng mA.','Select a branch and enter the current in mA.'):
+ s.grade?`<b class="${s.grade==='ok'?'good':'warn'}">${s.grade==='ok'?T('Đúng!','Correct!'):T('Chưa đúng.','Not quite.')}</b> HIGH · 1 kΩ → NMOS, I = 5 V / 1 kΩ = 5 mA. PMOS → VGS = 0 V.`:'';
+ $('faultGuide').textContent=T('Kiểm tra ngõ ra điều khiển tải. Tạo lỗi → đo VGS của NMOS → so với lệnh HIGH rồi sửa. Giữ R = ','Check a load driver. Inject the fault → measure NMOS VGS → compare with HIGH and repair. Keep R = ')+ohm(s.r)+T('. Dòng dự kiến sau sửa','. Expected current after repair')+' ≈ '+mA(1000*rail/s.r)+'.';
+ $('caseData').textContent=s.fault||s.fixed?T('Lệnh','Command')+' HIGH · R = '+ohm(s.r)+' · '+(s.read||s.fixed?'VG = '+V(n.vg)+' · VS = '+V(n.vs)+' · VGS = '+V(n.gs):'VGS = ?')+' · I = '+mA(n.i):'';
+ d.innerHTML=s.fixed?`<b class="good">${T('Đã khôi phục.','Restored.')}</b> ${T('Lệnh HIGH đã tới Gate. Dòng tải NMOS trở lại','HIGH now reaches the gate. NMOS load current is back at')} ${mA(n.i)}.`:
+ s.diagnosis==='load'?T('Nếu chỉ R bị đứt, G vẫn đo được 5 V. Xem lại số đo tại G.','An open R alone would leave G at 5 V. Check G again.'):
+ s.diagnosis==='short'?T('Nếu D nối tắt với S, tải sẽ có dòng và D ở 0 V.','With D shorted to S, current would flow and D would be at 0 V.'):
+ s.diagnosis==='choose'?T('Chọn một nguyên nhân trước khi sửa.','Choose a cause before repairing.'):
+ s.fault?(s.read?T('Que đỏ G, que đen S. Vì sao VGS bằng 0 dù lệnh là HIGH?','Red at G, black at S. Why is VGS zero with a HIGH command?'):T('Đang giữ lệnh HIGH. Nhấn đo để kiểm tra điện áp thực.','Command held HIGH. Measure the actual gate voltage.')):'';
+ q.innerHTML='';
+ if(s.challenge!==null){
+  const i=s.challenge,ok=i>=2&&i<=2.5;
+  q.innerHTML=`<b class="${ok?'good':'warn'}">${ok?T('Đạt!','Success!'):i>2.5?T('Dòng quá lớn. Tăng R.','Too much current. Increase R.'):T('Dòng quá nhỏ. Giảm R.','Too little current. Reduce R.')}</b> I = 5 V / ${ohm(s.r)} ${5000%s.r===0?'=':'≈'} ${mA(i)}. ${ok?T('Giá trị này nằm trong khoảng yêu cầu.','This falls inside the target range.'):''}`;
+ }
+}
+function pins(){
+ for(const key of ['G','D','S'])$('pin'+key).setAttribute('aria-pressed',String(s.pin===key));
+ $('pinHelp').innerHTML=s.pin==='G'?T('G nhận lệnh. Điện trường do <b>VGS</b> tạo ra điều khiển kênh dẫn giữa D và S.','G receives the command. The field set by <b>VGS</b> controls the channel between D and S.'):
+ s.pin==='D'?T('D nối với tải R. Đo <b>VOUT</b> từ D đến GND. Khi ngắt, R vẫn kéo D lên VDD hoặc xuống GND.','D connects to R. Measure <b>VOUT</b> from D to GND. When off, R still pulls D to VDD or GND.'):
+ s.pin==='S'?T('S là mốc của Gate. S ở 0 V với NMOS và 5 V với PMOS. Thân mỗi transistor nối với S.','S is the gate reference. S is at 0 V for NMOS and 5 V for PMOS. Each body is tied to S.'):
+ T('<b>VGS = VG − VS</b> quyết định kênh D–S có dẫn hay không. Thân mỗi MOSFET nối với S.','<b>VGS = VG − VS</b> controls conduction between D and S. Each MOSFET body is tied to S.');
+}
+function update(){
+ pins();
+ const n=model(false),p=model(true);
+ for(const [id,v] of Object.entries({low:s.live&&s.cmd===0,high:s.live&&s.cmd===5,mn:s.channel==='n',mp:s.channel==='p',gs:s.mode==='gs',out:s.mode==='out',drop:s.mode==='drop'}))$(id).setAttribute('aria-pressed',String(v));
+ for(const id of ['low','high','predict','check','again','inject','target','load'])$(id).disabled=s.fault;
+ $('cause').disabled=$('fix').disabled=!s.fault||!s.read;
+ $('readFault').disabled=!s.fault;
+ $('cause').value=s.cause;
+ $('target').value=$('load').value=s.r;
+ draw(n);draw(p);meter(s.channel==='n'?n:p);explain(n,p);feedback(n);
+}
+function run(cmd,r=s.r){
+ Object.assign(s,{cmd,r,live:true,fixed:false,challenge:null,diagnosis:'',cause:'',read:false});
+}
+function bind(){
+ for(const key of ['G','D','S'])$('pin'+key).onclick=()=>{
+  s.pin=s.pin===key?'':key;update();
+ };
+ for(const id of ['en','vi'])$(id).onclick=()=>{
+  en=id==='en';try{localStorage.setItem('eiw-lang',id)}catch{}
+  try{history.replaceState(null,'','#'+id)}catch{}
+  layout();$(id).focus({preventScroll:true});
+ };
+ $('reset').onclick=()=>{s=initial();layout();window.scrollTo(0,0)};
+ $('guess').onchange=e=>{s.guess=e.target.value;s.grade='';$('grade').textContent=''};
+ $('estimate').oninput=e=>{s.estimate=e.target.value;s.grade='';$('grade').textContent=''};
+ $('estimate').onkeydown=e=>{if(e.key==='Enter')$('predict').click()};
+ $('predict').onclick=()=>{
+  const t=s.estimate.trim().replace(',','.');
+  if(!s.guess||!/^(\d+\.?\d*|\.\d+)$/.test(t))s.grade='missing';
+  else{s.grade=s.guess==='n'&&Number(t)===5?'ok':'wrong';run(5,1000);s.channel='n';s.mode='gs'}
+  update();
+ };
+ for(const [id,cmd] of [['low',0],['high',5]])$(id).onclick=()=>{run(cmd);update()};
+ for(const id of ['load','target'])$(id).onchange=e=>{
+  const r=Number(e.target.value);run(id==='target'?5:s.cmd,r);update()
+ };
+ for(const id of ['mn','mp','gs','out','drop'])$(id).onclick=()=>{
+  if(id.startsWith('m'))s.channel=id[1];else s.mode=id;
+  if(s.fault&&s.mode==='gs'&&s.channel==='n')s.read=true;
+  update();
+ };
+ $('locate').onclick=()=>$(s.channel).scrollIntoView({block:'center'});
+ $('inject').onclick=()=>{run(5);s.fault=true;s.channel='n';s.mode='out';update()};
+ $('readFault').onclick=()=>{s.channel='n';s.mode='gs';s.read=true;update()};
+ $('cause').onchange=e=>{s.cause=e.target.value;s.diagnosis='';update()};
+ $('fix').onclick=()=>{
+  if(s.cause!=='gate')s.diagnosis=s.cause||'choose';
+  else{Object.assign(s,{fault:false,fixed:true,channel:'n',mode:'gs',cause:'',diagnosis:''})}
+  update()
+ };
+ $('check').onclick=()=>{run(5);s.channel='n';s.mode='drop';s.challenge=model(false).i;update()};
+ $('again').onclick=()=>{run(5,1000);update()};
+}
+window.addEventListener('hashchange',()=>{if(/^#(vi|en)$/.test(location.hash)){en=location.hash==='#en';layout()}});
+layout();
+</script>
+</body>
+</html>

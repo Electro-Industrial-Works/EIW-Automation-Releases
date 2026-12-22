@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMOS-07 · Thời gian trễ và công suất CMOS | CMOS delay and power | EIW Electronics Lab</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#afc0d5;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}
+body{margin:auto;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;max-width:1440px;padding:0 clamp(10px,2vw,32px) 24px}
+button,select,input{font:inherit;color:inherit;min-height:39px;border:1px solid #465b75;border-radius:8px;background:#101b2b;padding:5px 11px;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover,a:hover{color:white;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#163e58;color:#9de5ff;border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+button.primary{background:#79d7ff;color:#07243a;border-color:#79d7ff}
+button.primary:hover:not(:disabled){background:#b9eaff;color:#07243a}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,nav,.row,.spread,.pair,.pins,footer{display:flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--line);font-size:14px}
+header small,.idx{font:700 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}
+.idx{margin-right:8px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:6px 9px}
+.push{margin-left:auto}
+nav{gap:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,2.05vw,31px);line-height:1.2;letter-spacing:-.025em}
+h2,h3,summary{font-size:16px;font-weight:650}
+h2,summary,.good{color:var(--green)}
+.mute,small,footer{color:var(--mute)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+.blue{color:var(--blue)}
+.row,footer,.spread{flex-wrap:wrap}
+.spread{justify-content:space-between}
+main,.stack{display:grid;gap:12px;min-width:0}
+main{margin-top:14px}
+.intro{display:grid;gap:5px}
+.kicker{color:var(--blue);font-weight:650;font-size:15px}
+.card,.branch,.meter{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px}
+.note{font-size:14px;line-height:1.45}
+figure{background-color:var(--dark);background-image:radial-gradient(#273646 0.8px,transparent 1px);background-size:16px 16px;flex:1;display:grid;place-items:center;border-block:1px solid var(--line)}
+svg .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .moving{stroke-dasharray:3 15;animation:down 1s linear infinite;stroke:#d1ffeb;stroke-linecap:round;stroke-width:3.5;fill:none}
+@keyframes down{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){svg .moving{animation:none}}
+
+[hidden]{display:none!important}
+main>*,section,article,aside{min-width:0}
+main{gap:14px}
+h1{font-size:clamp(21px,1.95vw,29px);text-wrap:balance}
+h2{font-size:17px}
+summary{color:var(--blue)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{grid-template-columns:minmax(318px,2fr) minmax(0,3.65fr)}
+.card{display:flex;flex-direction:column;gap:11px}
+#first{justify-content:space-between}
+figure,.trace{border:1px solid #38495e;border-radius:9px;overflow:hidden}
+figure{min-height:245px}
+figure svg{width:100%;height:auto;max-height:315px}
+.trace{background:var(--dark)}
+.trace svg{display:block;width:100%}
+svg text{font:600 14px "Segoe UI",sans-serif}
+#sch text{font-size:15px}
+#sch .name{font-size:16px;font-weight:bold}
+#sch .moving{animation-duration:1.5s}
+#schematic{padding:12px}
+.pair{flex-wrap:wrap}
+.pair button{flex:auto}
+button{line-height:1.25}
+.note,.hint,.response{font-size:15px;line-height:1.45}
+.hint{color:#c6d7eb}
+.callout,.response:not(:empty){padding:10px 12px;background:#101b2b;border-radius:6px;border-left:3px solid var(--gold)}
+.callout{border-color:var(--green)}
+.response:empty{display:none}
+#mainResult{border-color:var(--gold)}
+#mainResult b,.metric b{font-variant-numeric:tabular-nums}
+#mainResult b{font-size:17px}
+#mainAction{font-size:16px;padding:9px 17px}
+#mainAction,#quickMeasure{flex:auto}
+#mainAction:only-child{flex:0 1 auto}
+#appState{color:var(--blue);font-weight:600}
+#simTable{border-collapse:collapse;text-align:center;width:100%;font-size:14px}
+#simTable td,#simTable th{padding:6px 2px;border-bottom:1px solid var(--line)}
+#simTable th{font-weight:500;color:var(--mute);line-height:1.25}
+#simTable th:nth-child(2),#simTable th:nth-child(3){width:23%}
+#simTable td{font-variant-numeric:tabular-nums}
+#simTable tr:last-child td{color:var(--green);font-weight:bold}
+.metric{display:flex;gap:7px;justify-content:space-between;flex-wrap:wrap;border-radius:7px;padding:8px 11px;background:var(--dark)}
+#limits{display:grid;gap:7px}
+#limits b{white-space:nowrap}
+#diagnose .row button{flex:auto}
+#predict,#measurement{gap:10px}
+#model section{display:grid;gap:8px;align-content:start}
+#model .grid{margin-top:12px}
+#mainResult b{white-space:nowrap}
+#predict figure{min-height:0;max-height:300px}
+#predict figure svg{max-height:215px}
+#first .row{align-items:stretch}
+#meterPlot+div{margin-top:3px}
+@media(max-width:379px){#mainResult b{font-size:14px}#mainAction,#quickMeasure{padding:5px;font-size:14px}}
+
+#model b{color:var(--green)}
+#model summary{cursor:pointer}
+footer{justify-content:space-between;margin-top:14px;font-size:13px}
+@media(min-width:901px) and (max-height:840px){
+ main{margin-top:9px;gap:10px}.card{padding:11px;gap:8px}
+ h1{font-size:23px}.grid{gap:10px}
+}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(282px,1fr) minmax(0,1.6fr)}
+ .card,#schematic{padding:10px;gap:9px}
+ .grid,main{gap:10px}
+ .note,.hint,.response,button{font-size:14px}
+}
+@media(max-width:760px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #first{order:-1}
+ h1{font-size:21px}
+ #mainAction:only-child{flex:auto}
+ .intro{gap:4px}
+ #mainAction{font-size:15px}
+ #simTable{font-size:13px}
+ main button{min-height:42px}
+ #first .row button{flex-basis:44%}
+ .trace{margin:0 -4px}
+}
+@media(max-width:390px){
+ .card,#schematic{padding:9px}
+ .trace{margin:0 -6px}
+ h1{font-size:20px}
+ h2{font-size:16px}
+ #simTable{font-size:12px}
+ .pair button{padding:6px}
+}
+@media(max-width:520px){
+ html body>header{grid-template-columns:18% 21% 21% 6% 34%;grid-template-areas:"brand code home home home" "labs labs language language reset";column-gap:0;row-gap:5px}
+ html body>header .logo{font-size:13px;padding:6px 8px}
+ html body>header small{justify-self:start;font-size:12px}
+ html body>header #eiw-return{padding:0 8px;font-size:13px;gap:4px}
+ html body>header nav{justify-self:start}
+ html body>header button{font-size:13px;padding:4px 8px}
+ html body>header a.push{font-size:13px}
+}
+@media(max-width:359px){
+ html body>header #eiw-return{font-size:12px!important;gap:3px}
+ html body>header #eiw-return svg{width:15px}
+ html body>header a.push{font-size:12px}
+ html body>header small{font-size:11px;letter-spacing:0}
+ html body>header button{padding:4px 6px}
+ .branch .spread{gap:3px}
+ h3 small{font-size:13px}
+ .meter .pair button{padding:5px 4px}
+
+}
+</style>
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style>
+</head>
+<body>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),home='https://electro-industrial-works.github.io/EIW-Automation-Releases/';
+let en=false;
+try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(vi,eng)=>en?eng:vi, fmt=x=>String(+x.toFixed(2)).replace('.',en?'.':',').replace('-','−');
+
+const VDD=5,Rp=2,Rn=1;
+function rc(c=10,f=1){
+ // kΩ × pF gives ns. Solve for the periodic start and end of the charging interval.
+ const half=500/f,p=Rp*c,n=Rn*c,a=Math.exp(-half/p),b=Math.exp(-half/n);
+ const peak=VDD*(1-a)/(1-a*b),low=peak*b;
+ const edge=(rise,t)=>rise?VDD-(VDD-low)*Math.exp(-t/p):peak*Math.exp(-t/n);
+ const wave=t=>{const h=((t%(2*half))+2*half)%(2*half);return h<half?edge(true,h):edge(false,h-half)};
+ function cross(rise){
+  let l=0,h=half;
+  for(let i=0;i<55;i++){let m=(l+h)/2;if((edge(rise,m)<VDD/2)===rise)l=m;else h=m}
+  return (l+h)/2
+ }
+ const E=c*VDD**2;
+ return {c,f,half,p,n,peak,low,edge,wave,up:cross(true),down:cross(false),E,P:E*f}
+}
+const fresh=()=>({boost:false,quick:false,charging:true,pred:'',mode:'base',meter:'',history:[],fault:null,checks:[],cause:'',restored:false,pick:0});
+let s=fresh();
+const ns=x=>fmt(x)+' ns', us=x=>fmt(x)+' µs',watts=x=>fmt(x)+' µW';
+const btn=(id,vi,eng,cls='')=>`<button id="${id}" class="${cls}">${T(vi,eng)}</button>`;
+const delayLabel=up=>up?T('Trễ khi OUT lên (tPLH)','OUT rising delay (tPLH)'):T('Trễ khi OUT xuống (tPHL)','OUT falling delay (tPHL)');
+const delayRule=()=>T('Đo từ lúc IN đi qua 50% VDD đến lúc OUT đi qua 50% VDD.','Measure from the instant IN crosses 50% of VDD to the instant OUT crosses 50% of VDD.');
+const measureButtons=k=>`<div class="pair">${btn(k+'Up','Đo khi OUT lên','Measure OUT rising')}${btn(k+'Dn','Đo khi OUT xuống','Measure OUT falling')}</div>`;
+function heading(n,title){return `<h2><span class="idx">0${n}</span>${title}</h2>`}
+function layout(){
+ const expanded=$('model')?.open;
+ document.documentElement.lang=en?'en':'vi';
+ const title=T('Vì sao cổng CMOS có độ trễ và tiêu thụ điện?','Why do CMOS gates have delay and consume power?');
+ document.title='CMOS-07 · '+title+' | EIW Electronics Lab';
+ const online=T('trực tuyến','online'),lab=home+(en?'en/':'')+'electronics-lab/';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>CMOS-07</small>
+ <a class="push" href="${lab}" target="_blank" rel="noopener">Lab ↗ · ${online}</a>
+ <nav><button id="vi" lang="vi" aria-pressed="${!en}">VI</button><button id="en" lang="en" aria-pressed="${en}">EN</button></nav>
+ <button id="reset">↺ ${T('Đặt lại','Reset')}</button>
+ <a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')} · ${online} ↗</a></header>
+ 
+<main>
+ <div class="intro"><div class="kicker">${title}</div>
+ <h1>${T('Cùng một tín hiệu vào, tụ ở đầu ra lớn hơn thì điện áp OUT tăng nhanh hay chậm hơn?','With the same input, does OUT rise faster or slower with a larger capacitor?')}</h1></div>
+ <div class="grid hero">
+ <section class="card" id="schematic">
+ ${heading(1,T('Tụ nạp và xả qua đâu?','Where does the charge flow?'))}
+ <figure id="sch"></figure>
+ <div class="pair">${btn('charge','Xem tụ nạp','Show charging')}${btn('discharge','Xem tụ xả','Show discharging')}</div>
+ <p class="note" id="pathNote" role="status"></p></section>
+ <section class="card" id="first">
+ <div class="row"><button id="mainAction" class="primary"></button>${btn('quickMeasure','Đo khi OUT lên','Measure OUT rising')}</div>
+ <div id="heroPlot" class="trace"></div>
+ <div id="mainResult" class="callout" aria-live="polite"></div>
+ </section></div>
+ <div class="grid">
+ <section class="card" id="predict">
+ ${heading(2,T('OUT lên hay xuống chậm hơn?','Which edge takes longer?'))}
+ <p class="hint">${T('Cùng tụ 10 pF, đường nạp có điện trở 2 kΩ, đường xả 1 kΩ. Chọn dự đoán rồi so hai đường tại 2,5 V.','For the same 10 pF capacitor, charging uses 2 kΩ and discharging uses 1 kΩ. Predict, then compare the crossings at 2.5 V.')}</p>
+ <div class="pair">${btn('slowerUp','Lên chậm hơn','Rise is slower')}${btn('slowerDn','Xuống chậm hơn','Fall is slower')}${btn('equal','Như nhau','Same time')}</div>
+ <figure id="equiv"></figure>
+ <div id="predPlot" class="trace" hidden></div><p class="response" id="predResult" role="status"></p>
+ <p class="callout note">${T('Điện áp đầu ra (OUT) thay đổi vì tụ tải (CL) nhận hoặc nhả điện tích. CL là tổng điện dung mà đầu ra phải nạp và xả, kể cả dây nối và đầu vào các cổng tiếp theo.','The output voltage (OUT) changes as the load capacitor (CL) gains or loses charge. CL includes the wiring and the inputs of the gates driven by OUT.')}</p>
+ </section>
+ <section class="card" id="simulation">
+ ${heading(3,T('Tăng tụ khác tăng tần số thế nào?','More capacitance or higher frequency?'))}
+ <p class="hint">${T('Mỗi nút bắt đầu từ 10 pF, 1 MHz. So độ dốc từng cạnh và đếm số lần OUT lên trong 2 µs.','Each test starts at 10 pF, 1 MHz. Compare edge steepness and count rises in 2 µs.')}</p>
+ <div class="pair">${btn('doubleC','Tăng tụ gấp đôi','Double the capacitance')}${btn('doubleF','Cho tín hiệu lặp nhanh gấp đôi','Double the frequency')}</div>
+ <div class="trace" id="simPlot"></div>
+ <table id="simTable"><thead><tr><th>pF · MHz</th><th>${delayLabel(true)}</th><th>${delayLabel(false)}</th><th>${T('Mỗi chu kỳ','Per cycle')}</th><th>${T('Công suất','Power')}</th></tr></thead><tbody id="simRows"></tbody></table>
+ <p id="simResult" class="response" role="status"></p>
+ <p class="note">${T('<b>Năng lượng mỗi chu kỳ</b> cho biết một lần nạp–xả lấy bao nhiêu năng lượng từ nguồn. <b>Công suất trung bình</b> cho biết mỗi giây nguồn phải cung cấp bao nhiêu năng lượng.','<b>Energy per cycle</b> is what the supply delivers for one charge and discharge. <b>Average power</b> is the energy supplied per second.')}</p>
+ </section>
+ <section class="card" id="measurement">
+ ${heading(4,T('Độ trễ nằm ở đâu trên đồ thị?','Where is delay on the graph?'))}
+ <p class="hint">${T('Bấm “Đo khi OUT lên”, rồi nhìn khoảng giữa hai vạch. Đo tiếp cạnh xuống với cùng tụ 10 pF.','Press “Measure OUT rising” and read the shaded interval. Then measure the falling edge with the same 10 pF load.')}</p>
+ ${measureButtons('m')}<div class="trace" id="meterPlot"></div>
+ <p class="note" id="delayRule">${delayRule()}</p>
+ <p class="response" id="measured" role="status"></p>
+ <div id="record" class="stack"></div>
+ </section>
+ <section class="card" id="diagnose">
+ ${heading(5,T('Vì sao cả hai cạnh đều chậm đi?','Why did both edges slow down?'))}
+ <p class="hint">${T('Nguồn 5 V, tần số 1 MHz và hai điện trở giữ nguyên. Đo cả hai cạnh, so nét liền với nét đứt của mạch ban đầu rồi chọn nguyên nhân.','The 5 V supply, 1 MHz frequency and both resistances are unchanged. Measure both edges, compare the solid trace with the dashed reference and choose a cause.')}</p>
+ ${measureButtons('d')}<div class="trace" id="diagPlot"></div>
+ <div id="diagRead" class="note"></div>
+ <div class="row">${btn('heavier','Tụ tải lớn hơn','Larger load capacitor')}${btn('lighter','Tụ tải nhỏ hơn','Smaller load capacitor')}${btn('changedR','Chỉ tăng điện trở nạp','Only charging resistance rose')}</div>
+ <p class="response" id="diagResult" role="status"></p>
+ ${btn('restore','Khôi phục tải ban đầu','Restore original load')}${btn('repeatDiag','Thử lại sự cố','Repeat diagnosis')}
+ </section>
+ <section class="card" id="challenge">
+ ${heading(6,T('Chọn tụ lớn nhất cho mạch','Choose the largest suitable capacitor'))}
+ <p>${T('Mạch chạy ở 1 MHz. Chọn tụ lớn nhất để OUT lên đến 2,5 V trong tối đa 15 ns và công suất trung bình không quá 300 µW.','At 1 MHz, choose the largest capacitor that lets OUT rise to 2.5 V within 15 ns while keeping average power at or below 300 µW.')}</p>
+ <div class="pair">${[5,10,20].map(c=>btn('cap'+c,c+' pF',c+' pF')).join('')}</div>
+ <div id="limits" aria-live="polite"></div><p id="verdict" class="response" role="status"></p>
+ ${btn('retry','Làm lại','Try again')}
+ </section>
+ <section class="card"><h2>${T('Ứng dụng · Một cổng điều khiển nhiều đầu vào','Application · Driving several inputs')}</h2>
+ <p>${T('Một chân vi điều khiển phát xung đến nhiều IC. Mỗi đầu vào và đường mạch đều góp thêm điện dung. Khi nối thêm IC, hãy đo thời điểm OUT vượt nửa nguồn và kiểm tra công suất ở tần số làm việc.','A microcontroller pin clocks several ICs. Each input and trace adds capacitance. After adding a device, check the time to reach half the supply and the power at the operating frequency.')}</p>
+ <p class="callout">${T('Nếu cạnh lên quá chậm, có thể rút ngắn đường mạch hoặc dùng bộ đệm phù hợp. Giảm tần số giúp giảm công suất động nhưng không làm tụ nạp nhanh hơn qua cùng điện trở.','For a slow rising edge, shorten the trace or use a suitable buffer. Reducing frequency cuts dynamic power but does not charge the same capacitor faster through the same resistance.')}</p>
+ </section></div>
+ <details class="card" id="model"><summary>${T('Xem cách tính','Show the calculation')}</summary><div class="grid" id="math">
+ <section class="stack">
+ <h3>${T('Nạp và xả qua điện trở','Charging and discharging through resistance')}</h3>
+ <p>${T('Nguồn VDD = 5 V. Đầu vào (IN) là xung vuông lý tưởng, mỗi mức kéo dài nửa chu kỳ. PMOS dẫn tương đương Rp = 2 kΩ, NMOS dẫn tương đương Rn = 1 kΩ. Mũi tên chỉ chiều dòng quy ước khi điện áp đang thay đổi.','VDD = 5 V. The ideal square input (IN) spends half a cycle at each level. The PMOS has an on-resistance Rp = 2 kΩ and the NMOS Rn = 1 kΩ. Arrows show conventional current during the transient.')}</p>
+ <p>${T('Gọi V₀ là điện áp ngay trước mỗi cạnh. Tụ giữ nguyên điện áp tại lúc chuyển mức. Đồ thị bắt đầu ở chế độ lặp ổn định.','V₀ is the voltage just before each edge. Capacitor voltage is continuous at switching. The plots start in periodic steady state.')}</p>
+ <p class="blue">↑ OUT = VDD − (VDD − V₀) exp(−t / (Rp CL))<br>↓ OUT = V₀ exp(−t / (Rn CL))</p>
+ <p>${T('Đo từ lúc IN qua nửa nguồn đến khi OUT qua nửa nguồn. Khi tụ nạp và xả gần hết, với CL = 10 pF, ta có','Measure between the half-supply crossings of IN and OUT. For nearly complete swings with CL = 10 pF, the delays are')}</p>
+ <p class="good">tPLH ≈ ln(2) Rp CL ≈ 0,693 × 2 × 10 ns ≈ 13,86 ns<br>tPHL ≈ ln(2) Rn CL ≈ 0,693 × 1 × 10 ns ≈ 6,93 ns</p>
+ </section><section class="stack"><h3>${T('Năng lượng từ nguồn và công suất động','Supply energy and dynamic power')}</h3>
+ <p>${T('Mỗi chu kỳ có một lần nạp. Với biên độ gần đủ 0–5 V, nguồn cấp khoảng CL VDD². Một nửa năng lượng này tích trong tụ rồi tiêu tán khi xả, nửa kia tiêu tán trên đường nạp.','There is one charge per cycle. For a nearly full 0–5 V swing, the supply delivers about CL VDD². Half is stored and later dissipated during discharge. The rest is lost in the charging path.')}</p>
+ <p class="good">E ≈ CL VDD² = 10 pF × (5 V)² = 250 pJ<br>P ≈ E f = 250 pJ × 1 MHz = 250 µW</p>
+ <p>${T('Mô hình RC bậc nhất bỏ qua dòng rò và dòng xuyên dẫn. Chỉ tính phần công suất động do nạp và xả tụ tải. Các giá trị minh họa không đại diện cho một IC cụ thể.','This first-order RC model ignores leakage and short-circuit current. It estimates only load switching power. The values are illustrative and do not describe a specific IC.')}</p>
+ </section></div></details>
+</main><footer><span>EIW Electronics Lab · CMOS-07</span><a href="${lab}" target="_blank" rel="noopener">↗ Electronics Lab · ${online}</a></footer>`;
+ if(en){const el=$('math').querySelector('.good');el.innerHTML=el.innerHTML.replace(/(\d),(\d)/g,'$1.$2')}
+ $('model').open=!!expanded;
+ bind();update()
+}
+
+const mint='#68e3ba',amber='#ffca69',cyan='#63ccff',lilac='#cfb2ff',grey='#9eb3ce',white='#ecf4ff',grid='#2a3a50';
+const line=(d,col,w=2,dash='',extra='')=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash?'stroke-dasharray="'+dash+'"':''} ${extra}/>`;
+const label=(x,y,t,col=white,anchor='start',size=14)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${col}" style="font-size:${size}px">${t}</text>`;
+const dot=(x,y,col,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const svg=(w,h,info,content)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${info}">${content}</svg>`;
+function circuit(){
+ const up=s.charging,pc=up?mint:grey,nc=up?grey:mint,c=s.boost?20:10;
+ const route=up?'M161 34V54H145V102H161V147H295V200':'M295 200V147H161V192H145V240H161V261';
+ const arrow=(x,y,a)=>`<path d="M-6 -6L7 0L-6 6Z" transform="translate(${x} ${y})rotate(${a})" fill="${amber}"/>`;
+ const ground=(x)=>line(`M${x-15} 261h30m-24 6h18m-14 6h10`,grey,2.3);
+ const state=b=>b?T('Dẫn','On'):T('Ngắt','Off');
+ $('sch').innerHTML=svg(364,292,up?T('Tụ nạp qua PMOS','Charging through PMOS'):T('Tụ xả qua NMOS','Discharging through NMOS'),
+ line('M145 34h32M161 34V54H145V102H161V147',pc,2.7)+line('M161 147V192H145V240H161V261',nc,2.7)+
+ line('M161 147H295V200M272 200H318M272 212H318M295 212V261',mint,2.8)+ground(161)+ground(295)+
+ line('M27 147H77M77 78V216M77 78H114M77 216H132M132 57V99M132 195V237',cyan,2.4)+
+ `<circle cx="123" cy="78" r="8" fill="#0b121c" stroke="${cyan}" stroke-width="2.6"/>`+
+ line('M145 57V99',pc,4)+line('M145 195V237',nc,4)+
+ line(route,mint,4)+line(route,'#fff',2,'','class="moving"')+
+ dot(77,147,cyan)+dot(27,147,cyan)+dot(161,147,mint)+dot(295,147,mint)+
+ (up?arrow(225,147,0)+arrow(295,179,90):arrow(225,147,180)+arrow(295,179,-90))+
+ label(161,23,'VDD · 5 V',white,'middle',16)+label(19,132,'IN',cyan,'start',16)+label(19,171,up?'0 V':'5 V',cyan, 'start',16)+
+ label(188,72,'PMOS',white,'start',16)+label(188,94,state(up),pc,'start',16)+label(188,211,'NMOS',white,'start',16)+label(188,233,state(!up),nc,'start',16)+
+ label(295,133,'OUT '+(up?'↑':'↓'),amber,'middle',17)+label(316,183,'CL',white)+label(304,238,c+' pF',mint)+label(226,278,'GND',white,'middle')+
+ line('M161 261H295',grey,2));
+ $('pathNote').innerHTML=up?T('IN xuống 0 V. PMOS dẫn, dòng từ nguồn nạp tụ tải (CL) nên OUT tăng.','IN falls to 0 V. The PMOS turns on and the supply charges the load capacitor (CL), raising OUT.'):T('IN lên 5 V. NMOS dẫn, tụ tải (CL) xả qua NMOS xuống GND nên OUT giảm.','IN rises to 5 V. The NMOS turns on and discharges the load capacitor (CL) to ground, lowering OUT.');
+}
+function plot(id,m,rise,compare=false,measure=false,both=false){
+ const el=$(id),w=el.clientWidth;if(!w)return;
+ const mini=w<418,hero=id==='heroPlot',end=hero?80:60,L=mini?40:49,R=w-(mini?80:105),h=hero&&!mini?294:246;
+ const X=t=>L+(t+8)*(R-L)/(end+8),top=94,base=h-38,mid=(top+base)/2,Y=v=>base-(base-top)*v/VDD;
+ const delay=rise?m.up:m.down,mark=X(delay),zero=X(0),fsize=mini?12:14;
+ const tick=(x,y,t)=>label(x,y,t,grey,'middle',fsize);
+ let g='',front='';
+ const times=end===80?[0,20,40,60,80]:[0,15,30,45,60];
+ for(const t of times){g+=line(`M${X(t)} 19V${base}`,grid,1)+tick(X(t),base+17,t)}
+ g+=label(R,base+33,T('Thời gian (ns)','Time (ns)'),grey,'end',fsize);
+ for(const [y,v] of [[20,5],[57,0],[top,5],[mid,2.5],[base,0]]){
+  g+=line(`M${L} ${y}H${R}`,v===2.5?'#92805b':grid,v===2.5?1.4:1,v===2.5?'4 4':'');
+  g+=label(L-5,y+4,fmt(v)+' V',v===2.5?amber:grey,'end',fsize)
+ }
+ if(measure){
+  g+=`<rect x="${zero}" y="15" width="${mark-zero}" height="${base-15}" fill="${amber}" opacity=".14"/>`;
+  front+=line(`M${zero} 13V${base}M${mark} 13V${base}`,amber,1.6,'5 3','class="cursors"')+
+   dot(zero,38.5,amber,4)+label(zero-7,43,'IN 50%',amber,'end',fsize)+line(`M${zero} 76H${mark}`,amber,2)+label(mark+5,81,ns(delay),amber,'start',mini?13:15);
+ }
+ g+=line(`M${L} ${rise?20:57}H${zero}V${rise?57:20}H${R}`,cyan,2.6)+label(R+8,42,'IN '+(rise?'↓':'↑'),cyan,'start',14);
+ function curve(model,up,col,name,old,ny){
+  const y=t=>Y(t>=0?model.edge(up,t):model.edge(!up,model.half+t));
+  let d='M'+L+' '+y(-8);
+  for(let i=-31;i<=end*4;i++)d+='L'+X(i/4).toFixed(2)+' '+y(i/4).toFixed(3);
+  const t=up?model.up:model.down;
+  g+=line(d,col,old?2.5:3,old?'6 5':'','data-trace="'+(old?'reference':'current')+'"');
+  g+=line(`M${R} ${y(end)}L${R+6} ${ny}`,col,1.5);
+  if(name.includes('|')){
+   const a=name.split('|');
+   g+=label(R+9,ny-2,a[0],col,'start',fsize)+label(R+9,ny+14,a[1],col,'start',fsize)
+  }else g+=label(R+9,ny+5,name,col,'start',fsize);
+  front+=dot(X(t),mid,col,4.2);
+  if(measure&&!old)front+=label(mark+9,mid+(rise?18:-9),'OUT 50%',mint,'start',fsize)
+ }
+ if(compare)curve(rc(),rise,lilac,id==='diagPlot'?T('Ban đầu','Original'):'OUT 10 pF',true,rise?top+2:base-2);
+ if(both)curve(m,false,lilac,'OUT ↓',true,base-7);
+ const name=both?'OUT ↑':id==='diagPlot'&&compare?T('Đang thử','Test'):'OUT '+m.c+' pF';
+ curve(m,rise,mint,name,false,compare?(rise?top+36:base-36):rise?top+9:base-9);
+ if(both)g+=label(R,78,T('IN ↑ cho OUT ↓','IN ↑ for OUT ↓'),lilac,'end',13)+line(`M${L} 57H${zero}V20H${R}`,lilac,2,'5 6')+label(R+8,22,'IN ↑',lilac);
+ el.innerHTML=svg(w,h,T('Điện áp vào và ra theo thời gian','Input and output voltage versus time')+' · '+name+' · '+ns(delay),g+front);
+}
+function cycles(m){
+ const el=$('simPlot'),w=el.clientWidth;if(!w)return;
+ const L=36,R=w-14,X=t=>L+t*(R-L)/2000;
+ let g='';
+ for(let i=0;i<=4;i++)g+=line(`M${X(i*500)} 27V180`,grid,1)+label(X(i*500),197,fmt(i/2),grey,'middle',12);
+ [rc(),m].forEach((o,i)=>{
+  const y=29+i*94,Y=v=>y+55-11*v,col=i?mint:lilac;
+  g+=label(L,y-9,(i?T('Thử','Test'):T('Gốc','Base'))+' · OUT · '+o.c+' pF · '+o.f+' MHz',col,'start',13)+
+  label(R,y-9,2*o.f+T(' lần nạp',' charges'),col,'end',12);
+  for(let v of [0,5])g+=label(L-5,Y(v)+4,v+' V',grey,'end',12)+line(`M${L} ${Y(v)}H${R}`,grid,1);
+  let d='M'+L+' '+Y(o.low);
+  for(let t=1;t<=2000;t++)d+='L'+X(t).toFixed(2)+' '+Y(o.wave(t)).toFixed(2);
+  g+=line(d,col,2.3);
+ });
+ el.innerHTML=svg(w,221,T('Hai dạng sóng OUT trong 2 µs','Two OUT waveforms over 2 µs'),g+label(R,215,T('Thời gian (µs)','Time (µs)'),grey,'end',13));
+}
+
+function equivalent(){
+ const row=(y,up)=>{
+  const col=up?mint:lilac;
+  return label(18,y-25,up?T('Nạp qua PMOS','Charge via PMOS'):T('Xả qua NMOS','Discharge via NMOS'),col,'start',15)+
+  label(18,y+6,up?'5 V':'0 V')+dot(57,y,col)+
+  line(`M57 ${y}H104l5 -9 10 18 10 -18 10 18 10 -18 10 18 5 -9H260v16m-16 0h32m-32 9h32m-16 0v14m-12 0h24m-20 5h16m-11 5h6`,col,2.3)+
+  label(135,y+32,up?'2 kΩ':'1 kΩ',white,'middle',15)+label(260,y-11,'OUT',amber,'middle')+dot(260,y,amber)+label(283,y+26,'10 pF',white)+
+  `<path d="M-7 -6L6 0L-7 6Z" transform="translate(206 ${y})rotate(${up?0:180})" fill="${amber}"/>`
+ };
+ $('equiv').innerHTML=svg(342,222,T('Hai mạch tương đương khi nạp và xả','Equivalent charging and discharging circuits'),row(48,true)+row(157,false))
+}
+
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const choose=(list,choice)=>list.forEach(id=>press(id,choice===id));
+function hero(){
+ const m=rc(s.boost?20:10),up=s.charging;
+ press('charge',up);press('discharge',!up);
+ $('mainAction').textContent=s.boost?T('Thử lại với 10 pF','Retry with 10 pF'):T('Tăng tụ từ 10 pF lên 20 pF','Increase from 10 pF to 20 pF');
+ $('quickMeasure').hidden=!s.boost;
+ $('quickMeasure').textContent=up?T('Đo khi OUT lên','Measure OUT rising'):T('Đo khi OUT xuống','Measure OUT falling');
+ press('quickMeasure',s.quick);
+ const delay=up?m.up:m.down,old=up?rc().up:rc().down;
+ let msg=up?T('Khi đầu vào (IN) xuống 0 V, điện áp đầu ra (OUT) tăng. Bấm tăng tụ rồi so sánh lúc hai đường OUT cắt mức 2,5 V.','When the input (IN) falls to 0 V, the output voltage (OUT) rises. Increase the capacitance and compare where the two OUT traces cross 2.5 V.'):T('Khi IN lên 5 V, tụ xả qua NMOS. OUT giảm dần về 0 V.','When IN rises to 5 V, the capacitor discharges through the NMOS and OUT falls toward 0 V.');
+ if(s.boost)msg=`<b style="color:${lilac}">10 pF · ${ns(old)}</b> → <b class="good">20 pF · ${ns(delay)}</b><br>`+
+ (up?T('Tụ 20 pF cần nhận nhiều điện tích hơn để đạt cùng điện áp. Với cùng đường nạp, OUT mất nhiều thời gian hơn để lên đến 2,5 V.','The 20 pF capacitor needs more charge to reach the same voltage. With the same charging path, OUT takes longer to reach 2.5 V.'):T('Tụ lớn hơn phải nhả nhiều điện tích hơn nên OUT xuống chậm hơn.','A larger capacitor has more charge to release, so OUT falls more slowly.'));
+ $('mainResult').innerHTML=(s.quick?`<b class="warn">${ns(delay)}</b> · ${delayRule()}<br>`:'')+msg;
+ circuit();plot('heroPlot',m,up,s.boost,s.quick)
+}
+function prediction(){
+ choose(['slowerUp','slowerDn','equal'],s.pred);
+ $('equiv').hidden=!!s.pred;if(!s.pred)equivalent();
+ $('predPlot').hidden=!s.pred;
+ if(s.pred)plot('predPlot',rc(),true,false,false,true);
+ $('predResult').innerHTML=!s.pred?'':(s.pred==='slowerUp'?T('Đúng. ','Correct. '):T('Xem lại hai chấm ở 2,5 V. ','Check the two dots at 2.5 V. '))+
+ T('Trong mạch này, cùng một tụ, đường nạp có điện trở lớn hơn nên OUT lên chậm hơn.','In this circuit the same capacitor charges through a higher resistance, so OUT rises more slowly.')+
+ ' <b>↑ '+ns(rc().up)+' · ↓ '+ns(rc().down)+'</b>'
+}
+const trial=()=>s.mode==='doubleC'?rc(20):s.mode==='doubleF'?rc(10,2):rc();
+function simulate(){
+ choose(['doubleC','doubleF'],s.mode);
+ const m=trial();
+ cycles(m);
+ $('simRows').innerHTML=(s.mode==='base'?[rc()]:[rc(),m]).map(o=>`<tr><td>${o.c} · ${o.f}</td><td>${ns(o.up)}</td><td>${ns(o.down)}</td><td>${o.E} pJ</td><td>${watts(o.P)}</td></tr>`).join('');
+ $('simResult').textContent=s.mode==='base'?'':s.mode==='doubleC'?T('Vẫn 2 lần nạp. Tụ lớn gấp đôi cần gấp đôi điện tích. Cả hai cạnh chậm hơn và năng lượng mỗi chu kỳ tăng gấp đôi.','Still 2 charges. Twice the capacitance needs twice the charge. Both edges slow down and energy per cycle doubles.'):T('Từ 2 lên 4 lần nạp. Mỗi lần vẫn cần 250 pJ nên công suất tăng gấp đôi. Tụ và điện trở giữ nguyên, độ trễ gần như không đổi.','The count goes from 2 to 4 charges. Each still takes 250 pJ, so power doubles. The same capacitance and resistances give nearly unchanged delays.')
+}
+function measure(){
+ const up=s.meter!=='mDn',m=rc();
+ choose(['mUp','mDn'],s.meter);plot('meterPlot',m,up,false,!!s.meter);
+ $('record').innerHTML=['mUp','mDn'].map((k,i)=>`<div class="metric"><span>${i?'IN ↑ · OUT ↓':'IN ↓ · OUT ↑'}</span><b class="good">${s.history.includes(k)?ns(i?m.down:m.up):'—'}</b></div>`).join('')+(s.history.length===2?`<p class="hint">${T('Cùng mốc 2,5 V, cạnh lên cần gấp đôi thời gian vì điện trở nạp gấp đôi điện trở xả.','At the same 2.5 V threshold, the rise takes twice as long because the charging resistance is twice as large.')}</p>`:'');
+ $('measured').innerHTML=s.meter?delayLabel(up)+' = <b class="warn">'+ns(up?m.up:m.down)+'</b>':'';
+}
+function diagnose(){
+ const m=rc(s.restored?10:20),base=rc(),up=s.fault!=='dDn';
+ plot('diagPlot',m,up,!s.restored,!!s.fault);
+ choose(['dUp','dDn'],s.fault);
+ $('diagRead').innerHTML=['dUp','dDn'].map((k,i)=>`<div>${delayLabel(!i)} · ${s.checks.includes(k)?ns(i?base.down:base.up)+' → <b class="good">'+ns(i?m.down:m.up)+'</b>':'—'}</div>`).join('');
+ for(const k of ['heavier','lighter','changedR']){$(k).disabled=s.checks.length<2||s.restored;press(k,s.cause===k)}
+ $('restore').hidden=s.restored;$('restore').disabled=!s.cause;
+ $('repeatDiag').hidden=!s.restored;
+ $('diagResult').innerHTML=s.restored?T('Đã trả về 10 pF. Hai cạnh lại qua 2,5 V đúng lúc như ban đầu.','Back to 10 pF. Both edges now cross 2.5 V at the original times.'):
+ s.cause?(s.cause==='heavier'?T('Đúng. ','Correct. '):T('Chưa đúng. ','Not quite. '))+T('Cả hai chấm đo đều dịch sang phải so với mạch gốc. Cả hai độ trễ tăng gấp đôi vì tụ tăng từ 10 lên 20 pF. Nếu chỉ tăng điện trở nạp, cạnh xuống hầu như giữ nguyên.','Both crossings move right compared with the original circuit. Both delays double as the load rises from 10 to 20 pF. Increasing only the charging resistance would barely affect the falling edge.'):
+ s.checks.length===2?T('Cả hai cạnh cắt mức 2,5 V muộn hơn. Chọn nguyên nhân.','Both crossings are later. Choose a cause.'):s.checks.length===1?T('Đo thêm cạnh còn lại để chọn nguyên nhân.','Measure the other edge to choose a cause.'):''
+}
+function challenge(){
+ choose(['cap5','cap10','cap20'],'cap'+s.pick);
+ const m=rc(s.pick||10),pass=o=>o.up<=15&&o.P<=300,best=[20,10,5].find(c=>pass(rc(c)));
+ const row=(name,num,ok)=>`<div class="metric"><span>${name}</span><b class="${s.pick?(ok?'good':'bad'):'mute'}">${s.pick?num+' · '+(ok?T('✓ Đạt','✓ Pass'):T('✗ Vượt','✗ Over')):'—'}</b></div>`;
+ $('limits').innerHTML=row(T('Thời gian lên đến 2,5 V','Time to 2.5 V'),ns(m.up),m.up<=15)+row(T('Công suất trung bình','Average power'),watts(m.P),m.P<=300);
+ $('verdict').textContent=!s.pick?'':s.pick===best?T('Đúng. Đây là tụ lớn nhất đạt cả hai giới hạn. Tụ 20 pF vượt cả hai.','Correct. This is the largest capacitor that meets both limits. The 20 pF option exceeds both.'):pass(m)?T('Đạt cả hai. Thử tụ lớn hơn xem còn đạt không.','Both pass. Try a larger capacitor.'):T('Cả hai đều vượt giới hạn. Thử tụ nhỏ hơn.','Over both limits. Try a smaller capacitor.')
+}
+function update(){hero();prediction();simulate();measure();diagnose();challenge()}
+function bind(){
+ const on=(id,fn)=>$(id).onclick=fn;
+ for(const id of ['vi','en'])on(id,()=>{
+  const anchor=[...document.querySelectorAll('main section,details')].find(el=>el.getBoundingClientRect().bottom>120);
+  const y=anchor?.getBoundingClientRect().top;
+  en=id==='en';try{localStorage.setItem('eiw-lang',id)}catch{}
+  try{history.replaceState(null,'','#'+id)}catch{}
+  layout();if(anchor?.id&&$(anchor.id))window.scrollBy(0,$(anchor.id).getBoundingClientRect().top-y);
+  $(id).focus({preventScroll:true})
+ });
+ on('reset',()=>{s=fresh();layout();$('model').open=false;window.scrollTo(0,0)});
+ on('mainAction',()=>{s.boost=!s.boost;s.charging=true;s.quick=false;hero()});
+ on('quickMeasure',()=>{s.quick=true;hero()});
+ for(const id of ['charge','discharge'])on(id,()=>{s.charging=id==='charge';s.quick=false;hero()});
+ for(const id of ['slowerUp','slowerDn','equal'])on(id,()=>{s.pred=id;prediction()});
+ for(const id of ['doubleC','doubleF'])on(id,()=>{s.mode=id;simulate()});
+ for(const id of ['mUp','mDn'])on(id,()=>{s.meter=id;if(!s.history.includes(id))s.history.push(id);measure()});
+ for(const id of ['dUp','dDn'])on(id,()=>{s.fault=id;if(!s.checks.includes(id))s.checks.push(id);diagnose()});
+ for(const id of ['heavier','lighter','changedR'])on(id,()=>{s.cause=id;diagnose()});
+ on('restore',()=>{s.restored=true;diagnose()});
+ on('repeatDiag',()=>{Object.assign(s,{restored:false,cause:'',checks:[],fault:null});diagnose()});
+ for(const c of [5,10,20])on('cap'+c,()=>{s.pick=c;challenge()});
+ on('retry',()=>{s.pick=0;challenge()})
+}
+window.addEventListener('hashchange',()=>{if(/^#(vi|en)$/.test(location.hash)){en=location.hash==='#en';layout()}});
+window.addEventListener('resize',update);
+layout();
+</script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMOS-02 · Cổng đảo CMOS | EIW Electronics Lab</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#0e141e;--panel:#192333;--dark:#0b121c;--line:#314156;--mute:#afc0d5;--ink:#e7f0fc;--blue:#63ccff;--green:#68e3ba;--gold:#ffca69;--red:#ff988d}
+body{margin:auto;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;max-width:1440px;padding:0 clamp(10px,2vw,32px) 24px}
+button,select,input{font:inherit;color:inherit;min-height:39px;border:1px solid #465b75;border-radius:8px;background:#101b2b;padding:5px 11px;max-width:100%}
+button,select,summary{cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover,a:hover{color:white;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#163e58;color:#9de5ff;border-color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+button.primary{background:#79d7ff;color:#07243a;border-color:#79d7ff}
+button.primary:hover:not(:disabled){background:#b9eaff;color:#07243a}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,nav,.row,.spread,.pair,.pins,footer{display:flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--line);font-size:14px}
+header small,.idx{font:700 13px Consolas,monospace;letter-spacing:.05em;color:var(--blue)}
+.idx{margin-right:8px}.logo{border-radius:7px;background:#1552a3;color:white;font-weight:800;letter-spacing:.06em;padding:6px 9px}
+.push{margin-left:auto}
+nav{gap:4px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,2.05vw,31px);line-height:1.2;letter-spacing:-.025em}
+h2,h3,summary{font-size:16px;font-weight:650}
+h2,summary,.good{color:var(--green)}
+.mute,small,footer{color:var(--mute)}
+.warn{color:var(--gold)}
+.bad{color:var(--red)}
+.blue{color:var(--blue)}
+.row,footer,.spread{flex-wrap:wrap}
+.spread{justify-content:space-between}
+main,.stack{display:grid;gap:12px;min-width:0}
+main{margin-top:14px}
+.intro{display:grid;gap:5px}
+.kicker{color:var(--blue);font-weight:650;font-size:15px}
+.card,.branch,.meter{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px}
+.note{font-size:14px;line-height:1.45}
+figure{background-color:var(--dark);background-image:radial-gradient(#273646 0.8px,transparent 1px);background-size:16px 16px;flex:1;display:grid;place-items:center;border-block:1px solid var(--line)}
+svg .wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .moving{stroke-dasharray:3 15;animation:down 1s linear infinite;stroke:#d1ffeb;stroke-linecap:round;stroke-width:3.5;fill:none}
+@keyframes down{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){svg .moving{animation:none}}
+.lcd{display:grid;background:#09191d;color:#a0f5cf;border:1px solid #326861;border-radius:10px;padding:10px 14px;box-shadow:inset 0 3px 14px #0004}
+.lcd span{font-size:13px;letter-spacing:.07em;font-weight:600}
+.lcd output{font:600 clamp(32px,3vw,46px)/1.24 Consolas,monospace;text-align:right;letter-spacing:.02em}
+.pins{gap:5px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:50%;font:bold 16px Arial;margin-right:4px}
+.plus{background:#8c2531;border-color:#ff9395}
+.minus{background:#030811;border-color:#b4ccdf}
+details{font-size:14px}
+summary{color:var(--blue)}
+ 
+.bench{display:grid;grid-template-columns:minmax(400px,1.82fr) minmax(248px,1fr) minmax(272px,1.05fr);gap:12px;align-items:stretch}
+#circuit{padding:0;overflow:hidden;display:flex;flex-direction:column}
+#circuit .spread{padding:10px 13px}
+.badge{color:var(--blue);font-weight:600;font-size:14px}
+.drawing{position:relative;width:100%;max-width:600px;aspect-ratio:480/350}
+#schematic,svg.board{display:block;width:100%;height:100%}
+.board text{fill:var(--ink);font:600 18px "Segoe UI",sans-serif}
+.board .status{font-size:16px;font-weight:750;letter-spacing:.02em}
+.board .pinName{font-size:16px}
+.board .prot{font-weight:800;font-family:Arial,sans-serif;font-size:16px;fill:white}
+.board .on{fill:var(--green)}
+.board .off{fill:var(--mute)}
+.board .err{fill:var(--red)}
+.board .vin{fill:var(--blue)}
+.board .vo{fill:var(--gold);font-weight:700}
+.board .moving{animation-duration:1.15s}
+#input{position:absolute;left:2%;top:50%;transform:translateY(-50%);display:grid;gap:4px;width:19.5%}
+#input button{padding:4px 1px;font-size:14px;line-height:1.2}
+#input button span{font-weight:400}
+#input button:disabled[aria-pressed=true]{opacity:1}
+#probeLine{text-align:center;padding:4px;font-size:14px;background:#152e42;color:#abe7ff}
+.stats{display:grid;grid-template-columns:.87fr 1.15fr 1fr;text-align:center;color:var(--mute);padding:10px 0;font-size:14px}
+.stats b{display:block;font-size:clamp(16px,1.4vw,20px);font-variant-numeric:tabular-nums}
+.stats div+div{border-left:1px solid #43546b}
+.stack{grid-template-rows:auto 1fr}
+#truth,#loads,.meter,.practice section{display:flex;flex-direction:column;gap:9px}
+#loads,.meter{justify-content:space-between}
+#loads button{text-align:left;padding:7px 10px}
+#loadValues{background:#101b2b;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px}
+#loadValues div{display:flex;justify-content:space-between;gap:6px}
+#loadValues div+div{margin-top:3px}
+#loadValues div b{white-space:nowrap}
+@media(max-width:359px){#circuit .badge{display:none}.board .prot{font-size:18px}}
+#loads .choice{display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;text-align:center}
+th{font-size:13px;color:var(--mute);padding:0 4px 4px}
+td{border-top:1px solid var(--line);padding:5px 0}
+td select{width:100%;min-width:95px}
+td:first-child{font-weight:600;font-size:14px;text-align:left}
+#truth button{flex:1}
+#truth .pair{gap:5px}
+#truth .pair button{white-space:nowrap;font-size:14px;padding:4px 6px}
+#truth .pair button:first-child{flex:2}
+#truthMsg:empty,#challengeMsg:empty,#faultMsg:empty{display:none}
+.meter .pair button,.readings button{flex:1;padding:6px 3px;font-size:14px}
+.meter .pair{gap:5px}
+.meter .lcd{gap:5px}
+.lcd output{font-size:clamp(32px,3vw,44px)}
+.pins{gap:5px 7px}
+.pins span{white-space:nowrap}
+#guide,#meterHelp{color:var(--mute);font-size:14px}
+#guide{border-top:1px solid var(--line);padding-top:9px}
+#meterHelp{min-height:61px}
+#insight{padding:11px 15px;border-left:4px solid var(--gold);border-radius:4px 10px 10px 4px;background:#232b36}
+#connection{color:var(--gold)}
+.practice{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.practice .row select{min-width:0;flex:auto}
+.readings{display:flex;gap:6px;flex-wrap:wrap}
+.readings button span{display:block;font-size:15px;color:var(--blue)}
+#faultMsg,#challengeMsg,#truthMsg{font-size:14px}
+details p{margin-top:6px}
+footer{justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:14px}
+[hidden]{display:none!important}
+main>*{min-width:0}
+button[aria-pressed=true]{color:#a4e6ff}
+#practiceLink{font-size:14px;display:none}
+@media(min-width:1020px) and (max-height:830px){
+ main{margin-top:8px;gap:9px}
+ .bench,.practice,.stack{gap:9px}
+ #circuit .spread{padding:8px 11px}
+ .card{padding:11px}
+ h1{font-size:24px}
+ .drawing{max-width:515px}
+ #truth,#loads,.meter{gap:6px}
+ #loads button,td select,#truth button{min-height:35px;padding-top:4px;padding-bottom:4px}
+ td{padding:3px 0}
+ .stats{padding:6px 0}
+ .intro{gap:1px}
+}
+@media(max-width:1019px){
+ .bench{grid-template-columns:1.5fr 1fr}
+ .meter{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+ .meter h2{grid-column:1/-1}
+ .meter .lcd{grid-area:2/2/4/3}
+ #meterHelp{min-height:0}
+ .practice .row select{flex-basis:100%}
+ .stack{grid-template-rows:auto auto}
+ #practiceLink{display:block}
+}
+@media(max-width:1190px){#input button span{display:none}} @media(max-width:740px){
+ .bench,.practice{grid-template-columns:1fr}
+ .meter{display:flex}
+ .intro p{font-size:14px}
+ main,.stack,.bench,.practice{gap:9px}
+ .card{padding:12px}
+ .drawing{max-width:525px}
+ #input button{min-height:40px}
+ #meterHelp{min-height:0}
+ main button,main select{min-height:42px}
+ .meter .pair button,.readings button{font-size:15px}
+ .stack{display:contents}
+ #truth{order:1}
+ #loads{order:2}
+ .meter{order:3}
+ .stats b{font-size:16px}
+ .stats{padding:6px 0;font-size:13px}
+ #probeLine{font-size:13px}
+ section{scroll-margin-top:4px}
+ #circuit .spread{padding:8px 10px}
+ #input button span{display:none}
+ #loadMirror{display:block}
+}
+@media(min-width:741px){#loadMirror{display:none}}
+@media(max-width:420px){
+ #input button{font-size:13px;min-height:36px}
+ #circuit .badge{font-size:13px}
+ #probeLine{font-size:12px}
+ #circuit h2{font-size:15px}
+ .board text{font-size:19px}
+ .board .status,.board .pinName{font-size:17px}
+}
+@media(max-width:520px){
+ html body>header{grid-template-columns:18% 21% 21% 6% 34%;grid-template-areas:"brand code home home home" "labs labs language language reset";column-gap:0;row-gap:5px}
+ html body>header .logo{font-size:13px;padding:6px 8px}
+ html body>header small{justify-self:start;font-size:12px}
+ html body>header #eiw-return{padding:0 8px;font-size:13px;gap:4px}
+ html body>header nav{justify-self:start}
+ html body>header button{font-size:13px;padding:4px 8px}
+ html body>header a.push{font-size:13px}
+}
+@media(max-width:359px){
+ html body>header #eiw-return{font-size:12px!important;gap:3px}
+ html body>header #eiw-return svg{width:15px}
+ html body>header a.push{font-size:12px}
+ html body>header small{font-size:11px;letter-spacing:0}
+ html body>header button{padding:4px 6px}
+ .branch .spread{gap:3px}
+ h3 small{font-size:13px}
+ .meter .pair button{padding:5px 4px}
+ .stats b{font-size:14px}
+}
+@media(min-width:1020px){.smallOnly{display:none}}
+</style>
+<style id="eiw-lab-home">
+@media screen{
+ html{scroll-padding-top:62px}
+ body>header{position:sticky;top:0;z-index:25;background:var(--bg,#0e141e);padding:6px 0;gap:10px}
+ body>header #eiw-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:10px;background:#00796e;color:white;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+ #eiw-return svg{width:19px;height:19px;flex:none}
+ body>header #eiw-return:is(:hover,:focus-visible){background:#005d55;outline:2px solid #79eed5;outline-offset:2px}
+ @media(max-width:780px){
+  html{scroll-padding-top:106px}
+  body>header{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand code home" "labs language reset";gap:5px 8px}
+  body>header .logo{grid-area:brand;justify-self:start}
+  body>header b{display:none}
+  body>header small{grid-area:code;text-align:center}
+  body>header #eiw-return{grid-area:home;justify-self:end}
+  body>header a.push{grid-area:labs;display:flex;align-items:center;margin:0;min-height:34px;white-space:nowrap}
+  body>header nav{grid-area:language;justify-self:center;flex-wrap:nowrap;gap:4px}
+  body>header #reset{grid-area:reset;justify-self:end}
+  body>header button{padding:4px 8px;min-height:34px}
+ }
+}
+@media print{#eiw-return{display:none}}
+</style>
+</head>
+<body>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),home='https://electro-industrial-works.github.io/EIW-Automation-Releases/';
+let en=false;
+try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
+if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+const T=(vi,eng)=>en?eng:vi, fmt=x=>String(+x.toFixed(2)).replace('.',en?'.':',').replace('-','−');
+const V=x=>fmt(x)+' V',mA=x=>fmt(x)+' mA';
+
+const rail=5,R=1000;
+const initial=()=>({live:false,vin:0,load:'none',mode:'p',fault:false,seen:[],cause:'',fixed:false,diagnosis:'',pred:['',''],graded:false,target:'',tested:false});
+let s=initial();
+// One conducting channel clamps OUT. The only open-channel case includes a pull-down.
+function solve(vin,load,fault=false){
+ const gp=vin-rail,gn=vin,pm=gp===-rail&&!fault,nm=gn===rail;
+ if(!pm&&!nm&&load==='none')throw Error('OUT floating');
+ const out=pm?rail:nm?0:load==='down'?0:rail;
+ const vr=load==='down'?out:load==='up'?rail-out:0;
+ return {vin,load,fault,gp,gn,pm,nm,out,vr,i:1000*vr/R};
+}
+function measures(b){
+ return {vin:['VIN','GND',b.vin,'VIN'],out:['OUT','GND',b.out,'VOUT'],p:['Gₚ','Sₚ',b.gp,'VGS · PMOS'],n:['Gₙ','Sₙ',b.gn,'VGS · NMOS']};
+}
+const levels=x=>x===rail?'HIGH':'LOW';
+const loads=()=>[['none',T('Không tải','No load')],['down','OUT — 1 kΩ — GND'],['up','VDD — 1 kΩ — OUT']];
+function options(list,val){return list.map(([id,label])=>`<option value="${id}" ${id==val?'selected':''}>${label}</option>`).join('')}
+function heading(n,title){return `<h2><span class="idx">0${n}</span>${title}</h2>`}
+function layout(){
+ const expanded=$('model')?.open;
+ document.documentElement.lang=en?'en':'vi';
+ const title=T('Cổng đảo CMOS','CMOS inverter');
+ document.title='CMOS-02 · '+title+' | EIW Electronics Lab';
+ const online=T('trực tuyến','online'),lab=home+(en?'en/':'')+'electronics-lab/';
+ document.body.innerHTML=`<header><span class="logo">EIW</span><b>Electronics Lab</b><small>CMOS-02</small>
+ <a class="push" href="${lab}" target="_blank" rel="noopener">Lab ↗ · ${online}</a>
+ <nav><button id="vi" lang="vi" aria-pressed="${!en}">VI</button><button id="en" lang="en" aria-pressed="${en}">EN</button></nav>
+ <button id="reset">↺ ${T('Đặt lại','Reset')}</button>
+ <a id="eiw-return" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/${en?'en/':''}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>${T('Trang chủ','Home')} · ${online} ↗</a></header>
+ <main>
+ <div class="intro">
+ <div class="kicker">${title} · NOT</div>
+ <h1>${T('Vì sao OUT ở 5 V mà dòng nguồn vẫn có thể bằng 0 mA?','How can OUT be at 5 V while the supply current is 0 mA?')}</h1>
+ <p class="mute">${T('Hai Gate chung VIN, hai Drain chung VOUT. Hãy điền bảng dự đoán trước, rồi bấm LOW hoặc HIGH trên sơ đồ.','Both gates share VIN and both drains share VOUT. Predict the two outputs first, then press LOW or HIGH on the diagram.')}</p>
+ </div>
+ <div class="bench">
+ <section class="card" id="circuit">
+ <div class="spread">${heading(1,T('Thử cổng đảo','Try the inverter'))}<span class="badge" id="circuitLabel"></span><button id="practiceLink">${T('Dự đoán ↓','Predict ↓')}</button></div>
+ <figure><div class="drawing"><div id="schematic"></div>
+ <div id="input"><button id="low" aria-label="VIN LOW · 0 V">LOW<span> · 0 V</span></button><button id="high" aria-label="VIN HIGH · 5 V">HIGH<span> · 5 V</span></button></div>
+ </div></figure>
+ <div id="probeLine"></div>
+ <div class="stats" aria-live="polite"><div>VIN<b class="blue" id="vIn"></b></div><div>VOUT<b class="warn" id="vOut"></b></div><div>${T('I nguồn','Supply I')}<b class="good" id="supply"></b></div></div>
+ <div id="stateNote" class="note" style="padding:0 12px 11px;text-align:center"></div>
+ <div id="loadMirror" style="padding:0 10px 10px"><label class="row">${T('Tải','Load')} <select style="flex:1;min-width:0" id="mobileLoad">${options(loads(),s.load)}</select></label></div>
+ </section>
+ <div class="stack">
+ <section class="card" id="truth">
+ ${heading(2,T('Dự đoán bảng chân lý','Predict the truth table'))}
+ <table><thead><tr><th>VIN</th><th>${T('VOUT dự đoán','Predicted VOUT')}</th></tr></thead>
+ <tbody>${[0,5].map((v,i)=>`<tr><td>${levels(v)} · ${V(v)}</td><td><select id="pred${i}" aria-label="VOUT (VIN = ${V(v)})">${options([['','— ? —'],['0','LOW · 0 V'],['5','HIGH · 5 V']],s.pred[i])}</select></td></tr>`).join('')}</tbody></table>
+ <div class="pair"><button class="primary" id="grade">${T('Đối chiếu','Compare')}</button><button id="clear">${T('Xóa','Clear')}</button></div>
+ <div id="truthMsg" role="status"></div>
+ </section>
+ <section class="card" id="loads">
+ ${heading(3,T('Thay đổi tải','Change the load'))}
+ <div class="choice">${loads().map(([k,v])=>`<button id="${k}">${v}</button>`).join('')}</div>
+ <div id="loadValues" aria-live="polite"></div>
+ <p id="loadHelp" class="note mute"></p>
+ <button id="locateLoad" class="smallOnly">${T('Xem sơ đồ ↑','View circuit ↑')}</button>
+ </section>
+ </div>
+ <section class="card meter" id="meter">
+ ${heading(4,T('Đo kiểm · Vôn kế DC','Measure · DC voltmeter'))}
+ <div class="pair"><button id="mv">VIN</button><button id="mo">VOUT</button></div>
+ <div class="pair"><button id="mp">VGS · PMOS</button><button id="mn">VGS · NMOS</button></div>
+ <div class="lcd"><span id="displayMode"></span><output id="volts" aria-live="polite"></output></div>
+ <div class="pins" id="probes"></div>
+ <p id="meterHelp"></p>
+ <div id="guide"></div>
+ <button id="locate">${T('Xem hai que đo trên mạch ↑','Locate probes on circuit ↑')}</button>
+ </section>
+ </div>
+ <div id="insight" role="status"></div>
+ <div class="practice">
+ <section class="card" id="trouble">
+ <div class="spread">${heading(5,T('Chẩn đoán · OUT không lên HIGH','Diagnose · OUT stays low'))}<button id="inject">${T('Tạo lỗi','Inject fault')}</button></div>
+ <p class="note mute">${T('Tạo lỗi với lệnh LOW và R kéo xuống 1 kΩ. Bấm ba phép đo, tìm linh kiện hỏng rồi sửa. R được giữ nguyên khi sửa.','Inject a fault at LOW with a 1 kΩ pull-down. Take all three readings, diagnose and repair. The resistor stays connected.')}</p>
+ <div class="readings">${[['vin','VIN'],['p','VGS · PMOS'],['out','VOUT']].map(([k,v])=>`<button id="read${k}">${v}<span id="val${k}">—</span></button>`).join('')}</div>
+ <div class="row"><select id="cause" aria-label="${T('Chọn nguyên nhân','Select the cause')}">${options([['',T('Chọn nguyên nhân','Select the cause')],['input',T('VIN bị giữ ở HIGH','VIN stuck HIGH')],['pm',T('Kênh PMOS hở mạch','Open PMOS channel')],['r',T('Điện trở kéo xuống bị đứt','Open pull-down resistor')]],s.cause)}</select><button id="fix">${T('Sửa và đo lại','Repair and retest')}</button></div>
+ <p id="faultMsg" role="status"></p>
+ </section>
+ <section class="card" id="challenge">
+ ${heading(6,T('Thử thách · Chọn vị trí tải','Challenge · Place the load'))}
+ <p>${T('Một ngõ ra phải hút dòng khi ở mức thấp. Chọn cách mắc để nguồn cấp <b>5 mA khi OUT LOW</b> và <b>0 mA khi OUT HIGH</b>.','An output needs to sink current when low. Choose a load so the supply delivers <b>5 mA at OUT LOW</b> and <b>0 mA at OUT HIGH</b>.')}</p>
+ <div class="row"><select id="target" aria-label="${T('Cấu hình thử thách','Challenge configuration')}">${options([['',T('Chọn cách mắc','Select wiring')],...loads()],s.target)}</select>
+ <button class="primary" id="check">${T('Kiểm tra','Check')}</button><button id="again">${T('Làm lại','Retry')}</button></div>
+ <p id="challengeMsg" role="status"></p>
+ </section></div>
+ <details class="card" id="model" ${expanded?'open':''}><summary>${T('Ghi nhớ và giới hạn mô hình','Key points and model limits')}</summary>
+ <p>${T('G là Gate, D là Drain, S là Source. Thân mỗi transistor nối với S. VGS = VG − VS. Chân S của PMOS ở 5 V, của NMOS ở 0 V. Vòng tròn tại Gate phân biệt PMOS.','G is gate, D is drain and S is source. Each body is tied to S. VGS = VG − VS. The PMOS source is at 5 V and the NMOS source at 0 V. The gate bubble identifies the PMOS.')}</p>
+ <p>${T('Kênh dẫn được coi là dây nối (0 Ω), kênh ngắt là mạch hở. Chỉ xét LOW và HIGH ở trạng thái xác lập. Bỏ qua dòng rò, điện dung, điện trở khi dẫn và quá trình chuyển mức. Vôn kế lý tưởng không lấy dòng. Mũi tên chỉ dòng điện quy ước.','An on channel is a wire (0 Ω) and an off channel is an open circuit. Only steady LOW and HIGH are modeled. Leakage, capacitance, on-resistance and switching transients are ignored. The ideal meter draws no current. Arrows indicate conventional current.')}</p>
+ <p>${T('Ví dụ với 1 kΩ kéo xuống và VIN LOW, I = (5 − 0) V / 1 kΩ = 5 mA. Không tải, OUT nối VDD nhưng không có đường kín về GND. Đặc tuyến truyền đạt và biên chống nhiễu thuộc CMOS-03.','Example with a 1 kΩ pull-down and LOW input, I = (5 − 0) V / 1 kΩ = 5 mA. Unloaded, OUT is tied to VDD without a return path to ground. CMOS-03 covers the transfer curve and noise margins.')}</p>
+ </details></main>
+ <footer><span>EIW Electronics Lab · EIW-EDU-01 / CMOS-02</span><span>${T('Bản xem trước · Dùng được ngoại tuyến','Preview · Works offline')}</span></footer>`;
+ bind();update();
+}
+
+function draw(b){
+ const {pm,nm,vin,out,i,load,fault}=b,run=s.live,down=load==='down',up=load==='up',flow=run&&i>0;
+ const bright='#68e3ba',dark='#a8bacf',gate='#63ccff',gold='#ffca69';
+ const wire=(path,color,width=2.8)=>`<path d="${path}" class="wire" stroke="${color}" stroke-width="${width}"/>`;
+ const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`;
+ const label=(x,y,txt,cls='',anchor='start')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${txt}</text>`;
+ const green=on=>run&&on?bright:dark;
+ const pPath='M239 30V69H207V127H239V175',nPath='M239 175V223H207V281H239V320';
+ const pWire=fault?'M239 30V69H207V87M207 109V127H239V175':pPath;
+ const zig='l-10 5 20 9-20 9 20 10-20 9 20 9-10 5';
+ const rPath=down?'M409 175V220'+zig+'V320H239':up?'M239 30H409V74'+zig+'V175':'';
+ function mosText(p){
+  const on=p?pm:nm,cy=p?63:287;
+  const status=!run?T('CHỜ','READY'):on?T('DẪN','ON'):T('NGẮT','OFF');
+  return label(63,cy-8,p?'PMOS':'NMOS','','middle')+label(63,cy+14,status,'status '+(run&&on?'on':p&&fault?'err':'off'),'middle');
+ }
+ const coords={'Gₚ':[150,98,-23,0],'Sₚ':[239,51,24,0],'Gₙ':[150,252,-23,0],'Sₙ':[239,300,24,0],VIN:[150,175,23,0],OUT:[325,175,0,23],GND:[239,320,24,0]};
+ function probe(key,plus){
+  const [x,y,dx,dy]=coords[key],c=plus?'#ff9d9f':'#c5d5e6';
+  return `<g data-probe="${plus?'red':'black'}" data-node="${key}" transform="translate(${x} ${y})">
+  <circle r="7.5" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M${dx/3} ${dy/3}L${dx} ${dy}" stroke="${c}" stroke-width="2.5"/>
+  <circle cx="${dx}" cy="${dy}" r="11" fill="${plus?'#ac2539':'#050811'}" stroke="${c}" stroke-width="2"/>
+  ${label(dx,dy+5.6,plus?'+':'−','prot','middle')}</g>`;
+ }
+ const [red,black,reading,quantity]=measures(b)[s.mode];
+ const stream=down?pPath+'H409'+rPath.slice(8):rPath+'H239'+nPath.slice(8);
+ const arrow=(x,y,rot)=>`<path class="arrow" d="M-7 -5L0 6 7 -5Z" fill="#a8ffde" stroke="#0b121c" stroke-width=".7" transform="translate(${x} ${y}) rotate(${rot})"/>`;
+ const current=flow?`<g id="current"><path d="${stream}" class="moving"/>${arrow(207,down?98:252,0)}${arrow(284,175,down?-90:90)}${arrow(409,down?199:151,0)}${label(397,down?214:141,mA(i),'on','end')}</g>`:'';
+ const status=run?(pm?T('PMOS dẫn','PMOS on'):nm?T('NMOS dẫn','NMOS on'):T('Hai kênh hở','Both channels open')):'';
+ $('schematic').innerHTML=`<svg class="board" viewBox="0 0 480 350" role="img" aria-label="${T('Cổng đảo CMOS','CMOS inverter')} · ${status} · ${loads().find(x=>x[0]===load)[1]} · (+) ${red} (−) ${black}">
+ ${wire('M223 30H255M222 320H256M228 326H250M234 332H244',dark)}
+ ${wire(pWire,green(pm))}${wire(nPath,green(nm))}
+ ${wire(fault?'M207 69V87M207 109V127':'M207 69V127',green(pm),5)}
+ ${wire('M207 223V281',green(nm),5)}
+ ${fault?`<g stroke="#ff988d" stroke-width="2" fill="#0b121c"><circle cx="207" cy="87" r="4"/><circle cx="207" cy="109" r="4"/></g>`:''}
+ ${wire('M102 175H150M173 98H150V252H191M191 69V127M191 223V281',gate,3)}
+ <circle cx="182" cy="98" r="8.5" fill="#0b121c" stroke="${gate}" stroke-width="3"/>
+ ${wire('M239 175H409',flow?bright:gold,3)}
+ ${dot(150,175,gate)}${dot(239,175,gold)}${dot(325,175,gold)}${dot(409,175,gold)}
+ ${rPath?`<g id="resistor" data-load="${load}">${wire(rPath,flow?bright:dark)}${dot(239,down?320:30,flow?bright:dark)}${label(386,down?247:94,'R','', 'end')}${label(386,down?269:116,'1 kΩ','', 'end')}</g>`:''}
+ ${mosText(true)}${mosText(false)}
+ ${label(205,36,'VDD · 5 V','','end')}${label(207,326,'GND','','end')}
+ ${label(128,161,'VIN','vin','middle')}${label(159,86,'G','vin pinName')}${label(159,276,'G','vin pinName')}
+ ${label(252,81,'S','pinName')}${label(252,134,'D','pinName')}${label(252,229,'D','pinName')}${label(252,282,'S','pinName')}
+ ${label(304,158,'VOUT','vo','middle')}
+ ${current}${probe(red,true)}${probe(black,false)}
+ </svg>`;
+ $('probeLine').innerHTML=`⊕ ${red} &nbsp; ⊖ ${black} &nbsp; · &nbsp; ${quantity} = ${run?V(reading):'—'}`;
+ $('vIn').textContent=run?levels(vin)+' · '+V(vin):'—';
+ $('vOut').textContent=run?levels(out)+' · '+V(out):'—';
+ $('supply').textContent=run?mA(i):'—';
+ $('circuitLabel').textContent=fault?T('Đang có lỗi','Fault active'):T('VDD = 5 V','VDD = 5 V');
+ $('stateNote').innerHTML=run?`<b class="warn">${pm?'OUT ↔ VDD':nm?'OUT ↔ GND':'OUT — R — GND'}</b> · ${flow?T('Có dòng qua tải','Load current flows'):T('Không có dòng tải','No load current')}`:T('Chọn LOW hoặc HIGH để chạy mạch.','Press LOW or HIGH to run the circuit.');
+}
+function meter(b){
+ const [red,black,v,mode]=measures(b)[s.mode];
+ $('volts').textContent=s.live?v.toFixed(2).replace('-', '−').replace('.',en?'.':',')+' V':'— V';
+ $('displayMode').textContent=mode+'  ⎓';
+ $('probes').innerHTML=`<span><i class="pin plus">+</i> ${T('Đỏ','Red')} → <b>${red}</b></span><span><i class="pin minus">−</i> ${T('Đen','Black')} → <b>${black}</b></span>`;
+ const refs={vin:[b.vin,0],out:[b.out,0],p:[b.vin,rail],n:[b.vin,0]};
+ const [a,k]=refs[s.mode];
+ $('meterHelp').innerHTML=T('Số đo = V(đỏ) − V(đen).','Reading = V(red) − V(black).')+'<br>'+(s.live?`<b>${fmt(a)} − ${fmt(k)} = ${V(v)}</b>`:T('Chọn mức vào để bắt đầu.','Select an input level to start.'));
+ $('guide').textContent=!s.live?T('Thử LOW, đo VGS của PMOS rồi đo VOUT. Que đen đổi từ S của PMOS sang GND.','Try LOW, measure PMOS VGS, then VOUT. The black probe moves from PMOS source to GND.'):
+ s.fault?T('Đo VIN, VGS của PMOS và VOUT. Điện áp điều khiển có đúng như dự kiến không?','Measure VIN, PMOS VGS and VOUT. Is the gate drive as expected?'):
+ b.vin===0?T('Ở LOW, G thấp hơn S của PMOS 5 V nên VGS = −5 V. OUT cao hơn GND 5 V nên VOUT = +5 V.','At LOW, G is 5 V below the PMOS source, so VGS = −5 V. OUT is 5 V above GND, so VOUT = +5 V.'):
+ T('Ở HIGH, G và S của PMOS cùng ở 5 V. NMOS có VGS = +5 V nên nối OUT xuống GND.','At HIGH, PMOS G and S are both at 5 V. NMOS VGS is +5 V, connecting OUT to ground.');
+}
+function explain(b){
+ const {vin,load,vr,i,pm,nm}=b;
+ $('loadValues').innerHTML=`<div><span>${T('Điện áp trên R','Voltage across R')}</span><b>${!s.live||load==='none'?'—':V(vr)}</b></div><div><span>${T('Dòng từ VDD','Current from VDD')}</span><b class="good">${s.live?mA(i):'—'}</b></div>`;
+ $('loadHelp').textContent=!s.live?T('Chọn mức vào rồi đổi tải. Màu xanh lá chỉ kênh dẫn. Mũi tên chỉ xuất hiện khi có dòng.','Select VIN, then change the load. Green marks an on channel. Arrows appear only when current flows.'):
+ load==='none'?T('Vôn kế lý tưởng không lấy dòng. Không có đường kín từ VDD về GND.','The ideal meter draws no current. There is no closed path from VDD to ground.'):
+ (vr?T('Tải có đủ 5 V. ','The load sees 5 V. '):T('Hai đầu R cùng điện thế. ','Both ends of R are at the same voltage. '))+'I = '+V(vr)+' / 1 kΩ = '+mA(i)+'.';
+ const path=load==='down'?'VDD → PMOS → OUT → R → GND':'VDD → R → OUT → NMOS → GND';
+ const rule=b.fault?T('VIN ở LOW nhưng R kéo OUT xuống GND. Dùng ba phép đo ở bước 05 để tìm nguyên nhân.','VIN is LOW, but R pulls OUT to ground. Use the three readings in step 05 to diagnose it.'):
+ pm?T('LOW làm PMOS dẫn, NMOS ngắt. OUT nối VDD nên ở HIGH.','LOW turns the PMOS on and the NMOS off. VDD holds OUT HIGH.'):
+ T('HIGH làm NMOS dẫn, PMOS ngắt. OUT nối GND nên ở LOW.','HIGH turns the NMOS on and the PMOS off. Ground holds OUT LOW.');
+ const reason=i?path+'.':load==='none'?T('Không tải, transistor ngắt chặn đường giữa hai thanh nguồn nên dòng tĩnh bằng 0 mA.','With no load, the off device breaks the rail-to-rail path, so static current is 0 mA.'):T('Không có chênh lệch điện áp trên R nên dòng bằng 0 mA.','There is no voltage across R, so current is 0 mA.');
+ $('insight').innerHTML=s.live?`<b class="warn">${rule}</b> ${reason}`:T('Màu xanh lá cho biết kênh đang dẫn. Chỉ khi có đường kín qua tải mới có mũi tên dòng điện.','Green identifies the conducting channel. Current arrows appear only for a closed path through the load.');
+}
+
+function practice(b){
+ const missing=s.pred.includes('');
+ const correct=s.pred.every((x,k)=>Number(x)===solve(k*rail,'none').out);
+ $('truthMsg').innerHTML=!s.graded?'':missing?T('Điền đủ hai dòng trước khi đối chiếu.','Fill in both rows before comparing.'):
+ `<b class="${correct?'good':'warn'}">${correct?T('Đúng cả hai dòng.','Both correct.'):T('Xem lại dòng','Review row')+' '+s.pred.map((x,k)=>Number(x)===solve(k*rail,'none').out?'':levels(k*rail)).filter(Boolean).join(', ')} </b>LOW → HIGH · HIGH → LOW`;
+ const complete=['vin','p','out'].every(k=>s.seen.includes(k));
+ for(const k of ['vin','p','out']){
+  $('read'+k).disabled=!s.fault;
+  $('val'+k).textContent=s.seen.includes(k)?V(measures(b)[k][2]):'—';
+ }
+ $('fix').disabled=$('cause').disabled=!s.fault||!complete;
+ $('cause').value=s.cause;
+ $('faultMsg').innerHTML=s.fixed?`<b class="good">${T('Đã sửa kênh PMOS.','PMOS channel restored.')}</b> ${T('Vẫn kéo xuống 1 kΩ.','Same 1 kΩ pull-down.')} VOUT = ${V(b.out)}, I = ${mA(b.i)}.`:
+ !s.fault?'':s.diagnosis==='input'?T('VIN đo được 0 V, không phải HIGH. Thử lại.','VIN reads 0 V, which rules out HIGH. Try again.'):
+ s.diagnosis==='r'?T('Nếu chỉ R bị đứt, PMOS tốt vẫn kéo OUT lên 5 V.','If only R were open, a working PMOS would still pull OUT to 5 V.'):
+ s.diagnosis==='choose'?T('Chọn nguyên nhân rồi bấm sửa.','Select a cause before repairing.'):
+ complete?T('VGS = −5 V nhưng OUT vẫn ở 0 V. Linh kiện nào không nối được OUT với VDD?','VGS is −5 V yet OUT stays at 0 V. Which device fails to connect OUT to VDD?'):
+ T('Lệnh LOW · Đã đo ','LOW command · Measurements ')+s.seen.length+'/3.';
+ const report=$('challengeMsg');
+ report.innerHTML='';
+ if(s.tested){
+  if(!s.target){report.textContent=T('Chọn một cấu hình tải.','Choose a load first.');return}
+  const lo=solve(5,s.target),hi=solve(0,s.target),ok=lo.i===5&&hi.i===0;
+  const explanation=ok?T('Khi OUT thấp, dòng đi từ VDD qua R và NMOS về GND. Khi OUT cao, cả hai đầu R đều ở 5 V.','At low OUT, current goes from VDD through R and the NMOS to GND. At high OUT both ends of R are at 5 V.'):
+  s.target==='none'?T('Không tải nên không có vòng kín ở cả hai mức.','Without a load neither level gives a closed loop.'):T('R kéo xuống chỉ có dòng khi OUT cao, từ VDD qua PMOS rồi qua R về GND.','A pull-down carries current only at high OUT, from VDD through the PMOS and R to GND.');
+  report.innerHTML=`<b class="${ok?'good':'warn'}">${ok?T('Đạt!','Correct!'):T('Chưa đạt.','Try again.')} OUT LOW · ${mA(lo.i)} / OUT HIGH · ${mA(hi.i)}.</b> ${explanation}`;
+ }
+}
+function update(){
+ const b=solve(s.vin,s.load,s.fault);
+ for(const [id,v] of Object.entries({low:s.live&&s.vin===0,high:s.live&&s.vin===5,none:s.load==='none',down:s.load==='down',up:s.load==='up',mv:s.mode==='vin',mo:s.mode==='out',mp:s.mode==='p',mn:s.mode==='n'}))$(id).setAttribute('aria-pressed',String(v));
+ $('mobileLoad').value=s.load;
+ for(const id of ['inject','low','high','none','down','up','mobileLoad','check','grade'])$(id).disabled=s.fault;
+ draw(b);meter(b);explain(b);practice(b);
+}
+function setCircuit(vin,load){
+ Object.assign(s,{vin,load,live:true,seen:[],cause:'',diagnosis:'',fixed:false});update()
+}
+function measure(k){
+ s.mode=k;
+ if(s.fault&&k!=='n'&&!s.seen.includes(k))s.seen.push(k);
+ update();
+}
+function bind(){
+ for(const id of ['en','vi'])$(id).onclick=()=>{
+  en=id==='en';try{localStorage.setItem('eiw-lang',id)}catch{}
+  try{history.replaceState(null,'','#'+id)}catch{}
+  layout();$(id).focus({preventScroll:true});
+ };
+ $('reset').onclick=()=>{s=initial();layout();window.scrollTo(0,0)};
+ $('practiceLink').onclick=()=>$('truth').scrollIntoView({block:'start'});
+ $('locate').onclick=$('locateLoad').onclick=()=>$('circuit').scrollIntoView({block:'start'});
+ $('low').onclick=()=>setCircuit(0,s.load);
+ $('high').onclick=()=>setCircuit(rail,s.load);
+ for(const [id] of loads())$(id).onclick=()=>setCircuit(s.vin,id);
+ $('mobileLoad').onchange=e=>setCircuit(s.vin,e.target.value);
+ for(const [id,k] of Object.entries({mv:'vin',mo:'out',mp:'p',mn:'n',readvin:'vin',readp:'p',readout:'out'}))$(id).onclick=()=>measure(k);
+ for(const j of [0,1])$('pred'+j).onchange=e=>{s.pred[j]=e.target.value;s.graded=false;update()};
+ $('grade').onclick=()=>{
+  s.graded=true;
+  if(!s.pred.includes('')&&!s.live)setCircuit(0,s.load);else update();
+ };
+ $('clear').onclick=()=>{s.pred=['',''];s.graded=false;$('pred0').value=$('pred1').value='';update()};
+ $('inject').onclick=()=>{s.fault=true;s.mode='vin';setCircuit(0,'down')};
+ $('cause').onchange=e=>{s.cause=e.target.value;s.diagnosis='';update()};
+ $('fix').onclick=()=>{
+  if(s.cause==='pm')Object.assign(s,{fault:false,fixed:true,mode:'out',cause:'',diagnosis:''});
+  else s.diagnosis=s.cause||'choose';
+  update()
+ };
+ $('target').onchange=e=>{s.target=e.target.value;s.tested=false;update()};
+ $('check').onclick=()=>{s.tested=true;if(s.target)setCircuit(rail,s.target);else update()};
+ $('again').onclick=()=>{s.target='';s.tested=false;$('target').value='';update()};
+}
+window.addEventListener('hashchange',()=>{if(/^#(vi|en)$/.test(location.hash)){en=location.hash==='#en';layout()}});
+layout();
+</script>
+</body>
+</html>
