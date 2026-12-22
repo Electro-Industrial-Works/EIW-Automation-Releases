@@ -1,0 +1,63 @@
+/* Electronics Lab shell and palette come from portal.css. */
+.mcu-bar,.mcu-heading,.handbooks a,.lesson-meta,.context,.open-lesson {
+  display:flex;
+  align-items:center;
+}
+.mcu-bar {gap:1.45rem;min-height:4.1rem}
+.mcu-bar .brand {font-size:1.24rem}
+.mcu-bar .lab-link {margin-left:auto;font-weight:650}
+.mcu-bar .switch a {height:2.2rem;min-width:2.45rem}
+.mcu-heading {position:relative;padding-block:2.6rem;gap:clamp(2rem,6vw,6rem);justify-content:space-between}
+.mcu-heading h1 {font-size:clamp(2rem,3.45vw,3rem);margin:.65rem 0 .85rem;line-height:1.12}
+.mcu-heading h1 span {display:block;color:var(--mint);font-size:.78em;margin-top:.18em}
+.mcu-heading .intro {max-width:39em;font-size:1.04rem}
+.handbooks {display:grid;gap:.85rem;flex:0 0 min(35%,23.5rem)}
+.handbooks a {padding:1rem 1.25rem;justify-content:space-between;gap:1rem;background:white;
+  color:var(--ink);font-size:1.05rem;font-weight:700;border-radius:.8rem;line-height:1.3}
+.handbooks small {display:block;color:var(--muted);font-weight:500;font-size:.9rem;margin-top:.25rem}
+.handbooks svg {color:var(--teal);width:1.65rem;height:1.65rem;stroke-width:2.3}
+.handbooks a:hover,.handbooks a:focus-visible {background:#defaf4;outline:3px solid var(--mint)}
+.lessons {padding-bottom:2.8rem}
+.context {padding:1.3rem 0;gap:.65rem;color:var(--muted);font-size:.97rem}
+.context .ic {color:var(--teal)}
+.lessons ol {display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:0}
+.lesson {display:grid;grid-template-columns:auto 1fr;gap:.72rem 1.05rem;height:100%;
+  padding:1.28rem;background:white;border:1px solid var(--line);border-radius:1rem;
+  color:var(--ink);box-shadow:0 3px 10px #10263f06}
+.lesson:hover,.lesson:focus-visible {border-color:var(--teal);box-shadow:0 4px 18px #00665d16}
+.lesson:hover .open-lesson,.lesson:focus-visible .open-lesson,.lab-link:hover {text-decoration:underline}
+.lesson-icon {display:grid;place-items:center;width:3.3rem;height:3.3rem;background:#e4f6f3;border-radius:.8rem;color:var(--teal)}
+.lesson-icon .ic {width:2rem;height:2rem;stroke-width:2}
+.lesson-meta {flex-wrap:wrap;gap:.42rem;font-size:.84rem;font-weight:550;color:var(--muted)}
+.lesson-meta b {letter-spacing:.045em;color:var(--teal)}
+.lesson h2 {font-size:1.24rem;margin:.38rem 0;line-height:1.26}
+.lesson p {color:var(--muted);font-size:.98rem}
+.open-lesson {grid-column:2;gap:.5rem;align-self:end;color:var(--teal);font-weight:700}
+.open-lesson svg {width:1.1rem;stroke-width:2.6}
+@media(max-width:920px){
+  .lesson {padding:1.05rem;gap:.65rem .75rem}
+  .lesson-icon {width:2.5rem;height:2.5rem}
+  .lesson-icon .ic {width:1.6rem;height:1.6rem}
+  .handbooks {flex-basis:18rem}
+}
+@media(max-width:740px){
+  .mcu-heading {display:block;padding-block:1.6rem}
+  .mcu-heading .intro {font-size:1rem}
+  .handbooks {margin-top:1.15rem;gap:.6rem}
+  .handbooks a {font-size:1rem;padding:.8rem 1rem}
+  .lessons ol {grid-template-columns:1fr}
+  .context {align-items:flex-start;padding-block:1rem;font-size:.9rem}
+  .context svg {margin-top:.15rem}
+  .mcu-bar {gap:.65rem;min-height:3.75rem}
+  .mcu-bar .brand {font-size:1.04rem;gap:.4rem}
+  .lab-link {font-size:.87rem}
+  .mcu-bar .brand img {height:30px;width:30px}
+  .lesson h2 {font-size:1.13rem}
+  .footer-row {flex-wrap:wrap;gap:1rem}
+}
+@media(max-width:450px){
+  .mcu-bar .brand {font-size:0;gap:0}
+  .mcu-bar .brand img {width:34px;height:34px}
+  .mcu-bar .lab-link {margin-right:auto;margin-left:0}
+  .lesson-meta {font-size:.77rem;gap:.25rem}
+}

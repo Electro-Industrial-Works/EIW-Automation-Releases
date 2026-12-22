@@ -256,7 +256,7 @@ button[aria-pressed=true]:not([data-lang]){background:#e4f7f1;color:#06685e;bord
  <span class="code">MCU_05</span>
  <h1><span class="vi">ADC · Đọc tín hiệu analog</span><span class="en">ADC · Reading analog signals</span></h1>
  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-<a class="lab-back vi" href="./index.html?topic=mcu">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/index.html?topic=mcu">← All labs</a>
+<a class="lab-back vi" href="./mcu/">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/mcu/">← Lessons</a>
 <div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
 </div></header>
 <main class="wrap">
@@ -264,9 +264,9 @@ button[aria-pressed=true]:not([data-lang]){background:#e4f7f1;color:#06685e;bord
   <div class="task"><div class="target"><svg class="ico" aria-hidden="true"><use href="#target"/></svg></div>
     <div id="objective">
      <div class="mainOnly"><h2><span class="vi">Xoay biến trở và đọc giá trị tại <b>A0</b>.</span><span class="en">Turn the potentiometer and read <b>A0</b>.</span></h2>
-     <p><span class="vi">Thử GND, chính giữa và 5 V. Sau đó đổi <b>delay(100)</b> thành <b>delay(1000)</b>, bấm Chạy và xoay tiếp.</span><span class="en">Try GND, the midpoint and 5 V. Change <b>delay(100)</b> to <b>delay(1000)</b>, press Run and turn again.</span></p></div>
+     <p><span class="vi">Không cần cắm bo. Bấm <b>Chạy</b>, thử GND, giữa và 5 V trên biến trở ảo. Đổi <b>delay(100)</b> thành <b>delay(1000)</b> rồi chạy lại. Trang này không nạp USB.</span><span class="en">No board needed. Press <b>Run</b> and try GND, midpoint and 5 V on the virtual dial. Change <b>delay(100)</b> to <b>delay(1000)</b> and run again. No USB upload on this page.</span></p></div>
      <div class="extensionOnly"><h2><span class="vi">Dùng biến trở chỉnh độ sáng LED ngoài ở <b>~9</b>.</span><span class="en">Control the external LED on <b>~9</b> with the potentiometer.</span></h2>
-     <p><span class="vi">Xoay từ GND tới 5 V. Thử sửa một dòng để đảo chiều sáng.</span><span class="en">Turn from GND to 5 V. Try reversing the brightness with one edit.</span></p></div>
+     <p><span class="vi">Không cần cắm bo. Bấm Chạy, xoay biến trở ảo từ GND tới 5 V. Thử sửa một dòng để đảo chiều sáng.</span><span class="en">No board needed. Press Run and turn the virtual dial from GND to 5 V. Try reversing the brightness with one edit.</span></p></div>
     </div>
    </div>
   <div class="tools" id="tools">
@@ -871,7 +871,7 @@ paint();setLang(lang);run();
 </script>
 <script>
 if(location.protocol==='file:'){
- document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/?topic=mcu');
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/#topic-mcu');
 }
 </script>
 </body>

@@ -323,7 +323,7 @@ select:focus-visible,input:focus-visible,#log:focus-visible{outline:3px solid #1
  <span class="code">MCU_06</span>
  <h1><span class="vi">UART · Xem số đo và gửi lệnh đến Uno</span><span class="en">UART · Read measurements and send commands</span></h1>
  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-<a class="lab-back vi" href="./index.html?topic=mcu">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/index.html?topic=mcu">← All labs</a>
+<a class="lab-back vi" href="./mcu/">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/mcu/">← Lessons</a>
 <div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
 </div></header>
 <main class="wrap">
@@ -335,9 +335,9 @@ select:focus-visible,input:focus-visible,#log:focus-visible{outline:3px solid #1
       <button id="rxMode" aria-pressed="false"><span class="vi">2 · Nhận lệnh</span><span class="en">2 · Receive commands</span></button>
      </div>
      <div class="txOnly"><h2><span class="vi">Xoay biến trở và xem Uno gửi kết quả đo lên máy tính.</span><span class="en">Turn the potentiometer and watch the Uno send readings to the computer.</span></h2>
-     <p><span class="vi">Bấm <b>Chạy</b>, thử GND, chính giữa và 5 V. So sánh các dòng trong Serial Monitor.</span><span class="en">Press <b>Run</b>, then try GND, the midpoint and 5 V. Compare the lines in Serial Monitor.</span></p></div>
+     <p><span class="vi">Không cần cắm bo. Bấm <b>Chạy</b>, thử GND, chính giữa và 5 V. So sánh các dòng trong Serial Monitor ảo. Trang này không nạp USB.</span><span class="en">No board needed. Press <b>Run</b>, try GND, midpoint and 5 V, and compare the lines in the virtual Serial Monitor. No USB upload on this page.</span></p></div>
      <div class="rxOnly"><h2><span class="vi">Gửi ký tự 1 để bật LED L, gửi ký tự 0 để tắt.</span><span class="en">Send the character 1 to turn L on and 0 to turn it off.</span></h2>
-     <p><span class="vi">Bấm <b>Chạy</b>, gõ từng ký tự vào ô Gửi và nhấn Enter. Thử thêm ký tự X.</span><span class="en">Press <b>Run</b>, type one character in the Send field and press Enter. Try X as well.</span></p></div>
+     <p><span class="vi">Không cần cắm bo. Bấm <b>Chạy</b>, gõ từng ký tự vào ô Gửi và nhấn Enter. Thử thêm ký tự X.</span><span class="en">No board needed. Press <b>Run</b>, type one character in the Send field and press Enter. Try X as well.</span></p></div>
     </div>
    </div>
   <div class="tools" id="tools">
@@ -511,6 +511,7 @@ select:focus-visible,input:focus-visible,#log:focus-visible{outline:3px solid #1
     <select id="baud" aria-label="Baud"><option selected value="9600">9600 baud</option><option value="19200">19200 baud</option><option value="115200">115200 baud</option></select>
     <button class="mini" id="clearLog"><span class="vi">Xóa</span><span class="en">Clear</span></button>
    </div>
+   <p class="knobTools"><span class="vi">Dữ liệu đang hiển thị do bài HTML mô phỏng. Sketch đọc A0 ảo hoặc xử lý ký tự bạn gửi. Không dùng cổng COM thật.</span><span class="en">The HTML lesson simulates the displayed data. The sketch reads virtual A0 or processes the characters you send. No physical COM port is used.</span></p>
    <div id="consoleBox">
     <div class="cols"><span class="vi">Thời gian</span><span class="en">Time</span><span class="vi">Chiều truyền</span><span class="en">Direction</span><span class="vi">Dữ liệu</span><span class="en">Data</span></div>
     <div id="viewport">
@@ -627,7 +628,7 @@ void loop() {
      <p><span class="vi">Với cấu hình mặc định 8N1, mỗi byte dùng 1 bit bắt đầu, 8 bit dữ liệu và 1 bit dừng. Ở 9600 baud, gửi một byte mất khoảng 1,04 ms. Khoảng chờ 500 ms là lựa chọn trong chương trình.</span><span class="en">With the default 8N1 format, a byte uses 1 start bit, 8 data bits and 1 stop bit. At 9600 baud, one byte takes about 1.04 ms. The 500 ms wait is a separate choice in the sketch.</span></p></div>
     </details>
     <details><summary><span class="vi">Phạm vi của Serial Monitor ảo</span><span class="en">Virtual Serial Monitor limits</span></summary>
-     <div class="content"><p><span class="vi">Chỉ mô phỏng hai cấu trúc mẫu. Có thể đổi tên biến nhất quán, đổi baud ở cả hai đầu (9600, 19200, 115200), in biến hoặc số nguyên 0–32767, đặt delay từ 50 đến 60000 ms và đổi ký tự ASCII hoặc HIGH/LOW trong hai nhánh.</span><span class="en">The two sample structures are supported. Rename variables consistently, match baud rates (9600, 19200, 115200), print a variable or integer from 0 to 32767, set delay from 50 to 60000 ms, or change the ASCII characters and HIGH/LOW in either branch.</span></p>
+     <div class="content"><p><span class="vi">Chỉ mô phỏng hai cấu trúc mẫu. Có thể đổi tên biến nhất quán, đổi baud ở cả hai đầu (9600, 19200, 115200), in biến hoặc số nguyên 0–32767, đặt delay từ 50 đến 60000 ms và đổi ký tự ASCII hoặc HIGH/LOW trong hai nhánh. Mở trực tiếp HTML để mô phỏng và chép mã. Trang không nạp qua USB. Kết quả chung cho MCU_06 và MCU_07 của bản thử riêng trong thư mục MCU_06_07_Doi_chieu. Trong bản mở bằng Mo_MCU_06_07.cmd, cả 10/10 chương trình mẫu và tự luyện đã kiểm tra đều qua bộ lọc đã duyệt, biên dịch thành công cho Arduino Uno R3 và ghi, xác minh thành công bằng AVRDUDE dryrun. Bản thử chưa tích hợp ghi qua COM. Việc nạp và chạy trên bo vật lý đang chờ kiểm chứng.</span><span class="en">The two sample structures are supported. Rename variables consistently, match baud rates (9600, 19200, 115200), print a variable or integer from 0 to 32767, set delay from 50 to 60000 ms, or change the ASCII characters and HIGH/LOW in either branch. Open the HTML file directly to simulate and copy code. It does not upload over USB. Combined results for MCU_06 and MCU_07 in the separate MCU_06_07_Doi_chieu trial. In the version launched with Mo_MCU_06_07.cmd, all 10 examples and practice sketches tested across the two lessons (10/10) passed the approved filter, compiled for Arduino Uno R3, and were written and verified successfully using AVRDUDE dryrun. This trial does not support writing over COM. Uploading and running the sketches on physical hardware still need to be verified.</span></p>
      <p><span class="vi">Nhật ký giữ 500 dòng gần nhất. Thời gian mô phỏng bỏ qua độ trễ phần cứng. Nếu khác baud, mô phỏng báo sai tốc độ và bỏ qua dữ liệu. Xóa chỉ xóa nhật ký. Đặt lại khôi phục mẫu đang chọn. Không kết nối cổng COM thật.</span><span class="en">The log retains the latest 500 lines. Simulation time ignores hardware latency. Mismatched baud rates produce a warning and data is skipped. Clear empties only the log. Reset restores the selected sketch. No physical COM port is used.</span></p></div>
     </details>
    </div>
@@ -1036,13 +1037,13 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
   try{localStorage.setItem("eiw_lang",lang);}catch(e){}
 }));
 try{lang=localStorage.getItem("eiw_lang")||"vi";}catch(e){}
-$("endMode").value="none";$("baud").value="9600";
 if(/^#(en|vi)$/.test(location.hash))lang=location.hash.slice(1);
+$("endMode").value="none";$("baud").value="9600";
 paint();setLang(lang);
 </script>
 <script>
 if(location.protocol==='file:'){
- document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/?topic=mcu');
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/#topic-mcu');
 }
 </script>
 </body>
