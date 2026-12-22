@@ -139,7 +139,8 @@
   }
   function filter() {
     const selected = select.value;
-    const words = clean(input.value).split(' ').filter(Boolean);
+    // Keep an MCU lesson ID together so MCU_01 doesn't also match F401RE.
+    const words = clean(input.value).replace(/^mcu (\d{2})$/, 'mcu$1').split(' ').filter(Boolean);
     let total = 0;
     for (const { topic, groups, count } of topics) {
       const include = !selected || topic.dataset.topic === selected;

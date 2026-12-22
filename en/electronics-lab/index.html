@@ -118,6 +118,10 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 }
 </style>
 <style>.lab-hero .hero-copy{padding-bottom:2rem}.lab-hero~p.wrap{margin-top:.7rem}.catalog .find{margin-top:1rem}</style>
+<style>
+.lab-hero .catalog-link[href="./mcu/"]{background:#e0faf5;color:#064b4b}
+.lab-hero .catalog-link[href="./mcu/"]:hover{background:#9bf4dd;color:#082b3f}
+</style>
 </head>
 <body class="library">
 
@@ -168,6 +172,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
    <h1>EIW Electronics Lab <span style="font-size:.66em;margin-top:.35em">Free electronic circuit simulations</span></h1>
    <p class="intro">Open the BJT amplifier in your browser, adjust the resistors and observe the waveforms. Select “Download HTML” next to an exercise to practice offline.</p>
    <a class="button primary catalog-link" href="../../electronics-lab/EIW_AMP-01_KhuechDai_EC_PhanCuc_CauChiaAp.html">Open AMP-01 · BJT amplifier</a>
+   <a class="button catalog-link" href="./mcu/">Microcontroller Practice · 8 lessons<svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
    <a class="button catalog-link" href="./?q=realparts#lessons">20 component labs</a>
    <p class="intro" style="font-size:.94rem;margin-top:.65rem"><strong>Free to use · No account required</strong><br>All EIW tools, exercises and learning materials are free.</p>
   </div>
@@ -179,12 +184,12 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <div class="wrap catalog" id="lessons">
  <div class="find" role="search" hidden>
   <label class="search"><svg class="ic" aria-hidden="true"><use href="#search"/></svg><input aria-label="Search by experiment, ID or topic" type="search" maxlength="160" placeholder="Search by experiment, ID or topic" autocomplete="off" aria-controls="results"></label>
-  <select aria-label="Topics" aria-controls="results"><option value="">All topics (116)</option><option value="bjt">BJT amplifiers (11)</option><option value="power">Power amplifiers (14)</option><option value="coupling">Amplifier stage coupling (5)</option><option value="fet">JFET and MOSFET amplifiers (9)</option><option value="filters">Filters and signal processing (8)</option><option value="digital">Digital electronics (20)</option><option value="opamp">Op-amp circuits (13)</option><option value="pulse">Pulse generators (5)</option><option value="osc">Oscillators (7)</option><option value="power-supplies">Rectifiers, power supplies and regulators (17)</option><option value="mcu">Microcontrollers – Arduino Uno R3 (7)</option></select>
+  <select aria-label="Topics" aria-controls="results"><option value="">All topics (117)</option><option value="bjt">BJT amplifiers (11)</option><option value="power">Power amplifiers (14)</option><option value="coupling">Amplifier stage coupling (5)</option><option value="fet">JFET and MOSFET amplifiers (9)</option><option value="filters">Filters and signal processing (8)</option><option value="digital">Digital electronics (20)</option><option value="opamp">Op-amp circuits (13)</option><option value="pulse">Pulse generators (5)</option><option value="osc">Oscillators (7)</option><option value="power-supplies">Rectifiers, power supplies and regulators (17)</option><option value="mcu">Microcontroller Practice (8)</option></select>
   <span id="result-status" role="status" aria-live="polite"></span>
  </div>
  <aside class="filters" hidden>
   <h2>Topics</h2>
-  <button type="button" data-filter="" aria-pressed="true">All topics<span>116</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>11</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>14</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>5</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>9</span></button><button type="button" data-filter="filters" aria-pressed="false">Filters and signal processing<span>8</span></button><button type="button" data-filter="digital" aria-pressed="false">Digital electronics<span>20</span></button><button type="button" data-filter="opamp" aria-pressed="false">Op-amp circuits<span>13</span></button><button type="button" data-filter="pulse" aria-pressed="false">Pulse generators<span>5</span></button><button type="button" data-filter="osc" aria-pressed="false">Oscillators<span>7</span></button><button type="button" data-filter="power-supplies" aria-pressed="false">Rectifiers, power supplies and regulators<span>17</span></button><button type="button" data-filter="mcu" aria-pressed="false">Microcontrollers – Arduino Uno R3<span>7</span></button>
+  <button type="button" data-filter="" aria-pressed="true">All topics<span>117</span></button><button type="button" data-filter="bjt" aria-pressed="false">BJT amplifiers<span>11</span></button><button type="button" data-filter="power" aria-pressed="false">Power amplifiers<span>14</span></button><button type="button" data-filter="coupling" aria-pressed="false">Amplifier stage coupling<span>5</span></button><button type="button" data-filter="fet" aria-pressed="false">JFET and MOSFET amplifiers<span>9</span></button><button type="button" data-filter="filters" aria-pressed="false">Filters and signal processing<span>8</span></button><button type="button" data-filter="digital" aria-pressed="false">Digital electronics<span>20</span></button><button type="button" data-filter="opamp" aria-pressed="false">Op-amp circuits<span>13</span></button><button type="button" data-filter="pulse" aria-pressed="false">Pulse generators<span>5</span></button><button type="button" data-filter="osc" aria-pressed="false">Oscillators<span>7</span></button><button type="button" data-filter="power-supplies" aria-pressed="false">Rectifiers, power supplies and regulators<span>17</span></button><button type="button" data-filter="mcu" aria-pressed="false">Microcontroller Practice<span>8</span></button>
  </aside>
  <div id="results">
  <section class="topic" id="topic-bjt" data-topic="bjt">
@@ -851,9 +856,9 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 </section>
 </section>
 <section class="topic" id="topic-mcu" data-topic="mcu">
- <h2>Microcontrollers – Arduino Uno R3<span class="total">7</span></h2>
-<div class="eiw-docs"><strong>Arduino Uno R3 guide</strong><a href="../../electronics-lab/docs/EIW-ARDUINO-EN.pdf" download="EIW-ARDUINO-EN.pdf" type="application/pdf" hreflang="en" aria-label="Download PDF · Arduino Uno R3 microcontrollers · EN"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>PDF EN</a><a href="../../electronics-lab/docs/EIW-ARDUINO-VI.pdf" download="EIW-ARDUINO-VI.pdf" type="application/pdf" hreflang="vi" aria-label="Download PDF · Arduino Uno R3 microcontrollers · VI"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>PDF VI</a></div>
- <p><strong>Use the virtual board only.</strong> The simulator cannot currently connect to or upload sketches directly to a physical Arduino Uno R3. Select “Run” and skip “Upload to the real board” if it appears.</p>
+ <h2>Microcontroller Practice<span class="total">8</span></h2>
+ <div class="eiw-docs"><a href="./mcu/">View all 8 interactive lessons <svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a><strong>Handbook v1.2 · 25 pages</strong><a href="../../electronics-lab/docs/EIW-MCU-EN.pdf" download="EIW-MCU-EN.pdf" type="application/pdf" hreflang="en" aria-label="Download PDF · Microcontroller Practice · v1.2 · EN"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>PDF EN</a><a href="../../electronics-lab/docs/EIW-MCU-VI.pdf" download="EIW-MCU-VI.pdf" type="application/pdf" hreflang="vi" aria-label="Download PDF · Microcontroller Practice · v1.2 · VI"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>PDF VI</a></div>
+ <p>Use these lessons to learn and run simulations in your browser. The handbook explains how to compile, run a test upload and program a physical board for each version.</p>
  <section class="series" id="group-uno-r3">
  <h3>Programming basics</h3>
  <ul>
@@ -862,10 +867,10 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  <span><strong>Your first blinking LED</strong><span class="desc">Change the on and off times and watch the LED on pin D13.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
  <a class="download" href="../../electronics-lab/EIW_MCU_01_Nhay_LED.html" download="EIW_MCU_01_Nhay_LED.html" aria-label="Download HTML · Your first blinking LED"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
 </li>
-<li id="MCU_02" data-alt="MCU02 Arduino Uno R3 Nút nhấn và điều kiện if/else">
+<li id="MCU_02" data-alt="MCU02 Arduino Uno R3 Nút bấm và điều kiện if / else">
  <a class="open" href="../../electronics-lab/EIW_MCU_02_Nut_Bam_If.html#en"><span class="code">MCU_02</span>
- <span><strong>Push button and if/else</strong><span class="desc">Hold and release the virtual button to test both branches of if/else.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
- <a class="download" href="../../electronics-lab/EIW_MCU_02_Nut_Bam_If.html" download="EIW_MCU_02_Nut_Bam_If.html" aria-label="Download HTML · Push button and if/else"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+ <span><strong>Push button and if / else</strong><span class="desc">Hold and release the virtual button to test both branches of if/else.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_MCU_02_Nut_Bam_If.html" download="EIW_MCU_02_Nut_Bam_If.html" aria-label="Download HTML · Push button and if / else"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
 </li>
 <li id="MCU_03" data-alt="MCU03 Arduino Uno R3 Biến và vòng lặp for">
  <a class="open" href="../../electronics-lab/EIW_MCU_03_Bien_va_vong_lap_for.html#en"><span class="code">MCU_03</span>
@@ -891,6 +896,16 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  <a class="open" href="../../electronics-lab/EIW_MCU_07_Ngat_va_Timer.html#en"><span class="code">MCU_07</span>
  <span><strong>External interrupts and timers</strong><span class="desc">Compare polling and external interrupts on D2, then blink the LED with Timer1.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
  <a class="download" href="../../electronics-lab/EIW_MCU_07_Ngat_va_Timer.html" download="EIW_MCU_07_Ngat_va_Timer.html" aria-label="Download HTML · External interrupts and timers"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
+</li>
+ </ul>
+ </section>
+ <section class="series" id="group-nucleo-f401re">
+ <h3>STM32 · NUCLEO-F401RE</h3>
+ <ul>
+<li id="MCU_08" data-alt="MCU08 STM32 NUCLEO-F401RE Nháy LED đầu tiên trên STM32">
+ <a class="open" href="../../electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html#en"><span class="code">MCU_08</span>
+ <span><strong>Your first blinking LED on STM32</strong><span class="desc">Locate LD2 on the NUCLEO-F401RE and compare two blink patterns on PA5.</span></span><svg class="ic" aria-hidden="true"><use href="#chevron"/></svg></a>
+ <a class="download" href="../../electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html" download="EIW_MCU_08_STM32_Nucleo_F401RE.html" aria-label="Download HTML · Your first blinking LED on STM32"><svg class="ic" aria-hidden="true"><use href="#download"/></svg><span>Download HTML</span></a>
 </li>
  </ul>
  </section>

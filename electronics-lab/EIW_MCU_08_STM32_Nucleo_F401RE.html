@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EIW Electronics Lab · STM32duino trên NUCLEO-F401RE. Nhận biết LD2, PA5 và thử thay đổi thời gian nháy.">
+<title>EIW MCU_08 · Nháy LED đầu tiên trên STM32</title>
+<style>
+:root{--accent:#087f77;--dark:#0f2a4a;--ink:#192a42;--muted:#53657c;--line:#d9e1eb;--mint:#e5f7f3;--paper:#f3f5f9;--error:#ad281d;--lh:22px;--gutter:42px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+body.en .vi,body:not(.en) .en,[hidden]{display:none!important}
+h1,h2,p,pre{margin:0}
+button,textarea{font:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #c7d3e0;color:#2a405b;border-radius:8px;font-size:15px;font-weight:600;padding:9px 15px;line-height:1.35;white-space:nowrap}
+button:hover:not(:disabled){background:#eff6f8;border-color:#97afc1}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0b70c9;outline-offset:3px}
+svg{display:block}
+.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:3px solid #0d9488}
+.head,.brand,.lang,.goal,.task,.tools,.pane-head,.title,.led-state,.live,.summary-name,.exercise-top{display:flex;align-items:center}
+.head{gap:15px;padding:13px 0}
+.brand{gap:9px;font-weight:800;font-size:19px;letter-spacing:.4px;color:var(--dark)}
+.code{background:var(--accent);color:white;font-weight:700;font-size:14px;border-radius:6px;padding:3px 9px}
+h1{font-size:21px;line-height:1.25;letter-spacing:-.3px;flex:1}
+.lang button{font-size:14px;border-color:#bccbd6;padding:6px 13px;border-radius:0}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button[aria-pressed="true"],#run{background:var(--accent);border-color:var(--accent);color:white}
+.lang button[aria-pressed="true"]:hover,#run:hover{background:#066b64}
+main.wrap{margin-top:20px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #17335804}
+.goal{justify-content:space-between;gap:18px;padding:19px 21px}
+.task{gap:15px}
+.target{width:46px;height:46px;display:grid;place-items:center;flex:none;color:var(--accent);background:var(--mint);border-radius:12px}
+.target .ico{width:27px;height:27px}
+.task h2{font-size:19px;line-height:1.42;letter-spacing:-.25px}
+.task p{margin-top:3px;color:var(--muted);font-size:15px}
+.task b{color:var(--accent)}
+.tools{gap:9px;flex:none}
+#run{padding-inline:21px}
+.tools .ico{width:17px;height:17px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.pane{min-width:0;padding:0 17px 17px}
+.pane-head{height:59px;justify-content:space-between;gap:8px}
+.title{gap:9px;font-size:17px;line-height:1.3}
+.title .ico,.summary-name .ico{color:var(--accent);width:21px;height:21px}
+.mini{font-size:14px;gap:6px;padding:6px 10px;color:var(--accent);border-color:#c9deda}
+.mini .ico{height:16px;width:16px}
+code,.editor,textarea,.count-name{font-family:Consolas,"Cascadia Mono","Liberation Mono",monospace}
+code{color:#075d60;background:#eaf5f4;border-radius:4px;padding:.07em .29em;font-size:.95em}
+.editor,.device{height:366px;overflow:hidden;border:1px solid #ccd8e5;border-radius:9px}
+.editor{position:relative;display:flex;background:#fbfdff;--pad:16px;font-size:15px;line-height:var(--lh)}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #0d948820}
+.gutter{width:var(--gutter);flex:none;overflow:hidden;user-select:none;background:#eff4f9;border-right:1px solid #e1e8f1;color:#677d94;text-align:right;font-size:13px;padding:var(--pad) 0 60px}
+.gutter div{padding-right:10px;height:var(--lh)}
+.gutter .current{background:#ffedb9;color:#775108;font-weight:bold}
+.gutter .bad{background:#ffd9d5;color:var(--error);font-weight:bold}
+.codebox{position:relative;min-width:0;flex:1;overflow:hidden}
+#src,#paint{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:var(--pad) 13px;border:0;font:inherit;letter-spacing:0;tab-size:2;white-space:pre;overflow-wrap:normal;font-variant-ligatures:none}
+#paint{overflow:visible;pointer-events:none;color:#1c3454}
+#src{color:transparent;caret-color:#132f46;resize:none;background:transparent;outline:0;overflow:auto}
+#src::selection{background:#97c6ff85;color:transparent}
+#activeLine{position:absolute;height:var(--lh);left:0;right:0;background:#fff3cc;border-left:3px solid #e8ab22}
+#activeLine.bad{background:#fee8e5;border-color:#ca3024}
+.kw{color:#8741aa;font-weight:600}.fn{color:#006c85}.num{color:#ad4a11}.fixed{color:#164dab}.comment{color:#54816e}
+#problem{padding:10px 12px;background:#fff2ef;border:1px solid #f7c9c2;border-radius:8px;color:var(--error);font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+#copyMsg{color:var(--muted);margin-top:10px;font-size:14px}
+#status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+#status::before{content:"";width:8px;height:8px;border-radius:50%;background:#94a4b6}
+[data-state="run"] #status{color:#067457}
+[data-state="run"] #status::before{background:#10a579;box-shadow:0 0 0 4px #dcf8ef}
+[data-state="error"] #status{color:var(--error)}
+[data-state="error"] #status::before{background:var(--error)}
+[data-state="edit"] #status::before{background:#da9022}
+.device{display:flex;flex-direction:column;background:#f5f9fc}
+.stage{flex:1;min-height:0;display:grid;place-items:center;background-image:radial-gradient(circle,#d5e1ea 1px,transparent 1.2px);background-size:16px 16px;background-position:center}
+#board{display:block;width:100%;height:100%;min-height:0}
+.live{position:relative;min-height:64px;background:#fff;border-top:1px solid var(--line);padding:12px 16px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.led-state{gap:9px;font-weight:650;font-size:15px}
+.bulb{width:14px;height:14px;border-radius:50%;background:#c1cdd8;border:1px solid #8396a8;box-shadow:0 0 0 4px #f1f5f9}
+.lit .bulb{background:#ffcf29;border-color:#cf8701;box-shadow:0 0 0 4px #fff2c5,0 0 12px #fda6008c}
+#light{fill:#544a36}
+#shine{opacity:0}
+.lit #light{fill:#fff8a5}
+.lit #shine{opacity:1}
+#counter{flex:1;text-align:right;color:var(--muted);font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[data-state="run"] #counter{font-size:16px;color:#113953;font-weight:600}
+.count-name{color:#03695e;font-weight:bold}
+details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);margin:0 4px 3px 0;flex:none}
+details[open]>summary:after{transform:rotate(225deg);margin:4px 4px 0 0}
+.guide>details+details{border-top:1px solid #e3e9f1}
+.guide>details>summary{padding:15px 20px;font-weight:650;color:#233a55;border-radius:12px}
+summary:hover .summary-name{color:var(--accent)}
+.summary-name{gap:11px}
+.content{padding:0 26px 19px 52px;color:#344963;line-height:1.65;font-size:15px;overflow-wrap:anywhere}
+.content p+p,.content li+li{margin-top:8px}
+.steps{list-style:none;padding:0;margin:1px 0;counter-reset:n}
+.steps li{counter-increment:n;position:relative;padding-left:34px}
+.steps li::before{content:counter(n);left:0;top:0;position:absolute;width:24px;height:24px;border-radius:50%;text-align:center;font-size:14px;line-height:24px;font-weight:bold;background:var(--mint);color:#08685e}
+.content details{margin-top:14px}
+.content summary,.answer summary{width:fit-content;font-weight:650;gap:12px;color:#08746a}
+.content details p,.answer p{margin-top:10px}
+.exercise{padding:18px 21px;background:linear-gradient(100deg,#f0faf8,#fbfefd);border-color:#bddfd8}
+.exercise-top{gap:10px;color:#066a62;font-size:17px}
+.exercise p{font-size:15px;margin-top:7px}
+.exercise a{display:inline-block;color:#066a62;text-underline-offset:3px;margin-top:10px;font-weight:600;font-size:14px}
+.answer{margin-top:11px;font-size:15px}
+.answer[open] .show,.answer:not([open]) .hide{display:none}
+footer.wrap{margin-top:16px;margin-bottom:25px;font-size:13px;line-height:1.6;color:#63768c}
+@media(max-width:1010px){
+ .goal{align-items:flex-start;gap:14px;flex-direction:column}.tools{margin-left:61px}.task h2{font-size:18px}
+ .editor{font-size:14px;--gutter:34px}.pane{padding:0 12px 12px}.title{font-size:16px}.lab{gap:12px}
+ .live{padding:10px 12px}.head{gap:11px}.wrap{width:calc(100% - 28px)}
+}
+@media(max-width:850px){
+ .lab{grid-template-columns:minmax(0,1fr)}.editor{font-size:15px;--gutter:40px}
+ .device{height:clamp(300px,69vw,390px)}.board-pane{grid-row:1}
+ .goal{padding:14px 16px}.head{flex-wrap:wrap;gap:8px 12px}.lang{margin-left:auto}
+ .wrap{width:min(660px,calc(100% - 24px))}main.wrap{margin-top:12px;gap:12px}
+ .pane-head{height:49px}.target{display:none}.tools{margin:0}.task p{font-size:14px}
+ .guide>details>summary{padding:14px}.content{padding:0 15px 16px}.exercise{padding:15px}
+}
+@media(max-width:620px){
+ .head{padding:10px 0}.brand svg{width:34px;height:34px}.brand{font-size:17px}.code{font-size:13px}h1{order:4;flex:0 0 100%;font-size:19px}
+ .tools{width:100%;gap:7px}.tools button,#run{flex:1;padding:9px 5px;font-size:14px;gap:5px}
+ .task h2{font-size:17px}.pane{padding:0 10px 10px}.title{font-size:15px;gap:6px}
+ .editor{font-size:clamp(12px,3.25vw,15px);--lh:20px;--pad:11px;height:336px;--gutter:30px}
+ .gutter{font-size:12px}.gutter div{padding-right:6px}#src,#paint{padding-inline:7px}
+ .live{gap:8px;min-height:56px}.led-state,#counter,[data-state="run"] #counter{font-size:13px}
+ #status{font-size:12px}.device{height:clamp(243px,70vw,340px)}.guide>details>summary{font-size:15px}
+ .goal{position:relative}.tools{scroll-margin-top:8px}
+ #src{scroll-margin-block:65px}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 14px)}.tools button .ico:not(#run .ico){display:none}.goal{padding:12px}
+ .title .ico{display:none}.tools button,#run{font-size:13px}
+}
+.lessonRef{margin-top:12px;color:#273e57;font-size:14px;line-height:1.5;text-align:left}
+.lessonRef details{border:1px solid #d7e2ed;border-radius:9px;margin-top:7px;overflow:hidden}
+.lessonRef summary{padding:10px 12px;font-weight:650;color:#123a57;background:#f5f9fc;font-size:15px}
+.lessonRef details[open] summary{background:#e6f6f3;color:#06645c}
+.lessonRef .refRow{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:10px;padding:11px;border-top:1px solid #e0e8f0;overflow-wrap:anywhere}
+.lessonRef .refRow code{display:block;font:600 13px/1.55 Consolas,monospace;white-space:pre-wrap;color:#076c65;background:none;padding:0;margin:0}
+.lessonRef small{display:block;color:#526780;font-size:13px;margin:4px 0}
+.lessonRef .refWarn{padding:7px 10px;background:#fff5d9;color:#804409;border-radius:6px}
+.lessonRef .refNote{padding:11px;background:#f9fbfd}
+.lessonRef table{border-collapse:collapse;width:100%;table-layout:fixed;margin:10px 0;font-size:13px}
+.lessonRef th,.lessonRef td{padding:6px 1px;text-align:center;border:1px solid #d5e2ee;overflow-wrap:anywhere}
+.lessonRef th{background:#e9f0fa}
+.prompts{padding:0 0 0 20px;font-size:14px;margin:10px 0 6px}
+@media(max-width:490px){.lessonRef .refRow{grid-template-columns:1fr;gap:4px}}
+.lab{align-items:stretch}
+.goal{padding-block:15px}
+#tools{scroll-margin-top:55px}
+.device{height:382px}
+.stage{grid-template-rows:minmax(0,1fr)}
+#board{font-family:Arial,sans-serif;user-select:none}
+.point{cursor:pointer;outline:0;color:#315875}
+.point .tag{fill:white;stroke:#92aabe;stroke-width:1.5}
+.point text{font-weight:bold;font-size:17px;fill:currentColor}
+.point text.sub{font-size:13px;font-weight:500}
+.point path,.ring{fill:none;stroke:currentColor;stroke-width:2.4}
+.point path{stroke-width:2;paint-order:stroke;stroke-linejoin:round}
+.point:hover,.point[aria-pressed=true]{color:#00766a}
+.point[aria-pressed=true] .tag,.point:hover .tag{fill:#dbfaf0;stroke:currentColor;stroke-width:2}
+.point:focus-visible .tag{stroke:#1456bc;stroke-width:3}
+.point .ring{stroke-width:3}
+.lit .bulb{background:#2ce779;border-color:#10a663;box-shadow:0 0 0 4px #d1fae5,0 0 11px #23c660}
+#light{fill:#527c5b}.lit #light{fill:#a6ff86}
+.live{flex-wrap:nowrap;padding:10px 12px;font-size:14px;line-height:1.4;min-height:72px}
+.led-state{flex:none;min-width:72px;font-family:Consolas,monospace}
+#explain{border-left:1px solid var(--line);padding-left:12px;flex:1}
+#clock{font:600 14px Consolas,monospace;color:var(--muted)}
+#graph{width:100%;height:auto;font:16px Consolas,monospace}
+.plot{background:#10273e;border-radius:10px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0 10px}
+.stats div{padding:8px 4px;text-align:center;border-radius:8px;background:#edf5f8;color:#425b71;font-size:14px}
+.stats b{display:block;color:#103956;font-size:18px;font-variant-numeric:tabular-nums}
+.stats div:last-child{background:var(--mint)}.stats div:last-child b{color:#06665b}
+.hint,#insight{font-size:14px;color:#485f76;line-height:1.5;margin-top:9px}
+#insight{font-size:15px}
+#env{font-size:14px;font-weight:650;color:#096763;margin:-3px 0 10px}
+.editor{height:calc(13 * var(--lh) + 34px)}
+.lessonRef{margin:0;padding:13px 16px}
+.lessonRef summary{gap:10px}
+.lessonRef .refRow{padding:8px 11px;align-items:center}
+.lessonRef .refRow code{font-size:13px}
+.lessonRef small{margin-bottom:9px}
+.lessonRef .refWarn{margin-bottom:8px}
+.lessonRef details:first-of-type{margin-top:0}
+#compare{padding:15px 18px}
+table{border-collapse:collapse;margin:10px 0;width:100%;text-align:left;font-size:15px}
+th,td{border-bottom:1px solid #dce6ef;padding:7px 12px}
+thead{background:#edf5f8;color:#23435f}thead th:last-child{background:#e1f6f2;color:#06645c}
+#compare p{font-size:15px}
+.exercise button{margin-top:10px}
+.content a{color:#036d68}.content code{overflow-wrap:anywhere}
+#url{display:block;padding:6px 9px;margin-top:5px;user-select:all}
+@media(max-width:990px){.live{font-size:13px}.device{height:350px}.stats div{font-size:13px}.stats b{font-size:16px}}
+@media(max-width:850px){.device{height:auto}.stage{aspect-ratio:540/330;max-height:360px;width:100%}.live{min-height:65px}#tools{scroll-margin-top:8px}}
+@media(max-width:600px){.lessonRef{padding:10px}.live{padding:8px}.led-state{min-width:56px;font-size:13px}.stage{aspect-ratio:540/330}.stats{gap:4px}.stats b{font-size:14px}.stats div{font-size:12px}.mini{padding:6px 8px;font-size:13px}#compare{padding:12px}table{font-size:13px}td,th{padding:6px 4px;overflow-wrap:anywhere}#boardName{font-size:14px}#editorName .ico,.mini .ico{display:none}.title{font-size:14px}#clock{font-size:12px}.pane-head{height:auto;min-height:50px;flex-wrap:wrap;padding-block:6px}}
+</style>
+<style id="eiw-mobile-nav">
+@media screen{
+ html{scroll-padding-top:112px}
+ body>header{position:sticky;top:0;z-index:20}
+ header .head{padding-block:7px;gap:10px}
+ .lab-back,#eiw-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 14px/1.2 system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:#00665e}
+ #eiw-return a{background:#00796e;color:white;padding:0 12px;border-radius:9px;gap:5px}
+ #eiw-return a:before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+ #eiw-return a:hover{background:#005d55}
+ .head a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+ @media(max-width:960px){
+  header .head{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"brand code lang home" "title title title back";gap:3px 8px}
+  .head .brand{grid-area:brand;font-size:0;gap:0}
+  .head .code{grid-area:code;justify-self:start}
+  .head .lang{grid-area:lang}
+  .head h1{grid-area:title;font-size:16px;margin:0}
+  .head #eiw-return{grid-area:home;justify-self:end}
+  .head .lab-back{grid-area:back;justify-self:end;min-height:36px}
+  .head .lang button{min-height:40px;padding-inline:10px}
+ }
+ @media(max-width:390px){
+  header .head{gap:3px 5px}
+  .head .lang button{padding-inline:7px}
+  .head .code{font-size:12px;padding:3px 5px}
+  .head #eiw-return a{font-size:13px;padding-inline:8px}
+  .head h1{font-size:15px}
+ }
+}
+</style>
+<style id="eiw-compact">@media print{#eiw-return,.lab-back{display:none}}</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="target" viewBox="0 0 24 24"><path d="M21.4 10a9.5 9.5 0 1 1-7.3-7.3M17.5 11.4A5.6 5.6 0 1 1 12.6 6.5M12 12l5-5m0 0V4l4-3v3h3l-4 3z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1.5-.9l14 8a1 1 0 0 1 0 1.8l-14 8A1 1 0 0 1 5 20Z" fill="currentColor"/></symbol>
+ <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="currentColor"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .9 8"/></symbol>
+ <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+ <symbol id="steps" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M2 5l2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+ <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 17 2l5 5L9 20l-7 2zm10-10 5 5M4 15l5 5"/></symbol>
+ <symbol id="waveIcon" viewBox="0 0 24 24"><path d="M1 18h4V6h7v12h7V6h4"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16M10 6l-6 6 6 6"/></symbol>
+ <symbol id="bulbIcon" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z"/></symbol>
+</svg>
+<header><div class="wrap head">
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg>EIW</div>
+ <span class="code">MCU_08</span>
+ <h1><span class="vi">Nháy LED đầu tiên trên STM32</span><span class="en">Your first blinking LED on STM32</span></h1>
+ <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<a class="lab-back vi" href="./mcu/">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/mcu/">← Lessons</a>
+<div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+</div></header>
+<main class="wrap">
+ <section class="goal card" aria-labelledby="objective">
+  <div class="task"><div class="target"><svg class="ico" aria-hidden="true"><use href="#target"/></svg></div>
+   <div id="objective"><h2><span class="vi">Bạn đã làm LED nháy trên Uno. Hôm nay hãy làm cùng việc đó trên STM32, xác định LED nằm ở đâu và chân nào điều khiển.</span><span class="en">You made an LED blink on the Uno. Now do the same on STM32. Find the LED and the pin that drives it.</span></h2>
+   <p><span class="vi">Không cần cắm bo. Chọn từng nhãn rồi bấm <b>Chạy</b> để xem LD2 trong mô phỏng. Nạp USB bằng Arduino IDE qua ST-LINK.</span><span class="en">No board needed. Select each label and press <b>Run</b> to see simulated LD2. For USB upload, use Arduino IDE and ST-LINK.</span></p></div></div>
+  <div class="tools" id="tools">
+   <button id="run"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+   <button id="stop" disabled><svg class="ico" aria-hidden="true"><use href="#square"/></svg><span class="vi">Dừng</span><span class="en">Stop</span></button>
+   <button id="reset"><svg class="ico" aria-hidden="true"><use href="#reset-icon"/></svg><span class="vi">Đặt lại</span><span class="en">Reset</span></button>
+  </div>
+ </section>
+ <div class="lab">
+  <section class="card pane board-pane" id="sim" data-state="ready" aria-labelledby="boardName">
+   <div class="pane-head">
+    <h2 class="title" id="boardName"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Bo ảo · NUCLEO-F401RE</span><span class="en">Virtual board · NUCLEO-F401RE</span></h2>
+    <span id="status" role="status"></span>
+   </div>
+<div class="device"><div class="stage">
+<svg id="board" viewBox="0 0 540 330" role="group" aria-label="ST NUCLEO-F401RE · MB1136" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="metal"><stop stop-color="#7f8993"/><stop offset=".36" stop-color="#f5f7f9"/><stop offset=".82" stop-color="#a8b2bd"/><stop offset="1" stop-color="#626d74"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#79ff51"/><stop offset=".38" stop-color="#2bff5f" stop-opacity=".83"/><stop offset="1" stop-color="#36fa75" stop-opacity="0"/></radialGradient>
+<g id="post"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#30373c"/><rect x="-4" y="-4" width="8" height="8" fill="#d2a440"/><rect x="-3" y="-3" width="5" height="5" fill="#ffdf97"/></g>
+<g id="sock"><rect x="-10" y="-10" width="20" height="20" fill="#222933"/><rect x="-5" y="-5" width="10" height="10" stroke="#747778" fill="#0c1018"/></g>
+<g id="res"><rect x="-9" y="-4" width="18" height="8" fill="#a8b1b5"/><rect x="-5" y="-4" width="10" height="8" fill="#484745"/></g>
+</defs>
+<g transform="translate(86 -24) scale(.5)" fill="#233442" font-size="12">
+<path d="M120 77H624Q637 77 637 90V660L622 677H460L444 692H212L196 677H122Q110 677 110 665V89Z" fill="#647686" opacity=".3" transform="translate(3 6)"/>
+<path d="M120 77H624Q637 77 637 90V660L622 677H460L444 692H212L196 677H122Q110 677 110 665V89Z" fill="#fafaf7" stroke="#95a5ac" stroke-width="2"/>
+<path fill="none" stroke="#d9e2df" stroke-width="2" d="M227 428v66l35 35h56M406 490h48l40 -40v-56M290 219v41l42 42v66M352 135h-26l-20 20v64M232 428v62l35 35h56M406 495h53l38 -38v-56M295 219v44l42 42v66M352 139h-26l-20 20v64M237 428v58l35 35h56M406 500h58l36 -36v-56M300 219v47l42 42v66M352 143h-26l-20 20v64M242 428v54l35 35h56M406 505h63l34 -34v-56M305 219v50l42 42v66M352 147h-26l-20 20v64M247 428v50l35 35h56M406 510h68l32 -32v-56M310 219v53l42 42v66M352 151h-26l-20 20v64M252 428v46l35 35h56M406 515h73l30 -30v-56M315 219v56l42 42v66M352 155h-26l-20 20v64M257 428v42l35 35h56M406 520h78l28 -28v-56M320 219v59l42 42v66M352 159h-26l-20 20v64M262 428v38l35 35h56M406 525h83l26 -26v-56M325 219v62l42 42v66M352 163h-26l-20 20v64"/>
+<path stroke="#a8b4bd" fill="#e7eef2" d="M110 259h118v8H110M282 259h121v8H282zM438 259h73v8H438zM546 259h91v8H546"/>
+<circle cx="192" cy="285" r="13" fill="#e7edf2" stroke="#c5c6b6" stroke-width="3"/><circle cx="555" cy="294" r="13" fill="#e7edf2" stroke="#c5c6b6" stroke-width="3"/><circle cx="192" cy="623" r="13" fill="#e7edf2" stroke="#c5c6b6" stroke-width="3"/><circle cx="442" cy="673" r="13" fill="#e7edf2" stroke="#c5c6b6" stroke-width="3"/>
+<rect x="434" y="65" width="61" height="73" rx="4" fill="url(#metal)" stroke="#647480" stroke-width="2"/>
+<path d="M437 69h55v11h-55zM444 116h42v21h-42z" fill="#334049"/>
+<path d="M449 124v20" stroke="#c39143" stroke-width="4"/><path d="M457 124v20" stroke="#c39143" stroke-width="4"/><path d="M465 124v20" stroke="#c39143" stroke-width="4"/><path d="M473 124v20" stroke="#c39143" stroke-width="4"/><path d="M481 124v20" stroke="#c39143" stroke-width="4"/>
+<text x="504" y="101" font-size="15">CN1</text><text x="124" y="111" font-weight="bold" font-size="19">ST-LINK</text><text x="125" y="128">V2-1</text><text x="562" y="175" font-size="34" font-weight="900" font-style="italic" fill="#063762">ST</text>
+<g transform="translate(374 189) scale(0.78)"><g transform="rotate(0)"><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/></g><g transform="rotate(90)"><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/></g><g transform="rotate(180)"><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/></g><g transform="rotate(270)"><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/></g><rect x="-41" y="-41" width="82" height="82" rx="5" fill="#34383d" stroke="#131e28" stroke-width="2"/><circle cx="-30" cy="-30" r="4" fill="#171d22"/><text y="-2" text-anchor="middle" font-size="17" font-weight="bold" font-style="italic" fill="#d0d3d5">ST</text><text y="17" text-anchor="middle" font-size="12" fill="#e7e7e7">F103</text></g><g transform="translate(354 512) scale(1.04)"><g transform="rotate(0)"><path d="M-37.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M37.5 -39v-11" stroke="#879196" stroke-width="3"/></g><g transform="rotate(90)"><path d="M-37.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M37.5 -39v-11" stroke="#879196" stroke-width="3"/></g><g transform="rotate(180)"><path d="M-37.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M37.5 -39v-11" stroke="#879196" stroke-width="3"/></g><g transform="rotate(270)"><path d="M-37.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M-2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M2.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M7.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M12.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M17.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M22.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M27.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M32.5 -39v-11" stroke="#879196" stroke-width="3"/><path d="M37.5 -39v-11" stroke="#879196" stroke-width="3"/></g><rect x="-41" y="-41" width="82" height="82" rx="5" fill="#34383d" stroke="#131e28" stroke-width="2"/><circle cx="-30" cy="-30" r="4" fill="#171d22"/><text y="-2" text-anchor="middle" font-size="17" font-weight="bold" font-style="italic" fill="#d0d3d5">ST</text><text y="17" text-anchor="middle" font-size="12" fill="#e7e7e7">F401RE</text></g>
+<use href="#post" x="173" y="147"/><use href="#post" x="173" y="166"/><use href="#post" x="173" y="185"/><use href="#post" x="173" y="204"/><use href="#post" x="173" y="223"/><use href="#post" x="173" y="242"/><use href="#post" x="123" y="238"/><use href="#post" x="140" y="238"/><use href="#post" x="157" y="238"/>
+<text x="230" y="129">CN2</text><rect x="262" y="89" width="20" height="64" rx="3" fill="#242d32"/><path d="M267 95v50" stroke="#56646d" stroke-width="4"/><rect x="283" y="89" width="20" height="64" rx="3" fill="#242d32"/><path d="M288 95v50" stroke="#56646d" stroke-width="4"/>
+<use href="#res" x="440" y="158"/><use href="#res" x="461" y="158"/><use href="#res" x="482" y="158"/><use href="#res" x="503" y="158"/><use href="#res" x="524" y="158"/><use href="#res" x="545" y="158"/><use href="#res" x="440" y="172"/><use href="#res" x="461" y="172"/><use href="#res" x="482" y="172"/><use href="#res" x="503" y="172"/><use href="#res" x="524" y="172"/><use href="#res" x="545" y="172"/><use href="#res" x="440" y="186"/><use href="#res" x="461" y="186"/><use href="#res" x="482" y="186"/><use href="#res" x="503" y="186"/><use href="#res" x="524" y="186"/><use href="#res" x="545" y="186"/><use href="#res" x="210" y="169"/><use href="#res" x="232" y="169"/><use href="#res" x="254" y="169"/><use href="#res" x="210" y="185"/><use href="#res" x="232" y="185"/><use href="#res" x="254" y="185"/><use href="#res" x="210" y="201"/><use href="#res" x="232" y="201"/><use href="#res" x="254" y="201"/>
+<rect x="288" y="166" width="25" height="70" rx="12" fill="url(#metal)" stroke="#73828c"/><rect x="558" y="108" width="12" height="24" fill="#9c3030"/>
+<rect x="286" y="270" width="50" height="50" rx="5" fill="url(#metal)" stroke="#293840"/><circle cx="311" cy="295" r="21" fill="#086ed6" stroke="#1c2b3d" stroke-width="3"/><circle cx="305" cy="288" r="7" fill="#fff" opacity=".18"/><text x="311" y="337" font-size="13" text-anchor="middle">B1 USER</text><rect x="411" y="270" width="50" height="50" rx="5" fill="url(#metal)" stroke="#293840"/><circle cx="436" cy="295" r="21" fill="#252932" stroke="#1c2b3d" stroke-width="3"/><circle cx="430" cy="288" r="7" fill="#fff" opacity=".18"/><text x="436" y="337" font-size="13" text-anchor="middle">B2 RESET</text>
+<use href="#post" x="135" y="313"/><use href="#post" x="154" y="313"/><use href="#post" x="593" y="313"/><use href="#post" x="612" y="313"/><use href="#post" x="135" y="332"/><use href="#post" x="154" y="332"/><use href="#post" x="593" y="332"/><use href="#post" x="612" y="332"/><use href="#post" x="135" y="351"/><use href="#post" x="154" y="351"/><use href="#post" x="593" y="351"/><use href="#post" x="612" y="351"/><use href="#post" x="135" y="370"/><use href="#post" x="154" y="370"/><use href="#post" x="593" y="370"/><use href="#post" x="612" y="370"/><use href="#post" x="135" y="389"/><use href="#post" x="154" y="389"/><use href="#post" x="593" y="389"/><use href="#post" x="612" y="389"/><use href="#post" x="135" y="408"/><use href="#post" x="154" y="408"/><use href="#post" x="593" y="408"/><use href="#post" x="612" y="408"/><use href="#post" x="135" y="427"/><use href="#post" x="154" y="427"/><use href="#post" x="593" y="427"/><use href="#post" x="612" y="427"/><use href="#post" x="135" y="446"/><use href="#post" x="154" y="446"/><use href="#post" x="593" y="446"/><use href="#post" x="612" y="446"/><use href="#post" x="135" y="465"/><use href="#post" x="154" y="465"/><use href="#post" x="593" y="465"/><use href="#post" x="612" y="465"/><use href="#post" x="135" y="484"/><use href="#post" x="154" y="484"/><use href="#post" x="593" y="484"/><use href="#post" x="612" y="484"/><use href="#post" x="135" y="503"/><use href="#post" x="154" y="503"/><use href="#post" x="593" y="503"/><use href="#post" x="612" y="503"/><use href="#post" x="135" y="522"/><use href="#post" x="154" y="522"/><use href="#post" x="593" y="522"/><use href="#post" x="612" y="522"/><use href="#post" x="135" y="541"/><use href="#post" x="154" y="541"/><use href="#post" x="593" y="541"/><use href="#post" x="612" y="541"/><use href="#post" x="135" y="560"/><use href="#post" x="154" y="560"/><use href="#post" x="593" y="560"/><use href="#post" x="612" y="560"/><use href="#post" x="135" y="579"/><use href="#post" x="154" y="579"/><use href="#post" x="593" y="579"/><use href="#post" x="612" y="579"/><use href="#post" x="135" y="598"/><use href="#post" x="154" y="598"/><use href="#post" x="593" y="598"/><use href="#post" x="612" y="598"/><use href="#post" x="135" y="617"/><use href="#post" x="154" y="617"/><use href="#post" x="593" y="617"/><use href="#post" x="612" y="617"/><use href="#post" x="135" y="636"/><use href="#post" x="154" y="636"/><use href="#post" x="593" y="636"/><use href="#post" x="612" y="636"/><use href="#post" x="135" y="655"/><use href="#post" x="154" y="655"/><use href="#post" x="593" y="655"/><use href="#post" x="612" y="655"/>
+<use href="#sock" x="555" y="320"/><text x="540" y="324" text-anchor="end" font-weight="normal" font-size="14">D15</text><use href="#sock" x="555" y="339"/><text x="540" y="343" text-anchor="end" font-weight="normal" font-size="14">D14</text><use href="#sock" x="555" y="358"/><text x="540" y="362" text-anchor="end" font-weight="normal" font-size="14">AVDD</text><use href="#sock" x="555" y="377"/><text x="540" y="381" text-anchor="end" font-weight="normal" font-size="14">GND</text><use href="#sock" x="555" y="396"/><text x="540" y="400" text-anchor="end" font-weight="bold" font-size="14">D13</text><use href="#sock" x="555" y="415"/><text x="540" y="419" text-anchor="end" font-weight="normal" font-size="14">D12</text><use href="#sock" x="555" y="434"/><text x="540" y="438" text-anchor="end" font-weight="normal" font-size="14">D11</text><use href="#sock" x="555" y="453"/><text x="540" y="457" text-anchor="end" font-weight="normal" font-size="14">D10</text><use href="#sock" x="555" y="472"/><text x="540" y="476" text-anchor="end" font-weight="normal" font-size="14">D9</text><use href="#sock" x="555" y="491"/><text x="540" y="495" text-anchor="end" font-weight="normal" font-size="14">D8</text>
+<use href="#sock" x="555" y="522"/><text x="540" y="527" text-anchor="end" font-size="14">D7</text><use href="#sock" x="192" y="387"/><text x="210" y="391"></text><use href="#sock" x="555" y="541"/><text x="540" y="546" text-anchor="end" font-size="14">D6</text><use href="#sock" x="192" y="406"/><text x="210" y="410">IOREF</text><use href="#sock" x="555" y="560"/><text x="540" y="565" text-anchor="end" font-size="14">D5</text><use href="#sock" x="192" y="425"/><text x="210" y="429">NRST</text><use href="#sock" x="555" y="579"/><text x="540" y="584" text-anchor="end" font-size="14">D4</text><use href="#sock" x="192" y="444"/><text x="210" y="448">3V3</text><use href="#sock" x="555" y="598"/><text x="540" y="603" text-anchor="end" font-size="14">D3</text><use href="#sock" x="192" y="463"/><text x="210" y="467">5V</text><use href="#sock" x="555" y="617"/><text x="540" y="622" text-anchor="end" font-size="14">D2</text><use href="#sock" x="192" y="482"/><text x="210" y="486">GND</text><use href="#sock" x="555" y="636"/><text x="540" y="641" text-anchor="end" font-size="14">D1</text><use href="#sock" x="192" y="501"/><text x="210" y="505">GND</text><use href="#sock" x="555" y="655"/><text x="540" y="660" text-anchor="end" font-size="14">D0</text><use href="#sock" x="192" y="520"/><text x="210" y="524">VIN</text>
+<use href="#sock" x="192" y="559"/><text x="210" y="564">A0</text><use href="#sock" x="192" y="578"/><text x="210" y="583">A1</text><use href="#sock" x="192" y="597"/><text x="210" y="602">A2</text><use href="#sock" x="192" y="616"/><text x="210" y="621">A3</text><use href="#sock" x="192" y="635"/><text x="210" y="640">A4</text><use href="#sock" x="192" y="654"/><text x="210" y="659">A5</text>
+<text x="541" y="304">CN5</text><text x="243" y="408">LD3</text><rect x="274" y="398" width="17" height="10" fill="#a93635"/>
+<use href="#res" x="367" y="277"/><use href="#res" x="259" y="480"/><use href="#res" x="367" y="290"/><use href="#res" x="259" y="494"/><use href="#res" x="367" y="303"/><use href="#res" x="259" y="508"/><use href="#res" x="367" y="316"/><use href="#res" x="259" y="522"/><use href="#res" x="367" y="329"/><use href="#res" x="259" y="536"/><use href="#res" x="436" y="470"/><use href="#res" x="462" y="470"/><use href="#res" x="436" y="486"/><use href="#res" x="462" y="486"/><use href="#res" x="436" y="502"/><use href="#res" x="462" y="502"/><use href="#res" x="436" y="518"/><use href="#res" x="462" y="518"/>
+<use href="#post" x="435" y="354"/><use href="#post" x="453" y="354"/><use href="#post" x="471" y="354"/><rect x="426" y="344" width="36" height="20" fill="#2c3946"/><text x="393" y="358">JP5</text>
+<rect x="301" y="359" width="30" height="39" fill="#41474b"/><use href="#res" x="349" y="383"/><use href="#res" x="372" y="383"/><use href="#res" x="395" y="383"/><text x="416" y="428" font-size="16" font-weight="bold">LD2</text>
+<rect x="434" y="391" width="28" height="15" rx="2" fill="#abb3bb"/><rect x="438" y="390" width="20" height="17" rx="3" id="light"/>
+<circle id="shine" cx="448" cy="398" r="47" fill="url(#halo)"/>
+<use href="#res" x="312" y="583"/><use href="#res" x="312" y="598"/><use href="#res" x="333" y="583"/><use href="#res" x="333" y="598"/><use href="#res" x="354" y="583"/><use href="#res" x="354" y="598"/><use href="#res" x="375" y="583"/><use href="#res" x="375" y="598"/><use href="#res" x="396" y="583"/><use href="#res" x="396" y="598"/>
+<rect x="255" y="614" width="82" height="28" rx="14" fill="url(#metal)" stroke="#637580"/>
+<text x="408" y="635" fill="#063762" font-size="43" font-weight="900" font-style="italic">ST</text>
+<text x="230" y="674" font-size="19" font-weight="bold">NUCLEO-F401RE</text><text x="483" y="674" font-size="13">MB1136</text></g>
+<g id="usb" role="button" class="point" tabindex="0" aria-pressed="false" aria-label="USB · ST-LINK · CN1">
+<path d="M341 26H420"/><circle class="ring" cx="318" cy="26" r="23" style="fill:transparent"/><circle cx="318" cy="26" r="23" fill="transparent"/>
+<rect class="tag" x="420" y="7" rx="9" width="112" height="48"/><text x="476" y="28" text-anchor="middle">USB</text><text class="sub" x="476" y="45" text-anchor="middle">ST-LINK · CN1</text></g>
+<g id="pin" role="button" class="point" tabindex="0" aria-pressed="false" aria-label="PA5 / D13 · CN5 · 6">
+<path d="M374 174H420"/><circle class="ring" cx="363.5" cy="174" r="10" style="fill:transparent"/><circle cx="363.5" cy="174" r="18" fill="transparent"/>
+<rect class="tag" x="420" y="150" rx="9" width="112" height="48"/><text x="476" y="171" text-anchor="middle">PA5 / D13</text><text class="sub" x="476" y="188" text-anchor="middle">CN5 · 6</text></g>
+<g id="led" role="button" class="point" tabindex="0" aria-pressed="true" aria-label="LD2 · USER LED">
+<path d="M117 175H298"/><circle class="ring" cx="310" cy="175" r="12" style="fill:transparent"/><circle cx="310" cy="175" r="18" fill="transparent"/>
+<rect class="tag" x="5" y="151" rx="9" width="112" height="48"/><text x="61" y="172" text-anchor="middle">LD2</text><text class="sub" x="61" y="189" text-anchor="middle">USER LED</text></g>
+</svg></div>
+<div class="live"><div class="led-state"><span class="bulb"></span><span id="level">LD2</span></div><p id="explain" aria-live="polite"></p></div>
+</div></section>
+  <section class="card pane" id="scope">
+   <div class="pane-head"><h2 class="title"><svg class="ico" aria-hidden="true"><use href="#waveIcon"/></svg><span class="vi">Đồ thị thời gian</span><span class="en">Timing diagram</span></h2><span id="clock">0 ms</span></div>
+<div class="plot"><svg id="graph" viewBox="0 0 580 267" role="img" aria-labelledby="graphTitle">
+<title id="graphTitle"></title>
+<g id="grid"></g>
+<path id="reference" fill="none" stroke="#80c2ff" stroke-width="3" stroke-linejoin="round"/>
+<path id="trace" fill="none" stroke="#47edb2" stroke-width="3" stroke-linejoin="round"/>
+<text id="labelRef" x="18" y="28" fill="#a1d3ff" font-weight="bold"></text>
+<text id="labelLive" x="18" y="140" fill="#64f2bf" font-weight="bold"></text>
+<g fill="#c1d6e3" text-anchor="end"><text x="60" y="55">HIGH</text><text x="60" y="104">LOW</text><text x="60" y="167">HIGH</text><text x="60" y="216">LOW</text></g>
+<g id="cursor"><path d="M0 39V228" stroke="#ffe18c" stroke-width="1.6" stroke-dasharray="5 3"/><circle id="dot" r="5" fill="#ffe18c" stroke="#162a38" stroke-width="2"/></g>
+</svg></div>
+<div class="stats"><div><span class="vi">Sáng / Tắt</span><span class="en">On / Off</span><b id="dur">—</b></div><div><span class="vi">Chu kỳ</span><span class="en">Period</span><b id="period">—</b></div><div><span class="vi">Tỷ lệ sáng</span><span class="en">On time (%)</span><b id="duty">—</b></div></div>
+<p id="insight"></p><p class="hint"><span class="vi">Hai đường dùng chung thang thời gian (ms). Vạch vàng quay lại đầu khi hết khung.</span><span class="en">Both signals use the same time scale (ms). The yellow line wraps at the end of the plot.</span></p>
+</section></div>
+<section id="compare" class="card">
+<h2 class="title"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Từ Uno R3 sang NUCLEO-F401RE</span><span class="en">From Uno R3 to NUCLEO-F401RE</span></h2>
+<table><thead><tr><th><span class="vi">Tìm trên bo</span><span class="en">On the board</span></th><th>Arduino Uno R3</th><th>ST NUCLEO-F401RE</th></tr></thead><tbody>
+<tr><th><span class="vi">LED người dùng</span><span class="en">User LED</span></th><td>L · D13</td><td>LD2 · D13 (<span class="vi">xanh lá</span><span class="en">green</span>)</td></tr>
+<tr><th><span class="vi">Chân điều khiển</span><span class="en">Output pin</span></th><td>ATmega328P · PB5</td><td>STM32F401RE · <b>PA5</b></td></tr>
+<tr><th><span class="vi">Đường nạp</span><span class="en">Upload path</span></th><td>USB-B → ATmega16U2 → <span class="vi">bootloader của ATmega328P</span><span class="en">ATmega328P bootloader</span></td><td>USB Mini-B → ST-LINK/V2-1 → SWD → STM32</td></tr>
+</tbody></table>
+<p><span class="vi">Trên NUCLEO-F401RE, <b>D13</b> là nhãn trên đầu nối Arduino CN5. <b>PA5</b> là chân số 5 của cổng A trên vi điều khiển. Cả hai cùng nối tới LD2, nên chỉ cần điều khiển PA5.</span><span class="en">On the NUCLEO-F401RE, <b>D13</b> is the label on Arduino header CN5. <b>PA5</b> means pin 5 of port A on the microcontroller. Both refer to the same signal driving LD2.</span></p></section>
+<section id="practice" class="card exercise">
+<h2 class="exercise-top"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Tự luyện · Dự đoán → sửa mã → chạy thử</span><span class="en">Practice · Predict → edit → run</span></h2>
+<p><span class="vi">Đổi <code>delay</code> sau HIGH thành <b>200</b> và sau LOW thành <b>800</b>. Trước khi bấm Chạy, hãy đoán <strong>“Đèn nháy nhanh hơn hay chỉ sáng ngắn hơn?”</strong></span><span class="en">Set the <code>delay</code> after HIGH to <b>200</b> and after LOW to <b>800</b>. Before pressing Run, predict <strong>“Will the LED blink faster or just stay on for less time?”</strong></span></p>
+<details class="answer" id="answer"><summary><span class="vi">Xem đáp án và thử thêm</span><span class="en">Show the answer and try another pair</span></summary>
+<p><span class="vi">Chỉ sáng ngắn hơn. Hai cạnh lên liên tiếp vẫn cách nhau 1 giây. Mẫu có 500 + 500 = 1000 ms, sáng 50% chu kỳ. Sau khi sửa, 200 + 800 = 1000 ms, sáng 20% chu kỳ. Tỷ lệ này đo thời gian, không đo độ sáng tức thời.</span><span class="en">It stays on for less time. Rising edges are still one second apart. The sample gives 500 + 500 = 1000 ms with 50% on time. Your edit gives 200 + 800 = 1000 ms with 20% on time. The percentage measures time, not instantaneous brightness.</span></p>
+<p><span class="vi">Thử thêm 300/900 ms. Mỗi chu kỳ dài 1200 ms, đèn sáng 25% thời gian. So sánh các cạnh lên ở hai đường.</span><span class="en">Try 300/900 ms. Each cycle lasts 1200 ms with 25% on time. Compare the rising edges of the two traces.</span></p></details>
+</section>
+<div class="lab">
+  <section class="card pane" id="editorPane" aria-labelledby="editorName">
+   <div class="pane-head">
+    <h2 class="title" id="editorName"><svg class="ico" aria-hidden="true"><use href="#code-icon"/></svg><span class="vi">Mã Arduino</span><span class="en">Arduino sketch</span></h2>
+    <div class="fns"><button class="mini" id="quickRun"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+    <button class="mini" id="copy"><svg class="ico" aria-hidden="true"><use href="#copy-icon"/></svg><span class="vi">Chép mã</span><span class="en">Copy code</span></button></div>
+   </div>
+<p id="env">Arduino C++ · STM32duino · NUCLEO-F401RE</p>
+   <div class="editor">
+    <div class="gutter" id="gut" aria-hidden="true"></div>
+    <div class="codebox">
+     <div id="activeLine" hidden></div><pre id="paint" aria-hidden="true"></pre>
+     <textarea id="src" aria-labelledby="editorName" aria-describedby="problem" aria-keyshortcuts="Control+Enter" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no">const int chanLED = PA5;
+
+void setup() {
+  pinMode(chanLED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(chanLED, HIGH);
+  delay(500);
+  digitalWrite(chanLED, LOW);
+  delay(500);
+}</textarea>
+    </div>
+   </div>
+   <div id="problem" role="alert" hidden></div>
+   <p id="copyMsg" role="status" hidden></p>
+   <p class="hint"><span class="vi">Sửa mã sẽ dừng mô phỏng. Nhấn Ctrl + Enter để chạy lại.</span><span class="en">Editing stops the simulation. Press Ctrl + Enter to run again.</span></p>
+</section>
+<section class="card lessonRef">
+<small><span class="vi">Tra cứu theo mã mẫu 500/500 ms</span><span class="en">Guide to the 500/500 ms sample</span></small>
+<div id="warn" class="refWarn" hidden><span class="vi">Bạn đã sửa mã. Lời giải bên dưới vẫn theo mẫu ban đầu.</span><span class="en">You edited the sketch. The guide below still refers to the original sample.</span></div>
+<details open><summary><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do you want to do → which command?</span></summary>
+<div class="refRow"><strong><span class="vi">Đặt tên cho chân LED</span><span class="en">Name the LED pin</span></strong><code>const int chanLED = PA5;</code></div>
+<div class="refRow"><strong><span class="vi">Chọn chế độ đầu ra</span><span class="en">Set output mode</span></strong><code>pinMode(chanLED, OUTPUT);</code></div>
+<div class="refRow"><strong><span class="vi">Bật LD2</span><span class="en">Turn LD2 on</span></strong><code>digitalWrite(chanLED, HIGH);</code></div>
+<div class="refRow"><strong><span class="vi">Giữ mức hiện tại nửa giây</span><span class="en">Hold the level for half a second</span></strong><code>delay(500);</code></div>
+<div class="refRow"><strong><span class="vi">Tắt LD2</span><span class="en">Turn LD2 off</span></strong><code>digitalWrite(chanLED, LOW);</code></div>
+<div class="refRow"><strong><span class="vi">Lặp lại cả cụm</span><span class="en">Repeat the group</span></strong><code>void loop() { … }</code></div>
+</details>
+<details id="walk"><summary><span class="vi">Đọc chương trình từng dòng</span><span class="en">Read the sketch line by line</span></summary>
+<div class="refRow"><code>const int chanLED = PA5;</code><div><span class="vi">Đặt tên chanLED cho chân PA5. const giữ tên này gắn với cùng một chân trong suốt chương trình. int lưu mã số chân.</span><span class="en">Give PA5 the name chanLED. const keeps this pin assignment fixed. int stores the pin number.</span></div></div>
+<div class="refRow"><code>void setup() {</code><div><span class="vi">setup() chạy một lần khi bo khởi động hoặc đặt lại. Dấu { mở phần thân hàm.</span><span class="en">setup() runs once at startup or reset. The opening brace starts the function body.</span></div></div>
+<div class="refRow"><code>  pinMode(chanLED, OUTPUT);</code><div><span class="vi">Chọn chân cần điều khiển, rồi đặt OUTPUT để chân phát mức HIGH hoặc LOW. Chỉ cần cấu hình một lần.</span><span class="en">Select the pin and set it to OUTPUT so it can drive HIGH or LOW. You only need to do this once.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc setup(). Bo bắt đầu gọi loop().</span><span class="en">End setup(). The board starts calling loop().</span></div></div>
+<div class="refRow"><code>void loop() {</code><div><span class="vi">Mở nhóm lệnh được lặp lại. Mỗi lượt gồm một khoảng sáng và một khoảng tắt.</span><span class="en">Begin the repeated group of instructions. Each pass includes an on time and an off time.</span></div></div>
+<div class="refRow"><code>  digitalWrite(chanLED, HIGH);</code><div><span class="vi">Đặt chân PA5 lên mức HIGH. Đèn LD2 trên bo này sáng.</span><span class="en">Drive PA5 HIGH. On this board, LD2 turns on.</span></div></div>
+<div class="refRow"><code>  delay(500);</code><div><span class="vi">Giữ đèn sáng trong khi chờ 500 mili giây, tức nửa giây. Đổi số này để thay thời gian sáng.</span><span class="en">Leave the light on while waiting 500 milliseconds, or half a second. Change this number to adjust the on time.</span></div></div>
+<div class="refRow"><code>  digitalWrite(chanLED, LOW);</code><div><span class="vi">Đưa PA5 về LOW để tắt LD2.</span><span class="en">Drive PA5 LOW to turn LD2 off.</span></div></div>
+<div class="refRow"><code>  delay(500);</code><div><span class="vi">Chờ thêm 500 ms khi đèn đang tắt. Cộng hai lần chờ để có chu kỳ gần đúng trên bo thật.</span><span class="en">Wait another 500 ms while LD2 is off. The sum of both delays approximates the period on hardware.</span></div></div>
+<div class="refRow"><code>}</code><div><span class="vi">Kết thúc một lượt. Arduino gọi lại loop() từ đầu, đèn lại sáng.</span><span class="en">End one pass. Arduino calls loop() again from the top and LD2 turns back on.</span></div></div>
+</details>
+<p class="hint"><span class="vi">Đơn vị của <code>delay</code> là mili giây (ms). Một giây bằng 1000 ms. Dòng tô vàng là khoảng chờ hiện tại.</span><span class="en"><code>delay</code> takes milliseconds (ms). One second equals 1000 ms. The yellow line marks the current wait.</span></p></section></div>
+<section class="guide card">
+<details><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span class="vi">Làm lại trên bo thật</span><span class="en">Try it on real hardware</span></span></summary><div class="content"><p><b>Windows 11 · Arduino IDE 2 · STM32duino</b></p>
+<p><span class="vi">Nút Chạy của trang chỉ mô phỏng. Lần đầu cần Internet để cài công cụ. Dùng Upload trong Arduino IDE để ghi chương trình vào bo. Cả hai chương trình nháy LED, mẫu 500/500 ms và tự luyện 200/800 ms, đã biên dịch thành công cho NUCLEO-F401RE. Việc nạp và quan sát LED LD2 trên bo thật đang chờ kiểm chứng.</span><span class="en">Run on this page only simulates the sketch. Initial tool installation needs Internet access. Use Upload in Arduino IDE to program the board. Both LED blink sketches, the 500/500 ms example and the 200/800 ms exercise, compiled successfully for NUCLEO-F401RE. Uploading them and observing LD2 on a physical board are still pending verification.</span></p>
+<ol class="steps" style="margin-block:14px">
+<li><span class="vi">Chuẩn bị cáp USB Mini-B truyền dữ liệu. Trước khi cắm bo lần đầu, cài trình điều khiển ST-LINK/V2-1 của ST (STSW-LINK009). Giữ hai cầu nối CN2 và chọn U5V trên JP5 như mặc định. Cắm cáp vào CN1 ở phần ST-LINK.</span><span class="en">Use a USB Mini-B data cable. Before connecting the board for the first time, install ST’s ST-LINK/V2-1 driver (STSW-LINK009). Keep both CN2 jumpers fitted and JP5 on U5V as supplied. Connect the cable to CN1 on the ST-LINK section.</span></li>
+<li><span class="vi">Trong Arduino IDE 2, mở <b>File → Preferences → Additional Boards Manager URLs</b>. Thêm địa chỉ sau rồi bấm OK.</span><span class="en">In Arduino IDE 2, open <b>File → Preferences → Additional Boards Manager URLs</b>. Add the following URL and click OK.</span><code id="url">https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json</code></li>
+<li><span class="vi">Mở <b>Boards Manager</b>, cài <b>STM32 MCU based boards</b> của STMicroelectronics. Cài riêng <b>STM32CubeProgrammer</b> của ST tại đường dẫn mặc định để IDE tìm thấy công cụ nạp.</span><span class="en">Open <b>Boards Manager</b> and install <b>STM32 MCU based boards</b> by STMicroelectronics. Separately install ST’s <b>STM32CubeProgrammer</b> in its default location so the IDE can find the uploader.</span></li>
+<li><span class="vi">Trong <b>Tools → Board → STM32 MCU based boards</b>, chọn <b>Nucleo-64</b>. Tại <b>Tools → Board part number</b>, chọn <b>Nucleo F401RE</b>. Tại <b>Tools → Upload method</b>, chọn <b>STM32CubeProgrammer (SWD)</b>. Cách nạp này dùng ST-LINK để truyền mã.</span><span class="en">Under <b>Tools → Board → STM32 MCU based boards</b>, select <b>Nucleo-64</b>. Set <b>Tools → Board part number</b> to <b>Nucleo F401RE</b> and <b>Tools → Upload method</b> to <b>STM32CubeProgrammer (SWD)</b>. This transfers the program via ST-LINK.</span></li>
+<li><span class="vi">Chọn <b>Chép mã</b> ở trên, thay toàn bộ nội dung sketch mới trong IDE. Bấm <b>Verify</b> để biên dịch. Nếu thành công, bấm <b>Upload</b>. Đợi báo nạp thành công rồi quan sát LD2 xanh lá. LD1 báo giao tiếp và LD3 báo nguồn.</span><span class="en">Use <b>Copy code</b> above and replace all text in a new IDE sketch. Click <b>Verify</b> to compile. If successful, click <b>Upload</b>. Wait for upload success, then check green LD2. LD1 indicates communication and LD3 indicates power.</span></li>
+</ol>
+<p><span class="vi">Tài liệu trực tuyến (chỉ mở khi chọn liên kết)</span><span class="en">Online references (opened only on request)</span> · <a href="https://www.st.com/resource/en/user_manual/dm00105823-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" target="_blank" rel="noopener noreferrer">ST UM1724 · Fig. 3, Table 16</a> · <a href="https://www.st.com/en/development-tools/stsw-link009.html" target="_blank" rel="noopener noreferrer">STSW-LINK009</a> · <a href="https://stm32duino.github.io/latest/Getting-Started/" target="_blank" rel="noopener noreferrer">STM32duino</a> · <a href="https://stm32duino.github.io/latest/Upload-methods/" target="_blank" rel="noopener noreferrer">SWD</a> · <a href="https://www.st.com/en/development-tools/stm32cubeprog.html" target="_blank" rel="noopener noreferrer">STM32CubeProgrammer</a></p></div></details>
+<details><summary><span class="summary-name"><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span class="vi">Phạm vi mô phỏng</span><span class="en">Simulation scope</span></span></summary><div class="content"><p><span class="vi">Hình bo là minh họa mặt trên MB1136. Trang chỉ mô phỏng LD2 trên PA5 theo mẫu gồm một hằng int, pinMode trong setup() và hai cặp digitalWrite + delay trong loop(). Có thể đổi tên chanLED nhất quán, đổi HIGH/LOW và sửa mỗi thời gian chờ thành số nguyên thập phân từ 10 đến 5000 ms.</span><span class="en">The drawing illustrates the top of MB1136. The page models LD2 on PA5 using one int constant, pinMode in setup() and two digitalWrite + delay pairs in loop(). You can rename chanLED consistently, edit HIGH/LOW and use decimal integer delays from 10 to 5000 ms.</span></p>
+<p><span class="vi">Thời gian tính theo hai lệnh chờ, bỏ qua thời gian thực hiện lệnh khác. Đồ thị biểu diễn tín hiệu lý tưởng theo mã. Khi đèn đổi quá nhanh, màn hình có thể bỏ qua trạng thái ngắn. Dừng giữ nguyên trạng thái, Chạy bắt đầu từ đầu, Đặt lại khôi phục mã mẫu.</span><span class="en">Timing follows the two delays, ignoring instruction overhead. The graph shows the ideal signal from the sketch. The screen may skip brief states at fast rates. Stop freezes the display, Run starts from the beginning and Reset restores the sample.</span></p><p><span class="vi">Trang chạy ngoại tuyến, không biên dịch C++, không kết nối USB và không nạp bo.</span><span class="en">This offline page does not compile C++, connect to USB or upload to hardware.</span></p></div></details>
+</section>
+</main><footer class="wrap">EIW Electronics Lab · MCU_08 · <span class="vi">Mô phỏng ngoại tuyến</span><span class="en">Offline simulation</span> · NUCLEO-F401RE</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const src = $("src"), sample = src.defaultValue;
+let lang = "vi";
+const tr = (vi,en) => lang === "en" ? en : vi;
+
+/* Keep both versions of a diagnostic so switching languages never restarts a run. */
+class LessonError extends Error {
+  constructor(token, vi, en) {
+    super(en);
+    this.at = token;
+    this.vi = vi;
+    this.en = en;
+  }
+}
+function problem(at, vi, en) { throw new LessonError(at, vi, en); }
+function tokenize(text) {
+  const re = /\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|\/\*|'[\x20-\x26\x28-\x5b\x5d-\x7e]'|[A-Za-z_]\w*|\d+|\+\+|--|<=|>=|==|!=|\+=|-=|./gy;
+  const tokens = [];
+  let line = 1, lineStart = 0, hit;
+  while ((hit = re.exec(text))) {
+    const v = hit[0], pos = hit.index;
+    const t = {v, pos, line, col:pos-lineStart+1};
+    if (v === "/*") problem(t,"Chú thích chưa đóng. Thêm */.","Unclosed comment. Add */.");
+    if (!/^\s|^\/[/*]/.test(v)) tokens.push(t);
+    for (let j=0; j<v.length; j++) if (v[j] === "\n") {line++; lineStart=pos+j+1;}
+  }
+  tokens.push({v:"",pos:text.length,line,col:text.length-lineStart+1});
+  return tokens;
+}
+
+/* Parse the complete teaching subset. No source is executed as JavaScript. */
+function parseSketch(code){
+  const all=tokenize(code);
+  let i=0;
+  function take(expected){
+    const t=all[i++];
+    if(expected && t.v!==expected) {
+      const missing=expected===";" && t.line>all[i-2].line;
+      const prev=all[i-2];
+      const at=missing?{line:prev.line,pos:prev.pos+prev.v.length,col:prev.col+prev.v.length,v:""}:t;
+      problem(at,"Cần “"+expected+"” ở đây. Kiểm tra cấu trúc mã mẫu.","Expected “"+expected+"” here. Check the sample structure.");
+    }
+    return t;
+  }
+  function sequence(...values){for(const v of values)take(v)}
+  sequence("const","int");
+  const name=take();
+  if(!/^[a-zA-Z]\w*$/.test(name.v)||/^(?:[A-Z]\d+|P[A-K]\d+|const|int|void|setup|loop|delay|OUTPUT|HIGH|LOW|pinMode|digitalWrite|return|float|for|if|class|true|false|bool|char|long|short|double|auto|switch|while|else|unsigned|static|break|do|case|continue|volatile|signed)$/.test(name.v))
+    problem(name,"Đặt tên riêng cho chân, ví dụ chanLED.","Choose a pin name such as chanLED.");
+  sequence("=","PA5",";","void","setup","(",")","{","pinMode","(",name.v,",","OUTPUT",")",";","}","void","loop","(",")","{");
+  function pair(){
+    sequence("digitalWrite","(",name.v,",");
+    const v=take();
+    if(!["HIGH","LOW"].includes(v.v))problem(v,"Chỉ dùng HIGH hoặc LOW.","Use HIGH or LOW only.");
+    sequence(")",";");
+    const line=take("delay").line;
+    take("(");
+    const d=take();
+    if(!/^[1-9]\d*$/.test(d.v)||+d.v<10||+d.v>5000)
+      problem(d,"Dùng số nguyên từ 10 đến 5000 ms, không thêm số 0 ở đầu.","Use an integer from 10 to 5000 ms without leading zeros.");
+    sequence(")",";");
+    return {high:v.v==="HIGH",ms:Number(d.v),line};
+  }
+  const a=pair(),b=pair();
+  take("}");
+  if(all[i].v)problem(all[i],"Có mã ngoài phạm vi bài. Kết thúc sau loop().","Unsupported code. End the sketch after loop().");
+  const period=a.ms+b.ms,on=(a.high?a.ms:0)+(b.high?b.ms:0);
+  return {a,b,period,on,off:period-on,blinks:a.high!==b.high};
+}
+const reference=parseSketch(sample);
+let state="ready",program=null,elapsed=0,epoch=0,frame=0,active=0,fault=null,selected="led",span=3000;
+const partAt=(p,t)=>t%p.period<p.a.ms?p.a:p.b;
+const xAt=t=>72+478*t/span;
+function wave(p,y){
+  const level=t=>y+(partAt(p,t).high?0:49);
+  let d="M72 "+level(0);
+  if(!p.blinks)return d+"H550";
+  for(let t=0;t<span;t+=p.period){
+    for(const edge of [t+p.a.ms,t+p.period]){
+      if(edge>=span)return d+"H550";
+      d+="H"+xAt(edge)+"V"+level(edge);
+    }
+  }
+  return d;
+}
+function labelBoard(){
+  $("explain").textContent={
+    usb:tr("Cắm cáp USB Mini-B vào CN1 để máy tính nạp chương trình qua ST-LINK.","Connect a USB Mini-B data cable to CN1 to program the board via ST-LINK."),
+    pin:tr("Chân 6 của CN5 mang nhãn D13, cùng tín hiệu với PA5 điều khiển LD2.","Pin 6 on CN5 is marked D13 and shares the PA5 signal that drives LD2."),
+    led:tr("Quan sát LD2 xanh lá gần D13. PA5 ở mức HIGH thì LD2 sáng, LOW thì tắt.","Watch green LD2 near D13. PA5 HIGH turns LD2 on and LOW turns it off.")
+  }[selected];
+  for(const id of ["usb","pin","led"])$(id).setAttribute("aria-pressed",String(id===selected));
+}
+function plot(){
+  const p=program;
+  // The displayed time span is a whole number of sketch iterations.
+  span=p?p.period*Math.max(3,Math.ceil(3000/p.period)):3000;
+  let g="";
+  for(let i=0;i<=6;i++){
+    const t=span*i/6,x=xAt(t);
+    g+='<path stroke="#35516c" d="M'+x+' 38V228"/><text fill="#cedeef" text-anchor="middle" y="250" x="'+x+'">'+Math.round(t)+'</text>';
+  }
+  for(const y of [50,99,162,211])g+='<path stroke="#35516c" d="M72 '+y+'H550"/>';
+  $("grid").innerHTML=g;
+  $("reference").setAttribute("d",wave(reference,50));
+  $("trace").setAttribute("d",p?wave(p,162):"");
+  $("labelRef").textContent=tr("Mẫu","Sample")+" · 500 / 500 ms · T = 1000 ms · 50%";
+  const desc=!p?(state==="error"?tr("Kiểm tra mã","Check the sketch"):tr("Bấm Chạy để xem tín hiệu","Run to see the signal")):
+    (p.a.high?"HIGH ":"LOW ")+p.a.ms+" ms → "+(p.b.high?"HIGH ":"LOW ")+p.b.ms+" ms";
+  $("labelLive").textContent="PA5 · "+desc;
+  $("graphTitle").textContent=$("labelRef").textContent+" / "+$("labelLive").textContent;
+  $("dur").textContent=p?p.on+" / "+p.off+" ms":"—";
+  $("period").textContent=p&&p.blinks?p.period+" ms":"—";
+  $("duty").textContent=p?Number((100*p.on/p.period).toFixed(1)).toLocaleString(lang)+"%":"—";
+  $("cursor").style.display=p?"":"none";
+  $("insight").textContent=!p?
+    (state==="error"?tr("Sửa lỗi trong ô mã rồi chạy lại.","Fix the sketch and run again."):
+    tr("Bấm Chạy để so sánh PA5 với mẫu. Đo chu kỳ từ một cạnh lên đến cạnh lên kế tiếp.","Press Run to compare PA5 with the sample. Measure one period from a rising edge to the next.")):
+    !p.blinks?tr("Cả hai lệnh cùng mức. LD2 giữ nguyên trạng thái trong mỗi lượt loop() dài ","Both writes use the same level. LD2 stays steady through each loop() lasting ")+p.period+" ms.":
+    p.on+" + "+p.off+" = "+p.period+" ms. "+(p.period===1000?
+      (p.on===500?tr("Đèn sáng nửa chu kỳ, nháy một lần mỗi giây.","LD2 is on for half a cycle and blinks once a second."):
+       p.on<500?tr("Đèn chỉ sáng ngắn hơn. Nhịp nháy vẫn là một lần mỗi giây.","Shorter on time. The LED still blinks once per second."):
+       tr("Đèn sáng lâu hơn nhưng vẫn nháy một lần mỗi giây.","Longer on time, still one blink per second.")):
+     p.period>1000?tr("Chu kỳ dài hơn mẫu nên đèn nháy chậm hơn.","A longer period makes the LED blink more slowly."):
+       tr("Chu kỳ ngắn hơn mẫu nên đèn nháy nhanh hơn.","A shorter period makes the LED blink faster."));
+}
+function display(){
+  const part=program?partAt(program,elapsed):null;
+  const lit=!!part&&part.high;
+  $("sim").classList.toggle("lit",lit);
+  const level=part?(lit?"HIGH":"LOW"):"LD2";
+  if($("level").textContent!==level)$("level").textContent=level;
+  $("clock").textContent=elapsed+" ms";
+  if(part){
+    $("cursor").setAttribute("transform","translate("+xAt(elapsed%span)+" 0)");
+    $("dot").setAttribute("cy",lit?162:211);
+  }
+  const line=part?part.line:0;
+  if(line!==active){active=line;syncEditor()}
+}
+function render(){
+  $("sim").dataset.state=state;
+  $("status").textContent={ready:tr("Sẵn sàng","Ready"),edit:tr("Đã sửa","Edited"),run:tr("Đang chạy","Running"),stop:tr("Đã dừng","Stopped"),error:tr("Lỗi mã","Code error")}[state];
+  $("stop").disabled=state!=="run";
+  $("warn").hidden=src.value.trim()===sample.trim();
+  $("problem").hidden=!fault;
+  $("problem").textContent=fault?tr("Dòng ","Line ")+fault.at.line+tr(", cột ",", column ")+fault.at.col+" · "+fault[lang]:"";
+  labelBoard();plot();display();syncEditor();
+}
+function clearRun(next){
+  cancelAnimationFrame(frame);frame=0;state=next;program=null;fault=null;elapsed=0;active=0;
+}
+function tick(){
+  if(state!=="run")return;
+  elapsed=Math.max(0,Math.floor(performance.now()-epoch));
+  display();frame=requestAnimationFrame(tick);
+}
+function halt(){
+  if(state!=="run")return;
+  cancelAnimationFrame(frame);elapsed=Math.max(0,Math.floor(performance.now()-epoch));
+  state="stop";render();
+}
+function run(){
+  clearRun("run");
+  try{program=parseSketch(src.value)}
+  catch(e){
+    if(!(e instanceof LessonError))throw e;
+    fault=e;state="error";render();
+    src.focus({preventScroll:true});
+    src.setSelectionRange(e.at.pos,e.at.pos+e.at.v.length);
+    src.scrollTop=Math.max(0,(e.at.line-4)*parseFloat(getComputedStyle(src).lineHeight));
+    syncEditor();$("editorPane").scrollIntoView({block:"center"});return;
+  }
+  render();
+  if($("tools").getBoundingClientRect().top<0||$("scope").getBoundingClientRect().bottom>window.innerHeight)
+    $("tools").scrollIntoView({block:"start"});
+  epoch=performance.now();frame=requestAnimationFrame(tick);
+}
+
+function paint(){
+  const lines=src.value.split("\n").length;
+  const numbers=document.createDocumentFragment();
+  for(let i=1;i<=lines;i++){
+    const el=document.createElement("div");el.textContent=i;numbers.append(el);
+  }
+  $("gut").replaceChildren(numbers);
+  const tokens=src.value.match(/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|'[^'\n]'|\b(?:int|const|void|setup|loop|delay|digitalWrite|pinMode|OUTPUT|HIGH|LOW|PA5|\d+)\b|[A-Za-z_]\w*|[^A-Za-z0-9_/\x27]+|./g)||[];
+  const pre=document.createDocumentFragment();
+  for(const word of tokens){
+    const cls=word.startsWith("//")||word.startsWith("/*")?"comment":word.startsWith("\x27")?"num":
+      /^(int|const|void|volatile|bool|unsigned|long|if)$/.test(word)?"kw":/^(setup|loop|delay|digitalWrite|pinMode)$/.test(word)?"fn":
+      /^(OUTPUT|HIGH|LOW|PA5)$/.test(word)?"fixed":/^\d+$/.test(word)?"num":"";
+    if(!cls){pre.append(document.createTextNode(word));continue;}
+    const el=document.createElement("span");el.className=cls;el.textContent=word;pre.append(el);
+  }
+  $("paint").replaceChildren(pre);syncEditor();
+}
+function syncEditor(){
+  $("paint").style.transform="translate("+(-src.scrollLeft)+"px,"+(-src.scrollTop)+"px)";
+  $("gut").scrollTop=src.scrollTop;
+  const line=fault?fault.at.line:active;
+  const mark=$("activeLine");mark.hidden=!line;
+  const old=$("gut").querySelector(".bad,.current");
+  if(old)old.className="";
+  if(line){
+    const css=getComputedStyle(src);
+    mark.style.top=(parseFloat(css.paddingTop)+(line-1)*parseFloat(css.lineHeight)-src.scrollTop)+"px";
+    mark.className=fault?"bad":"";
+    const num=$("gut").children[line-1];
+    if(num)num.className=fault?"bad":"current";
+  }
+}
+let copyNotice="",noticeTimer,copyId=0;
+function showNotice(){
+  $("copyMsg").hidden=!copyNotice;
+  $("copyMsg").textContent=copyNotice==="ok"?tr("Đã chép mã Arduino.","Arduino sketch copied."):
+    copyNotice?tr("Đã chọn mã. Nhấn Ctrl + C để chép.","Sketch selected. Press Ctrl + C to copy."):"";
+}
+function clearNotice(){
+  copyId++;clearTimeout(noticeTimer);copyNotice="";showNotice();
+}
+async function copySketch(){
+  clearNotice();const id=copyId, text=src.value;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
+  if(id!==copyId)return;
+  if(!ok){
+    const field=src;
+    field.focus();field.select();
+    try{ok=document.execCommand("copy");}catch(e){}
+  }
+  copyNotice=ok?"ok":"manual";showNotice();
+  noticeTimer=setTimeout(clearNotice,ok?2200:7000);
+}
+function setLang(next){
+  lang=next==="en"?"en":"vi";
+  document.documentElement.lang=lang;document.body.classList.toggle("en",lang==="en");
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  document.title="EIW MCU_08 · "+tr("Nháy LED đầu tiên trên STM32","Your first blinking LED on STM32");
+  showNotice();render();
+}
+for(const id of ["led","pin","usb"]){
+  function choose(){selected=id;labelBoard()}
+  $(id).addEventListener("click",choose);
+  $(id).addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();choose()}});
+}
+$("quickRun").addEventListener("click",run);
+$("run").addEventListener("click",run);
+$("stop").addEventListener("click",halt);
+$("copy").addEventListener("click",copySketch);
+$("reset").addEventListener("click",()=>{
+  clearRun("ready");clearNotice();selected="led";src.value=sample;
+  src.scrollTop=src.scrollLeft=0;$("answer").open=false;paint();render();
+});
+src.addEventListener("input",()=>{clearRun("edit");clearNotice();paint();render()});
+src.addEventListener("scroll",syncEditor);
+src.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}
+});
+window.addEventListener("resize",syncEditor);
+window.addEventListener("pagehide",halt);
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+paint();setLang(location.hash==="#en"?"en":"vi");
+</script>
+<script>
+if(location.protocol==='file:'){
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/#topic-mcu');
+}
+</script>
+</body>
+</html>

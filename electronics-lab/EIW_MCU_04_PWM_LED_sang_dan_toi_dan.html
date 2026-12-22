@@ -256,23 +256,6 @@ footer.wrap{margin-top:16px;margin-bottom:25px;font-size:13px;line-height:1.6;co
  .stats strong,.fade .stats strong{font-size:13px}
  .fade .title .ico{display:none}
 }
-
-.lessonRef{margin-top:12px;color:#273e57;font-size:14px;line-height:1.5;text-align:left}
-.lessonRef details{border:1px solid #d7e2ed;border-radius:9px;margin-top:7px;overflow:hidden}
-.lessonRef summary{padding:10px 12px;font-weight:650;color:#123a57;background:#f5f9fc;font-size:15px}
-.lessonRef details[open] summary{background:#e6f6f3;color:#06645c}
-.lessonRef .refRow{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:10px;padding:11px;border-top:1px solid #e0e8f0;overflow-wrap:anywhere}
-.lessonRef code{display:block;font:600 13px/1.55 Consolas,monospace;white-space:pre-wrap;color:#076c65;background:none;padding:0;margin:0}
-.lessonRef small{display:block;color:#526780;font-size:13px;margin:4px 0}
-.lessonRef .refWarn{padding:7px 10px;background:#fff5d9;color:#804409;border-radius:6px}
-.lessonRef .refNote{padding:11px;background:#f9fbfd}
-.lessonRef table{border-collapse:collapse;width:100%;table-layout:fixed;margin:10px 0;font-size:13px}
-.lessonRef th,.lessonRef td{padding:6px 1px;text-align:center;border:1px solid #d5e2ee;overflow-wrap:anywhere}
-.lessonRef th{background:#e9f0fa}
-.prompts{padding:0 0 0 20px;font-size:14px;margin:10px 0 6px}
-@media(max-width:490px){.lessonRef .refRow{grid-template-columns:1fr;gap:4px}}
-body.fade #scope{align-self:start}
-
 </style>
 <style id="eiw-mobile-nav">
 @media screen{
@@ -327,7 +310,7 @@ body.fade #scope{align-self:start}
  <span class="code">MCU_04</span>
  <h1><span class="vi">PWM · LED sáng dần và tối dần</span><span class="en">PWM · Fading an LED in and out</span></h1>
  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-<a class="lab-back vi" href="./index.html?topic=mcu">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/index.html?topic=mcu">← All labs</a>
+<a class="lab-back vi" href="./mcu/">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/mcu/">← Lessons</a>
 <div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
 </div></header>
 <main class="wrap">
@@ -335,9 +318,9 @@ body.fade #scope{align-self:start}
   <div class="task"><div class="target"><svg class="ico" aria-hidden="true"><use href="#target"/></svg></div>
    <div id="objective">
     <div id="tryGoal"><h2><span class="vi">Thử ba mức PWM trên <b>LED ngoài ở chân ~9</b>.</span><span class="en">Try three PWM values on the <b>external LED at pin ~9</b>.</span></h2>
-    <p><span class="vi">D9 → điện trở 330 Ω → anode (A). Cathode (K) → GND.</span><span class="en">D9 → 330 Ω resistor → anode (A). Cathode (K) → GND.</span></p></div>
+    <p><span class="vi">Không cần cắm bo. Chọn 0, 128 hoặc 255 để xem mô phỏng. D9 → điện trở 330 Ω → anode (A). Cathode (K) → GND. Trang này không nạp USB.</span><span class="en">No board needed. Select 0, 128 or 255 to see the simulation. D9 → 330 Ω resistor → anode (A). Cathode (K) → GND. No USB upload on this page.</span></p></div>
     <div id="fadeGoal" hidden><h2><span class="vi">Đèn sáng dần, tối dần</span><span class="en">Fade the LED in and out</span></h2>
-    <p><span class="vi">Bấm <b>Chạy</b>. Sau đó đổi <b>mucMax</b> từ 255 thành 128 và chạy lại.</span><span class="en">Press <b>Run</b>. Then change <b>mucMax</b> from 255 to 128 and run again.</span></p></div>
+    <p><span class="vi">Không cần cắm bo. Bấm <b>Chạy</b> để xem LED ảo. Sau đó đổi <b>mucMax</b> từ 255 thành 128 và chạy lại.</span><span class="en">No board needed. Press <b>Run</b> to watch the virtual LED. Then change <b>mucMax</b> from 255 to 128 and run again.</span></p></div>
    </div>
   </div>
   <div id="levels" role="group" aria-label="analogWrite(9, giaTri)">
@@ -381,31 +364,6 @@ void loop() {
    </div>
    <div id="problem" role="alert" hidden></div>
    <p id="copyMsg" role="status" hidden></p>
-<div class="lessonRef" id="ref3">
-<small><span class="vi">Giải thích mã mẫu</span><span class="en">Sample sketch guide</span> · <span class="vi">Sáng dần, tối dần</span><span class="en">Fade in and out</span></small>
-<div class="refWarn" id="warn3" hidden><span class="vi">Mã đang xem khác mẫu trên. Các mục dưới đây chỉ giải thích mẫu gốc.</span><span class="en">The current sketch differs from this sample. Both sections below describe the original sample only.</span></div>
-<details><summary><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do I want to do → which command?</span></summary>
-<div class="refRow"><div><strong><span class="vi">Đặt mức đỉnh</span><span class="en">Set peak</span></strong><small>int name = value;</small><code>int mucMax = 255;</code></div><div><span class="vi">int khai báo biến nguyên mucMax. Dấu = đặt mức cao nhất là 255. Dấu ; kết thúc khai báo.</span><span class="en">int declares the integer mucMax. The = sets the upper limit to 255. A semicolon ends the declaration.</span></div></div>
-<div class="refRow"><div><strong><span class="vi">Chọn đầu ra</span><span class="en">Set up output</span></strong><small>pinMode(pin, mode);</small><code>pinMode(9, OUTPUT);</code></div><div><span class="vi">Chọn chân 9 (~9 trên bo), rồi chọn OUTPUT để điều khiển LED ngoài.</span><span class="en">Select pin 9 (~9 on the board), then OUTPUT to drive the external LED.</span></div></div>
-<div class="refRow"><div><strong><span class="vi">Tăng từng bước</span><span class="en">Step up</span></strong><small>for (start; test; update) { … }</small><code>for (int i = 0; i &lt;= mucMax; i += 5) {</code></div><div><span class="vi">Bắt đầu i ở 0. Khi i ≤ mucMax, chạy khối tăng sáng. Sau mỗi lượt, i += 5 cộng 5.</span><span class="en">Start i at 0. Run the fade-in block while i ≤ mucMax. After each pass i += 5 adds five.</span></div></div>
-<div class="refRow"><div><strong><span class="vi">Đổi độ rộng xung</span><span class="en">Set pulse width</span></strong><small>analogWrite(pin, value);</small><code>analogWrite(9, i);</code></div><div><span class="vi">Đối số đầu chọn chân 9. Đối số sau là i từ 0 đến 255, quyết định độ rộng xung HIGH. 0 giữ LOW, 128 bật gần nửa chu kỳ, 255 giữ HIGH.</span><span class="en">The first argument selects pin 9. The second is i from 0 to 255 and sets the HIGH pulse width. 0 holds LOW, 128 is HIGH for nearly half a period, 255 holds HIGH.</span></div></div>
-<div class="refRow"><div><strong><span class="vi">Chỉnh tốc độ</span><span class="en">Set fade speed</span></strong><small>delay(ms);</small><code>delay(40);</code></div><div><span class="vi">Chờ 40 mili giây trước khi đổi mức. Đổi riêng lần chờ này thành 80 để sáng dần chậm gấp đôi. Chu kỳ PWM ở cùng mức vẫn giữ nguyên.</span><span class="en">Wait 40 milliseconds before changing the level. Set only this wait to 80 to double the fade-in time. The PWM period at a given level stays the same.</span></div></div>
-<div class="refRow"><div><strong><span class="vi">Giảm từng bước</span><span class="en">Step down</span></strong><small>for (start; test; update) { … }</small><code>for (int i = mucMax; i &gt;= 0; i -= 5) {</code></div><div><span class="vi">Bắt đầu tại mucMax. Còn i ≥ 0 thì chạy khối giảm sáng. Sau mỗi lượt, i -= 5 trừ 5.</span><span class="en">Start at mucMax. Run the fade-out block while i ≥ 0. After each pass i -= 5 subtracts five.</span></div></div></details>
-<details><summary><span class="vi">Đọc chương trình từng dòng</span><span class="en">Read the sketch line by line</span></summary>
-<div class="refRow"><code>int mucMax = 255;</code><div><span class="vi">int khai báo biến nguyên mucMax. Dấu = đặt mức cao nhất là 255. Dấu ; kết thúc khai báo.</span><span class="en">int declares the integer mucMax. The = sets the upper limit to 255. A semicolon ends the declaration.</span></div></div>
-<div class="refRow"><code>void setup() {</code><div><span class="vi">setup() chạy một lần khi khởi động. () không nhận tham số, void không trả về giá trị. Cặp { } bao các lệnh của hàm.</span><span class="en">setup() runs once at startup. Empty parentheses take no arguments, void returns no value. Braces enclose the function body.</span></div></div>
-<div class="refRow"><code>  pinMode(9, OUTPUT);</code><div><span class="vi">Chọn chân 9 (~9 trên bo), rồi chọn OUTPUT để điều khiển LED ngoài.</span><span class="en">Select pin 9 (~9 on the board), then OUTPUT to drive the external LED.</span></div></div>
-<div class="refRow"><code>}</code><div><span class="vi">Kết thúc setup(). Bắt đầu chạy loop().</span><span class="en">End setup(). Start loop().</span></div></div>
-<div class="refRow"><code>void loop() {</code><div><span class="vi">Mỗi lượt loop() bắt đầu ở đây. Đọc các lệnh trong { } từ trên xuống.</span><span class="en">Each pass through loop() starts here. Read the statements inside the braces from top to bottom.</span></div></div>
-<div class="refRow"><code>  for (int i = 0; i &lt;= mucMax; i += 5) {</code><div><span class="vi">Bắt đầu i ở 0. Khi i ≤ mucMax, chạy khối tăng sáng. Sau mỗi lượt, i += 5 cộng 5.</span><span class="en">Start i at 0. Run the fade-in block while i ≤ mucMax. After each pass i += 5 adds five.</span></div></div>
-<div class="refRow"><code>    analogWrite(9, i);</code><div><span class="vi">Đối số đầu chọn chân 9. Đối số sau là i từ 0 đến 255, quyết định độ rộng xung HIGH. 0 giữ LOW, 128 bật gần nửa chu kỳ, 255 giữ HIGH.</span><span class="en">The first argument selects pin 9. The second is i from 0 to 255 and sets the HIGH pulse width. 0 holds LOW, 128 is HIGH for nearly half a period, 255 holds HIGH.</span></div></div>
-<div class="refRow"><code>    delay(40);</code><div><span class="vi">Chờ 40 mili giây trước khi đổi mức. Đổi riêng lần chờ này thành 80 để sáng dần chậm gấp đôi. Chu kỳ PWM ở cùng mức vẫn giữ nguyên.</span><span class="en">Wait 40 milliseconds before changing the level. Set only this wait to 80 to double the fade-in time. The PWM period at a given level stays the same.</span></div></div>
-<div class="refRow"><code>  }</code><div><span class="vi">Hết một bước tăng. Quay lại phần cập nhật và kiểm tra của for đầu.</span><span class="en">End one upward step. Return to the update and test of the first for.</span></div></div>
-<div class="refRow"><code>  for (int i = mucMax; i &gt;= 0; i -= 5) {</code><div><span class="vi">Bắt đầu tại mucMax. Còn i ≥ 0 thì chạy khối giảm sáng. Sau mỗi lượt, i -= 5 trừ 5.</span><span class="en">Start at mucMax. Run the fade-out block while i ≥ 0. After each pass i -= 5 subtracts five.</span></div></div>
-<div class="refRow"><code>    analogWrite(9, i);</code><div><span class="vi">Ghi i mới ra D9. Xung HIGH hẹp dần, đèn tối dần.</span><span class="en">Write the new i to D9. HIGH pulses shrink and the LED dims.</span></div></div>
-<div class="refRow"><code>    delay(40);</code><div><span class="vi">Chờ 40 ms cho mỗi bước giảm. Giữ dòng này nếu chỉ muốn đổi tốc độ sáng dần.</span><span class="en">Wait 40 ms per downward step. Keep this line to change only the fade-in speed.</span></div></div>
-<div class="refRow"><code>  }</code><div><span class="vi">Hết một bước giảm. Khi i âm thì thoát for.</span><span class="en">End one downward step. Exit for when i becomes negative.</span></div></div>
-<div class="refRow"><code>}</code><div><span class="vi">Hết loop(). Arduino gọi lại loop() từ đầu, bỏ qua setup().</span><span class="en">End loop(). Arduino calls loop() again from the top, skipping setup().</span></div></div></details></div>
    <div id="ramp">
     <div class="rampHead"><strong><span class="vi">Giá trị PWM theo thời gian</span><span class="en">PWM value over time</span></strong><span id="peak"></span></div>
     <svg id="curve" viewBox="0 0 500 64" aria-hidden="true">
@@ -674,8 +632,7 @@ void loop() {
   <h2 class="exercise-top"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Bài tự luyện</span><span class="en">Try it yourself</span></h2>
   <p class="vi">Hãy làm đèn sáng dần <strong>chậm gấp đôi</strong> nhưng vẫn đạt cùng mức sáng cuối.</p>
   <p class="en">Make the LED take <strong>twice as long to fade in</strong> while reaching the same final brightness.</p>
-  <ol class="prompts"><li><span class="vi">Cần sửa dòng nào?</span><span class="en">Which line needs changing?</span></li><li><span class="vi">Em dự đoán điều gì sẽ thay đổi?</span><span class="en">What do you predict will change?</span></li><li><span class="vi">Chạy thử thấy gì?</span><span class="en">What do you see when you run it?</span></li></ol><details class="answer"><summary><span class="vi">Gợi ý</span><span class="en">Hint</span></summary><p><span class="vi">Giữ mucMax và bước tăng. Chỉ sửa delay trong vòng for đầu.</span><span class="en">Keep mucMax and the step size. Edit only the delay in the first for loop.</span></p></details>
-<details class="answer">
+  <details class="answer">
    <summary><span class="show"><span class="vi">Xem đáp án</span><span class="en">Show answer</span></span><span class="hide"><span class="vi">Ẩn đáp án</span><span class="en">Hide answer</span></span></summary>
    <p class="vi">Trong vòng <code>for</code> đầu tiên, đổi <code>delay(40);</code> thành <code>delay(80);</code>. Giữ nguyên <code>mucMax</code>, bước tăng và thời gian chờ của vòng thứ hai. Với mẫu ban đầu, thời gian từ 0 lên 255 tăng từ 2,04 giây lên 4,08 giây. Ở cùng một giá trị PWM, chu kỳ xung vẫn là 2,04 ms.</p>
    <p class="en">Change <code>delay(40);</code> to <code>delay(80);</code> in the first <code>for</code> loop only. Keep <code>mucMax</code>, the step and the second delay unchanged. With the original sample, the climb from 0 to 255 now takes 4.08 s instead of 2.04 s. At any given intermediate PWM value the period remains 2.04 ms.</p>
@@ -1084,7 +1041,7 @@ function setLang(next){
 $("run").addEventListener("click",run);
 $("stop").addEventListener("click",()=>halt("stop"));
 $("reset").addEventListener("click",()=>{
-  clearRun("ready");clearNotice();src.value=sample;syncGuide();
+  clearRun("ready");clearNotice();src.value=sample;
   src.setSelectionRange(0,0);src.scrollTop=0;src.scrollLeft=0;
   paint();render();
 });
@@ -1103,15 +1060,10 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
 try{lang=localStorage.getItem("eiw_lang")||"vi";}catch(e){}
 if(/^#(en|vi)$/.test(location.hash))lang=location.hash.slice(1);
 paint();setLang(lang);
-function syncGuide(){
-  document.getElementById("warn3").hidden=document.getElementById("src").value.trim()==="int mucMax = 255;\n\nvoid setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i <= mucMax; i += 5) {\n    analogWrite(9, i);\n    delay(40);\n  }\n  for (int i = mucMax; i >= 0; i -= 5) {\n    analogWrite(9, i);\n    delay(40);\n  }\n}";
-}
-document.getElementById("src").addEventListener("input",syncGuide);
-syncGuide();
 </script>
 <script>
 if(location.protocol==='file:'){
- document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/?topic=mcu');
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/#topic-mcu');
 }
 </script>
 </body></html>
