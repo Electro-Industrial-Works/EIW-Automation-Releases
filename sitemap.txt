@@ -65,7 +65,9 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/p
 https://electro-industrial-works.github.io/EIW-Automation-Releases/products/password-vault/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/password-vault/
 https://eiwtools.com/electronics-lab/
+https://eiwtools.com/electronics-lab/mcu/
 https://eiwtools.com/en/electronics-lab/
+https://eiwtools.com/en/electronics-lab/mcu/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP_02_KhuechDai_EChung_PhanCucCoDinh_v4.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-03_HoiTiepCucC_v1.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_AMP-04_RE_CE_v1.html
@@ -238,6 +240,7 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Filter_08_LocNhieu_LM358.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html
