@@ -2,12 +2,54 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-21T15:29:40+07:00</updated>
+  <updated>2026-12-22T09:39:49+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/</id>
+    <title>WC-01 · Start–Stop có khóa khởi động lại · EIW Automation Community</title>
+    <updated>2026-12-22T09:39:49+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/" rel="alternate" />
+    <summary>Bổ sung công tắc cửa và đèn báo chưa sẵn sàng cho mạch Start–Stop 24 VDC.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/</id>
+    <title>WC-02 · Bơm hai phao có giới hạn thời gian · EIW Automation Community</title>
+    <updated>2026-12-22T09:39:49+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/" rel="alternate" />
+    <summary>Dừng và khóa bơm nếu phao cao chưa tác động sau 12 giây chạy liên tục.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/</id>
+    <title>Thử thách tự động hóa hằng tuần · EIW Automation Community</title>
+    <updated>2026-12-22T09:39:49+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/" rel="alternate" />
+    <summary>Thực hành PLCWork và RelayWork với một thử thách mới mỗi tuần. Đề, file thực hành và lời giải xuất hiện theo lịch bên dưới.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/</id>
+    <title>WC-01 · Start–Stop with restart prevention · EIW Automation Community</title>
+    <updated>2026-12-22T09:39:49+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/" rel="alternate" />
+    <summary>Add a guard switch and a not-ready indicator to a 24 VDC Start–Stop circuit.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/</id>
+    <title>WC-02 · Two-float pump with a run timeout · EIW Automation Community</title>
+    <updated>2026-12-22T09:39:49+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/" rel="alternate" />
+    <summary>Stop and lock out the pump if the upper float has not operated after 12 seconds of continuous running.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/</id>
+    <title>Weekly Challenge · EIW Automation Community</title>
+    <updated>2026-12-22T09:39:49+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/" rel="alternate" />
+    <summary>Practise PLCWork and RelayWork with a new challenge each week. Briefs, practice files and solutions appear on the dates below.</summary>
+  </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
     <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
@@ -160,41 +202,5 @@
     <title>MOSFET (PDF)</title>
     <updated>2026-12-20T14:10:27+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-EN.pdf</id>
-    <title>MOSFET (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MOSFET-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-VI.pdf</id>
-    <title>JFET (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-EN.pdf</id>
-    <title>JFET (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-JFET-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-VI.pdf</id>
-    <title>Mạch lọc và xử lý tín hiệu (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf</id>
-    <title>Filters and signal processing (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-FILTERS-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf</id>
-    <title>Ghép tầng (PDF)</title>
-    <updated>2026-12-20T14:10:27+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-COUPLING-VI.pdf" rel="alternate" />
   </entry>
 </feed>

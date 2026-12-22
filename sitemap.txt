@@ -57,7 +57,9 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/guides/free-plc-practice-files/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/guides/free-plc-practice-files/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/
+https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plclink/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plclink/
 https://electro-industrial-works.github.io/EIW-Automation-Releases/products/password-vault/
