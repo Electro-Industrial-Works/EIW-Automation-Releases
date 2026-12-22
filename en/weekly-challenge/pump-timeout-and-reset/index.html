@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WC-02 · Two-float pump with a run timeout · EIW Automation Community</title>
+  <meta name="description" content="Stop and lock out the pump if the upper float has not operated after 12 seconds of continuous running.">
+  <link rel="canonical" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/">
+  <link rel="alternate" hreflang="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/">
+  <link rel="alternate" hreflang="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/">
+  <link rel="alternate" hreflang="x-default" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/">
+  <meta property="og:title" content="WC-02 · Two-float pump with a run timeout · EIW Automation Community">
+  <meta property="og:description" content="Stop and lock out the pump if the upper float has not operated after 12 seconds of continuous running.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/">
+  <link rel="stylesheet" href="../../../assets/knowledge/article.css">
+  <link rel="stylesheet" href="../../../assets/knowledge/weekly-challenge.css">
+<style id="eiw-mobile-nav">
+#eiw-return{display:none}
+@media screen{
+html{scroll-padding-top:62px}
+#eiw-return{display:flex;position:sticky;top:0;z-index:25;box-sizing:border-box;align-items:center;flex:none;grid-column:1/-1;height:52px;margin:0;padding:4px max(12px,env(safe-area-inset-left),calc((100% - 1200px)/2));background:#fff;box-shadow:0 1px 0 #dce5ec,0 2px 8px #1233540d}
+#eiw-return>a{display:none;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-height:44px;padding:0 14px;border:0;border-radius:10px;color:white;background:#00796e;font:700 15px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-child{display:inline-flex}
+#eiw-return>a::before{content:"";width:19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+#eiw-return>a:is(:hover,:active,:focus-visible){background:#005d55}
+#eiw-return>a:focus-visible{outline:3px solid #009887;outline-offset:2px}
+}
+</style>
+<style id="eiw-compact">
+@media screen{
+ html{scroll-padding-top:68px}
+ #eiw-return{position:static;display:flex;flex:0 0 auto;grid-column:auto;order:9;width:auto;height:auto;padding:0;margin:0 0 0 auto;background:none;box-shadow:none;justify-self:end}
+ #eiw-return>a{padding:0 12px;min-width:44px;font:700 14px/1.15 system-ui,sans-serif;gap:6px}
+ .eiw-line{box-sizing:border-box;display:flex;align-items:center;position:sticky;top:0;z-index:25;grid-column:1/-1;flex:none;gap:12px;background:white;color:#102940;box-shadow:0 2px 8px #12335414;padding:6px max(12px,calc((100% - 1200px)/2));min-height:56px}
+ .eiw-line #eiw-return{margin-left:0}
+ .eiw-line>:first-child{margin-right:auto}
+ .eiw-line .logo,.eiw-badge{display:inline-flex;align-items:center;justify-content:center;font:800 15px/1.2 system-ui;letter-spacing:.5px;color:white;background:#134c97;border-radius:8px;padding:7px 9px}
+ .eiw-line .lang,.eiw-line .langs,.eiw-line .eiw-choices{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;margin:0}
+ .eiw-line button{margin:0;white-space:nowrap}
+ .eiw-line b{font:700 16px/1.15 system-ui;color:#102940}
+ .eiw-line b .id{color:#00796e}
+ @media(max-width:720px){
+  #eiw-return>a{padding:0 9px;gap:5px;font-size:13px}
+  .eiw-line{gap:6px;padding:5px 8px}
+  .eiw-line button{font-size:12px;padding-inline:6px;min-width:0}
+  .eiw-line b{font-size:13px;max-width:110px}
+  .eiw-line b .id{display:block;font-size:11px}
+  .eiw-line .logo{font-size:13px;padding:6px}
+ }
+ @media(max-width:390px){
+  .eiw-line{gap:4px;padding-inline:5px}
+  .eiw-line button{font-size:11px;padding-inline:4px}
+  .eiw-line b{max-width:78px;font-size:12px}
+ }
+}
+
+@media screen{
+ .site-header,body>header:has(>.top){position:sticky;top:0;z-index:25;background:white;box-shadow:0 2px 8px #12335414}
+ .site-header :is(.header-row,.header-inner),body>header .top{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;flex-wrap:wrap;gap:6px 16px;min-height:56px;padding-block:6px}
+ .site-header .brand,body>header .top .brand{margin:0 auto 0 0;min-width:0;white-space:normal;line-height:1.1;display:flex;align-items:center}
+ .site-header .brand img,body>header .top .brand img{flex:none;width:36px;height:36px}
+ .site-header nav,body>header .top nav{flex:0 1 auto;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:0}
+ .site-header #eiw-return,.top #eiw-return{margin:0}
+ .toolbar{top:66px}
+}
+@media screen and (max-width:1100px){
+ .site-header :is(.header-row,.header-inner),body>header .top{gap:5px 8px}
+ .site-header nav,body>header .top nav{order:10;flex:1 0 100%;font-size:.86rem;justify-content:flex-start}
+ .site-header .brand,body>header .top .brand{font-size:15px;gap:6px;flex:1 1 0}
+ .site-header .brand img,body>header .top .brand img{width:32px;height:32px}
+ .site-header .language,.top .language{margin:0}
+ .toolbar{top:100px}
+ html{scroll-padding-top:116px}
+}
+@media screen and (max-width:400px){
+ .site-header .brand,body>header .top .brand{font-size:13px}
+ .site-header .brand img,body>header .top .brand img{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+
+
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="shell header-row"><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+    <a class="brand" href="../../"><img src="../../../favicon.ico" width="34" height="34" alt="">EIW Automation Community</a>
+    <nav aria-label="Challenge navigation"><a href="../../knowledge/">Lesson library</a><a href="../../../weekly-challenge/pump-timeout-and-reset/" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+
+    <nav class="wc-breadcrumb" aria-label="Challenge navigation"><a href="../">View all challenges</a><span aria-current="page">WC-02</span></nav>
+    <article>
+      <header class="intro wc-hero">
+        <p class="identity">WC-02 · PLCWork · Intermediate</p>
+        <h1>Two-float pump with a run timeout</h1>
+        <p class="answer">Stop and lock out the pump if the upper float has not operated after 12 seconds of continuous running.</p>
+        <div class="actions"><a class="button primary" data-starter href="../../../assets/knowledge/plcw01-two-level-pump/T02_Bom_hai_phao_Khoi_dau.plcw" download="T02_Bom_hai_phao_Khoi_dau.plcw">Download the free starter file</a></div>
+      </header>
+      <div class="article-grid wc-detail">
+        <div>
+          <section aria-labelledby="requirements">
+            <h2 id="requirements">Technical requirements</h2>
+          <ul>
+            <li>Keep the PLCW01 AUTO and two-float controls. Add a timer driven by the actual BOM running state.</li>
+            <li>At timeout, turn BOM off and latch the fault. Changing AUTO or either float must not clear it.</li>
+            <li>Accept RESET only with AUTO off. After clearing the fault, the pump may run only when AUTO is enabled again and the floats call for pumping.</li>
+          </ul>
+          </section>
+          <section aria-labelledby="conditions">
+            <h2 id="conditions">Working conditions</h2>
+          <ul>
+            <li>Use the PLCW01 starter in PLCWork 2.4. Keep existing I/O addresses and choose unused addresses for RESET and the fault lamp.</li>
+            <li>Run the simulator at normal speed. The upper float indicates full and stops the pump. Avoid changing the upper float exactly at the 12-second boundary during timed checks.</li>
+          </ul>
+          </section>
+          <section aria-labelledby="checks">
+            <h2 id="checks">Self-check criteria</h2>
+          <ol>
+            <li>With the pump running, activate the upper float before 12 seconds: the pump stops without a fault.</li>
+            <li>Hold the upper float off past 12 seconds while the pump runs: the pump stops and the fault lamp stays on.</li>
+            <li>After the fault, operate the floats and press RESET with AUTO on: the pump stays off and the fault remains.</li>
+            <li>Turn AUTO off, then press and release RESET: the fault clears and the pump stays off. Re-enable AUTO with a pump demand: a new cycle can start.</li>
+          </ol>
+          </section>
+        </div>
+        <aside>
+          <section class="panel wc-aside" aria-labelledby="lesson">
+            <h2 id="lesson">Related lesson</h2>
+            <p><a href="../../knowledge/plcw01-two-level-pump/">PLCW01 · PLCW01 — Two-level pump control using low and high level sensors</a></p>
+            <p>Open in the lesson software to complete the exercise.</p>
+          </section>
+          <section class="panel wc-aside" aria-labelledby="solution">
+            <h2 id="solution">Solution and complete file</h2>
+            <p>Solution opens at <time datetime="2026-12-27T20:00:00+07:00">20:00 · 27 Dec 2026 (UTC+7)</time>.</p>
+          </section>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer><div class="shell">EIW Automation Community</div></footer>
+</body>
+</html>

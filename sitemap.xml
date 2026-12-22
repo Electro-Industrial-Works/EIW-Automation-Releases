@@ -178,7 +178,13 @@
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/</loc>
   </url>
   <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/</loc>
+  </url>
+  <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/</loc>
+  </url>
+  <url>
+    <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/</loc>
   </url>
   <url>
     <loc>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plclink/</loc>

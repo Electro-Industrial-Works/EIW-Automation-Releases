@@ -123,6 +123,16 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
             <li>Giữ START, nhấn rồi nhả STOP: K1 vẫn tắt cho đến một lần nhả và nhấn START mới.</li>
           </ol>
           </section>
+
+          <section aria-labelledby="worked-solution">
+            <h2 id="worked-solution">Cách thực hiện</h2>
+            <ol>
+            <li>Nhập tệp văn bản trong RelayWork 2.4. DOOR tác động nghĩa là cửa đóng. Bắt đầu với START và STOP đã nhả.</li>
+            <li>KS ghi nhận trạng thái START. KP chỉ cấp phép khi DOOR đóng và STOP đã nhả. KR chỉ tự giữ khi có KP và đã thấy START nhả. Mất KP làm KR nhả, nên đóng cửa hoặc nhả STOP trong lúc vẫn giữ START không cấp lại quyền chạy.</li>
+            <li>K1 cần KP và KR. Nhấn START hợp lệ tạo nhánh tự giữ của K1, H1 theo K1. H2 sáng khi cửa mở hoặc START đang giữ mà KR chưa được tái lập.</li>
+            <li>Thử cửa đóng, bấm và nhả START để kiểm tự giữ. Mở cửa hoặc bấm STOP khi giữ START, sau đó phục hồi điều kiện. K1 phải tắt đến khi nhả rồi bấm START lại.</li>
+            </ol>
+          </section>
         </div>
         <aside>
           <section class="panel wc-aside" aria-labelledby="lesson">
@@ -132,7 +142,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
           </section>
           <section class="panel wc-aside" aria-labelledby="solution">
             <h2 id="solution">Lời giải và file hoàn chỉnh</h2>
-            <p>Lời giải công bố lúc <time datetime="2026-12-20T20:00:00+07:00">20:00 · 20/12/2026 (UTC+7)</time>.</p>
+            <p><a href="../../assets/knowledge/weekly-challenge/start-stop-restart-guard/WC-01-Complete.txt" download="WC-01-Complete.txt">Tải file hoàn chỉnh</a></p>
           </section>
         </aside>
       </div>

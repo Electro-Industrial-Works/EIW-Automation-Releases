@@ -123,6 +123,16 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
             <li>Hold START, press STOP, then release STOP: K1 stays off until START is released and pressed again.</li>
           </ol>
           </section>
+
+          <section aria-labelledby="worked-solution">
+            <h2 id="worked-solution">Worked solution</h2>
+            <ol>
+            <li>Import the circuit text in RelayWork 2.4. DOOR on represents a closed guard. Start with START and STOP released.</li>
+            <li>KS follows START. KP permits operation only with the guard closed and STOP released. KR seals in only after KP is present and START has been released. Losing KP drops KR, so restoring the guard or STOP while holding START does not rearm the circuit.</li>
+            <li>K1 requires both KP and KR. A valid START press seals in K1 and H1 follows it. H2 lights while the guard is open or START is held without rearming KR.</li>
+            <li>Start and release START with the guard closed. Open the guard or press STOP while holding START, then restore the permissive. K1 must remain off until START is released and pressed again.</li>
+            </ol>
+          </section>
         </div>
         <aside>
           <section class="panel wc-aside" aria-labelledby="lesson">
@@ -132,7 +142,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
           </section>
           <section class="panel wc-aside" aria-labelledby="solution">
             <h2 id="solution">Solution and complete file</h2>
-            <p>Solution opens at <time datetime="2026-12-20T20:00:00+07:00">20:00 · 20 Dec 2026 (UTC+7)</time>.</p>
+            <p><a href="../../../assets/knowledge/weekly-challenge/start-stop-restart-guard/WC-01-Complete.txt" download="WC-01-Complete.txt">Download the complete file</a></p>
           </section>
         </aside>
       </div>
