@@ -39,7 +39,8 @@
 
 (() => {
   const page = document.body.dataset.counterPage;
-  if (!page || window.top !== window || location.origin !== 'https://electro-industrial-works.github.io') return;
+  const siteOrigins = ['https://electro-industrial-works.github.io', 'https://eiwtools.com'];
+  if (!page || window.top !== window || !siteOrigins.includes(location.origin)) return;
 
   const endpoint = 'https://eiw-simple-counters.tkgm99999.workers.dev/kh-10/event';
   const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];

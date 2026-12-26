@@ -69,10 +69,9 @@
   document.documentElement.classList.add('js');
 
   if (!library) {
-    // Preserve the existing counters on the official host only.
-    if (location.origin === 'https://electro-industrial-works.github.io') {
+    if (document.body.dataset.counterPage) {
       const stats = document.createElement('script');
-      stats.src = (english ? '../' : './') + 'site.js?v=kh10';
+      stats.src = (english ? '../' : './') + 'site.js?v=kh10-dual-origin';
       document.head.append(stats);
     }
     return;
