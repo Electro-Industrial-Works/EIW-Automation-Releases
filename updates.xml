@@ -2,18 +2,149 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-22T12:03:12+07:00</updated>
+  <updated>2026-12-27T20:53:55+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
   <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/</id>
+    <title>Microcontroller Practice – 18 Interactive Lessons | EIW Electronics Lab</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/" rel="alternate" />
+    <summary>Open a lesson, edit the code or change a setting and watch the simulation in your browser. Learn for free without an account or a physical board.</summary>
+  </entry>
+  <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
     <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2026-12-22T12:03:12+07:00</updated>
+    <updated>2026-12-27T20:53:55+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
     <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/</id>
+    <title>Thực hành vi điều khiển – 18 bài tương tác | EIW Electronics Lab</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/" rel="alternate" />
+    <summary>Mở bài, sửa mã hoặc thay đổi tham số theo hướng dẫn và xem mô phỏng ngay trong trình duyệt. Học miễn phí, không cần tài khoản hay bo vật lý.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf</id>
+    <title>Thực hành vi điều khiển · v1.3 (PDF)</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf</id>
+    <title>Microcontroller Practice · v1.3 (PDF)</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_18_Nhieu_bao_thuc_ESP32.html</id>
+    <title>EIW MCU_18 · Nhiều giờ báo thức</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_18_Nhieu_bao_thuc_ESP32.html" rel="alternate" />
+    <summary>Đặt sáu lịch báo thức độc lập bằng điện thoại, thử đồng hồ ESP32 với RTC DS3231, Wi-Fi và giờ địa phương.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_17_Bao_thuc_ESP32_bang_dien_thoai.html</id>
+    <title>EIW MCU_17 · Báo thức theo ngày trong tuần</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_17_Bao_thuc_ESP32_bang_dien_thoai.html" rel="alternate" />
+    <summary>Đặt báo thức hằng tuần bằng điện thoại, thử đồng hồ ESP32 với RTC DS3231, Wi-Fi và giờ địa phương.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_16_Mui_gio_thanh_pho_DST_ESP32.html</id>
+    <title>EIW MCU_16 · Múi giờ theo thành phố và giờ mùa hè</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_16_Mui_gio_thanh_pho_DST_ESP32.html" rel="alternate" />
+    <summary>Chọn thành phố trên điện thoại, xem ESP32 đổi giờ theo mùa và so sánh với UTC trên DS3231.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_15_Chon_mui_gio_ESP32_bang_dien_thoai.html</id>
+    <title>EIW MCU_15 · Chọn múi giờ cho đồng hồ ESP32 bằng điện thoại</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_15_Chon_mui_gio_ESP32_bang_dien_thoai.html" rel="alternate" />
+    <summary>Chọn múi giờ trên điện thoại, lưu vào ESP32 và xem đồng hồ LED đổi giờ mà không nạp lại firmware.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_14_Cai_WiFi_ESP32_bang_dien_thoai.html</id>
+    <title>EIW MCU_14 · Cài Wi-Fi cho đồng hồ ESP32 bằng điện thoại</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_14_Cai_WiFi_ESP32_bang_dien_thoai.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Cấu hình Wi-Fi bằng điện thoại, lưu mạng vào ESP32 và đồng bộ đồng hồ DS3231.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_13_Dong_ho_ESP32_WiFi_DS3231.html</id>
+    <title>EIW MCU_13 · Đồng hồ Wi-Fi với ESP32 và DS3231</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_13_Dong_ho_ESP32_WiFi_DS3231.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Đồng bộ giờ Internet, chỉnh giờ bằng ba nút nhấn và giữ giờ với DS3231 trên ESP32 qua Wi-Fi.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_12_Dong_ho_Internet_NTP.html</id>
+    <title>EIW MCU_12 · Đồng hồ Internet và ba nút chỉnh giờ</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_12_Dong_ho_Internet_NTP.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Đồng bộ giờ Internet, chỉnh giờ bằng ba nút nhấn và giữ giờ với DS3231 trên Arduino Uno R3.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_11_Chinh_gio_3_nut_DS3231.html</id>
+    <title>EIW MCU_11 · Chỉnh giờ DS3231 bằng ba nút nhấn</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_11_Chinh_gio_3_nut_DS3231.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Chỉnh giờ, phút bằng nút nhấn trên Arduino Uno R3, lưu vào RTC DS3231 và thử mất điện.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_10_Dong_ho_RTC_DS3231.html</id>
+    <title>EIW MCU_10 · Đồng hồ RTC DS3231 có pin dự phòng</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_10_Dong_ho_RTC_DS3231.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Ngắt nguồn chính, quan sát RTC DS3231 giữ giờ bằng pin và cấp nguồn lại cho đồng hồ LED trên Uno R3.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_09_Dong_ho_LED_TM1637.html</id>
+    <title>EIW MCU_09 · Đồng hồ LED giờ và phút</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_09_Dong_ho_LED_TM1637.html" rel="alternate" />
+    <summary>EIW Electronics Lab · Làm đồng hồ 24 giờ trên Uno R3 với LED 7 đoạn TM1637 và hai chấm nháy mỗi giây.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2026-12-27T20:53:55+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/relaywork/</id>
+    <title>Mô phỏng mạch rơ le online miễn phí | EIW RelayWork</title>
+    <updated>2026-12-26T10:19:56+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/relaywork/" rel="alternate" />
+    <summary>Vẽ và mô phỏng mạch điều khiển rơ le miễn phí trên Chrome hoặc Edge với EIW RelayWork. Thử mạch START/STOP 24 VDC, không cần cài đặt hay đăng ký tài khoản.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/</id>
+    <title>Lập trình Ladder và mô phỏng PLC miễn phí | EIW PLCWork</title>
+    <updated>2026-12-26T10:19:56+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/products/plcwork/" rel="alternate" />
+    <summary>Tải EIW PLCWork miễn phí cho Windows 11 x64 để học lập trình Ladder, mô phỏng tín hiệu I/O và quan sát thiết bị trên Animation Canvas. Không cần tài khoản EIW.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/relaywork/</id>
+    <title>Free online relay circuit simulator | EIW RelayWork</title>
+    <updated>2026-12-26T10:19:56+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/relaywork/" rel="alternate" />
+    <summary>Draw and simulate relay control circuits for free with EIW RelayWork in Chrome or Edge. Try a 24 V DC START/STOP circuit. No installation or account required.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plcwork/</id>
+    <title>Free ladder logic programming and PLC simulation | EIW PLCWork</title>
+    <updated>2026-12-26T10:19:56+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/products/plcwork/" rel="alternate" />
+    <summary>Download EIW PLCWork for Windows 11 x64 to practice ladder logic, simulate PLC inputs and outputs and watch devices on the Animation Canvas. Free, no EIW account required.</summary>
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-CMOS-VI.pdf</id>
@@ -26,39 +157,6 @@
     <title>CMOS circuits (PDF)</title>
     <updated>2026-12-22T12:03:12+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-CMOS-EN.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
-    <updated>2026-12-22T12:03:12+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/</id>
-    <title>Microcontroller Practice – 8 Interactive Lessons | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:31:08+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/" rel="alternate" />
-    <summary>Open a lesson, edit the code or change a setting and watch the simulation in your browser. Learn for free without an account or a physical board.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/</id>
-    <title>Thực hành vi điều khiển – 8 bài tương tác | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:31:08+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/" rel="alternate" />
-    <summary>Mở bài, sửa mã hoặc thay đổi tham số theo hướng dẫn và xem mô phỏng ngay trong trình duyệt. Học miễn phí, không cần tài khoản hay bo vật lý.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf</id>
-    <title>Thực hành vi điều khiển · v1.2 (PDF)</title>
-    <updated>2026-12-22T10:31:08+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf</id>
-    <title>Microcontroller Practice · v1.2 (PDF)</title>
-    <updated>2026-12-22T10:31:08+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html</id>
@@ -115,95 +213,5 @@
     <updated>2026-12-22T10:31:08+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_01_Nhay_LED.html" rel="alternate" />
     <summary>EIW Electronics Lab · Arduino Uno R3 · Nháy LED đầu tiên</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_08_O_nho_SRAM_6T_R01.html</id>
-    <title>CMOS-08 · Ô nhớ SRAM 6T | 6T SRAM cell | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_08_O_nho_SRAM_6T_R01.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_07_Thoi_gian_tre_va_cong_suat_CMOS_R01.html</id>
-    <title>CMOS-07 · Thời gian trễ và công suất CMOS | CMOS delay and power | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_07_Thoi_gian_tre_va_cong_suat_CMOS_R01.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_06_Cong_truyen_CMOS_R01.html</id>
-    <title>CMOS-06 · Cổng truyền CMOS | Transmission Gate | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_06_Cong_truyen_CMOS_R01.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_05_Cong_XOR_XNOR_bang_transistor_R02.html</id>
-    <title>CMOS-05 · Thiết kế cổng XOR và XNOR bằng transistor | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_05_Cong_XOR_XNOR_bang_transistor_R02.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_04_Cong_NAND_NOR_bang_transistor_R03.html</id>
-    <title>CMOS-04 · Thiết kế cổng NAND và NOR bằng transistor | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_04_Cong_NAND_NOR_bang_transistor_R03.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_03_Dac_tuyen_truyen_dat_va_bien_chong_nhieu_R02.html</id>
-    <title>CMOS-03 · Đặc tuyến truyền đạt và biên chống nhiễu CMOS | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_03_Dac_tuyen_truyen_dat_va_bien_chong_nhieu_R02.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_02_Cong_dao_CMOS.html</id>
-    <title>CMOS-02 · Cổng đảo CMOS | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_02_Cong_dao_CMOS.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_01_NMOS_PMOS_Cong_tac_R02.html</id>
-    <title>CMOS-01 · NMOS và PMOS hoạt động như công tắc | EIW Electronics Lab</title>
-    <updated>2026-12-22T10:15:39+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_CMOS_01_NMOS_PMOS_Cong_tac_R02.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/</id>
-    <title>WC-01 · Start–Stop có khóa khởi động lại · EIW Automation Community</title>
-    <updated>2026-12-22T09:39:49+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/start-stop-restart-guard/" rel="alternate" />
-    <summary>Bổ sung công tắc cửa và đèn báo chưa sẵn sàng cho mạch Start–Stop 24 VDC.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/</id>
-    <title>WC-02 · Bơm hai phao có giới hạn thời gian · EIW Automation Community</title>
-    <updated>2026-12-22T09:39:49+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/pump-timeout-and-reset/" rel="alternate" />
-    <summary>Dừng và khóa bơm nếu phao cao chưa tác động sau 12 giây chạy liên tục.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/</id>
-    <title>Thử thách tự động hóa hằng tuần · EIW Automation Community</title>
-    <updated>2026-12-22T09:39:49+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/weekly-challenge/" rel="alternate" />
-    <summary>Thực hành PLCWork và RelayWork với một thử thách mới mỗi tuần. Đề, file thực hành và lời giải xuất hiện theo lịch bên dưới.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/</id>
-    <title>WC-01 · Start–Stop with restart prevention · EIW Automation Community</title>
-    <updated>2026-12-22T09:39:49+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/start-stop-restart-guard/" rel="alternate" />
-    <summary>Add a guard switch and a not-ready indicator to a 24 VDC Start–Stop circuit.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/</id>
-    <title>WC-02 · Two-float pump with a run timeout · EIW Automation Community</title>
-    <updated>2026-12-22T09:39:49+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/pump-timeout-and-reset/" rel="alternate" />
-    <summary>Stop and lock out the pump if the upper float has not operated after 12 seconds of continuous running.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/</id>
-    <title>Weekly Challenge · EIW Automation Community</title>
-    <updated>2026-12-22T09:39:49+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/weekly-challenge/" rel="alternate" />
-    <summary>Practise PLCWork and RelayWork with a new challenge each week. Briefs, practice files and solutions appear on the dates below.</summary>
   </entry>
 </feed>

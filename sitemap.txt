@@ -241,6 +241,16 @@ https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-l
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_07_Ngat_va_Timer.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_08_STM32_Nucleo_F401RE.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_09_Dong_ho_LED_TM1637.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_10_Dong_ho_RTC_DS3231.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_11_Chinh_gio_3_nut_DS3231.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_12_Dong_ho_Internet_NTP.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_13_Dong_ho_ESP32_WiFi_DS3231.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_14_Cai_WiFi_ESP32_bang_dien_thoai.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_15_Chon_mui_gio_ESP32_bang_dien_thoai.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_16_Mui_gio_thanh_pho_DST_ESP32.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_17_Bao_thuc_ESP32_bang_dien_thoai.html
+https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_18_Nhieu_bao_thuc_ESP32.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_04_PWM_LED_sang_dan_toi_dan.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_05_Doc_tin_hieu_analog_ADC.html
 https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_06_Giao_tiep_UART.html
