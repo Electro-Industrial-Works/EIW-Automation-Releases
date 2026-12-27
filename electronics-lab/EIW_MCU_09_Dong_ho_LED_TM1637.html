@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIW MCU_09 · Đồng hồ LED giờ và phút</title>
+<meta name="description" content="EIW Electronics Lab · Làm đồng hồ 24 giờ trên Uno R3 với LED 7 đoạn TM1637 và hai chấm nháy mỗi giây.">
+<style>
+:root{--accent:#087f77;--dark:#0f2a4a;--ink:#192a42;--muted:#53657c;--line:#d9e1eb;--mint:#e5f7f3;--paper:#f3f5f9;--error:#ad281d;--lh:22px;--gutter:42px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+body.en .vi,body:not(.en) .en,[hidden]{display:none!important}
+h1,h2,p,pre{margin:0}
+button,textarea{font:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #c7d3e0;color:#2a405b;border-radius:8px;font-size:15px;font-weight:600;padding:9px 15px;line-height:1.35;white-space:nowrap}
+button:hover:not(:disabled){background:#eff6f8;border-color:#97afc1}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0b70c9;outline-offset:3px}
+svg{display:block}
+.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:3px solid #0d9488}
+.head,.brand,.lang,.goal,.task,.tools,.pane-head,.title,.led-state,.live,.summary-name,.exercise-top{display:flex;align-items:center}
+.head{gap:15px;padding:13px 0}
+.brand{gap:9px;font-weight:800;font-size:19px;letter-spacing:.4px;color:var(--dark)}
+.code{background:var(--accent);color:white;font-weight:700;font-size:14px;border-radius:6px;padding:3px 9px}
+h1{font-size:21px;line-height:1.25;letter-spacing:-.3px;flex:1}
+.lang button{font-size:14px;border-color:#bccbd6;padding:6px 13px;border-radius:0}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button[aria-pressed="true"],#run{background:var(--accent);border-color:var(--accent);color:white}
+.lang button[aria-pressed="true"]:hover,#run:hover{background:#066b64}
+main.wrap{margin-top:20px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #17335804}
+.goal{justify-content:space-between;gap:18px;padding:19px 21px}
+.task{gap:15px}
+.target{width:46px;height:46px;display:grid;place-items:center;flex:none;color:var(--accent);background:var(--mint);border-radius:12px}
+.target .ico{width:27px;height:27px}
+.task h2{font-size:19px;line-height:1.42;letter-spacing:-.25px}
+.task p{margin-top:3px;color:var(--muted);font-size:15px}
+.task b{color:var(--accent)}
+.tools{gap:9px;flex:none}
+#run{padding-inline:21px}
+.tools .ico{width:17px;height:17px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.pane{min-width:0;padding:0 17px 17px}
+.pane-head{height:59px;justify-content:space-between;gap:8px}
+.title{gap:9px;font-size:17px;line-height:1.3}
+.title .ico,.summary-name .ico{color:var(--accent);width:21px;height:21px}
+.mini{font-size:14px;gap:6px;padding:6px 10px;color:var(--accent);border-color:#c9deda}
+.mini .ico{height:16px;width:16px}
+code,.editor,textarea,.count-name{font-family:Consolas,"Cascadia Mono","Liberation Mono",monospace}
+code{color:#075d60;background:#eaf5f4;border-radius:4px;padding:.07em .29em;font-size:.95em}
+.editor,.device{height:366px;overflow:hidden;border:1px solid #ccd8e5;border-radius:9px}
+.editor{position:relative;display:flex;background:#fbfdff;--pad:16px;font-size:15px;line-height:var(--lh)}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #0d948820}
+.gutter{width:var(--gutter);flex:none;overflow:hidden;user-select:none;background:#eff4f9;border-right:1px solid #e1e8f1;color:#677d94;text-align:right;font-size:13px;padding:var(--pad) 0 60px}
+.gutter div{padding-right:10px;height:var(--lh)}
+.gutter .current{background:#ffedb9;color:#775108;font-weight:bold}
+.gutter .bad{background:#ffd9d5;color:var(--error);font-weight:bold}
+.codebox{position:relative;min-width:0;flex:1;overflow:hidden}
+#src,#paint{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:var(--pad) 13px;border:0;font:inherit;letter-spacing:0;tab-size:2;white-space:pre;overflow-wrap:normal;font-variant-ligatures:none}
+#paint{overflow:visible;pointer-events:none;color:#1c3454}
+#src{color:transparent;caret-color:#132f46;resize:none;background:transparent;outline:0;overflow:auto}
+#src::selection{background:#97c6ff85;color:transparent}
+#activeLine{position:absolute;height:var(--lh);left:0;right:0;background:#fff3cc;border-left:3px solid #e8ab22}
+#activeLine.bad{background:#fee8e5;border-color:#ca3024}
+.kw{color:#8741aa;font-weight:600}.fn{color:#006c85}.num{color:#ad4a11}.fixed{color:#164dab}.comment{color:#54816e}
+#problem{padding:10px 12px;background:#fff2ef;border:1px solid #f7c9c2;border-radius:8px;color:var(--error);font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+#copyMsg{color:var(--muted);margin-top:10px;font-size:14px}
+.lab{grid-template-columns:1.07fr 1fr;align-items:stretch}
+.pane-head{height:56px}.pane{min-width:0}
+#status{font-size:13px;font-weight:650;color:#556781;display:flex;align-items:center;gap:7px}
+#status::before{content:"";width:8px;height:8px;border-radius:50%;background:#9daec2}
+.running #status{color:var(--accent)}.running #status::before{background:#0caf88;box-shadow:0 0 0 4px #dcf8ee}
+.device9{border:1px solid #cbd9e7;background:radial-gradient(#cddde966 1px,transparent 1px) 0 0/13px 13px,#f5f9fc;border-radius:10px;overflow:hidden}
+.face{width:100%;max-width:520px;margin:0 auto;--light:1}
+.seg{fill:#371e25}.seg.lit{fill:#ff4937;filter:url(#bloom);opacity:var(--light)}
+.readout{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:12px 0}
+.readout>div{display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:13px}
+.readout>div+div{border-left:1px solid var(--line)}
+.readout b{color:var(--dark);font:700 20px/23px Consolas,monospace}
+.readout .sec{color:var(--accent)}
+.label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 9px;font-size:15px}
+.set{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.set input{flex:1;width:70px;min-width:50px;max-width:100px;padding:7px 4px;border:1px solid #c2d1df;border-radius:7px;background:#fbfdff;text-align:center;color:var(--dark);font:600 17px/1.3 Consolas,monospace}
+.set button{margin-left:auto;min-height:38px}
+.preset,.fns{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.preset{margin-top:10px}.preset button{flex:auto;font-size:14px}
+#step{background:#e9f8f5}
+.hint,#env,footer.wrap,small{font-size:14px;color:var(--muted)}
+.hint{margin-top:10px;line-height:1.5}
+.fns{justify-content:end}
+#env{margin:-2px 0 9px}
+#editorPane{display:flex;flex-direction:column}
+.editor{flex:1;min-height:350px;height:auto;font-size:14px;--lh:21px;--pad:12px}
+#paint,#src{padding-right:5px;padding-left:10px}
+#gut{height:100%;position:absolute;inset:0 auto 0 0}.codebox{margin-left:var(--gutter)}
+#src{line-height:var(--lh)}
+#problem:not([hidden])~.hint{display:none}
+#resetCode{border:none;padding:4px;font-size:13px}
+.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.strip .hint{margin:0}
+#scopePane .pane-head{height:auto;padding:15px 0 10px;flex-wrap:wrap}
+#scopePane .title{font-size:16px}
+#legend{font-size:14px;font-variant-numeric:tabular-nums;color:#38516b;display:flex;gap:14px;flex-wrap:wrap}
+#legend b{color:#007b70}
+.graph{display:flex;align-items:stretch;gap:12px;background:#f6fafc;border:1px solid #d4e0ea;border-radius:9px;padding:12px 16px 25px 12px}
+.y{display:flex;flex-direction:column;justify-content:space-between;color:var(--muted);font-size:12px;text-align:right}
+.x{position:relative;flex:1;margin:6px 6px 5px 0}
+.x svg{width:100%;height:46px;overflow:visible}
+.x small{position:absolute;top:calc(100% + 7px);transform:translateX(-50%);font-size:12px;white-space:nowrap}
+#needle{position:absolute;top:-5px;bottom:-5px;width:2px;background:#d65a26}
+#needle:before{content:"";display:block;position:absolute;left:-4px;border:5px solid transparent;border-top:7px solid #d65a26}
+details.card>summary{display:flex;align-items:center;gap:10px;color:var(--dark);font-size:16px;font-weight:680;list-style:none;padding:16px 18px}
+summary::-webkit-details-marker{display:none}details.card>summary:after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:var(--accent)}
+details.card[open]>summary:after{content:"−"}summary .ico{color:var(--accent)}
+.content{padding:0 20px 18px;line-height:1.65;font-size:15px}
+.content p+p,.content table+p{margin-top:10px}
+.content ul,.content ol{margin:5px 0;padding-left:22px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+th,td{padding:9px 11px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{background:#edf6f6;color:#155651}
+.wiring{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;align-items:center;margin-bottom:12px}
+#board{width:100%}
+.pins td:first-child{border-left:5px solid var(--wire)}
+#walk td:first-child{width:48%}
+#walk code{white-space:pre-wrap;overflow-wrap:anywhere}
+a,summary{color:#076e68}
+.practice{padding:19px 21px;border-left:4px solid var(--accent)}
+.practice h2{margin-bottom:10px}
+.practice details{margin-top:11px}.practice summary{font-weight:650}
+.practice p{margin:8px 0}
+footer.wrap{padding:19px 0 32px;text-align:center}
+@media(max-width:970px){
+.goal{flex-wrap:wrap}.tools{margin-left:60px}
+.lab{grid-template-columns:1fr}.editor{flex:none;height:370px}
+.wiring{grid-template-columns:1fr}.face{max-width:480px}
+}
+@media(max-width:620px){
+.wrap{width:calc(100% - 22px)}.head{gap:10px;padding:10px 0;flex-wrap:wrap}.brand{font-size:0;gap:0}.brand svg{width:34px;height:34px}.lang{margin-left:auto}h1{order:5;flex-basis:100%;font-size:17px}
+main.wrap{margin-top:12px;gap:12px}.goal{padding:14px;gap:12px}.target{display:none}.task h2{font-size:17px}.task p{font-size:14px}
+.tools{width:100%;margin:0;gap:6px}.tools button,#run{flex:auto;padding:9px 5px;gap:4px;font-size:14px}.title{font-size:15px;gap:5px}
+.pane{padding:0 11px 13px}.pane-head{height:auto;min-height:49px;flex-wrap:wrap;padding:9px 0}
+.set{gap:4px}.set input{font-size:16px;min-width:43px;width:48px;padding:8px 1px}
+.set button{padding:6px}.mini{font-size:13px;padding:6px 7px}.preset button{font-size:13px}.readout>div{font-size:12px}
+.editor{font-size:13px;--gutter:31px}.gutter div{padding-right:6px}#paint,#src{padding-left:6px}
+.content,.practice{padding:0 12px 14px}.practice{padding-top:15px}
+details.card>summary{font-size:15px;padding:14px 12px}table{font-size:13px;table-layout:fixed}td,th{padding:7px}
+#walk td:first-child{width:43%}#legend{font-size:13px;gap:9px}
+.graph{padding-left:7px}.fns{gap:5px}#editorName .ico{display:none}#env,.hint{font-size:13px}
+}
+@media(forced-colors:active){#src{color:CanvasText}#paint{visibility:hidden}}
+</style><style id="eiw-mobile-nav">
+@media screen{
+ html{scroll-padding-top:112px}
+ body>header{position:sticky;top:0;z-index:20}
+ header .head{padding-block:7px;gap:10px}
+ .lab-back,#eiw-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:700 14px/1.2 system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:#00665e}
+ #eiw-return a{background:#00796e;color:white;padding:0 12px;border-radius:9px;gap:5px}
+ #eiw-return a:before{content:"";width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9'/%3E%3C/svg%3E")}
+ #eiw-return a:hover{background:#005d55}
+ .head a:focus-visible{outline:3px solid #0d9488;outline-offset:2px}
+ @media(max-width:960px){
+  header .head{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"brand code lang home" "title title title back";gap:3px 8px}
+  .head .brand{grid-area:brand;font-size:0;gap:0}
+  .head .code{grid-area:code;justify-self:start}
+  .head .lang{grid-area:lang}
+  .head h1{grid-area:title;font-size:16px;margin:0}
+  .head #eiw-return{grid-area:home;justify-self:end}
+  .head .lab-back{grid-area:back;justify-self:end;min-height:36px}
+  .head .lang button{min-height:40px;padding-inline:10px}
+ }
+ @media(max-width:390px){
+  header .head{gap:3px 5px}
+  .head .lang button{padding-inline:7px}
+  .head .code{font-size:12px;padding:3px 5px}
+  .head #eiw-return a{font-size:13px;padding-inline:8px}
+  .head h1{font-size:15px}
+ }
+}
+</style>
+<style id="eiw-compact">@media print{#eiw-return,.lab-back{display:none}}</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="target" viewBox="0 0 24 24"><path d="M21.4 10a9.5 9.5 0 1 1-7.3-7.3M17.5 11.4A5.6 5.6 0 1 1 12.6 6.5M12 12l5-5m0 0V4l4-3v3h3l-4 3z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1.5-.9l14 8a1 1 0 0 1 0 1.8l-14 8A1 1 0 0 1 5 20Z" fill="currentColor"/></symbol>
+ <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="currentColor"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .9 8"/></symbol>
+ <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+ <symbol id="steps" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M2 5l2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+ <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 17 2l5 5L9 20l-7 2zm10-10 5 5M4 15l5 5"/></symbol>
+ <symbol id="waveIcon" viewBox="0 0 24 24"><path d="M1 18h4V6h7v12h7V6h4"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16M10 6l-6 6 6 6"/></symbol>
+ <symbol id="bulbIcon" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z"/></symbol>
+</svg>
+<header><div class="wrap head">
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f2a4a"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">EIW</text></svg>EIW</div>
+ <span class="code">MCU_09</span>
+ <h1><span class="vi">Đồng hồ LED giờ và phút</span><span class="en">Hours and minutes on an LED clock</span></h1>
+ <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<a class="lab-back vi" href="./mcu/">← Danh mục</a><a class="lab-back en" href="../en/electronics-lab/mcu/">← Lessons</a>
+<div id="eiw-return"><a class="vi" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a class="en" href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div>
+</div></header>
+<main class="wrap">
+ <section class="goal card" aria-labelledby="objective">
+  <div class="task"><div class="target"><svg class="ico" aria-hidden="true"><use href="#target"/></svg></div>
+
+<div id="objective"><h2><span class="vi">Làm đồng hồ 24 giờ với hai chấm LED nháy mỗi giây.</span><span class="en">Build a 24-hour clock with a colon that blinks once a second.</span></h2>
+<p><span class="vi">Bấm <b>Chạy</b>. Đếm 5 nhịp để thấy 09:59 chuyển sang 10:00. Không cần cắm bo.</span><span class="en">Press <b>Run</b>. Count 5 beats to see 09:59 become 10:00. No board needed.</span></p></div></div>
+<div class="tools" id="tools">
+   <button id="run"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+   <button id="stop" disabled><svg class="ico" aria-hidden="true"><use href="#square"/></svg><span class="vi">Dừng</span><span class="en">Stop</span></button>
+   <button id="reset"><svg class="ico" aria-hidden="true"><use href="#reset-icon"/></svg><span class="vi">Đặt lại</span><span class="en">Reset</span></button>
+  </div>
+ </section>
+
+<div class="lab">
+<section class="card pane" id="sim">
+<div class="pane-head"><h2 class="title"><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Đồng hồ ảo</span><span class="en">Virtual clock</span></h2><span role="status" id="status"></span></div>
+<div class="device9"><svg class="face" viewBox="0 0 530 219" id="clock" role="img" aria-label="TM1637">
+<defs>
+ <linearGradient id="case9" x2="0" y2="1"><stop stop-color="#354157"/><stop offset=".1" stop-color="#1f2330"/><stop offset=".94" stop-color="#14111b"/><stop offset="1" stop-color="#050713"/></linearGradient>
+ <linearGradient id="glass9" x2=".2" y2="1"><stop stop-color="#281924"/><stop offset=".53" stop-color="#150f19"/><stop offset="1" stop-color="#0e0e16"/></linearGradient>
+ <linearGradient id="panel9" x2=".8" y2="1"><stop stop-color="#136695"/><stop offset="1" stop-color="#09345e"/></linearGradient>
+ <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="hole9"><circle r="10" fill="#092446"/><circle r="8.3" stroke="#efd17c" stroke-width="2.7" fill="#bed1da"/><circle cy="1" r="5.6" fill="#edf4f7"/></g>
+ <g id="res9"><rect width="12" height="22" rx="2" fill="#abc1ce"/><rect y="4" width="12" height="14" fill="#182837"/><path d="M4 8h4M4 11h4M4 14h4" stroke="#879ca8" stroke-width="1.4"/></g>
+</defs>
+<rect x="19" y="20" width="492" height="188" rx="14" fill="#071f3d" opacity=".16"/>
+<rect x="18" y="14" width="494" height="188" rx="13" fill="#03234a"/>
+<rect x="18" y="10" width="494" height="188" rx="13" fill="url(#panel9)" stroke="#174572"/>
+<g stroke="#4695b0" fill="none" opacity=".68"><path d="M35 51v13l12 12v59l-12 12v14m7-113v12l11 12v65l-11 12v12M74 23h65l10-6h20M353 17h21l8 6h77M71 183h51l7 7h57m144-1h70l7-7h43"/><path d="M485 40V86l12 12v58M479 40v50l11 11v60"/></g>
+<use href="#hole9" x="36" y="28"/><use href="#hole9" x="494" y="28"/><use href="#hole9" x="36" y="180"/><use href="#hole9" x="494" y="180"/>
+<g fill="#effcff" font-size="10" font-family="Consolas,monospace" font-weight="bold" letter-spacing="1" text-anchor="middle"><text x="265" y="24">TM1637   •   4 DIGIT</text><text x="265" y="192">CLK   DIO   VCC   GND</text></g>
+<use href="#res9" x="487" y="55"/><use href="#res9" x="487" y="83"/><use href="#res9" x="487" y="111"/>
+<rect x="29" y="75" width="16" height="58" fill="#08203b" rx="3"/>
+<path d="M34 82h6M34 96h6M34 110h6M34 124h6" stroke="#d6b052" stroke-width="6"/>
+<rect x="55" y="31" width="420" height="151" rx="10" fill="#061428"/>
+<rect x="55" y="28" width="420" height="149" rx="10" fill="url(#case9)" stroke="#526373"/>
+<rect x="62" y="35" width="406" height="135" rx="6" fill="url(#glass9)" stroke="#070b17" stroke-width="2"/>
+<path d="M64 38h401v19L65 103Z" fill="#fff" opacity=".027"/>
+<g id="digits"></g>
+<g id="dots"><circle class="seg" cx="265" cy="80" r="8"/><circle class="seg" cx="265" cy="126" r="8"/></g>
+</svg>
+<div class="readout">
+<div><span><span class="vi">Giờ</span><span class="en">Hours</span> · <code>gio</code></span><b class="" id="val0">–</b></div><div><span><span class="vi">Phút</span><span class="en">Minutes</span> · <code>phut</code></span><b class="" id="val1">–</b></div><div><span><span class="vi">Giây</span><span class="en">Seconds</span> · <code>giay</code></span><b class="sec" id="val2">–</b></div>
+</div></div>
+<div class="label"><b><span class="vi">Giờ khởi đầu</span><span class="en">Start time</span></b><button class="mini" id="now"><span class="vi">Lấy giờ máy</span><span class="en">Use device time</span></button></div>
+<div class="set"><input id="in0" type="number" min="0" max="23" step="1" inputmode="numeric" aria-label="Giờ" value="9">:<input id="in1" type="number" min="0" max="59" step="1" inputmode="numeric" aria-label="Phút" value="59">:<input id="in2" type="number" min="0" max="59" step="1" inputmode="numeric" aria-label="Giây" value="55">
+<button id="apply" class="mini"><span class="vi">Đặt giờ</span><span class="en">Set time</span></button>
+</div>
+<div class="preset"><button class="mini" id="hour">09:59:55</button><button class="mini" id="night">23:59:55</button><button class="mini" id="step"><svg class="ico" aria-hidden="true"><use href="#forward"/></svg><span class="vi">+1 giây</span><span class="en">+1 second</span></button></div>
+<p class="hint" id="hint"></p>
+</section>
+<section class="card pane" id="editorPane" aria-labelledby="editorName">
+   <div class="pane-head">
+    <h2 class="title" id="editorName"><svg class="ico" aria-hidden="true"><use href="#code-icon"/></svg><span class="vi">Mã Arduino</span><span class="en">Arduino sketch</span></h2>
+    <div class="fns"><button class="mini" id="quickRun"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span class="vi">Chạy</span><span class="en">Run</span></button>
+    <button class="mini" id="copy"><svg class="ico" aria-hidden="true"><use href="#copy-icon"/></svg><span class="vi">Chép mã</span><span class="en">Copy code</span></button></div>
+   </div>
+<p id="env">Arduino C++ · Uno R3 · TM1637Display</p>
+   <div class="editor">
+    <div class="gutter" id="gut" aria-hidden="true"></div>
+    <div class="codebox">
+     <div id="activeLine" hidden></div><pre id="paint" aria-hidden="true"></pre>
+     <textarea id="src" aria-labelledby="editorName" aria-describedby="problem" aria-keyshortcuts="Control+Enter" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no">#include &lt;TM1637Display.h>
+
+int gio = 9;
+int phut = 59;
+int giay = 55;
+const int sangMs = 500;
+const int doSang = 5;
+
+TM1637Display led(2, 3);
+unsigned long moc;
+
+void setup() {
+  led.setBrightness(doSang);
+  moc = millis();
+}
+
+void loop() {
+  unsigned long bayGio = millis();
+  while (bayGio - moc >= 1000) {
+    moc += 1000;
+    giay++;
+    if (giay == 60) {
+      giay = 0;
+      phut++;
+    }
+    if (phut == 60) {
+      phut = 0;
+      gio = (gio + 1) % 24;
+    }
+  }
+  int so = gio * 100 + phut;
+  bool sang = bayGio - moc &lt; sangMs;
+  led.showNumberDecEx(so, sang ? 0x40 : 0, true);
+}</textarea>
+    </div>
+   </div>
+   <div id="problem" role="alert" hidden></div>
+   <p id="copyMsg" role="status" hidden></p>
+   <div class="strip"><p class="hint"><span class="vi">Sửa 5 giá trị đầu mã. Ctrl + Enter để chạy.</span><span class="en">Edit the first 5 values. Ctrl + Enter to run.</span></p>
+<button class="mini" id="resetCode"><span class="vi">Khôi phục mẫu</span><span class="en">Restore sample</span></button></div></section>
+
+</div>
+<section class="card pane" id="scopePane">
+<div class="pane-head"><h2 class="title"><svg class="ico" aria-hidden="true"><use href="#waveIcon"/></svg><span class="vi">Nhịp hai chấm LED</span><span class="en">Colon timing</span></h2><div id="legend"></div></div>
+<div class="graph"><div class="y"><span><span class="vi">Sáng</span><span class="en">On</span></span><span><span class="vi">Tắt</span><span class="en">Off</span></span></div><div class="x">
+<svg viewBox="0 0 4000 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H4000M0 46H4000M0 0V46M1000 0V46M2000 0V46M3000 0V46M4000 0V46" stroke="#b1c6d9" vector-effect="non-scaling-stroke" fill="none"/>
+<path id="wave" stroke="#087f77" stroke-width="2.5" vector-effect="non-scaling-stroke" fill="#b8ebe870"/></svg>
+<div id="needle"></div><small style="left:0%">0 s</small><small style="left:25%">1 s</small><small style="left:50%">2 s</small><small style="left:75%">3 s</small><small style="left:100%">4 s</small></div></div>
+<p class="hint"><span class="vi">Hai chấm cùng sáng rồi cùng tắt. Vạch cam quét lại sau 4 giây. Số giây bên dưới màn hình chỉ để theo dõi biến trong mô phỏng.</span><span class="en">Both dots turn on and off together. The orange marker repeats every 4 seconds. The seconds below the display are a variable readout for this simulation.</span></p></section><details class="card"><summary><svg class="ico" aria-hidden="true"><use href="#chip"/></svg><span class="vi">Nối Uno R3 với màn hình TM1637</span><span class="en">Wire the Uno R3 to a TM1637 display</span></summary><div class="content"><div class="wiring"><svg id="board" viewBox="42 -54 858 420" role="img" aria-labelledby="boardLabel" xmlns="http://www.w3.org/2000/svg">
+      <title id="boardLabel">Arduino Uno R3 · TM1637</title>
+      <defs>
+       <linearGradient id="pcb" x2=".7" y2="1"><stop stop-color="#138d99"/><stop offset=".5" stop-color="#087d88"/><stop offset="1" stop-color="#066673"/></linearGradient>
+       <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f7fafc"/><stop offset=".1" stop-color="#c3ceda"/><stop offset=".48" stop-color="#e1e8ee"/><stop offset=".8" stop-color="#aabac9"/><stop offset="1" stop-color="#8397ad"/></linearGradient>
+       <linearGradient id="plastic" x2="0" y2="1"><stop stop-color="#455566"/><stop offset=".23" stop-color="#263545"/><stop offset="1" stop-color="#132233"/></linearGradient>
+       <radialGradient id="aura"><stop stop-color="#fffa96"/><stop offset=".35" stop-color="#ffd725" stop-opacity=".94"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+       <pattern id="legs" width="13" height="8" patternUnits="userSpaceOnUse"><rect x="3" width="6" height="8" rx="1" fill="url(#steel)"/></pattern>
+       <pattern id="contacts" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#273746"/><rect x="3" y="3" width="9" height="9" fill="#0c1728" stroke="#53636f" rx="1.3"/><rect x="5" y="5" width="5" height="5" fill="#101d29" stroke="#af9658" stroke-width=".9"/></pattern>
+       <pattern id="vents" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="3" height="4" fill="#d2dce4"/></pattern>
+       <path id="outline" d="M112 21H465L479 35V120L486 127V252L473 265V280L463 290H112Q102 290 102 280V31Q102 21 112 21Z"/>
+       <g id="mount"><circle r="10" fill="#255d64"/><circle r="8.5" fill="url(#steel)"/><circle r="5.7" fill="#eaf1f6" stroke="#8aa7b7" stroke-width="2"/></g>
+       <g id="cap"><circle cy="3" r="14" fill="#093f49"/><circle r="13" fill="#25303a"/><circle r="11" fill="url(#steel)"/><path d="M-8 6a10 10 0 0 1 0-12" stroke="#7c91a7" stroke-width="2.4" fill="none"/><path d="M0-7V7M-6-3 6 3M-6 3 6-3" stroke="#8193a6"/></g>
+       <g id="smd"><rect width="15" height="6" rx="1" fill="url(#steel)"/><rect x="3" width="9" height="6" fill="#34404c"/></g>
+       <g id="icsp"><rect x="-3" y="-4" width="26" height="37" rx="2" fill="#073f4c" stroke="#9dd5d4"/><path d="M2 2h5v5H2zm11 0h5v5h-5zM2 12h5v5H2zm11 0h5v5h-5zM2 22h5v5H2zm11 0h5v5h-5z" fill="#f0c374" stroke="#a77936"/></g>
+       <filter id="shade" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <g font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#efffff">
+       <use href="#outline" y="8" filter="url(#shade)" fill="#102e42" opacity=".24"/>
+       <use href="#outline" y="4" fill="#07525e"/>
+       <use href="#outline" fill="url(#pcb)" stroke="#096877" stroke-width="1.5"/>
+       <g stroke="#96dcda" stroke-width="1.3" fill="none" opacity=".2">
+        <path d="M150 55h20l20 20v37l-21 21m-11-80h14l23 21v45l-23 23M263 46v37l-15 15v48l21 21v35m5-154v38l-17 17v34l23 23v44m10-160v46l-24 22v25l24 24v42m9-162v52l-22 22v20l26 26v42M240 276v-24l-24-24v-41l32-34m-16 122v-22l-22-22v-46l25-25M242 239h-12v-41l30-28m158 105v-25l36-36v-19m-51 82v-26l42-42v-28l-19-19h-31M438 52V95l19 19v43m-9-106v39l19 19v25M163 148h24l15 15h23m-65-10h24l15 15h26m-88 6h37l11 11v26m-53-30h36l10 10v26"/>
+        <path d="M382 49v42l-17 17h-34l-11 11v46l9 9v26m43-154v39l-18 17h-32l-11 11v56l10 10v22m75-155v54l16 16h17l12 13v40m-32-121v48l13 13h13l12 12v45"/>
+       </g>
+       <use href="#mount" x="139" y="202"/><use href="#mount" x="464" y="68"/><use href="#mount" x="457" y="250"/><use href="#mount" x="161" y="38"/>
+       <!-- Digital headers and the D13 to L signal path -->
+       <g fill="#152534">
+        <rect x="178" y="28" width="154" height="21" rx="3"/><rect x="343" y="28" width="124" height="21" rx="3"/>
+        <rect x="208" y="266" width="124" height="21" rx="3"/><rect x="358" y="266" width="94" height="21" rx="3"/>
+       </g>
+       <g fill="url(#contacts)">
+        <rect x="180" y="30" width="150" height="15"/><rect x="345" y="30" width="120" height="15"/>
+        <rect x="210" y="270" width="120" height="15"/><rect x="360" y="270" width="90" height="15"/>
+       </g>
+
+       <g font-size="10" font-weight="bold">
+        <g font-size="7.5"><text transform="translate(189 60) rotate(-90)">SCL</text><text transform="translate(204 61) rotate(-90)">SDA</text><text transform="translate(219 63) rotate(-90)">AREF</text><text transform="translate(234 61) rotate(-90)">GND</text></g>
+        <text x="247" y="62" fill="#ffe791" font-size="13">13</text>
+        <text x="262" y="61">12</text><text x="277" y="61">11</text><text x="292" y="61">10</text><text x="307 322" y="61">98</text>
+        <text x="352 367 382 397 412 427 442 457" y="61">76543210</text>
+        <text x="360" y="78" letter-spacing=".9" font-size="9">DIGITAL (PWM~)</text>
+        <text x="276" y="262" letter-spacing="1">POWER</text><text x="405" y="262" letter-spacing="1">ANALOG IN</text>
+       </g>
+       <!-- USB, reset button and barrel jack -->
+       <rect x="111" y="30" width="35" height="31" rx="4" fill="url(#steel)" stroke="#526b79"/>
+       <path d="M113 34h4m22 0h4m-30 23h4m22 0h4" stroke="#455665" stroke-width="3"/>
+       <circle cx="128.5" cy="46" r="10" fill="#7b1923"/><circle cx="128.5" cy="44" r="9" fill="#e84640" stroke="#a3292e"/>
+       <text x="129" y="73" font-size="9">RESET</text>
+       <g transform="translate(72,103)">
+        <rect y="5" width="85" height="66" rx="5" fill="#073c4f" opacity=".55"/>
+        <rect width="85" height="66" rx="5" fill="url(#steel)" stroke="#8296a8"/>
+        <rect x="4" y="6" width="78" height="54" rx="3" fill="none" stroke="#f7fbff" stroke-opacity=".75"/>
+        <path d="M0 2v62m6-62v62" stroke="#718599" stroke-width="2"/>
+        <rect x="25" y="12" width="16" height="5" rx="1.5" fill="#546779"/><rect x="25" y="49" width="16" height="5" rx="1.5" fill="#546779"/>
+        <path d="M57 8v50m6-49v48" stroke="#61778a" stroke-width="1" opacity=".6"/>
+        <text x="35" y="36" font-weight="bold" font-size="11" fill="#607387">USB</text>
+       </g>
+       <g transform="translate(88 232)">
+        <rect x="2" y="4" width="73" height="46" rx="4" fill="#064452"/>
+        <rect width="74" height="46" rx="4" fill="url(#plastic)" stroke="#122333"/>
+        <rect x="1" y="1" width="16" height="44" rx="2" fill="#1a2736"/>
+        <path d="M4 5h9m9 2h42M22 39h42" stroke="#556271" stroke-width="2"/>
+        <path d="M49 15h12v17H49Z" fill="#0d1722"/>
+       </g>
+       <use href="#cap" x="185" y="228"/><use href="#cap" x="185" y="261"/>
+       <use href="#smd" x="168" y="180"/><use href="#smd" x="168" y="191"/>
+       <use href="#smd" x="202" y="111"/><use href="#smd" x="202" y="121"/>
+       <use href="#smd" x="236" y="146"/><use href="#smd" x="236" y="157"/>
+       <use href="#icsp" x="450" y="143"/>
+       <g transform="translate(194 149) rotate(45)">
+        <rect x="-22" y="-16" width="44" height="32" fill="url(#vents)"/><rect x="-21" y="-15" width="42" height="30" transform="rotate(90)" fill="url(#vents)"/>
+        <rect x="-16" y="-16" width="32" height="32" fill="url(#plastic)" rx="2"/>
+        <circle cx="-11" cy="-11" r="2" fill="#718695"/>
+       </g>
+       <rect x="216" y="184" width="17" height="47" rx="8" fill="url(#steel)" stroke="#7a99ad"/>
+       <path d="M220 192v30" stroke="white" stroke-width="2"/>
+       <g transform="translate(254 185)">
+        <rect x="-3" y="4" width="187" height="50" rx="4" fill="#034856"/>
+        <rect width="182" height="49" fill="url(#legs)"/>
+        <rect x="-2" y="6" width="186" height="37" rx="3" fill="#121c29"/>
+        <rect y="6" width="182" height="34" rx="3" fill="url(#plastic)"/>
+        <circle cx="10" cy="16" r="3" fill="#0b1520"/><path d="M1 17a6 6 0 0 1 0 12" fill="#0e1c27"/>
+        <text x="91" y="27" font-family="Consolas,monospace" font-size="13" letter-spacing="1" fill="#e0e8ed">ATmega328P</text>
+       </g>
+       <g transform="translate(318 129)" fill="none" stroke="#f1ffff" stroke-width="4.3">
+        <path d="M0 0C-10-14-15-18-23-18a18 18 0 1 0 0 36C-8 18 8-18 23-18a18 18 0 1 1 0 36C15 18 10 14 0 0Z"/>
+        <path d="M-31 0h15M16 0h15M23-7v14" stroke-width="3"/>
+       </g>
+       <rect x="371" y="110" width="61" height="37" rx="7" fill="#edfafa"/>
+       <text x="401.5" y="136" font-weight="bold" font-size="22" fill="#087786">UNO</text>
+       <text x="402" y="163" letter-spacing="2" font-weight="700">R3</text>
+       <text x="319" y="163" letter-spacing="1.3" font-weight="bold">ARDUINO</text>
+       <rect x="194" y="84" width="21" height="10" rx="2" fill="#f1db94"/><text x="186" y="93">L</text></g>
+<rect x="623" y="45" width="260" height="224" fill="#11557b" rx="12"/>
+<rect x="693" y="105" width="178" height="90" fill="#201e2a" stroke="#0c3045" stroke-width="6" rx="6"/>
+<text x="782" y="165" font-family="Consolas,monospace" font-size="48" fill="#ff5d4e" text-anchor="middle" id="wireClock" xml:space="preserve">09:59</text><text x="778" y="81" text-anchor="middle" font-size="21" font-weight="bold" fill="white">TM1637</text>
+<g font-family="Arial,sans-serif" font-weight="bold" font-size="20"><path d="M427.5 37.5V-5H516V82H570M599 82H633" stroke="#ae6206" stroke-width="6" stroke-linejoin="round" fill="none"/><circle cx="427.5" cy="37.5" r="6" fill="#ae6206" stroke="white" stroke-width="2"/><circle cx="633" cy="82" r="6" fill="#ae6206" stroke="white" stroke-width="2"/><text x="645" y="89" fill="white">CLK</text><rect x="444" y="-19" width="62" height="28" rx="6" fill="#ae6206"/><text x="475" y="2" text-anchor="middle" fill="white">D2</text></g><g font-family="Arial,sans-serif" font-weight="bold" font-size="20"><path d="M412.5 37.5V-38H577V72q17 10 0 20V129H633" stroke="#1762b0" stroke-width="6" stroke-linejoin="round" fill="none"/><circle cx="412.5" cy="37.5" r="6" fill="#1762b0" stroke="white" stroke-width="2"/><circle cx="633" cy="129" r="6" fill="#1762b0" stroke="white" stroke-width="2"/><text x="645" y="136" fill="white">DIO</text><rect x="444" y="-52" width="62" height="28" rx="6" fill="#1762b0"/><text x="475" y="-31" text-anchor="middle" fill="white">D3</text></g><g font-family="Arial,sans-serif" font-weight="bold" font-size="20"><path d="M277.5 277.5V347H577V239M577 215V184H633" stroke="#c33544" stroke-width="6" stroke-linejoin="round" fill="none"/><circle cx="277.5" cy="277.5" r="6" fill="#c33544" stroke="white" stroke-width="2"/><circle cx="633" cy="184" r="6" fill="#c33544" stroke="white" stroke-width="2"/><text x="645" y="191" fill="white">VCC</text><rect x="330" y="333" width="62" height="28" rx="6" fill="#c33544"/><text x="361" y="354" text-anchor="middle" fill="white">5V</text></g><g font-family="Arial,sans-serif" font-weight="bold" font-size="20"><path d="M292.5 277.5V313H516V231H567q10-17 20 0H633" stroke="#36465c" stroke-width="6" stroke-linejoin="round" fill="none"/><circle cx="292.5" cy="277.5" r="6" fill="#36465c" stroke="white" stroke-width="2"/><circle cx="633" cy="231" r="6" fill="#36465c" stroke="white" stroke-width="2"/><text x="645" y="238" fill="white">GND</text><rect x="330" y="299" width="62" height="28" rx="6" fill="#36465c"/><text x="361" y="320" text-anchor="middle" fill="white">GND</text></g></svg>
+<table class="pins"><thead><tr><th>Uno R3</th><th>TM1637</th></tr></thead><tbody><tr style="--wire:#ae6206"><td>D2</td><td>CLK</td></tr><tr style="--wire:#1762b0"><td>D3</td><td>DIO</td></tr><tr style="--wire:#c33544"><td>5V</td><td>VCC</td></tr><tr style="--wire:#36465c"><td>GND</td><td>GND</td></tr></tbody></table></div>
+<p><span class="vi">Dùng mô-đun 5 V loại bốn chữ số có dấu hai chấm ở giữa. Ngắt nguồn trước khi nối. Xem chữ in trên mô-đun của bạn vì thứ tự chân có thể khác hình. CLK truyền nhịp dữ liệu, DIO truyền dữ liệu. Uno tự đếm giây bằng <code>millis()</code>.</span><span class="en">Use a 5 V four-digit module with a centre colon. Disconnect power before wiring. Follow the printed pin labels because their order may vary. CLK clocks the data and DIO carries it. The Uno counts seconds using <code>millis()</code>.</span></p>
+<p><span class="vi">Trên bo thật, cài thư viện <b>TM1637</b> của Avishay Orpaz trong Arduino IDE 2. Bấm <b>Chép mã</b>, dán vào sketch mới, chọn Arduino Uno và cổng của bo, bấm Upload rồi quan sát màn hình. Giờ bắt đầu lấy từ mã khi bo khởi động.</span><span class="en">For hardware, install <b>TM1637</b> by Avishay Orpaz in Arduino IDE 2. Choose <b>Copy code</b>, paste into a new sketch, select Arduino Uno and its port, click Upload and watch the display. The board starts at the time in the sketch on each boot.</span></p>
+<p><span class="vi">Bài HTML chạy ngoại tuyến, không nạp USB. Đồng hồ không có pin dự phòng hay mô-đun thời gian thực (RTC), nên sẽ mất giờ khi tắt nguồn và có thể sai lệch dần.</span><span class="en">This offline HTML page simulates the clock without uploading over USB. With no battery backup or real-time clock (RTC), the clock can drift and loses its time when power is removed.</span></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/avishorp/TM1637">TM1637Display</a> · <a target="_blank" rel="noopener" href="https://docs.arduino.cc/language-reference/en/functions/time/millis/">Arduino millis()</a></p></div></details>
+<details class="card"><summary><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span class="vi">Muốn làm gì → dùng lệnh nào?</span><span class="en">What do I want to do → which command?</span></summary><div class="content"><table><thead><tr><th><span class="vi">Mục tiêu</span><span class="en">Goal</span></th><th>Arduino C++</th></tr></thead><tbody><tr><td><span class="vi">Đặt giờ 08:05:00. Viết số 8, không viết 08 trong C++.</span><span class="en">Set 08:05:00. Write 8 rather than 08 in C++.</span></td><td><code>int gio = 8;<br>int phut = 5;<br>int giay = 0;</code></td></tr><tr><td><span class="vi">Đọc số mili giây từ khi bo khởi động.</span><span class="en">Read milliseconds since startup.</span></td><td><code>millis()</code></td></tr><tr><td><span class="vi">Chuyển từ giờ 23 về 0.</span><span class="en">Wrap from 23 to 0.</span></td><td><code>gio = (gio + 1) % 24;</code></td></tr><tr><td><span class="vi">Cho hai chấm sáng 300 ms mỗi giây.</span><span class="en">Keep both dots on for 300 ms each second.</span></td><td><code>const int sangMs = 300;</code></td></tr><tr><td><span class="vi">Ghép 8 giờ 5 phút thành số 805.</span><span class="en">Combine 8 hours and 5 minutes as 805.</span></td><td><code>int so = gio * 100 + phut;</code></td></tr><tr><td><span class="vi">Hiện 08:05 với hai chấm sáng và số 0 đầu.</span><span class="en">Show 08:05 with the colon and leading zero.</span></td><td><code>led.showNumberDecEx(805, 0x40, true);</code></td></tr></tbody></table></div></details>
+<details class="card"><summary><svg class="ico" aria-hidden="true"><use href="#steps"/></svg><span class="vi">Giải thích từng dòng mã mẫu</span><span class="en">Sample sketch, line by line</span></summary><div class="content"><p style="margin-bottom:12px"><span class="vi">Mô phỏng đọc năm giá trị trong mã hiện tại. Bạn có thể sửa <code>gio</code>, <code>phut</code>, <code>giay</code>, <code>sangMs</code> và <code>doSang</code>. Các lệnh khác cần giữ như mẫu. Mỗi lần sửa, đồng hồ dừng và chờ bạn bấm Chạy.</span><span class="en">The simulation reads five values from your current code. Edit <code>gio</code>, <code>phut</code>, <code>giay</code>, <code>sangMs</code> or <code>doSang</code>. Keep the rest of the sketch as shown. Editing stops the clock until you press Run.</span></p><table id="walk"><thead><tr><th><span class="vi">Mã mẫu</span><span class="en">Sample code</span></th><th><span class="vi">Giải thích</span><span class="en">Explanation</span></th></tr></thead><tbody></tbody></table></div></details>
+<section class="card practice"><h2 class="title"><svg class="ico" aria-hidden="true"><use href="#pencil"/></svg><span class="vi">Tự luyện · Dự đoán → sửa mã → chạy thử</span><span class="en">Practice · Predict → edit → run</span></h2>
+<p><span class="vi">Chọn <b>23:59:55</b>. Nếu giảm <code>sangMs</code> từ 500 xuống 250, đồng hồ sẽ sang ngày mới sớm hơn hay hai chấm chỉ sáng ngắn hơn? Hãy sửa một dòng rồi chạy.</span><span class="en">Select <b>23:59:55</b>. If you reduce <code>sangMs</code> from 500 to 250, will midnight come sooner or will the dots simply stay on for less time? Change one line and run.</span></p>
+<details><summary><span class="vi">Xem đáp án</span><span class="en">Show answer</span></summary><p><span class="vi">Đổi thành <code>const int sangMs = 250;</code>. Hai chấm sáng 250 ms và tắt 750 ms. Tổng vẫn là 1.000 ms. Sau 5 giây, 23:59 chuyển thành 00:00 vì <code>(23 + 1) % 24</code> bằng 0.</span><span class="en">Use <code>const int sangMs = 250;</code>. Both dots stay on for 250 ms and off for 750 ms. Their period remains 1,000 ms. After 5 seconds, 23:59 becomes 00:00 because <code>(23 + 1) % 24</code> equals 0.</span></p><button id="try" class="mini"><span class="vi">Thử đáp án trên đồng hồ</span><span class="en">Try the answer on the clock</span></button></details></section>
+</main><footer class="wrap">EIW Electronics Lab · MCU_09 · <span class="vi">Mô phỏng ngoại tuyến</span><span class="en">Offline simulation</span> · Uno R3 + TM1637</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), src=$('src'),sample=src.defaultValue,rows=sample.split('\n');
+let lang=location.hash==='#en'?'en':'vi',cfg,offset=0,start=0,running=false,paused=false,dirty=false,error=null,lastDigits='',lastLit=null,frame=0,editingTime=false;
+const tr=(v,e)=>lang==='en'?e:v,pad=n=>String(n).padStart(2,'0');
+const inputs=[0,1,2].map(i=>$('in'+i));
+const limits={gio:[0,23],phut:[0,59],giay:[0,59],sangMs:[100,900],doSang:[0,7]};
+const keys=Object.keys(limits);
+const mask=[63,6,91,79,102,109,125,7,127,111];
+const segments=['M8 6L14 0H57L63 6L57 12H14Z','M65 8L71 14V47L65 53L59 47V14Z','M65 57L71 63V96L65 102L59 96V63Z','M8 104L14 98H57L63 104L57 110H14Z','M6 57L12 63V96L6 102L0 96V63Z','M6 8L12 14V47L6 53L0 47V14Z','M8 55L14 49H57L63 55L57 61H14Z'];
+$('digits').innerHTML=[88,178,291,381].map(x=>'<g transform="translate('+x+' 47) skewX(-5)">'+segments.map(d=>'<path class="seg" d="'+d+'"/>').join('')+'</g>').join('');
+const digits=[...$('digits').children].map(n=>[...n.children]),dots=[...$('dots').children];
+function showTime(time,lit){
+ if(time!==lastDigits){
+   digits.forEach((digit,k)=>digit.forEach((s,j)=>s.classList.toggle('lit',!!(mask[Number(time[k])]&(1<<j)))));
+   lastDigits=time;
+ }
+ const wireTime=time.slice(0,2)+(lit?':':'\u00a0')+time.slice(2);
+ if($('wireClock').textContent!==wireTime)$('wireClock').textContent=wireTime;
+ if(lit!==lastLit){dots.forEach(d=>d.classList.toggle('lit',lit));lastLit=lit;}
+}
+function elapsed(){return offset+(running?performance.now()-start:0)}
+function reading(c,ms){
+ const total=(c.gio*3600+c.phut*60+c.giay+Math.floor(ms/1000))%86400;
+ return [Math.floor(total/3600),Math.floor(total/60)%60,total%60,ms%1000<c.sangMs]
+}
+function render(){
+ if(!cfg){
+  showTime('----',false);for(let i=0;i<3;i++)$('val'+i).textContent='–';
+  $('clock').setAttribute('aria-label','TM1637 —');$('wave').setAttribute('d','');$('legend').textContent='—';$('needle').hidden=true;return
+ }
+ const ms=Math.floor(elapsed()), [h,m,s,on]=reading(cfg,ms),value=pad(h)+pad(m);
+ showTime(value,on);
+ if($('val2').textContent!==pad(s)||$('val0').textContent!==pad(h)||$('val1').textContent!==pad(m)){
+   [h,m,s].forEach((v,i)=>$('val'+i).textContent=pad(v));
+   $('clock').setAttribute('aria-label','TM1637 · '+pad(h)+':'+pad(m));
+ }
+ $('needle').style.left=(ms%4000/40)+'%';
+}
+function tick(){render();if(running)frame=requestAnimationFrame(tick)}
+function scope(){
+ if(!cfg)return;
+ $('clock').style.setProperty('--light',.34+cfg.doSang*.094);
+ $('needle').hidden=false;
+ $('wave').setAttribute('d',Array.from({length:4},(_,i)=>'M'+1000*i+' 46V0h'+cfg.sangMs+'V46H'+1000*(i+1)).join(' '));
+ $('legend').innerHTML='<span>'+tr('Sáng','On')+' <b>'+cfg.sangMs+' ms</b></span><span>'+tr('Tắt','Off')+' <b>'+(1000-cfg.sangMs)+' ms</b></span><span>'+tr('Chu kỳ','Period')+' <b>1 s</b></span>';
+}
+function drawEditor(){
+ const lines=src.value.split('\n');
+ $('gut').replaceChildren();$('paint').replaceChildren();
+ lines.forEach((line,i)=>{
+  const n=document.createElement('div');n.textContent=i+1;$('gut').append(n);
+  const tokens=line.match(/\/\/.*|0x40|\w+|[^\w/]+|./g)||[];
+  for(const word of tokens){
+   const s=document.createElement('span');s.textContent=word;
+   s.className=word.startsWith('//')?'comment':/^(int|bool|const|unsigned|long|void|if|while|include)$/.test(word)?'kw':/^(TM1637Display|setup|loop|millis|setBrightness|showNumberDecEx)$/.test(word)?'fn':/^(true|false)$/.test(word)?'fixed':/^\d/.test(word)?'num':'';
+   $('paint').append(s)
+  }
+  $('paint').append('\n');
+ });sync()
+}
+function sync(){
+ $('paint').style.transform='translate('+(-src.scrollLeft)+'px,'+(-src.scrollTop)+'px)';
+ $('gut').scrollTop=src.scrollTop;
+ const k=error?.line;
+ $('activeLine').hidden=!k;
+ if(k){$('activeLine').className='bad';$('activeLine').style.top=(12+21*(k-1)-src.scrollTop)+'px'}
+}
+function parse(){
+ const c={};let ix=0;
+ const clean=l=>l.replace(/\/\/.*/,'').trim();
+ const tmpl=rows.map(clean).filter(Boolean);
+ const input=src.value.split('\n');
+ function fail(i,v,e){throw {line:i+1,v,e}}
+ for(const [i,line] of input.entries()){
+  const x=clean(line);if(!x)continue;
+  const ref=tmpl[ix++], key=keys.find(k=>ref?.includes(' '+k+' = '));
+  if(key){
+   const match=x.match(/^(const\s+)?int\s+([a-zA-Z]\w*)\s*=\s*(0|[1-9]\d*)\s*;$/);
+   if(!match||match[2]!==key||!!match[1]!==ref.startsWith('const'))fail(i,'Giữ dạng '+ref+' Chỉ đổi số nguyên, không thêm số 0 ở đầu.','Keep the form '+ref+' Change only the integer, without leading zeros.');
+   const v=Number(match[3]),[lo,hi]=limits[key];
+   if(v<lo||v>hi)fail(i,key+' phải nằm trong khoảng '+lo+'–'+hi+'.',key+' must be in the range '+lo+'–'+hi+'.');
+   c[key]=v;c[key+'Line']=i;continue
+  }
+  if(!ref||x.replace(/[ \t]+/g,' ')!==ref)fail(i,'Mô phỏng chỉ nhận mẫu này với 5 số ở đầu mã. '+(ref?'Kiểm tra dòng '+ref:'Có dòng thừa.'),'This simulation accepts the sample with five editable values at the top. '+(ref?'Check '+ref:'Unexpected line.'));
+ }
+ if(ix<tmpl.length)fail(input.length-1,'Thiếu dòng '+tmpl[ix],'Missing line '+tmpl[ix]);
+ return c;
+}
+function stop(){
+ if(running){offset=elapsed();running=false;paused=true;cancelAnimationFrame(frame);render()}
+ ui()
+}
+function ui(){
+ document.body.classList.toggle('running',running);
+ $('status').textContent=error?tr('Kiểm tra lại','Check input'):running?tr('Đang chạy','Running'):dirty?tr('Đã sửa','Edited'):paused?tr('Đã dừng','Stopped'):tr('Sẵn sàng','Ready');
+ for(const b of [$('run'),$('quickRun')]){
+  b.disabled=running;
+  b.querySelector('.vi').textContent=paused&&!dirty&&!error?'Tiếp tục':'Chạy';
+  b.querySelector('.en').textContent=paused&&!dirty&&!error?'Resume':'Run';
+ }
+ $('stop').disabled=!running;$('step').disabled=running;
+ $('problem').hidden=!error||!error.line;
+ $('problem').textContent=error?.line?tr('Dòng ','Line ')+error.line+' · '+tr(error.v,error.e):'';
+ $('hint').style.color=error&&!error.line?'var(--error)':'';
+ $('hint').textContent=error&&!error.line?tr(error.v,error.e):editingTime?tr('Bấm Đặt giờ để cập nhật mã và đồng hồ.','Press Set time to update the code and clock.'):tr('Đặt giờ sẽ cập nhật mã. Dừng để thử từng giây. Đặt lại quay về giờ khởi đầu trong mã.','Setting the time updates the code. Stop to step by one second. Reset returns to the start time in the code.');
+ sync()
+}
+function check(){
+ try{const c=parse();error=null;return c}
+ catch(e){
+  if(!e.line)throw e;
+  error=e;dirty=true;cfg=null;render();ui();
+  src.scrollTop=Math.max(0,(e.line-3)*21);sync();return null
+ }
+}
+function loadCode(){
+ if(running)stop();
+ $('copyMsg').hidden=true;
+ cfg=check();if(!cfg)return false;
+ inputs.forEach((el,i)=>el.value=pad(cfg[keys[i]]));
+ dirty=paused=editingTime=false;offset=0;scope();render();ui();return true
+}
+function run(){
+ if(running)return;
+ if(editingTime){if(!setInputs())return}
+ if((dirty||!cfg)&&!loadCode())return;
+ start=performance.now();running=true;paused=false;ui();tick()
+}
+function change(values,play=running){
+ stop();const c=check();if(!c)return false;
+ const lines=src.value.split('\n');
+ for(const [key,v] of Object.entries(values)){
+  const i=c[key+'Line'];lines[i]=lines[i].replace(/(=\s*)\d+/,(_,p)=>p+v)
+ }
+ src.value=lines.join('\n');drawEditor();$('copyMsg').hidden=true;
+ if(!loadCode())return false;
+ if(play)run();return true
+}
+function setInputs(){
+ if(inputs.some(x=>!x.value||!x.checkValidity()||!Number.isInteger(+x.value))){
+  stop();editingTime=true;error={v:'Nhập giờ từ 0–23, phút và giây từ 0–59 bằng số nguyên.',en:'Enter whole hours (0–23), minutes and seconds (0–59).'};ui();return false
+ }
+ return change({gio:+inputs[0].value,phut:+inputs[1].value,giay:+inputs[2].value})
+}
+const guide=[[1,"Nạp khai báo của thư viện điều khiển màn hình.","Include the display library declarations."],[3,"Giờ ban đầu, từ 0 đến 23.","The starting hour, from 0 to 23."],[4,"Phút ban đầu, từ 0 đến 59.","The starting minute, from 0 to 59."],[5,"Giây ban đầu, từ 0 đến 59. Giá trị này quyết định lúc đổi phút.","The initial seconds, 0 to 59, determine when the minute changes."],[6,"Số mili giây hai chấm sáng trong một giây. Bài cho phép 100–900 ms.","Milliseconds the colon stays lit within each second. The lesson accepts 100–900 ms."],[7,"Mức sáng từ 0 đến 7. Mức 0 vẫn sáng mờ.","Brightness from 0 to 7. Level 0 is still dimly lit."],[9,"Tạo đối tượng led với CLK tại D2 và DIO tại D3.","Create the led object with CLK on D2 and DIO on D3."],[10,"Lưu mốc thời gian bằng số nguyên không dấu 32 bit trên Uno.","Store the time reference as an unsigned 32-bit integer on the Uno."],[12,"Khi khởi động, chạy setup() một lần.","Run setup() once at startup."],[13,"Chọn độ sáng cho lần hiển thị tiếp theo.","Set brightness for the next display update."],[14,"Ghi mốc bắt đầu giây đầu tiên.","Mark the start of the first second."],[15,"Kết thúc setup().","End setup()."],[17,"Uno chạy lại loop() liên tục.","The Uno repeatedly calls loop()."],[18,"Đọc thời gian một lần cho vòng hiện tại.","Read the current time once for this iteration."],[19,"Xử lý từng giây đã trôi qua, kể cả khi vòng trước bị chậm.","Process every elapsed second, even after a slow iteration."],[20,"Dịch mốc đúng 1.000 ms để giữ phần thời gian dư.","Advance the reference by exactly 1,000 ms to keep any remainder."],[21,"Cộng một giây.","Add one second."],[22,"Đã đủ 60 giây chưa?","Have 60 seconds passed?"],[23,"Trả số giây về 0.","Reset seconds to 0."],[24,"Tăng số phút lên một.","Add one minute."],[25,"Kết thúc xử lý giây.","End the seconds check."],[26,"Đã đủ 60 phút chưa?","Have 60 minutes passed?"],[27,"Trả số phút về 0.","Reset minutes to 0."],[28,"Tăng giờ và lấy số dư khi chia cho 24 để quay về 0 sau 23.","Increment the hour and take the remainder modulo 24 to wrap after 23."],[29,"Kết thúc xử lý phút.","End the minutes check."],[30,"Quay lại kiểm tra xem còn giây nào cần cộng.","Check whether more seconds need to be counted."],[31,"Dành hai chữ số cuối cho phút. Ví dụ 9 × 100 + 59 = 959.","Reserve two digits for minutes. For example, 9 × 100 + 59 = 959."],[32,"Trong mỗi giây, hai chấm sáng khi phần thời gian dư nhỏ hơn sangMs.","Light the dots while the elapsed part of the second is less than sangMs."],[33,"Hiện bốn chữ số. 0x40 bật hai chấm, 0 tắt. true giữ số 0 đầu để 959 hiện là 09:59 khi hai chấm sáng.","Display four digits. 0x40 turns the colon on, 0 turns it off. true keeps the leading zero so 959 appears as 09:59 when lit."],[34,"Kết thúc vòng hiện tại, tiếp tục đọc thời gian.","End this iteration and read the time again."]];
+function setLang(l){
+ lang=l;document.documentElement.lang=l;document.body.classList.toggle('en',l==='en');
+ document.title='EIW MCU_09 · '+document.querySelector('h1 .'+l).textContent;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ inputs.forEach((x,i)=>x.setAttribute('aria-label',tr(['Giờ','Phút','Giây'][i],['Hours','Minutes','Seconds'][i])));
+ const body=$('walk').tBodies[0];body.replaceChildren();
+ for(const [i,v,e] of guide){
+  const row=body.insertRow(),code=document.createElement('code');
+  code.textContent=i+'  '+rows[i-1].trim();row.insertCell().append(code);row.insertCell().textContent=tr(v,e)
+ }
+ $('copyMsg').hidden=true;scope();render();ui()
+}
+src.oninput=()=>{
+ stop();dirty=true;editingTime=false;cfg=null;error=null;paused=false;
+ $('copyMsg').hidden=true;drawEditor();render();ui()
+};
+src.onscroll=sync;
+src.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}};
+$('run').onclick=$('quickRun').onclick=run;$('stop').onclick=stop;
+$('reset').onclick=loadCode;
+$('resetCode').onclick=()=>{src.value=sample;src.scrollTop=src.scrollLeft=0;drawEditor();$('copyMsg').hidden=true;loadCode()};
+$('apply').onclick=setInputs;
+for(const x of inputs){
+ x.oninput=()=>{stop();editingTime=true;error=null;ui()};
+ x.onkeydown=e=>{if(e.key==='Enter')setInputs()}
+}
+$('hour').onclick=()=>change({gio:9,phut:59,giay:55});
+$('night').onclick=()=>change({gio:23,phut:59,giay:55});
+$('now').onclick=()=>{const d=new Date();change({gio:d.getHours(),phut:d.getMinutes(),giay:d.getSeconds()},true)};
+$('step').onclick=()=>{
+ if(editingTime&&!setInputs())return;
+ if((dirty||!cfg)&&!loadCode())return;
+ offset+=1000;paused=true;render();ui()
+};
+$('try').onclick=()=>{change({gio:23,phut:59,giay:55,sangMs:250},true);$('objective').scrollIntoView({block:'start'})};
+$('copy').onclick=async()=>{
+ const msg=$('copyMsg');let success=false;
+ try{await navigator.clipboard.writeText(src.value);success=true}
+ catch{src.focus();src.select();try{success=document.execCommand('copy')}catch{}}
+ msg.hidden=false;msg.textContent=success?tr('Đã chép sketch hiện tại.','Current sketch copied.'):tr('Đã chọn mã. Nhấn Ctrl + C để chép.','Code selected. Press Ctrl + C to copy.')
+};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+drawEditor();loadCode();setLang(lang);
+
+</script><script>
+if(location.protocol==='file:'){
+ document.querySelectorAll('.lab-back').forEach(a=>a.href='https://eiwtools.com/'+(a.classList.contains('en')?'en/':'')+'electronics-lab/#topic-mcu');
+}
+</script>
+</body></html>
