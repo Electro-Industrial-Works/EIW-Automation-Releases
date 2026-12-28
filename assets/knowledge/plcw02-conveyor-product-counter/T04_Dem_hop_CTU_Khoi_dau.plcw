@@ -62,37 +62,7 @@
   },
   {
    "comment": "Đếm sản phẩm khi băng tải chạy, lô = 3; chân R nối tiếp điểm RESET_DEM",
-   "cells": {
-    "0,0": {
-     "op": "NO",
-     "p": {
-      "BIT": "Q0.0"
-     }
-    },
-    "0,1": {
-     "op": "NO",
-     "p": {
-      "BIT": "I0.2"
-     }
-    },
-    "0,2": {
-     "op": "CTU",
-     "p": {
-      "C": "C0",
-      "PV": "3"
-     }
-    },
-    "1,0": {
-     "op": "WIRE",
-     "p": {}
-    },
-    "1,1": {
-     "op": "NO",
-     "p": {
-      "BIT": "I0.3"
-     }
-    }
-   },
+   "cells": {},
    "links": []
   },
   {
