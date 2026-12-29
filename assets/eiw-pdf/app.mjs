@@ -27,13 +27,96 @@ function moveAt(from,to){if(busy||from===to||from<0||to<0||to>=items.length)retu
 function rotateItem(x,angle){if(busy)return;snapshot();x.rotation=((x.rotation||0)+angle+360)%360;changed()}
 function removeItem(id){if(busy)return;if(pageMode&&items.length===1){status(t('Giữ ít nhất một trang.','Keep at least one page.'),'error');return}snapshot();items=items.filter(x=>x.id!==id);changed()}
 function setOption(name,label,choices,selected){const wrap=el('label',label);const s=el('select',undefined,{id:name});choices.forEach(([v,l])=>{const o=el('option',l,{value:v});s.append(o)});s.value=selected;s.addEventListener('change',freeResults);wrap.append(s);$('options').append(wrap);refs[name]=s;return s}
+const pagePresets = {
+ high: { dpi: 150, quality: .86 },
+ medium: { dpi: 120, quality: .72 },
+ small: { dpi: 84, quality: .52 },
+};
+function initCompressionOptions(){
+ const options=$('options');
+ const modeLabel=el('label',t('Kiểu nén','Compression'));
+ const mode=el('select',undefined,{id:'mode','aria-describedby':'compression-hint'});
+ mode.append(el('option',t('Tối ưu cấu trúc (giữ chữ)','Structure optimization (keep text)'),{value:'structure'}));
+ function group(label,presets){
+  const optgroup=el('optgroup',undefined,{label});
+  for(const [value,title] of presets)optgroup.append(el('option',title,{value}));
+  mode.append(optgroup);
+ }
+ group(t('Chuyển cả trang thành ảnh','Convert whole pages to images'),[
+  ['high',t('JPEG · Chất lượng cao','JPEG · High quality')],
+  ['medium',t('JPEG · Cân bằng','JPEG · Balanced')],
+  ['small',t('JPEG · Dung lượng nhỏ','JPEG · Small size')],
+  ['custom',t('Tùy chỉnh DPI và chất lượng','Custom DPI and quality')],
+  ['bitonal',t('Đen trắng 1-bit','1-bit black and white')],
+ ]);
+ modeLabel.append(mode);
+ options.append(modeLabel);
+ refs.mode=mode;
+
+ const parameters=el('fieldset',undefined,{class:'compression-parameters',id:'compression-parameters',hidden:'hidden'});
+ parameters.append(el('legend',t('Thông số ảnh trang','Page image settings')));
+ const parameterFields=el('div',undefined,{class:'compression-fields'});
+ parameters.append(parameterFields);
+ function number(id,label,min,max,initial){
+  const wrap=el('label',label);
+  const control=el('input',undefined,{id,type:'number',min,max,step:1,value:initial,required:'required',inputmode:'numeric'});
+  wrap.append(control);
+  parameterFields.append(wrap);
+  return {wrap,control};
+ }
+ function checkbox(id,label,parent){
+  const wrap=el('label',undefined,{class:'check'});
+  const control=el('input',undefined,{id,type:'checkbox'});
+  wrap.append(control,document.createTextNode(label));
+  parent.append(wrap);
+  return {wrap,control};
+ }
+ const dpi=number('compression-dpi',t('DPI (30–300)','DPI (30–300)'),30,300,72);
+ const quality=number('compression-quality',t('Chất lượng JPEG (1–95)','JPEG quality (1–95)'),1,95,30);
+ const threshold=number('compression-threshold',t('Ngưỡng đen trắng (1–254)','Black and white threshold (1–254)'),1,254,170);
+ const bitonal=checkbox('compression-bitonal',t('Đen trắng 1-bit','1-bit black and white'),parameterFields);
+ const hint=el('p',undefined,{id:'compression-hint',class:'compression-hint muted'});
+ options.append(parameters,hint);
+ const consent=checkbox('lossy',t('Tôi đồng ý chuyển toàn bộ trang thành ảnh và mất lớp chữ, liên kết.',
+  'I agree to convert whole pages to images and lose searchable text and links.'),options);
+ consent.wrap.id='lossy-wrap';
+ refs.compression={dpi:dpi.control,quality:quality.control,threshold:threshold.control,bitonal:bitonal.control};
+
+ function refresh(){
+  const selected=mode.value;
+  const custom=selected==='custom';
+  const binary=selected==='bitonal'||(custom&&bitonal.control.checked);
+  const copiesImages=custom||selected==='bitonal'||Object.hasOwn(pagePresets,selected);
+  parameters.hidden=!custom&&selected!=='bitonal';
+  dpi.wrap.hidden=!custom;
+  quality.wrap.hidden=!custom||binary;
+  bitonal.wrap.hidden=!custom;
+  threshold.wrap.hidden=!binary;
+  consent.wrap.hidden=!copiesImages;
+  if(binary){
+   hint.textContent=(custom?'':'150 DPI · ')+t('Trang thành ảnh hai màu. Mức sáng dưới ngưỡng thành đen, phần còn lại thành trắng.',
+    'Pages become two-color images. Pixels below the threshold become black, and the rest become white.');
+  }else if(copiesImages){
+   hint.textContent=t('Chế độ này tạo ảnh toàn trang. Chi tiết và màu sắc có thể thay đổi.',
+    'This mode creates a whole-page image. Detail and color may change.');
+  }else{
+   hint.textContent=t('Giữ lớp chữ và chất lượng ảnh gốc.','Preserves text and original image quality.');
+  }
+ }
+ function modeChanged(){consent.control.checked=false;freeResults();refresh()}
+ mode.addEventListener('change',modeChanged);
+ bitonal.control.addEventListener('change',modeChanged);
+ consent.control.addEventListener('change',freeResults);
+ for(const field of [dpi,quality,threshold])field.control.addEventListener('input',freeResults);
+ refresh();
+}
 function initOptions(){
  if(pageMode){
    const label=el('label',t('Chọn trang bằng số','Select by page numbers'),{class:'range'});const input=el('input',undefined,{id:'range',type:'text',placeholder:'1, 3-5'});label.append(input);$('options').append(label);const apply=el('button',t('Áp dụng','Apply'),{id:'apply-range',onClick:()=>{if(busy)return;try{const selected=parseRange(input.value,items.length);applySelection(x=>selected.has(items.indexOf(x)+1));status(t('Đã cập nhật lựa chọn.','Selection updated.'))}catch(e){status(e.message,'error')}}});$('options').append(apply);
  }
  if(imageMode){setOption('paper',t('Khổ giấy','Paper size'),[['a4','A4'],['letter','Letter'],['original',t('Theo ảnh','Fit image')]],'a4');setOption('orientation',t('Chiều giấy','Orientation'),[['auto',t('Tự động','Auto')],['portrait',t('Dọc','Portrait')],['landscape',t('Ngang','Landscape')]],'auto')}
  if(tool==='pdf-to-image'){setOption('format',t('Định dạng ảnh','Image format'),[['png','PNG'],['jpg','JPG']],'png');setOption('dpi',t('Độ phân giải','Resolution'),[['96','96 DPI'],['150','150 DPI'],['300','300 DPI']],'150')}
- if(tool==='compress'){const s=setOption('mode',t('Kiểu nén','Compression'),[['structure',t('Tối ưu cấu trúc (giữ chữ)','Structure optimization (keep text)')],['high',t('Ảnh – chất lượng cao','Image – high quality')],['medium',t('Ảnh – cân bằng','Image – balanced')],['small',t('Ảnh – dung lượng nhỏ','Image – small size')]],'structure');const wrap=el('label',undefined,{class:'check',id:'lossy-wrap',hidden:'hidden'}),cb=el('input',undefined,{type:'checkbox',id:'lossy'});wrap.append(cb,document.createTextNode(t('Tôi chấp nhận chuyển toàn bộ trang thành ảnh. Bản sao sẽ mất lớp chữ và liên kết. Độ nét và màu có thể thay đổi.','I accept converting whole pages to images. The copy loses searchable text and links. Sharpness and color may change.')));$('options').append(wrap);s.addEventListener('change',()=>{wrap.hidden=s.value==='structure';cb.checked=false});cb.addEventListener('change',freeResults)}
+ if(tool==='compress')initCompressionOptions();
 }
 function parseRange(s,n){const out=new Set();if(!s.trim())throw new Error(t('Hãy nhập số trang, ví dụ 1,3-5.','Enter page numbers, e.g. 1,3-5.'));for(const raw of s.split(',')){const m=raw.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw new Error(t('Phạm vi trang không hợp lệ.','Invalid page range.'));const a=Number(m[1]),b=Number(m[2]||m[1]);if(a<1||b<a||b>n)throw new Error(t('Số trang nằm ngoài tài liệu.','Page number outside document.'));for(let i=a;i<=b;i++)out.add(i)}return out}
 function specialPDF(doc){
@@ -193,8 +276,57 @@ async function exportImages(){
  if(entries.length===1)addDownload(entries[0][1],entries[0][0],type);
  else addDownload(zipStore(entries),'EIW-PDF-images.zip','application/zip');
 }
-async function compress(){const src=items[0].src,mode=refs.mode.value;let out;if(mode==='structure'){out=await src.doc.save({useObjectStreams:true,updateFieldAppearances:false,addDefaultPage:false})}else{if(!$('lossy').checked)controlledError(t('Hãy xác nhận giới hạn của chế độ nén ảnh.','Confirm the limitations of image compression.'));const settings={high:[150,.86],medium:[120,.72],small:[84,.52]}[mode],doc=await PDFDocument.create();for(let i=0;i<src.count;i++){status(t('Đang nén trang ','Compressing page ')+(i+1)+' / '+src.count);const {canvas,base}=await renderPage(src,i,settings[0]);const img=await doc.embedJpg(new Uint8Array(await (await canvasBlob(canvas,'image/jpeg',settings[1])).arrayBuffer()));canvas.width=canvas.height=1;const p=doc.addPage([base.width,base.height]);p.drawImage(img,{x:0,y:0,width:base.width,height:base.height})}out=await doc.save({useObjectStreams:true})}
- if(out.length>=src.bytes.length){addDownload(src.bytes,'EIW-original-copy.pdf','application/pdf');status(t('Không giảm được dung lượng; cung cấp bản sao nguyên gốc: ','No size reduction; original copy provided: ')+size(src.size),'ok')}else{addDownload(out,'EIW-compressed.pdf','application/pdf');status(size(src.size)+' → '+size(out.length)+' · '+t('Giảm ','Reduced by ')+((1-out.length/src.size)*100).toFixed(1)+'%','ok')}}
+function pageCompressionSettings(mode){
+ const fields=refs.compression;
+ function integer(control,min,max,label){
+  const value=control.valueAsNumber;
+  if(!Number.isInteger(value)||value<min||value>max){
+   controlledError(t(label+' phải là số nguyên từ '+min+' đến '+max+'.',
+    label+' must be an integer from '+min+' to '+max+'.'));
+  }
+  return value;
+ }
+ if(mode==='bitonal'||mode==='custom'){
+  const binary=mode==='bitonal'||fields.bitonal.checked;
+  return {
+   dpi:mode==='bitonal'?150:integer(fields.dpi,30,300,'DPI'),
+   threshold:binary?integer(fields.threshold,1,254,t('Ngưỡng đen trắng','Black and white threshold')):null,
+   quality:binary?null:integer(fields.quality,1,95,t('Chất lượng JPEG','JPEG quality'))/100,
+  };
+ }
+ return {...pagePresets[mode],threshold:null};
+}
+async function compress(){
+ const src=items[0].src,mode=refs.mode.value;
+ const explicit=mode==='custom'||mode==='bitonal';
+ let out,bitonal=false;
+ if(mode==='structure'){
+  out=await src.doc.save({useObjectStreams:true,updateFieldAppearances:false,addDefaultPage:false});
+ }else{
+  if(!$('lossy').checked)controlledError(t('Hãy xác nhận chuyển trang thành ảnh trước khi nén.',
+   'Confirm conversion to page images before compressing.'));
+  const settings=pageCompressionSettings(mode);
+  bitonal=settings.threshold!==null;
+  const {compressPages}=await import('./compression.mjs');
+  out=await compressPages(src,settings,renderPage,canvasBlob,checkBytes,(page,total)=>{
+   status(t('Đang nén trang ','Compressing page ')+page+' / '+total);
+  });
+ }
+ const compare=size(src.size)+' → '+size(out.length);
+ if(out.length>=src.size&&!explicit){
+  addDownload(src.bytes,'EIW-original-copy.pdf','application/pdf');
+  const attempt=t('Dung lượng thử nén: ','Compression attempt: ')+compare;
+  status(t('Không giảm dung lượng. Bản tải là bản sao nguyên gốc. ',
+   'No size reduction. The download is a copy of the original. ')+attempt);
+  return;
+ }
+ const output=bitonal?'EIW-black-white-1bit.pdf':mode==='custom'?'EIW-custom.pdf':'EIW-compressed.pdf';
+ addDownload(out,output,'application/pdf');
+ const percent=(out.length/src.size-1)*100;
+ const change=percent===0?t('Cùng dung lượng','Same size'):
+  (percent<0?t('Giảm ','Reduced by '):t('Tăng ','Increased by '))+Math.abs(percent).toFixed(1)+'%';
+ status(compare+' · '+change,percent>0?'':'ok');
+}
 async function run(){if($('run').disabled)return;setBusy(true);freeResults();status(t('Đang xử lý…','Processing…'));try{if(tool==='compress'){await compress();return}if(tool==='pdf-to-image'){await exportImages();status(t('Đã tạo ảnh. Bấm tải kết quả.','Images ready. Download the result.'),'ok');return}let bytes;if(imageMode)bytes=await imagePDF();else{let selected=tool==='merge'?items.flatMap(x=>Array.from({length:x.src.count},(_,i)=>({...x,index:i}))):tool==='split'?items.filter(x=>x.selected):items;if(!selected.length)controlledError(t('Hãy chọn ít nhất một trang.','Select at least one page.'));bytes=await copyPDF(selected)}addDownload(bytes,'EIW-'+tool+'.pdf','application/pdf');status(t('Đã tạo PDF. Bấm tải và kiểm tra tệp kết quả.','PDF ready. Download and verify the result.')+' '+size(bytes.length),'ok')}catch(e){handleError(e)}finally{setBusy(false)}}
 $('file').accept=imageMode?'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp':'application/pdf,.pdf';$('file').multiple=!singleMode;
 $('pick').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',e=>importFiles(e.target.files));$('insert-file').addEventListener('change',e=>importFiles(e.target.files,true));
