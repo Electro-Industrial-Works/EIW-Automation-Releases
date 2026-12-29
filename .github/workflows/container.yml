@@ -43,6 +43,7 @@ jobs:
           curl -fsS --retry 10 --retry-all-errors --retry-delay 1 -o "$response" "$base/"
           grep -Fq '<link rel="canonical" href="https://eiwtools.com/">' "$response"
           for file in index.html en/index.html catalog/index.html en/catalog/index.html \
+            utilities/word-pdf/index.html utilities/ocr/index.html utilities/image/index.html \
             relaywork/help/index.html engineering-tools/assets/app.js sitemap.xml sitemap.txt updates.xml; do
             echo "Checking $file"
             curl -fsS -o "$response" "$base/$file"
@@ -64,9 +65,19 @@ jobs:
           sitemap_ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
           atom_ns = "{http://www.w3.org/2005/Atom}"
 
-          def fetch(path):
+          def fetch(path, content_types=()):
               with urlopen(f"{local}/{path}", timeout=5) as response:
+                  content_type = response.headers.get_content_type()
+                  assert not content_types or content_type in content_types, (path, content_type)
                   return response.read()
+
+          for module in (
+              "assets/eiw-pdf/app.mjs",
+              "assets/eiw-pdf/vendor/pdf.min.mjs",
+              "assets/eiw-pdf/vendor/pdf.worker.min.mjs",
+              "assets/daily/app.mjs",
+          ):
+              fetch(module, ("application/javascript", "text/javascript"))
 
           sitemap = ET.fromstring(fetch("sitemap.xml"))
           urls = [node.text for node in sitemap.iter(sitemap_ns + "loc")]

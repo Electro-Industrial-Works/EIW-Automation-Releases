@@ -24,5 +24,6 @@
 !products/
 !relaywork/
 !relaywork-store/
+!utilities/
 !weekly-challenge/
 **/.DS_Store
