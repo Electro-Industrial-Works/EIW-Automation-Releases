@@ -1,0 +1,2518 @@
+{
+ "version": 2,
+ "cols": 8,
+ "nets": [
+  {
+   "comment": "BTNC-01  |  Hai đầu hành trình cùng ON → khóa chuyển động",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Cua"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Mo"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Tren"
+     }
+    },
+    "1,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Duoi"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "LoiHT"
+     }
+    }
+   },
+   "links": [
+    "0,2"
+   ]
+  },
+  {
+   "comment": "Điều kiện chung  |  EMG luôn ưu tiên",
+   "cells": {
+    "0,0": {
+     "op": "NC",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "LoiHT"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "HopLe"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Vị trí đầu  |  Cửa mở hết, pa-lăng ở trên",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Mo"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Cua"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Tren"
+     }
+    },
+    "0,3": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Duoi"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "START  |  Chỉ nhận cạnh mới, kể cả sau EMG",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "START"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "StartCu"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "XungStart"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Lưu mức START cho lần quét sau",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "START"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "StartCu"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "RESET_SON  |  Một lần nhấn, một xung",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RESET_SON"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "ResetCu"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "XungReset"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Lưu mức RESET_SON, kể cả khi đang EMG",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RESET_SON"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "ResetCu"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Sau EMG  |  Hủy phôi dở, giữ số phôi đã ra",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "SET",
+     "p": {
+      "BIT": "SauEMG",
+      "N": "1"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Phục hồi mô hình  |  Giữ RESET_SON mới để về gốc",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "XungReset"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "SauEMG"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "ChoVe"
+     }
+    },
+    "1,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "RESET_SON"
+     }
+    },
+    "0,3": {
+     "op": "NC",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,4": {
+     "op": "NC",
+     "p": {
+      "BIT": "STOP"
+     }
+    },
+    "0,5": {
+     "op": "NC",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "ChoVe"
+     }
+    }
+   },
+   "links": [
+    "0,2"
+   ]
+  },
+  {
+   "comment": "Về gốc chỉ khi không có xung đột hành trình",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "ChoVe"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "VeGoc"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đủ lô  |  Chỉ xác nhận kiểm tra sơn khi máy đã ở gốc",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "XungReset"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "XoaLo"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đuôi phôi  |  Đã che tia, nay S_Ra nhả → một xung",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B9_Ra"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "DaChe"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "S_Ra"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,4": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "XungRa"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "XY  |  C0 đếm phôi ra, đặt PV = 35. Chân R xóa lô.",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "XungRa"
+     }
+    },
+    "0,1": {
+     "op": "CTU",
+     "p": {
+      "C": "C0",
+      "PV": "35"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "XoaLo"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Khởi động  |  Không nhận START khi đang chạy hoặc đủ lô",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "XungStart"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "Chay"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "STOP"
+     }
+    },
+    "0,3": {
+     "op": "NC",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "0,4": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,5": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,6": {
+     "op": "NC",
+     "p": {
+      "BIT": "RESET_SON"
+     }
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "KhoiDong"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "START hợp lệ kết thúc trạng thái sau EMG",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "KhoiDong"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "RESET",
+     "p": {
+      "BIT": "SauEMG",
+      "N": "1"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "START hợp lệ xóa yêu cầu dừng trước",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "KhoiDong"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "RESET",
+     "p": {
+      "BIT": "DungCuoi",
+      "N": "1"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "STOP  |  Nhớ yêu cầu dừng, không bỏ dở phôi",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "STOP"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "SET",
+     "p": {
+      "BIT": "DungCuoi",
+      "N": "1"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "Chạy liên tục đến khi STOP hoặc EMG",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "KhoiDong"
+     }
+    },
+    "0,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "SET",
+     "p": {
+      "BIT": "Chay",
+      "N": "1"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Nhận phôi ở S_Rua  |  Giữ đến khi đuôi qua S_Ra",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B1_Cap"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "S_Rua"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "1,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "1,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "1,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "NC",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,5": {
+     "op": "NC",
+     "p": {
+      "BIT": "XungRa"
+     }
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    }
+   },
+   "links": [
+    "0,4"
+   ]
+  },
+  {
+   "comment": "Chờ phôi thì dừng ngay. Có phôi thì dừng sau khi ra.",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "DungCuoi"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "1,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "RESET",
+     "p": {
+      "BIT": "Chay",
+      "N": "1"
+     }
+    }
+   },
+   "links": [
+    "0,2"
+   ]
+  },
+  {
+   "comment": "01  |  Cấp phôi đến S_Rua. Chặn lô mới khi đủ XY",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "Chay"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,4": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B1_Cap"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "02  |  Đóng cửa. Đóng lại nếu mất xác nhận kín",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Cua"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B2_Dong"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "03  |  Chỉ phun khi đóng kín. Mất kín thì T37 về đầu",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Cua"
+     }
+    },
+    "0,3": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Mo"
+     }
+    },
+    "0,4": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B3_Rua"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "A  |  T37 rửa 2 s. PT = 20 × 100 ms",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B3_Rua"
+     }
+    },
+    "0,1": {
+     "op": "TON",
+     "p": {
+      "T": "T37",
+      "PT": "20"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đã rửa đủ A  |  Khóa phun cho đến phôi mới",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "T37"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "04  |  Bơm tắt, mở cửa đến LS_Mo",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Mo"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B4_Mo"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Chốt vị trí sơn sau khi cửa đã mở hết",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "S_Son"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiSon"
+     }
+    },
+    "1,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "1,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "1,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "NO",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "TaiSon"
+     }
+    }
+   },
+   "links": [
+    "0,4"
+   ]
+  },
+  {
+   "comment": "05  |  Đưa phôi đến S_Son",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "RuaXong"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "TaiSon"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B5_ToiSon"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "06  |  Hạ pa-lăng đến LS_Duoi",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiSon"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "NgamXong"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Duoi"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B6_Ha"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "07  |  Chỉ tính thời gian ngâm tại đáy",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiSon"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "NgamXong"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "LS_Duoi"
+     }
+    },
+    "0,3": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Tren"
+     }
+    },
+    "0,4": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B7_Ngam"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "B  |  T38 ngâm 5 s. PT = 50 × 100 ms",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B7_Ngam"
+     }
+    },
+    "0,1": {
+     "op": "TON",
+     "p": {
+      "T": "T38",
+      "PT": "50"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đủ B  |  Kết thúc ngâm, cho phép nâng",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "T38"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "NgamXong"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "CoPhoi"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "NgamXong"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "08  |  Nâng pa-lăng đến LS_Tren",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "NgamXong"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Tren"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B8_Nang"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "09  |  Đưa phôi ra, đợi S_Ra che rồi nhả",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "NgamXong"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "B9_Ra"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "S_Ra 0  |  Chỉ nhận tia trống trong bước 09",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B9_Ra"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "S_Ra"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "SanSangRa"
+     }
+    },
+    "1,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "B9_Ra"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "SanSangRa"
+     }
+    }
+   },
+   "links": [
+    "0,2"
+   ]
+  },
+  {
+   "comment": "S_Ra 1  |  Ghi nhớ phôi che tia, chưa đếm",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "SanSangRa"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "S_Ra"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "DaChe"
+     }
+    },
+    "1,1": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "B9_Ra"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "DaChe"
+     }
+    }
+   },
+   "links": [
+    "0,2"
+   ]
+  },
+  {
+   "comment": "M1  |  Ba đoạn chuyển phôi, cùng liên động cửa và nâng",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B1_Cap"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B5_ToiSon"
+     }
+    },
+    "2,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B9_Ra"
+     }
+    },
+    "0,1": {
+     "op": "NO",
+     "p": {
+      "BIT": "TaiGoc"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "M1_BT"
+     }
+    }
+   },
+   "links": [
+    "0,1",
+    "1,1"
+   ]
+  },
+  {
+   "comment": "M2  |  Tắt bơm ngay khi đủ A hoặc mất kín",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B3_Rua"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "T37"
+     }
+    },
+    "0,2": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "M2_Bom"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "Đèn vàng  |  Đủ XY, kiểm tra bể và nhấn RESET_SON",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "C0"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "EMG"
+     }
+    },
+    "0,2": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,3": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "Vang"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "M3  |  Đóng, khóa lệnh mở",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B2_Dong"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "M3_Mo"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "VeGoc"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "M3_Dong"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "M3  |  Mở, khóa lệnh đóng",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B4_Mo"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "VeGoc"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Mo"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "M3_Dong"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "M3_Mo"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  },
+  {
+   "comment": "M4  |  Hạ, khóa lệnh nâng",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B6_Ha"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "M4_Nang"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "VeGoc"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "M4_Ha"
+     }
+    }
+   },
+   "links": []
+  },
+  {
+   "comment": "M4  |  Nâng, khóa lệnh hạ",
+   "cells": {
+    "0,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "B8_Nang"
+     }
+    },
+    "1,0": {
+     "op": "NO",
+     "p": {
+      "BIT": "VeGoc"
+     }
+    },
+    "0,1": {
+     "op": "NC",
+     "p": {
+      "BIT": "LS_Tren"
+     }
+    },
+    "0,2": {
+     "op": "NC",
+     "p": {
+      "BIT": "M4_Ha"
+     }
+    },
+    "0,3": {
+     "op": "NO",
+     "p": {
+      "BIT": "HopLe"
+     }
+    },
+    "0,4": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,5": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,6": {
+     "op": "WIRE",
+     "p": {}
+    },
+    "0,7": {
+     "op": "OUT",
+     "p": {
+      "BIT": "M4_Nang"
+     }
+    }
+   },
+   "links": [
+    "0,1"
+   ]
+  }
+ ],
+ "symbols": {
+  "START": "I0.0",
+  "STOP": "I0.1",
+  "EMG": "I0.2",
+  "RESET_SON": "I0.3",
+  "LS_Cua": "I0.4",
+  "S_Rua": "I0.5",
+  "LS_Tren": "I0.6",
+  "LS_Duoi": "I0.7",
+  "S_Son": "I1.0",
+  "LS_Mo": "I1.1",
+  "S_Ra": "I1.2",
+  "M1_BT": "Q0.0",
+  "M2_Bom": "Q0.1",
+  "Vang": "Q0.2",
+  "M3_Dong": "Q0.3",
+  "M4_Nang": "Q0.4",
+  "M3_Mo": "Q0.5",
+  "M4_Ha": "Q0.6",
+  "B1_Cap": "M0.0",
+  "B2_Dong": "M0.1",
+  "B3_Rua": "M0.2",
+  "B4_Mo": "M0.3",
+  "B5_ToiSon": "M0.4",
+  "B6_Ha": "M0.5",
+  "B7_Ngam": "M0.6",
+  "B8_Nang": "M0.7",
+  "B9_Ra": "M1.0",
+  "Chay": "M1.1",
+  "CoPhoi": "M1.2",
+  "DungCuoi": "M1.3",
+  "SauEMG": "M1.4",
+  "VeGoc": "M1.5",
+  "ChoVe": "M1.6",
+  "XungStart": "M1.7",
+  "XungReset": "M2.0",
+  "StartCu": "M2.1",
+  "ResetCu": "M2.2",
+  "KhoiDong": "M2.3",
+  "XoaLo": "M2.4",
+  "LoiHT": "M2.5",
+  "HopLe": "M2.6",
+  "TaiGoc": "M2.7",
+  "RuaXong": "M3.0",
+  "TaiSon": "M3.1",
+  "NgamXong": "M3.2",
+  "SanSangRa": "M3.3",
+  "DaChe": "M3.4",
+  "XungRa": "M3.5"
+ },
+ "watch": [
+  [
+   "T37",
+   "Có dấu"
+  ],
+  [
+   "T38",
+   "Có dấu"
+  ],
+  [
+   "C0",
+   "Có dấu"
+  ],
+  [
+   "M1.2",
+   "Bit"
+  ],
+  [
+   "M1.3",
+   "Bit"
+  ],
+  [
+   "M1.4",
+   "Bit"
+  ],
+  [
+   "M2.5",
+   "Bit"
+  ],
+  [
+   "M3.4",
+   "Bit"
+  ],
+  [
+   "M0.0",
+   "Bit"
+  ],
+  [
+   "M0.1",
+   "Bit"
+  ],
+  [
+   "M0.2",
+   "Bit"
+  ],
+  [
+   "M0.3",
+   "Bit"
+  ],
+  [
+   "M0.4",
+   "Bit"
+  ],
+  [
+   "M0.5",
+   "Bit"
+  ],
+  [
+   "M0.6",
+   "Bit"
+  ],
+  [
+   "M0.7",
+   "Bit"
+  ],
+  [
+   "M1.0",
+   "Bit"
+  ],
+  [
+   "M1.1",
+   "Bit"
+  ],
+  [
+   "M3.5",
+   "Bit"
+  ]
+ ],
+ "analog_io": {
+  "ai": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ],
+  "ao": [
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   },
+   {
+    "signal": "0-10 V",
+    "eng_min": 0.0,
+    "eng_max": 100.0
+   }
+  ]
+ },
+ "plc": "S7-200",
+ "cpu": "CPU224",
+ "user_model": {
+  "schema_version": 1,
+  "devices": [
+   {
+    "id": "START",
+    "type": "switch",
+    "x": 110.0,
+    "y": 75.0,
+    "width": 134,
+    "height": 54,
+    "rotation": 0,
+    "properties": {
+     "momentary": true,
+     "name": "●"
+    },
+    "io": {
+     "signal": "I0.0"
+    }
+   },
+   {
+    "id": "STOP",
+    "type": "switch",
+    "x": 345.0,
+    "y": 75.0,
+    "width": 134,
+    "height": 54,
+    "rotation": 0,
+    "properties": {
+     "momentary": true,
+     "name": "●"
+    },
+    "io": {
+     "signal": "I0.1"
+    }
+   },
+   {
+    "id": "EMG",
+    "type": "switch",
+    "x": 580.0,
+    "y": 75.0,
+    "width": 134,
+    "height": 54,
+    "rotation": 0,
+    "properties": {
+     "momentary": false,
+     "name": "■"
+    },
+    "io": {
+     "signal": "I0.2"
+    }
+   },
+   {
+    "id": "RESET_SON",
+    "type": "switch",
+    "x": 840.0,
+    "y": 75.0,
+    "width": 134,
+    "height": 54,
+    "rotation": 0,
+    "properties": {
+     "momentary": true,
+     "name": "●"
+    },
+    "io": {
+     "signal": "I0.3"
+    }
+   },
+   {
+    "id": "M1",
+    "type": "conveyor",
+    "x": 166.0,
+    "y": 192.0,
+    "width": 265,
+    "height": 55,
+    "rotation": 0,
+    "properties": {
+     "speed": 100
+    },
+    "io": {
+     "run": "Q0.0"
+    }
+   },
+   {
+    "id": "M2",
+    "type": "pump",
+    "x": 460.0,
+    "y": 189.0,
+    "width": 100,
+    "height": 67,
+    "rotation": 0,
+    "properties": {
+     "tank_id": "",
+     "flow_lps": 10.0
+    },
+    "io": {
+     "power": "Q0.1"
+    }
+   },
+   {
+    "id": "LO",
+    "type": "lamp",
+    "x": 858.0,
+    "y": 192.0,
+    "width": 56,
+    "height": 56,
+    "rotation": 0,
+    "properties": {
+     "color": "yellow"
+    },
+    "io": {
+     "power": "Q0.2"
+    }
+   },
+   {
+    "id": "M3",
+    "type": "cylinder",
+    "x": 168.0,
+    "y": 342.0,
+    "width": 225,
+    "height": 54,
+    "rotation": 0,
+    "properties": {
+     "travel_time": 1.25
+    },
+    "io": {
+     "retracted": "I1.1",
+     "extended": "I0.4"
+    }
+   },
+   {
+    "id": "V3",
+    "type": "valve",
+    "x": 418.0,
+    "y": 342.0,
+    "width": 146,
+    "height": 56,
+    "rotation": 0,
+    "properties": {
+     "cylinder_id": "M3"
+    },
+    "io": {
+     "extend": "Q0.3",
+     "retract": "Q0.5"
+    }
+   },
+   {
+    "id": "M4",
+    "type": "lift",
+    "x": 640.0,
+    "y": 380.0,
+    "width": 142,
+    "height": 35,
+    "rotation": 0,
+    "properties": {
+     "stroke": 150.0,
+     "speed": 75.0,
+     "initial_height": 150.0
+    },
+    "io": {
+     "up": "Q0.4",
+     "down": "Q0.6"
+    }
+   },
+   {
+    "id": "PHOI",
+    "type": "product",
+    "x": 640.0,
+    "y": 197.5,
+    "width": 56,
+    "height": 30,
+    "rotation": 0,
+    "properties": {},
+    "io": {}
+   },
+   {
+    "id": "HTupper",
+    "type": "limit_switch",
+    "x": 864.0,
+    "y": 291.0,
+    "width": 72,
+    "height": 42,
+    "rotation": 0,
+    "properties": {
+     "cylinder_id": "M4",
+     "endpoint": "upper"
+    },
+    "io": {
+     "signal": "I0.6"
+    }
+   },
+   {
+    "id": "HTlower",
+    "type": "limit_switch",
+    "x": 864.0,
+    "y": 405.0,
+    "width": 72,
+    "height": 42,
+    "rotation": 0,
+    "properties": {
+     "cylinder_id": "M4",
+     "endpoint": "lower"
+    },
+    "io": {
+     "signal": "I0.7"
+    }
+   },
+   {
+    "id": "S_Rua",
+    "type": "switch",
+    "x": 172.0,
+    "y": 520.0,
+    "width": 166,
+    "height": 59,
+    "rotation": 0,
+    "properties": {
+     "momentary": false,
+     "name": "1"
+    },
+    "io": {
+     "signal": "I0.5"
+    }
+   },
+   {
+    "id": "S_Son",
+    "type": "switch",
+    "x": 493.0,
+    "y": 520.0,
+    "width": 166,
+    "height": 59,
+    "rotation": 0,
+    "properties": {
+     "momentary": false,
+     "name": "2"
+    },
+    "io": {
+     "signal": "I1.0"
+    }
+   },
+   {
+    "id": "S_Ra",
+    "type": "switch",
+    "x": 824.0,
+    "y": 520.0,
+    "width": 166,
+    "height": 59,
+    "rotation": 0,
+    "properties": {
+     "momentary": false,
+     "name": "3"
+    },
+    "io": {
+     "signal": "I1.2"
+    }
+   }
+  ]
+ }
+}
