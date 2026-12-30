@@ -148,7 +148,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 const $=id=>document.getElementById(id);
 const VT=0.026,VSAT=0.2;
 const DEF={Vcc:12,R1:47e3,R2:10e3,RC:4700,RE:1500,RL:10e3,C1:10e-6,C2:10e-6,C3:10e-6,CE:100e-6,beta:100,VBE:0.7,Vs:0.5e-3,f:1000,Rs:600};
-let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; applyLang(); update(); }
+});
+let lang = pageLanguage();
 const t=(a,b)=>lang==='en'?b:a;
 let P={...DEF},useRL=true,R=null,D0=null,popK=null;
 const DEFS=[
@@ -409,7 +425,7 @@ function applyLang(){document.documentElement.lang=lang;document.title=t('EIW ·
  document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();showExp(exp);runLabel();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);applyLang();update();});
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
 $('showV').onchange=drawSchem;$('useRL').onchange=e=>{useRL=e.target.checked;closePop();update();};$('src').onchange=drawScope;$('overlay').onchange=drawScope;
 $('reset').onclick=()=>{P={...DEF};useRL=true;$('useRL').checked=true;$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};

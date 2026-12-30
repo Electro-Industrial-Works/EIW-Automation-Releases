@@ -570,7 +570,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
   </div>
 </div>
 <details class="guide card" id="practice">
-  <summary id="practice-summary"><span data-en="Practice">Thực hành</span><small data-en="5 experiments">5 thí nghiệm</small></summary>
+  <summary id="practice-summary"><span data-en="Practice">Thực hành</span> <small data-en="5 experiments">5 thí nghiệm</small></summary>
   <div class="practice-nav" role="group" aria-label="Chọn thí nghiệm" data-label-en="Choose an experiment">
     <button type="button" aria-pressed="true" aria-controls="practice-body"><b>1</b><span data-en="RB and the Q point">RB và điểm Q</span></button>
     <button type="button" aria-pressed="false" aria-controls="practice-body"><b>2</b><span data-en="Effect of β">Ảnh hưởng của β</span></button>
@@ -611,11 +611,13 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
       <h3 data-en="Fixed bias · DC">Phân cực cố định · DC</h3>
       <p data-en="Select a component to edit its value. Press Enter to apply or Esc to cancel. The DC switch hides readings on the diagram only. vs is the peak source amplitude.">Bấm linh kiện để sửa giá trị. Dùng Enter để áp dụng hoặc Esc để hủy. Bỏ chọn Số đo DC chỉ ẩn số trên sơ đồ. vs là biên độ đỉnh của nguồn.</p>
       <p data-en="Wide ranges use logarithmic sliders. Edit the number for precision. VCC extends down to 0.5 V so you can test cutoff. The experiment setup restores the specified values only when you press Load starting setup.">Các dải rộng dùng thanh trượt logarit. Nhập số để chỉnh chính xác. VCC giảm được đến 0,5 V để khảo sát ngắt. Chọn bài không đổi thông số. Bấm Nạp cấu hình đầu bài để bắt đầu từ các giá trị tham chiếu.</p>
-      <p data-en="The emitter is grounded. C1 and C2 block DC, so the source and RL do not set Q. VB equals the smaller of VCC and the selected conducting VBE.">Emitter nối mass. C1 và C2 cách ly DC, nên nguồn tín hiệu và RL không quyết định Q. VB bằng giá trị nhỏ hơn giữa VCC và VBE dẫn đã chọn.</p>
-      <p><code>IB = max(0, (VCC − VBE)/RB)<br>IC,sat = (VCC − VCE,sat)/RC</code></p>
-      <p data-en="At VCC ≤ VBE the transistor is off and IB = IC = IE = 0. Otherwise test β·IB. If it reaches IC,sat, use IC,sat and VCE = 0.2 V. In the active region use IC = β·IB.">Khi VCC ≤ VBE, transistor ngắt và IB = IC = IE = 0. Nếu dẫn, so sánh β·IB với IC,sat. Khi đạt hoặc vượt mức này, lấy IC = IC,sat và VCE = 0,2 V. Trong vùng tích cực, IC = β·IB.</p>
-      <p><code>IE = IB + IC &nbsp;·&nbsp; VC = VCE = VCC − IC·RC<br>PQ = VCE·IC + VB·IB</code></p>
+      <p data-en="The emitter is grounded, so VE = 0 and VB = VBE. C1 and C2 block DC, so the signal source and RL do not set Q. VBE,on is the selected base–emitter voltage for conduction.">Emitter nối mass nên VE = 0 và VB = VBE. C1 và C2 chặn dòng một chiều nên nguồn tín hiệu và RL không quyết định điểm Q. VBE,on là điện áp giữa B và E đã chọn cho trạng thái dẫn.</p>
+      <p><code>IB = max(0, (VCC − VBE,on)/RB)<br>IC,sat = (VCC − VCE,sat)/RC</code></p>
+      <p data-en="Cutoff (VCC ≤ VBE,on). IB = IC = IE = 0. With no voltage drop across RB, VB = VCC.">Ngắt (VCC ≤ VBE,on). IB = IC = IE = 0. Không có sụt áp trên RB nên VB = VCC.</p>
+      <p data-en="Conduction (VCC > VBE,on). VB = VBE,on. In the active region, IC = β·IB. If β·IB ≥ IC,sat, the transistor saturates and IC = IC,sat, VCE = 0.2 V.">Dẫn (VCC > VBE,on). VB = VBE,on. Trong vùng tích cực, IC = β·IB. Nếu β·IB ≥ IC,sat, transistor bão hòa và IC = IC,sat, VCE = 0,2 V.</p>
+      <p><code>IE = IB + IC &nbsp;·&nbsp; VC = VCE = VCC − IC·RC<br>PQ = VCE·IC + VBE·IB</code></p>
       <p class="live" id="dc-work"></p>
+      <p class="live" data-en="Thermal stability. Fixed bias provides poor thermal stability. Changes in temperature can alter β and VBE, shifting the Q point. This circuit has no emitter resistor to provide negative feedback and stabilize IC.">Ổn định nhiệt. Mạch phân cực cố định có độ ổn định nhiệt thấp. Khi nhiệt độ thay đổi, β và VBE có thể thay đổi, làm dịch điểm Q. Mạch này không có điện trở emitter để tạo hồi tiếp âm giúp ổn định IC.</p>
       <p data-en="Q is the bias point before excitation. The intercepts of the DC line follow from the external circuit. The dashed line through Q uses RC ∥ RL at midband. The green trace follows the simulated instantaneous current and voltage.">Q là điểm phân cực khi chưa kích thích. Giao điểm của đường tải DC do mạch ngoài quyết định. Đường đứt qua Q dùng RC ∥ RL ở dải giữa. Nét xanh lá biểu diễn dòng và áp tức thời của mô phỏng.</p>
     </section>
     <section class="formula-box">
@@ -666,7 +668,8 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
     const region=IB===0?'cutoff':trial>=cap-32*Number.EPSILON*Math.max(cap,trial)?'sat':'active';
     const IC=region==='sat'?cap:trial, IE=IC+IB;
     const VC=region==='sat'?VSAT:Vcc-IC*RC, VB=IB?p.vbe:Vcc;
-    return {Vcc,RB,RC,RL,IB,IC,IE,VB,VC,VE:0,VCE:VC,Pq:VC*IC+VB*IB,cap,trial,region,Vaxis:Vcc,Iaxis:Vcc/RC};
+    const VE=0, VBE=VB-VE, VCE=VC-VE;
+    return {Vcc,RB,RC,RL,IB,IC,IE,VB,VC,VE,VCE,Pq:VCE*IC+VBE*IB,cap,trial,region,Vaxis:Vcc,Iaxis:Vcc/RC};
   }
 
   function smallSignal(p,q) {
@@ -1097,7 +1100,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
       node.setAttribute('aria-label',t(node.dataset.labelVi,node.dataset.labelEn));
     });
     document.querySelectorAll('[data-lang]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.lang===lang)));
-    if(remember)try{localStorage.setItem('eiw-lang',lang);}catch{}
+    if (remember) rememberLanguage(lang);
     fillScales();showEditHelp();updatePauseLabel();renderPractice(!el('practice-answer').hidden);
     drawLog();updateUI();
   }
@@ -1565,8 +1568,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
 
-  try{lang=localStorage.getItem('eiw-lang')||'vi';}catch{}
-  setLanguage(lang);
+  function pageLanguage() {
+    if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+    try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+    catch { return 'vi'; }
+  }
+  function rememberLanguage(value) {
+    try { localStorage.setItem('eiw-lang', value); } catch {}
+    if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+      try { history.replaceState(history.state, '', '#' + value); }
+      catch { location.hash = value; }
+    }
+  }
+  window.addEventListener('hashchange', () => {
+    const next = pageLanguage();
+    if (next !== lang) setLanguage(next);
+  });
+  setLanguage(pageLanguage());
   el('guide').addEventListener('toggle',drawBode);
   new ResizeObserver(()=>drawLoadLine(q)).observe(el('loadLineCanvas'));
   new ResizeObserver(drawScope).observe(el('scopeCanvas'));

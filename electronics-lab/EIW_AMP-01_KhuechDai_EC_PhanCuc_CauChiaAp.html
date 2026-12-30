@@ -536,7 +536,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 </div>
 
 <details class="guide card" id="practice">
-  <summary id="practice-summary"><span data-en="Practice">Thực hành</span><small data-en="5 experiments">5 thí nghiệm</small></summary>
+  <summary id="practice-summary"><span data-en="Practice">Thực hành</span> <small data-en="5 experiments">5 thí nghiệm</small></summary>
   <div class="practice-nav" role="group" aria-label="Chọn thí nghiệm" data-label-en="Choose an experiment">
     <button type="button" aria-pressed="true" aria-controls="practice-body"><b>1</b><span data-en="Bias and R1">Phân cực với R1</span></button>
     <button type="button" aria-pressed="false" aria-controls="practice-body"><b>2</b><span data-en="β and the Q point">β và điểm Q</span></button>
@@ -799,7 +799,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
     renderPractice(!el('practice-answer').hidden);
     showEditHelp();
     if (remember) {
-      try { localStorage.setItem('eiw-lang', lang); } catch {} // file:/// có thể không cho lưu.
+      rememberLanguage(lang);
     }
     updateUI();
   }
@@ -1487,8 +1487,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
     requestAnimationFrame(animateScope);
   }
 
-  try { lang = localStorage.getItem('eiw-lang') || 'vi'; } catch {}
-  setLanguage(lang);
+  function pageLanguage() {
+    if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+    try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+    catch { return 'vi'; }
+  }
+  function rememberLanguage(value) {
+    try { localStorage.setItem('eiw-lang', value); } catch {}
+    if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+      try { history.replaceState(history.state, '', '#' + value); }
+      catch { location.hash = value; }
+    }
+  }
+  window.addEventListener('hashchange', () => {
+    const next = pageLanguage();
+    if (next !== lang) setLanguage(next);
+  });
+  setLanguage(pageLanguage());
   new ResizeObserver(() => drawLoadLine(operatingPoint)).observe(el('loadLineCanvas'));
   new ResizeObserver(drawScope).observe(el('scopeCanvas'));
   requestAnimationFrame(animateScope);
