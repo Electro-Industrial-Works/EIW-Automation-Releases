@@ -21,7 +21,7 @@ h2 b{background:var(--acc);color:#fff;border-radius:6px;width:22px;height:22px;d
 h2 .tools{margin-left:auto;display:flex;gap:10px;font-weight:400;font-size:12px;color:var(--mut);flex-wrap:wrap;align-items:center}
 .wide{grid-column:1/-1}.stick{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
 #res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 16px;align-items:start}
-@media(max-width:920px){.stick{position:static;max-height:none}main{grid-template-columns:minmax(0,1fr);padding:0 8px 20px}}
+@media(max-width:920px){main > .col[hidden]{display:none}.stick{position:static;max-height:none}main{grid-template-columns:minmax(0,1fr);padding:0 8px 20px}}
 button,select,input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
 button{cursor:pointer}button:hover{border-color:var(--acc)}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -114,7 +114,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
   <section>
     <h2><b>1</b><span data-en="Schematic">Sơ đồ nguyên lý</span>
       <span class="tools"><label><input type="checkbox" id="showV" checked> <span data-en="DC values">Trị số DC</span></label></span></h2>
-    <div id="schemWrap"><svg id="schem" viewBox="0 0 800 500" role="img" aria-label="Sơ đồ khuếch đại vi sai"></svg><div id="pop"></div></div>
+    <div id="schemWrap"><svg id="schem" viewBox="0 0 800 500" role="img" aria-label="Sơ đồ khuếch đại công suất lớp C"></svg><div id="pop"></div></div>
     <div style="font-size:12px;color:var(--mut)" data-en="Click a component to change its value.">Bấm vào linh kiện để thay đổi giá trị.</div>
   </section>
   <section>
@@ -145,7 +145,40 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 const $=id=>document.getElementById(id);
 const VT=0.026,VSAT=0.2;
 const DEF={Vcc:12,VBB:-0.5,VBE:0.7,beta:80,Rb:50,L:1.3e-6,C:19.5e-9,RL:82,Vs:1.5,f:1e6,th:40,Ta:25};
-let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; applyLang(); update(); }
+});
+let lang = pageLanguage();
+// Keep reading and keyboard order aligned on narrow screens.
+const narrow = matchMedia('(max-width:920px)');
+const [diagramCol, controlsCol] = document.querySelectorAll('main > .col');
+const [diagramPanel, scopePanel, resultsPanel] = diagramCol.children;
+const controlsPanel = controlsCol.firstElementChild;
+function arrangePanels() {
+  if (narrow.matches) {
+    diagramPanel.after(controlsPanel, resultsPanel, scopePanel);
+    controlsCol.hidden = true;
+  } else {
+    controlsCol.hidden = false;
+    controlsCol.append(controlsPanel);
+    diagramPanel.after(scopePanel, resultsPanel);
+  }
+}
+narrow.addEventListener('change', arrangePanels);
+if (narrow.matches) arrangePanels();
 const t=(a,b)=>lang==='en'?b:a;
 let P={...DEF},useRL=false,R=null,popK=null;
 const DEFS=[
@@ -324,11 +357,12 @@ function showExp(i){exp=i;const l=lang==='en'?1:0,e=EXPS[i];$('tabs').innerHTML=
 
 /* ---------- Ngôn ngữ ---------- */
 function applyLang(){document.documentElement.lang=lang;document.title=t('EIW · AMP-11 Khuếch đại công suất lớp C','EIW · AMP-11 Class C power amplifier');
+ $('schem').setAttribute('aria-label',t('Sơ đồ khuếch đại công suất lớp C','Class C power amplifier schematic'));
  document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.vi===undefined)e.dataset.vi=e.innerHTML;e.innerHTML=lang==='en'?e.dataset.en:e.dataset.vi;});
  document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();showExp(exp);runLabel();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);applyLang();update();});
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
 $('showV').onchange=drawSchem;$('src').onchange=$('ins').onchange=drawScope;$('overlay').onchange=drawScope;
 $('reset').onclick=()=>{P={...DEF};$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};
