@@ -41,7 +41,7 @@ canvas{width:100%;display:block;border-radius:8px}#scope{height:320px;background
 .runbar input{vertical-align:middle;width:110px;accent-color:var(--acc)}#run{min-width:92px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px}.chip b{font-size:14px}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;font-variant-numeric:tabular-nums}
-td.n{text-align:right;font-weight:700;white-space:nowrap}
+td.n{text-align:right;font-weight:700;white-space:nowrap}td.n.slope{white-space:normal;overflow-wrap:anywhere}
 details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
 .f{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--soft);border-radius:8px;padding:8px;overflow-x:auto;white-space:pre}
 #bode{height:240px;border:1px solid var(--line)}#msg{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--soft)}
@@ -52,7 +52,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
 dialog{width:min(680px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 18px 14px}
 dialog::backdrop{background:#0008}dialog h3{font-size:14px;margin:14px 0 4px;color:var(--acc)}dialog ol,dialog ul{padding-left:20px;margin:4px 0}
 .ghead{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.ghead h2{margin:0}
-</style>
+main>.col[hidden]{display:none}</style>
 <style id="eiw-mobile-nav">
 #eiw-return{display:none}
 @media screen{
@@ -107,8 +107,8 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
   <button id="reset" data-en="↺ Defaults">↺ Mặc định</button>
 </header>
 <dialog id="guide"><div class="ghead"><h2 data-en="User guide">Hướng dẫn sử dụng</h2><button id="gclose" data-en="✕ Close">✕ Đóng</button></div><div id="guideBody"></div></dialog>
-<template id="guideVi"><h3>Bắt đầu nhanh</h3><ol><li>Chọn dạng bộ lọc: thông dải, chắn dải, thông thấp bậc 2 hoặc thông cao bậc 2.</li><li>Chỉnh R, L, C, rL ở <b>Thông số</b> hoặc bấm vào linh kiện; theo dõi f0, Q và băng thông ở <b>Kết quả đo</b>.</li><li>Đặt f gần f0 để xem cộng hưởng; dùng tín hiệu <b>Vuông</b> để thấy dao động tắt dần, hoặc <b>Sin + nhiễu</b> để thấy khả năng chọn lọc.</li></ol><h3>Ứng dụng</h3><ul><li><b>Thông dải:</b> chọn kênh trong máy thu radio, bộ lọc trung tần, mạch cảm biến cảm ứng và RFID, bộ cộng hưởng của tầng khuếch đại lớp C (bài AMP-11).</li><li><b>Chắn dải (notch):</b> loại nhiễu lưới điện 50/60 Hz trong ECG và âm thanh, loại một tần số gây nhiễu cố định.</li><li><b>Thông thấp và thông cao bậc 2:</b> phân tần loa (woofer và tweeter), lọc nguồn, tăng độ dốc so với bộ lọc RC.</li></ul><h3>Những điểm quan trọng cần nắm</h3><ul><li>Tần số cộng hưởng f0 = 1/(2π√(LC)); tại f0 cảm kháng bằng dung kháng và triệt tiêu nhau.</li><li>Hệ số phẩm chất Q = Z0/Rt với Z0 = √(L/C) và Rt là tổng điện trở trong mạch (Rs + R + rL).</li><li>Băng thông của mạch thông dải BW = f0/Q: Q càng cao thì chọn lọc càng tốt nhưng băng thông càng hẹp.</li><li>Tại cộng hưởng nối tiếp, điện áp trên L và C có thể lớn gấp Q lần điện áp nguồn: cần chọn linh kiện chịu áp đủ dư.</li><li>Điện trở cuộn dây rL giới hạn Q thực tế và độ sâu của bộ lọc chắn dải (độ sâu ≈ rL/Rt).</li><li>Bộ lọc bậc 2 dốc −40 dB/decade; khi Q &gt; 0,707 xuất hiện đỉnh cộng hưởng, hệ số tắt dần ζ = 1/(2Q).</li><li>Dung sai L, C thực tế làm lệch f0, nên mạch chọn lọc cần có thể điều chỉnh.</li></ul><h3>Giới hạn của mô phỏng</h3><p>Cuộn cảm chỉ có điện trở nối tiếp rL; tụ lý tưởng; bỏ qua điện dung ký sinh của cuộn dây, bão hòa lõi từ và tải ngõ ra. Đáp ứng là trạng thái xác lập (tổng các thành phần hình sin).</p></template>
-<template id="guideEn"><h3>Quick start</h3><ol><li>Pick the filter: band-pass, band-stop, second-order low-pass or second-order high-pass.</li><li>Change R, L, C, rL in <b>Parameters</b> or click a part; follow f0, Q and bandwidth in <b>Measurements</b>.</li><li>Set f near f0 to see resonance; use the <b>Square</b> signal to see damped ringing, or <b>Sine + noise</b> to see selectivity.</li></ol><h3>Applications</h3><ul><li><b>Band-pass:</b> channel selection in radio receivers, intermediate-frequency filters, inductive sensors and RFID, the tank of the class C amplifier (lesson AMP-11).</li><li><b>Band-stop (notch):</b> removing 50/60 Hz mains noise in ECG and audio, rejecting a fixed interfering tone.</li><li><b>Second-order low-pass and high-pass:</b> speaker crossovers (woofer and tweeter), supply filtering, a steeper slope than an RC filter.</li></ul><h3>Key points</h3><ul><li>Resonant frequency f0 = 1/(2π√(LC)); at f0 the inductive and capacitive reactances cancel.</li><li>Quality factor Q = Z0/Rt with Z0 = √(L/C) and Rt the total loop resistance (Rs + R + rL).</li><li>Band-pass bandwidth BW = f0/Q: higher Q means better selectivity but a narrower band.</li><li>At series resonance the voltage across L and C can be Q times the source voltage: choose components with enough voltage rating.</li><li>Coil resistance rL limits the real Q and the notch depth (depth ≈ rL/Rt).</li><li>Second-order filters roll off at −40 dB/decade; for Q &gt; 0.707 a resonant peak appears, with damping ratio ζ = 1/(2Q).</li><li>Real L and C tolerances shift f0, so selective circuits must be tunable.</li></ul><h3>Limits of the simulation</h3><p>The inductor has only a series resistance rL; the capacitor is ideal; coil self-capacitance, core saturation and output loading are ignored. The response is steady-state (a sum of sinusoids).</p></template>
+<template id="guideVi"><h3>Bắt đầu nhanh</h3><ol><li>Chọn dạng bộ lọc: thông dải, chắn dải, thông thấp bậc 2 hoặc thông cao bậc 2.</li><li>Chỉnh R, L, C, rL ở <b>Thông số</b> hoặc bấm vào linh kiện; theo dõi f0, Q và băng thông ở <b>Kết quả đo</b>.</li><li>Đặt f gần f0 để xem cộng hưởng; dùng tín hiệu <b>Vuông</b> để thấy dao động tắt dần, hoặc <b>Sin + nhiễu</b> để thấy khả năng chọn lọc.</li></ol><h3>Ứng dụng</h3><ul><li><b>Thông dải:</b> chọn kênh trong máy thu radio, bộ lọc trung tần, mạch cảm biến cảm ứng và RFID, bộ cộng hưởng của tầng khuếch đại lớp C (bài AMP-11).</li><li><b>Chắn dải (notch):</b> loại nhiễu lưới điện 50/60 Hz trong ECG và âm thanh, loại một tần số gây nhiễu cố định.</li><li><b>Thông thấp và thông cao bậc 2:</b> phân tần loa (woofer và tweeter), lọc nguồn, tăng độ dốc so với bộ lọc RC.</li></ul><h3>Những điểm quan trọng cần nắm</h3><ul><li>Tần số cộng hưởng f0 = 1/(2π√(LC)); tại f0 cảm kháng bằng dung kháng và triệt tiêu nhau.</li><li>Hệ số phẩm chất Q = Z0/Rt với Z0 = √(L/C) và Rt là tổng điện trở trong mạch (Rs + R + rL).</li><li>Băng thông của mạch thông dải BW = f0/Q: Q càng cao thì chọn lọc càng tốt nhưng băng thông càng hẹp.</li><li>Tại cộng hưởng nối tiếp, điện áp trên L và C có thể lớn gấp Q lần điện áp nguồn: cần chọn linh kiện chịu áp đủ dư.</li><li>Điện trở cuộn dây rL giới hạn Q thực tế và độ sâu của bộ lọc chắn dải (độ sâu ≈ rL/Rt).</li><li>Thông thấp dốc −40 dB/decade. Thông cao ở tần số rất thấp với rL > 0 dốc +20 dB/decade, chỉ gần +40 khi rL ≪ ωL và tụ chi phối; khi Q &gt; 0,707 xuất hiện đỉnh cộng hưởng, hệ số tắt dần ζ = 1/(2Q).</li><li>Dung sai L, C thực tế làm lệch f0, nên mạch chọn lọc cần có thể điều chỉnh.</li></ul><h3>Giới hạn của mô phỏng</h3><p>Cuộn cảm chỉ có điện trở nối tiếp rL; tụ lý tưởng; bỏ qua điện dung ký sinh của cuộn dây, bão hòa lõi từ và tải ngõ ra. Đáp ứng là trạng thái xác lập (tổng các thành phần hình sin).</p></template>
+<template id="guideEn"><h3>Quick start</h3><ol><li>Pick the filter: band-pass, band-stop, second-order low-pass or second-order high-pass.</li><li>Change R, L, C, rL in <b>Parameters</b> or click a part; follow f0, Q and bandwidth in <b>Measurements</b>.</li><li>Set f near f0 to see resonance; use the <b>Square</b> signal to see damped ringing, or <b>Sine + noise</b> to see selectivity.</li></ol><h3>Applications</h3><ul><li><b>Band-pass:</b> channel selection in radio receivers, intermediate-frequency filters, inductive sensors and RFID, the tank of the class C amplifier (lesson AMP-11).</li><li><b>Band-stop (notch):</b> removing 50/60 Hz mains noise in ECG and audio, rejecting a fixed interfering tone.</li><li><b>Second-order low-pass and high-pass:</b> speaker crossovers (woofer and tweeter), supply filtering, a steeper slope than an RC filter.</li></ul><h3>Key points</h3><ul><li>Resonant frequency f0 = 1/(2π√(LC)); at f0 the inductive and capacitive reactances cancel.</li><li>Quality factor Q = Z0/Rt with Z0 = √(L/C) and Rt the total loop resistance (Rs + R + rL).</li><li>Band-pass bandwidth BW = f0/Q: higher Q means better selectivity but a narrower band.</li><li>At series resonance the voltage across L and C can be Q times the source voltage: choose components with enough voltage rating.</li><li>Coil resistance rL limits the real Q and the notch depth (depth ≈ rL/Rt).</li><li>Low-pass rolls off at −40 dB/decade. High-pass rises at +20 dB/decade at very low frequencies with rL > 0, approaching +40 only when rL ≪ ωL and C dominates; for Q &gt; 0.707 a resonant peak appears, with damping ratio ζ = 1/(2Q).</li><li>Real L and C tolerances shift f0, so selective circuits must be tunable.</li></ul><h3>Limits of the simulation</h3><p>The inductor has only a series resistance rL; the capacitor is ideal; coil self-capacitance, core saturation and output loading are ignored. The response is steady-state (a sum of sinusoids).</p></template>
 <main>
 <div class="col">
   <section>
@@ -145,7 +145,40 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 const $=id=>document.getElementById(id);
 const VT=0.026,VSAT=0.2;
 const DEF={R:10,L:10e-3,C:2.5e-6,Rs:1,rL:2,Vs:1,f:1000,Vn:0.5,fn:1300};
-let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; applyLang(); update(); }
+});
+let lang = pageLanguage();
+// Keep reading and keyboard order aligned on narrow screens.
+const narrow = matchMedia('(max-width:920px)');
+const [diagramCol, controlsCol] = document.querySelectorAll('main > .col');
+const [diagramPanel, scopePanel, resultsPanel] = diagramCol.children;
+const controlsPanel = controlsCol.firstElementChild;
+function arrangePanels() {
+  if (narrow.matches) {
+    diagramPanel.after(controlsPanel, resultsPanel, scopePanel);
+    controlsCol.hidden = true;
+  } else {
+    controlsCol.hidden = false;
+    controlsCol.append(controlsPanel);
+    diagramPanel.after(scopePanel, resultsPanel);
+  }
+}
+narrow.addEventListener('change', arrangePanels);
+if (narrow.matches) arrangePanels();
 const t=(a,b)=>lang==='en'?b:a;
 let P={...DEF},useRL=false,R=null,popK=null;
 const DEFS=[
@@ -195,11 +228,17 @@ function sigAt(u){const t=u/P.f;let a=0,b=0;for(const k of CS){const s=TAU*k.fr*
 function compute(){const {R:Rr,L,C,Rs,rL,f,fn,Vs}=P,k=ft(),Rt=Rs+Rr+rL,f0=1/(TAU*Math.sqrt(L*C)),Z0=Math.sqrt(L/C);
  CS=comps().map(q=>{const [m,p]=Hf(q.fr);return {...q,m,p};});
  const [m,p]=Hf(f),[mn]=Hf(fn),o={k,Rt,f0,Z0,Q:Z0/Rt,Q0:Z0/rL,zeta:Rt/(2*Z0),m,p,mn};
- const N=3000,fs=[...Array(N+1)].map((_,i)=>f0*10**(-2+4*i/N)),mg=fs.map(x=>Hf(x)[0]),at=(i,j,lv)=>{const a=Math.log(fs[i]),b=Math.log(fs[j]),u=(lv-mg[i])/(mg[j]-mg[i]||1);return Math.exp(a+(b-a)*u);};
+ const N=3000,fs=[...Array(N+1)].map((_,i)=>f0*10**(-7+14*i/N)),mg=fs.map(x=>Hf(x)[0]),at=(i,j,lv)=>{const a=Math.log(fs[i]),b=Math.log(fs[j]),u=(lv-mg[i])/(mg[j]-mg[i]||1);return Math.exp(a+(b-a)*u);};
  const pkI=mg.indexOf(Math.max(...mg)),pk=mg[pkI],q=Math.SQRT1_2;
  const cross=(lv,upFirst)=>{const r=[];for(let i=0;i<N;i++)if((mg[i]-lv)*(mg[i+1]-lv)<0)r.push(at(i,i+1,lv));return r;};
- if(k==='bp'){const c=cross(pk*q);o.f1=c[0];o.f2=c[c.length-1];o.BW=o.f2-o.f1;o.gp=pk;o.fpk=fs[pkI];o.gref=pk;}
- else if(k==='bs'){const c=cross(q);o.f1=c[0];o.f2=c[c.length-1];o.BW=o.f2-o.f1;const mi=mg.indexOf(Math.min(...mg));o.gmin=mg[mi];o.fpk=fs[mi];o.gp=1;o.gref=1;}
+ if(k==='bp'||k==='bs'){
+  const bp=k==='bp',delta=bp?Rt*Rt:Rt*Rt-2*rL*rL;
+  o.gmin=rL/Rt;o.fpk=f0;o.gref=o.gp=bp?Rr/Rt:1;
+  if(delta>0){
+   o.BW=Math.sqrt(delta)/(TAU*L);
+   o.f2=Math.hypot(f0,o.BW/2)+o.BW/2;o.f1=f0*(f0/o.f2);
+  }
+ }
  else{const c=cross(q);o.fc3=k==='lp2'?c[c.length-1]:c[0];o.gp=1;o.gref=1;o.peak=pk>1.001?pk:NaN;o.fpk=fs[pkI];}
  const w=TAU*f,X=w*L-1/(w*C),I=Vs/Math.hypot(Rt,X);o.I=I;o.VL=I*Math.hypot(rL,w*L);o.VC=I/(w*C);
  const M=900,s=[...Array(M)].map((_,i)=>sigAt(3*i/M)),pp=g=>Math.max(...s.map(x=>x[g]))-Math.min(...s.map(x=>x[g]));
@@ -290,14 +329,14 @@ sc.onpointerleave=()=>{cursor=null;drawScope();};
 
 /* ---------- Đáp ứng tần số ---------- */
 function drawBode(){const c=$('bode');if(!c||!c.clientWidth||!R)return;
- const [x,W,H]=ctxOf(c),L=46,Rm=44,B=24,lo=Math.floor(Math.log10(Math.min(R.f0/30,P.f/3,P.fn/3))),hi=Math.ceil(Math.log10(Math.max(R.f0*30,P.f*3,P.fn*3))),
+ const [x,W,H]=ctxOf(c),L=46,Rm=44,B=24,lo=Math.floor(Math.log10(Math.min((R.f1||R.fc3||R.f0)/3,R.f0/30,P.f/3,P.fn/3))),hi=Math.ceil(Math.log10(Math.max((R.f2||R.fc3||R.f0)*3,R.f0*30,P.f*3,P.fn*3))),
  X=f=>L+(Math.log10(f)-lo)/(hi-lo)*(W-L-Rm),top=6,dbT=Math.ceil(20*Math.log10(R.gmax)/10)*10+10,dbB=dbT-80,Y=d=>top+(dbT-Math.max(dbB,d))/(dbT-dbB)*(H-B-top),Yp=p=>top+(180-p)/360*(H-B-top);
  x.fillStyle=css('--mut');x.font='11px system-ui';
  for(let k=lo;k<=hi;k++){line(x,[[X(10**k),top],[X(10**k),H-B]],css('--line'),1);x.textAlign='center';x.fillText(eng(10**k,'Hz',1),Math.min(W-Rm-6,Math.max(L+10,X(10**k))),H-8);}
  x.textAlign='right';for(let d=dbB;d<=dbT;d+=10){line(x,[[L,Y(d)],[W-Rm,Y(d)]],css('--line'),1);x.fillText(d,L-4,Y(d)+4);}
  x.textAlign='left';[-180,-90,0,90,180].forEach(p=>x.fillText(p+'°',W-Rm+6,Yp(p)+4));
  const g=f=>20*Math.log10(Math.max(1e-9,Hf(f)[0])),ph=f=>Hf(f)[1]*180/Math.PI,N=400,F=i=>10**(lo+(hi-lo)*i/N);
- const ref=20*Math.log10(R.gref)-3;line(x,[[L,Y(ref)],[W-Rm,Y(ref)]],'#8a8a8a',1,[3,3]);
+ const ref=20*Math.log10(R.gref*Math.SQRT1_2);line(x,[[L,Y(ref)],[W-Rm,Y(ref)]],'#8a8a8a',1,[3,3]);
  line(x,[...Array(N+1)].map((_,i)=>[X(F(i)),Y(g(F(i)))]),css('--acc'),2.5);
  line(x,[...Array(N+1)].map((_,i)=>[X(F(i)),Yp(ph(F(i)))]),'#f08c00',1.6,[5,3]);
  line(x,[[X(R.f0),top],[X(R.f0),H-B]],css('--acc'),1,[2,3]);x.fillStyle=css('--acc');x.textAlign='center';x.fillText('f0',X(R.f0),top+10);
@@ -305,24 +344,26 @@ function drawBode(){const c=$('bode');if(!c||!c.clientWidth||!R)return;
  dotAt(P.f,css('--bad'),'f');if(wv()==='mix'&&P.Vn>0)dotAt(P.fn,'#2e9e5b','fn');}
 
 /* ---------- Kết quả ---------- */
+function hpSlope(){return t('Khi 1/(ωC) ≫ Rt, ωL và ωL ≪ rL, |H| ≈ ωCrL (+20 dB/decade). Nếu rL ≪ ωL và tụ vẫn chi phối mẫu số, độ dốc ≈ +40 dB/decade.','With 1/(ωC) ≫ Rt, ωL and ωL ≪ rL, |H| ≈ ωCrL (+20 dB/decade). With rL ≪ ωL and capacitive reactance still dominant in the denominator, expect +40 dB/decade.');}
 function status(){const k=R.k,d=Math.abs(Math.log(P.f/R.f0)),pe=R.VL>5*P.Vs||R.VC>5*P.Vs;
  const ex=pe?t(' Điện áp trên L hoặc C gấp '+sig(Math.max(R.VL,R.VC)/P.Vs,3)+' lần nguồn.',' The voltage across L or C is '+sig(Math.max(R.VL,R.VC)/P.Vs,3)+' times the source.'):'';
+ if(k==='bs'&&!R.BW)return [t('CHẮN NÔNG','SHALLOW NOTCH'),'--warn',t('Không có hai giao điểm −3 dB. Không xác định băng chắn.','No pair of −3 dB crossings. Notch bandwidth does not apply.')];
  if(k==='bp'||k==='bs'){const inb=P.f>=R.f1&&P.f<=R.f2,near=d<0.03;
   if(k==='bp')return near?[t('CỘNG HƯỞNG','RESONANCE'),'--ok',t('Cảm kháng và dung kháng triệt tiêu, dòng cực đại, pha bằng 0.','Reactances cancel, current peaks and the phase is zero.')+ex]:inb?[t('TRONG DẢI THÔNG','IN PASS-BAND'),'--ok',t('Tín hiệu nằm trong dải thông −3 dB.','The signal is inside the −3 dB pass-band.')+ex]:[t('NGOÀI DẢI THÔNG','OUT OF BAND'),'--warn',t('Tín hiệu bị suy giảm.','The signal is attenuated.')+ex];
   return inb?[t('TRONG VÙNG CHẮN','IN NOTCH'),'--warn',t('Tín hiệu bị triệt; độ sâu giới hạn bởi rL.','The signal is rejected; depth is limited by rL.')+ex]:[t('NGOÀI VÙNG CHẮN','OUTSIDE NOTCH'),'--ok',t('Tín hiệu đi qua gần như nguyên vẹn.','The signal passes almost unchanged.')+ex];}
  const pass=k==='lp2'?P.f<R.fc3:P.f>R.fc3,pk=R.Q>Math.SQRT1_2;
- return pk&&Math.abs(Math.log(P.f/R.fpk))<0.15?[t('ĐỈNH CỘNG HƯỞNG','RESONANT PEAK'),'--warn',t('Q > 0,707 nên biên độ bị nâng lên quanh f0 (dễ gây dao động tắt dần).','Q > 0.707 lifts the gain near f0 (ringing is likely).')+ex]:pass?[t('VÙNG THÔNG','PASS-BAND'),'--ok',t('Tín hiệu đi qua gần như nguyên vẹn.','The signal passes almost unchanged.')+ex]:[t('VÙNG CHẶN','STOP-BAND'),'--warn',t('Suy giảm −40 dB/decade.','Attenuated at −40 dB/decade.')+ex];}
+ return pk&&Math.abs(Math.log(P.f/R.fpk))<0.15?[t('ĐỈNH CỘNG HƯỞNG','RESONANT PEAK'),'--warn',t('Q > 0,707 nên biên độ bị nâng lên quanh f0 (dễ gây dao động tắt dần).','Q > 0.707 lifts the gain near f0 (ringing is likely).')+ex]:pass?[t('VÙNG THÔNG','PASS-BAND'),'--ok',t('Tín hiệu đi qua gần như nguyên vẹn.','The signal passes almost unchanged.')+ex]:[t('VÙNG CHẶN','STOP-BAND'),'--warn',(k==='hp2'?hpSlope():t('Suy giảm −40 dB/decade.','Attenuated at −40 dB/decade.'))+ex];}
 function render(){const [st,c,m]=status();$('state').textContent=st;$('state').style.color=`var(${c})`;$('msg').textContent=m;
  const dB=v=>sig(20*Math.log10(v),3)+' dB',k=R.k,two=k==='lp2'||k==='hp2';
  const g=[[t('Cộng hưởng','Resonance'),['f0 = 1/(2π√LC)',eng(R.f0,'Hz')],['Z0 = √(L/C)',eng(R.Z0,'Ω')],[t('Q mạch = Z0/Rt','Circuit Q = Z0/Rt'),sig(R.Q,3)],[t('Q cuộn dây = Z0/rL','Coil Q = Z0/rL'),sig(R.Q0,3)],['ζ = 1/(2Q)',sig(R.zeta,3)]]];
- if(k==='bp')g.push([t('Dải thông','Pass-band'),[t('Độ lợi tại đỉnh','Peak gain'),sig(R.gp,3)+' ('+dB(R.gp)+')'],['f1 (−3 dB)',eng(R.f1,'Hz')],['f2 (−3 dB)',eng(R.f2,'Hz')],['BW = f2 − f1',eng(R.BW,'Hz')],[t('f0/BW (Q đo)','f0/BW (measured Q)'),sig(R.f0/R.BW,3)]]);
- else if(k==='bs')g.push([t('Vùng chắn','Notch'),[t('Độ sâu tại cực tiểu','Notch depth'),sig(R.gmin,3)+' ('+dB(R.gmin)+')'],['f1 (−3 dB)',eng(R.f1,'Hz')],['f2 (−3 dB)',eng(R.f2,'Hz')],['BW',eng(R.BW,'Hz')]]);
- else g.push([t('Đáp ứng bậc 2','Second-order response'),['fc (−3 dB)',eng(R.fc3,'Hz')],[t('Đỉnh cộng hưởng','Resonant peak'),isNaN(R.peak)?t('không có','none'):dB(R.peak)+' @ '+eng(R.fpk,'Hz')],[t('Độ dốc','Slope'),k==='lp2'?'−40 dB/decade':'+40 dB/decade']]);
+ if(k==='bp')g.push([t('Dải thông','Pass-band'),[t('Độ lợi tại đỉnh','Peak gain'),sig(R.gp,3)+' ('+dB(R.gp)+')'],['f1 (−3 dB)',eng(R.f1,'Hz',6)],['f2 (−3 dB)',eng(R.f2,'Hz',6)],['BW = f2 − f1',eng(R.BW,'Hz',6)],[t('f0/BW (Q đo)','f0/BW (measured Q)'),sig(R.f0/R.BW,5)]]);
+ else if(k==='bs')g.push([t('Vùng chắn','Notch'),[t('Độ sâu tại cực tiểu','Notch depth'),sig(R.gmin,3)+' ('+dB(R.gmin)+')'],['f1 (−3 dB)',eng(R.f1,'Hz',6)],['f2 (−3 dB)',eng(R.f2,'Hz',6)],['BW',eng(R.BW,'Hz',6)]]);
+ else g.push([t('Đáp ứng bậc 2','Second-order response'),['fc (−3 dB)',eng(R.fc3,'Hz')],[t('Đỉnh cộng hưởng','Resonant peak'),isNaN(R.peak)?t('không có','none'):dB(R.peak)+' @ '+eng(R.fpk,'Hz')],[t('Độ dốc','Slope'),k==='lp2'?'−40 dB/decade':t('+20 khi ωL ≪ rL, +40 khi ωL ≫ rL (dB/decade, tụ chi phối)','+20 for ωL ≪ rL, +40 for ωL ≫ rL (dB/decade, C dominates)')]]);
  g.push([t('Tại tần số f','At frequency f'),['|H(f)|',sig(R.m,3)+' ('+dB(R.m)+')'],[t('Pha φ','Phase φ'),sig(R.p*180/Math.PI,3)+'°'],['vs p-p',eng(R.vipp,'V')],['vo p-p',eng(R.vopp,'V')],[t('Dòng đỉnh','Peak current'),eng(R.I,'A')],[t('Điện áp đỉnh trên L','Peak voltage on L'),eng(R.VL,'V')],[t('Điện áp đỉnh trên C','Peak voltage on C'),eng(R.VC,'V')]]);
  if(!isNaN(R.snr))g.push([t('Lọc nhiễu','Noise rejection'),[t('|H| tại fn','|H| at fn'),dB(R.mn)],[t('Cải thiện tỉ số tín/nhiễu','SNR improvement'),sig(R.snr,3)+' dB']]);
- $('res').innerHTML=g.map(([h,...r])=>`<table><tr><th colspan="2" class="grp">${h}</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</table>`).join('');
+ $('res').innerHTML=g.map(([h,...r])=>`<table><tr><th colspan="2" class="grp">${h}</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td class="n${String(q[1]).includes("+20")?" slope":""}">${q[1]}</td></tr>`).join('')}</table>`).join('');
  $('scopeInfo').innerHTML=[['f0',eng(R.f0,'Hz')],['Q',sig(R.Q,3)],['|H|',dB(R.m)],['φ',sig(R.p*180/Math.PI,3)+'°']].map(a=>`<span class="chip">${a[0]} <b>${a[1]}</b></span>`).join('');
- const F={bp:'H = R / [Rt + j(ωL − 1/ωC)],  Rt = Rs + R + rL\nBW = f0/Q',bs:'H = (rL + jX) / (Rt + jX),  X = ωL − 1/ωC\nΔ ≈ rL/Rt (độ sâu tại f0)',lp2:'H = (1/jωC) / [Rt + jX]  →  |H| = 1/√[(1 − (f/f0)²)² + (f/(Q·f0))²]',hp2:'H = (rL + jωL) / [Rt + jX]  →  +40 dB/decade dưới f0'}[k];
+ const F={bp:'H = R / [Rt + j(ωL − 1/ωC)],  Rt = Rs + R + rL\nBW = f0/Q',bs:'H = (rL + jX) / (Rt + jX),  X = ωL − 1/ωC\n|H(f0)| = rL/Rt',lp2:'H = (1/jωC) / [Rt + jX]  →  |H| = 1/√[(1 − (f/f0)²)² + (f/(Q·f0))²]',hp2:'H = (rL + jωL) / [Rt + jX]\n'+hpSlope()}[k];
  $('formula').textContent=`${F}\nf0 = 1/(2π√LC) = ${eng(R.f0,'Hz')}   Z0 = √(L/C) = ${eng(R.Z0,'Ω')}   Q = Z0/Rt = ${sig(R.Q,3)}\nVL = VC ≈ Q·Vs ${t('tại cộng hưởng nối tiếp','at series resonance')}${two?'\nζ = 1/(2Q) = '+sig(R.zeta,3)+t('  (ζ < 0,707 thì có đỉnh)','  (a peak exists when ζ < 0.707)'):''}`;}
 function update(){R=compute();drawSchem();render();drawScope();drawBode();}
 
@@ -348,7 +389,7 @@ function applyLang(){document.documentElement.lang=lang;document.title=t('EIW ·
  document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();showExp(exp);runLabel();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);applyLang();update();});
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
 $('showV').onchange=drawSchem;$('src').onchange=$('ins').onchange=drawScope;$('overlay').onchange=drawScope;
 $('reset').onclick=()=>{P={...DEF};$('ftype').value='bp';$('wave').value='sin';$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};

@@ -340,7 +340,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 "use strict";
 const $=k=>document.getElementById(k),TAU=2*Math.PI,pi=Math.PI;
 let lang='vi',mode=0,P={},L,A,S,W=0,G=0,elapsed=0,hover=null,last=null,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; localize(); }
+});
+lang = pageLanguage();
 const t=(vi,en)=>lang==='vi'?vi:en;
 const fmt=(x,d=3)=>String(+x.toFixed(d)).replace('.',t(',','.')).replace('-','−');
 const hz=x=>fmt(x,2)+' Hz',pct=x=>fmt(100*x,2)+' %',ms=x=>fmt(1000*x,3)+' ms';
@@ -613,7 +629,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 $('trial').onclick=()=>change(mode,true);$('back').onclick=()=>change(mode);
 $('reset').onclick=()=>{ioView=false;$('showV').checked=true;$('zoom').checked=false;$('speed').value='4';$('math').open=true;change(0)};
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang)}catch{}localize()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);localize()});
 document.addEventListener('visibilitychange',()=>last=null);
 new ResizeObserver(()=>{scope();plot()}).observe($('scope'));
 new ResizeObserver(()=>plot()).observe($('bode'));

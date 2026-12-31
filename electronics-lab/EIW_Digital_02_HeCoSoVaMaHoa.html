@@ -90,6 +90,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
   <div class="row"><span data-en="Width">Độ rộng</span><button id="w4" data-en="4 bits">4 bit</button><button id="w8" data-en="8 bits">8 bit</button></div>
   <div class="row"><label for="idec">DEC</label><input type="text" id="idec"><label for="ihex" style="width:auto">HEX</label><input type="text" id="ihex" style="width:70px"></div>
   <div class="row"><label for="ibin">BIN</label><input type="text" id="ibin" style="width:190px"></div>
+  <p id="inputError" role="alert" hidden></p>
   <div class="row"><button id="inc">+1</button><button id="dec">−1</button><button id="not">NOT</button><button id="neg" data-en="Two's complement">Bù 2</button><button id="zero" data-en="Clear">Xóa</button></div>
   <div class="row"><button id="count" data-en="Auto count">Đếm tự động</button><label for="speed" style="width:auto" data-en="Speed">Tốc độ</label><input type="range" id="speed" min=".3" max="4" step=".1" value="1"></div>
   <p id="flips" role="status" style="margin:0"></p>
@@ -173,7 +174,18 @@ function drawSeg(){
     h+=LN.map((l,i)=>`<line x1="${x+l[0]}" y1="${l[1]+4}" x2="${x+l[2]}" y2="${l[3]+4}" stroke="${m>>i&1?'#f87171':'#2a1618'}" stroke-width="5" stroke-linecap="round"/>`).join('')+`<text x="${x-2}" y="92" style="font-size:12px">${(+c).toString(2).padStart(4,'0')}</text>`;});
   $('seg').innerHTML=h;
 }
+let invalid='';
+function feedback(){
+ const bad=!!invalid;
+ for(const id of ['idec','ibin','ihex']){
+  $(id).setAttribute('aria-invalid',String(id===invalid));$(id).setAttribute('aria-describedby','inputError');
+ }
+ $('rec').disabled=$('csv').disabled=$('count').disabled=bad;
+ $('inputError').hidden=!bad;
+ $('inputError').textContent=bad?invalid.slice(1).toUpperCase()+t(' không hợp lệ. Chỉ nhập số không dấu từ 0 đến ',' invalid. Enter an unsigned value from 0 to ')+((1<<S.w)-1)+t(' đúng cơ số. Kết quả cũ chưa được ghi.',' in the indicated base. Previous result not recorded.'):'';
+}
 function render(){
+ feedback();
   const v=S.v,n=1<<S.w;
   $('res').innerHTML=[
    ['BIN',bin(v),t('Nhị phân','Binary')],['OCT',v.toString(8),t('Bát phân','Octal')],['DEC',v,t('Thập phân không dấu','Unsigned decimal')],
@@ -186,15 +198,28 @@ function render(){
   $('sum').textContent=terms.length?terms.join(' + ')+' = '+v:'0';
   const f=bin(S.v^S.prev,S.w).split('1').length-1,fg=ones(gray(S.v)^gray(S.prev));
   $('flips').textContent=t(`Số bit đổi so với bước trước: nhị phân ${f}, Gray ${fg}`,`Bits changed since the last step: binary ${f}, Gray ${fg}`);
-  for(const[id,val]of[['idec',v],['ihex',v.toString(16).toUpperCase()],['ibin',v.toString(2).padStart(S.w,'0')]])if(document.activeElement!==$(id))$(id).value=val;
+  for(const[id,val]of[['idec',v],['ihex',v.toString(16).toUpperCase()],['ibin',v.toString(2).padStart(S.w,'0')]])if(id!==invalid&&document.activeElement!==$(id))$(id).value=val;
   $('w4').setAttribute('aria-pressed',S.w===4);$('w8').setAttribute('aria-pressed',S.w===8);$('count').setAttribute('aria-pressed',S.count);
   drawSch();drawSeg();
 }
-function set(nv,keep){if(!keep)S.prev=S.v;S.v=((nv%(1<<S.w))+(1<<S.w))%(1<<S.w);render();}
+function set(nv,keep){invalid="";if(!keep)S.prev=S.v;S.v=((nv%(1<<S.w))+(1<<S.w))%(1<<S.w);render();}
 $('sch').onclick=e=>{const g=e.target.closest('[data-b]');if(g)set(S.v^(1<<g.dataset.b));};
-$('w4').onclick=()=>{S.w=4;set(S.v);};$('w8').onclick=()=>{S.w=8;set(S.v);};
+$('w4').onclick=()=>{S.w=4;if(invalid){S.v%=1<<S.w;$(invalid).oninput();}else set(S.v);};$('w8').onclick=()=>{S.w=8;if(invalid){S.v%=1<<S.w;$(invalid).oninput();}else set(S.v);};
 $('inc').onclick=()=>set(S.v+1);$('dec').onclick=()=>set(S.v-1);$('not').onclick=()=>set(~S.v);$('neg').onclick=()=>set(-S.v);$('zero').onclick=()=>set(0);
-for(const[id,r]of[['idec',10],['ihex',16],['ibin',2]])$(id).oninput=e=>{const x=parseInt(e.target.value.replace(/[\s_]/g,'').replace(/^0x/i,''),r);if(!isNaN(x)&&x>=0&&x<1<<S.w)set(x);};
+for(const [id,r,pattern] of [
+ ['idec',10,/^(?:[0-9]+|[0-9]{1,3}(?:[ _][0-9]{3})+)$/],
+ ['ihex',16,/^(?:0x)?(?:[0-9a-f]+|[0-9a-f]{1,2}(?:[ _][0-9a-f]{2})+)$/i],
+ ['ibin',2,/^(?:[01]+|[01]{1,4}(?:[ _][01]{4})+)$/]
+]){
+ const input=$(id);
+ input.oninput=()=>{
+  S.count=false;
+  const raw=input.value.trim(),v=pattern.test(raw)?parseInt(raw.replace(/[ _]/g,''),r):NaN;
+  if(!Number.isInteger(v)||v<0||v>=1<<S.w){invalid=id;render();return;}
+  set(v);
+ };
+ input.onblur=()=>{if(!invalid)render();};
+}
 $('count').onclick=()=>{S.count=!S.count;render();};$('speed').oninput=e=>S.speed=+e.target.value;
 let acc=0,last=0;
 function tick(ms){if(S.count){acc+=ms-last;if(acc>700/S.speed){acc=0;set(S.v+1);}}last=ms;requestAnimationFrame(tick);}
@@ -224,32 +249,35 @@ const APPS=[['Hệ thập lục: địa chỉ bộ nhớ, mã màu web (#RRGGBB)
 function apps(){$('apps').innerHTML=APPS.map(a=>`<li>${t(a[0],a[1])}</li>`).join('');}
 const rows=[],H=['BIN','DEC','HEX','Signed','Gray'];
 function table(){$('log').innerHTML=[H,...rows].map((r,n)=>'<tr>'+r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');}
-$('rec').onclick=()=>{rows.push([bin(S.v),S.v,S.v.toString(16).toUpperCase(),sgn(S.v),bin(gray(S.v))]);table();};
+$('rec').onclick=()=>{if(invalid)return;rows.push([bin(S.v),S.v,S.v.toString(16).toUpperCase(),sgn(S.v),bin(gray(S.v))]);table();};
 $('clr').onclick=()=>{rows.length=0;table();};
-$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_Digital_02.csv';a.click();};
+$('csv').onclick=()=>{if(invalid)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_Digital_02.csv';a.click();};
 function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
   document.title=document.querySelector('h1').textContent;
   $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');practice();apps();render();
 }
-function labLanguage(){
-  // Prefer the referring catalog, including when two language tabs are open.
-  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
-    const from=new URL(document.referrer);
-    const directory=from.pathname.replace(/index[.]html$/, '');
-    if(from.origin===location.origin){
-      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
-      if(directory===new URL('./',location.href).pathname)return 'vi';
-    }
-  }
-  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
 }
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange',()=>{
+ const next=pageLanguage();if(next!==lang)setLang(next);
+});
 for(const id of ['vi','en'])$(id).onclick=()=>{
-  try{localStorage.setItem('eiw-lang',id);}catch{}
+  rememberLanguage(id);
   setLang(id);
 };
-table();setLang(labLanguage());requestAnimationFrame(tick);
+table();setLang(pageLanguage());requestAnimationFrame(tick);
 </script>
 </body>
 </html>

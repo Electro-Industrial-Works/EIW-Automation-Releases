@@ -254,23 +254,26 @@ function setLang(l){
   document.title=document.querySelector('h1').textContent;
   $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');practice();
 }
-function labLanguage(){
-  // Prefer the referring catalog, including when two language tabs are open.
-  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
-    const from=new URL(document.referrer);
-    const directory=from.pathname.replace(/index[.]html$/, '');
-    if(from.origin===location.origin){
-      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
-      if(directory===new URL('./',location.href).pathname)return 'vi';
-    }
-  }
-  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
 }
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange',()=>{
+ const next=pageLanguage();if(next!==lang)setLang(next);
+});
 for(const id of ['vi','en'])$(id).onclick=()=>{
-  try{localStorage.setItem('eiw-lang',id);}catch{}
+  rememberLanguage(id);
   setLang(id);
 };
-table();load({});setLang(labLanguage());requestAnimationFrame(tick);
+table();load({});setLang(pageLanguage());requestAnimationFrame(tick);
 </script>
 </body>
 </html>
