@@ -176,7 +176,23 @@ html{scroll-padding-top:156px}
 <script>
 'use strict';
 const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s));
-let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; translate(); }
+});
+let lang = pageLanguage();
 const t=(v,e)=>lang==='en'?e:v;
 const fmt=(v,n=4)=>Number(v.toPrecision(n)).toString().replace('-', '−');
 function eng(v,u,n=3){
@@ -577,7 +593,7 @@ $('scope').onpointerleave=()=>{cursor=null;paintScope()};
 $('reset').onclick=()=>{exp=0;lesson();initialize()};
 $('jump').onclick=()=>{$('labs').open=true;$('labs').scrollIntoView({block:'start'})};
 $('guideBtn').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
-all('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang)}catch{}translate()});
+all('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);translate()});
 window.addEventListener('resize',()=>{paintScope();drawChart()});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',drawChart);
 translate();requestAnimationFrame(animate);

@@ -57,8 +57,23 @@ i.p1{color:var(--green)}i.lost{color:var(--red)}i.extra{color:var(--gold)}
 (function run(d){
 'use strict';
 const id=d.id,$=s=>document.getElementById(s);
-let en=false;try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
-if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+let en = pageLanguage() === 'en';
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage() === 'en';
+  if (en !== next) { en = next; skeleton(); }
+});
 const T=(a,b)=>b!==undefined?(en?b:a):(String(a).split('~')[+en]??String(a).split('~')[0]);
 const fmt=(x,n=2)=>Number.isFinite(x)?String(+x.toFixed(n)).replace('.',en?'.':',').replace('-','−'):'—';
 const f=(v,u,n=2)=>fmt(v,n)+' '+u,volt=v=>f(v,'V',3),mv=v=>f(1000*v,'mV',2),ma=v=>f(v*1000,'mA',3),hz=v=>f(v,'Hz',2);
@@ -86,9 +101,9 @@ function skeleton(){
 <section class="card traits"><h2>${T('Ưu và nhược điểm','Strengths and limitations')}</h2><div class="duo">${d.duo.map(r=>'<div class="side"><h3>'+T(r[0])+'</h3><p><b class="pos">'+T('Ưu điểm','Strengths')+' · </b>'+T(r[1])+'</p><p><b class="neg">'+T('Hạn chế','Limitations')+' · </b>'+T(r[2])+'</p></div>').join('')}</div><p class="rule">${T(d.recap)}</p></section>
 <details id="details" ${opened?'open':''}><summary>${T('Điều kiện so sánh, công thức và giới hạn','Comparison conditions, equations and limits')}</summary>
 ${d.steps.map(s=>'<p>'+T(s)+'</p>').join('')}<p class="formula">${d.formula.map(s=>T(s)).join('\n')}</p><p>${T(d.example)}</p><p>${T(d.lim)}</p><div class="sources">${refText()}</div></details>
-<div class="foot"><span>EIW Electronics Lab · AMP-29 · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>
+<div class="foot"><span>EIW Electronics Lab · AMP-30 · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>
 </main><dialog id="dialog"><div class="tops"><h2 id="which"></h2><button id="close">${T('Đóng','Close')} ×</button></div><div id="large" class="board"></div></dialog>`;
- for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}held=false;skeleton()};
+ for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';rememberLanguage(i);skeleton()};
  $('reset').onclick=()=>{ex=0;show=held=false;cur=.42;phase=75;chartType=0;ref=null;p=fresh();skeleton()};
  for(let i of [0,1])$('zoom'+i).onclick=()=>{stopSweep();$('large').innerHTML=$('board'+i).innerHTML.replaceAll('arboard'+i,'arlarged');$('which').textContent=(i?'D · IRS2092S / IRFI4019H-117P':'AB · MJL3281A / MJL1302A');$('dialog').showModal()};
  $('close').onclick=()=>$('dialog').close();
@@ -386,12 +401,12 @@ function refresh(){
  a.limit||b.limit?T('Đã chạm giới hạn. So sánh P₁ với công suất loa tổng. Hạ Vin xuống dưới ','A limit was reached. Compare P₁ with total load power. Reduce Vin below ')+vo(min(a.first,b.first),3)+T(' đỉnh để cả hai hết xén.',' peak to avoid limiting in either stage.'):
  (diff>=0?'D':'AB')+T(' tiêu tán ít hơn ',' dissipates ')+wt(abs(diff))+T(' ở cùng Vin. Đọc cả P₁ vì hai loa có thể nhận công suất khác nhau.',' less at the same input. Check P₁ as the actual load powers can differ.');
  const traces=[
- [T('Điện áp loa','Load voltage'),['AB (V)','D (V)'],(x,y)=>[x.v,y.v],T('Hai loa cùng thang đo. Độ trễ và gợn ở lớp D xuất hiện sau lọc LC.','Same scale for both loads. The LC network introduces phase lag and leaves some ripple.')],
- [T('Dòng loa','Load current'),['AB (A)','D (A)'],(x,y)=>[x.v/rl,y.v/rl],T('Dòng tức thời trên hai tải thuần trở.','Instantaneous current in both resistive loads.')],
- [T('Công suất loa','Load power'),['AB (W)','D (W)'],(x,y)=>[x.v*x.v/rl,y.v*y.v/rl],T('Công suất tức thời. Trung bình một chu kỳ là công suất loa tổng.','Average instantaneous power over a cycle to obtain total load power.')],
- [T('BJT dẫn','BJT currents'),['Q1 (A)','Q3 (A)'],x=>[x.q1,x.q3],T('Dòng emitter phía trên và phía dưới của cùng một cặp. Ở điểm qua 0, cả hai cùng dẫn.','Emitter currents in one upper and lower pair. Both conduct at the zero crossing.')],
- [T('Xung và lọc','PWM and LC'),['SW (V)','VL (V)'],null,T('Lớp D trong 12,5 µs. SW trước L1, VL sau LC. Đổi pha Vin để xem độ rộng xung thay đổi.','Class D over 12.5 µs. SW before L1 and VL after LC. Change the input phase to see the pulse widths vary.')],
- [T('Gợn sau lọc','Ripple'),['IL1 (A)','VL (V)'],null,T('Cửa sổ 5 xung. Hai trục tự phóng đại riêng để thấy độ gợn dòng và áp.','Five switching cycles. Separate expanded scales reveal inductor and load ripple.')]];
+ [T('Điện áp loa','Load voltage'),['AB (V)','D (V)'],(x,y)=>[x.v,y.v],()=>T('Hai loa cùng thang đo. Độ trễ và gợn ở lớp D xuất hiện sau lọc LC.','Same scale for both loads. The LC network introduces phase lag and leaves some ripple.')],
+ [T('Dòng loa','Load current'),['AB (A)','D (A)'],(x,y)=>[x.v/rl,y.v/rl],()=>T('Dòng tức thời trên hai tải thuần trở.','Instantaneous current in both resistive loads.')],
+ [T('Công suất loa','Load power'),['AB (W)','D (W)'],(x,y)=>[x.v*x.v/rl,y.v*y.v/rl],()=>T('Công suất tức thời. Trung bình một chu kỳ là công suất loa tổng.','Average instantaneous power over a cycle to obtain total load power.')],
+ [T('BJT dẫn','BJT currents'),['Q1 (A)','Q3 (A)'],x=>[x.q1,x.q3],()=>T('Dòng emitter phía trên và phía dưới của cùng một cặp. Ở điểm qua 0, cả hai cùng dẫn.','Emitter currents in one upper and lower pair. Both conduct at the zero crossing.')],
+ [T('Xung và lọc','PWM and LC'),['SW (V)','VL (V)'],null,()=>T('Lớp D trong 12,5 µs. SW trước L1, VL sau LC. Đổi pha Vin để xem độ rộng xung thay đổi.','Class D over 12.5 µs. SW before L1 and VL after LC. Change the input phase to see the pulse widths vary.')],
+ [T('Gợn sau lọc','Ripple'),['IL1 (A)','VL (V)'],null,()=>T('Cửa sổ 5 xung. Hai trục tự phóng đại riêng để thấy độ gợn dòng và áp.','Five switching cycles. Separate expanded scales reveal inductor and load ripple.')]];
  const graphs=traces.map(([label,axes,fn,note])=>{
   if(fn)return [label,{...audioPair(axes,t=>fn(a.at(t),b.at(t)),freq*1000),count:max(2400,16*b.cycles),note}];
   const phi=tau*phase/100,sig=signal(...axes,time=>{
@@ -405,7 +420,7 @@ function refresh(){
  $('ph').oninput=()=>change(+$('ph').value);$('zero').onclick=()=>change(0);$('pk').onclick=()=>change(270);
   plotTabs(graphs);$('graphTitle').textContent=T('Dao động ký','Oscilloscope');$('gbtn').innerHTML=`<button id="freeze" aria-pressed="${held}">${held?T('Cập nhật','Resume'):T('Giữ hình','Freeze')}</button>`;
  if(!held){ref=graphs[chartType][1];plot(ref)}else{plot(ref);$('graphTitle').textContent+=' · '+T('đã giữ','frozen')}
- $('chartNote').textContent=ref.note+(held?T(' Đang giữ dạng sóng cũ. Bảng số đo vẫn cập nhật.',' Frozen traces. The table still updates.'):'');
+ $('chartNote').textContent=ref.note()+(held?T(' Đang giữ dạng sóng cũ. Bảng số đo vẫn cập nhật.',' Frozen traces. The table still updates.'):'');
  if(['ms','µs'].includes(ref.unit)){
   $('gbtn').insertAdjacentHTML('afterbegin','<button id="play">'+T('▶ Quét chậm','▶ Sweep')+'</button>');
   $('play').onclick=toggleSweep

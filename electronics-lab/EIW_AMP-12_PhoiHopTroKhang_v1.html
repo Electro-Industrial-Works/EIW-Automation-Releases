@@ -23,7 +23,7 @@ h2 .tools{margin-left:auto;display:flex;gap:10px;font-weight:400;font-size:12px;
 .wide{grid-column:1/-1}
 .stick{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
 #res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 16px;align-items:start}
-@media(max-width:920px){.stick{position:static;max-height:none}main{grid-template-columns:minmax(0,1fr);padding:0 8px 20px}}
+@media(max-width:920px){main > .col[hidden]{display:none}.stick{position:static;max-height:none}main{grid-template-columns:minmax(0,1fr);padding:0 8px 20px}}
 button,select,input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
 button{cursor:pointer}button:hover{border-color:var(--acc)}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -129,13 +129,13 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <dialog id="guide" aria-labelledby="guideTitle"><div class="ghead"><h2 id="guideTitle" data-en="User guide">Hướng dẫn sử dụng</h2><button id="gclose" data-en="✕ Close">✕ Đóng</button></div><div id="guideBody"></div></dialog>
 <template id="guideVi">
 <h3>Bắt đầu nhanh</h3><ol><li>Chọn loại cho Tầng 1 và Tầng 2 ở khu vực <b>Thông số</b> (hoặc nhập Av, Zi, Zo riêng).</li><li>Chọn <b>Cách ghép</b> phía trên sơ đồ.</li><li>Xem mức truyền áp, hiệu suất công suất ở <b>Kết quả đo</b> và so sánh 5 cách ghép trong bảng.</li><li>Quan sát sóng trên <b>Dao động ký</b>: đường nét đứt là điện áp hở mạch của tầng 1.</li></ol>
-<h3>Ý nghĩa các đại lượng</h3><ul><li><b>Zin ghép:</b> trở kháng mà ngõ ra tầng 1 nhìn thấy.</li><li><b>Zout ghép:</b> trở kháng mà ngõ vào tầng 2 nhìn ngược lại.</li><li><b>v2/voc1:</b> phần điện áp hở mạch của tầng 1 đến được tầng 2.</li><li><b>P2/Pmax:</b> công suất vào tầng 2 so với công suất khả dụng của tầng 1.</li><li><b>Γ, VSWR:</b> mức sai lệch trở kháng tại ngõ ra tầng 1.</li></ul>
+<h3>Ý nghĩa các đại lượng</h3><ul><li><b>Zin ghép:</b> trở kháng mà ngõ ra tầng 1 nhìn thấy.</li><li><b>Zout ghép:</b> trở kháng mà ngõ vào tầng 2 nhìn ngược lại.</li><li><b>v2/voc1:</b> phần điện áp hở mạch của tầng 1 đến được tầng 2.</li><li><b>P2/Pmax:</b> tỉ số tuyến tính trước xén. P2 đo từ sóng v2 trên một chu kỳ. Pav là công suất khả dụng với tải phối hợp theo sóng hở mạch đã giới hạn. Mô hình dùng cùng độ lớn H cho cả sóng, không tính riêng từng hài.</li><li><b>Γ, VSWR:</b> mức sai lệch trở kháng tại ngõ ra tầng 1.</li></ul>
 <h3>Chọn cách ghép</h3><ul><li><b>Truyền điện áp</b> (âm tần): cần Zin lớn hơn Zo1 nhiều lần (thường từ 10 lần).</li><li><b>Truyền công suất:</b> cần Zin bằng Zo1.</li></ul>
 <h3>Ghi số liệu</h3><p>Mở <b>Bảng số liệu nghiên cứu</b>, bấm <b>Ghi số liệu</b> rồi <b>Tải CSV</b>. Bảng mất khi đóng hoặc tải lại trang.</p>
 <h3>Giới hạn của mô phỏng</h3><p>Mỗi tầng là mô hình tương đương (Av, Zi, Zo thuần trở), ngõ ra cắt phẳng tại ±Vmax. Biến áp chỉ xét hiệu suất và điện cảm từ hóa; cuộn cảm, tụ của mạng LC là lý tưởng; bỏ qua tụ ký sinh.</p></template>
 <template id="guideEn">
 <h3>Quick start</h3><ol><li>Pick a type for Stage 1 and Stage 2 in <b>Parameters</b> (or enter your own Av, Zi, Zo).</li><li>Choose the <b>Coupling</b> above the schematic.</li><li>Read voltage transfer and power efficiency in <b>Measurements</b> and compare the five methods in the table.</li><li>Watch the <b>Oscilloscope</b>: the dashed trace is the open-circuit voltage of stage 1.</li></ol>
-<h3>What the quantities mean</h3><ul><li><b>Coupling Zin:</b> impedance seen by the output of stage 1.</li><li><b>Coupling Zout:</b> impedance seen looking back from the input of stage 2.</li><li><b>v2/voc1:</b> fraction of the stage-1 open-circuit voltage reaching stage 2.</li><li><b>P2/Pmax:</b> power into stage 2 relative to the available power of stage 1.</li><li><b>Γ, VSWR:</b> degree of mismatch at the output of stage 1.</li></ul>
+<h3>What the quantities mean</h3><ul><li><b>Coupling Zin:</b> impedance seen by the output of stage 1.</li><li><b>Coupling Zout:</b> impedance seen looking back from the input of stage 2.</li><li><b>v2/voc1:</b> fraction of the stage-1 open-circuit voltage reaching stage 2.</li><li><b>P2/Pmax:</b> linear ratio before clipping. P2 uses one cycle of v2. Pav is the available power into a matched load using the limited open-circuit waveform. The model uses one transfer magnitude for the waveform without filtering individual harmonics.</li><li><b>Γ, VSWR:</b> degree of mismatch at the output of stage 1.</li></ul>
 <h3>Choosing a method</h3><ul><li><b>Voltage transfer</b> (audio): Zin should be much larger than Zo1 (usually 10 times or more).</li><li><b>Power transfer:</b> Zin should equal Zo1.</li></ul>
 <h3>Recording data</h3><p>Open <b>Research data table</b>, press <b>Record data</b>, then <b>Download CSV</b>. The table is lost when you close or reload the page.</p>
 <h3>Limits of the simulation</h3><p>Each stage is an equivalent model (resistive Av, Zi, Zo) with output hard-clipped at ±Vmax. The transformer includes only efficiency and magnetising inductance; the LC parts are ideal; parasitic capacitances are neglected.</p></template>
@@ -174,8 +174,40 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let lang='vi';
-try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; applyLang(); update(); }
+});
+let lang = pageLanguage();
+// Keep reading and keyboard order aligned on narrow screens.
+const narrow = matchMedia('(max-width:920px)');
+const [diagramCol, controlsCol] = document.querySelectorAll('main > .col');
+const [diagramPanel, scopePanel, resultsPanel] = diagramCol.children;
+const controlsPanel = controlsCol.firstElementChild;
+function arrangePanels() {
+  if (narrow.matches) {
+    diagramPanel.after(controlsPanel, resultsPanel, scopePanel);
+    controlsCol.hidden = true;
+  } else {
+    controlsCol.hidden = false;
+    controlsCol.append(controlsPanel);
+    diagramPanel.after(scopePanel, resultsPanel);
+  }
+}
+narrow.addEventListener('change', arrangePanels);
+if (narrow.matches) arrangePanels();
 const t=(vi,en)=>lang==='en'?en:vi;
 const sig=(x,n=3)=>Number(x.toPrecision(n));
 function eng(x,u,n=3){
@@ -306,9 +338,10 @@ function compute(){
     if(Math.abs(o2)>P.Vmax)c2=true;
     w.vi.push(vi*Math.sin(a)); w.ref.push(s1*clip(o1)); w.v2.push(x2); w.vo.push(s2*clip(o2)*kL);
   }
+  const meanSquare=a=>a.reduce((sum,x)=>sum+x*x,0)/a.length;
   const amp=a=>Math.max(...a.map(Math.abs));
   const v2=amp(w.v2), vo=amp(w.vo);
-  return {G,A,N,w,vi,voc1,v1,v2,vo,c1,c2,Av:vo/P.vs,P2:v2*v2/(2*G.Z2),Pmax:voc1*voc1/(8*G.Z1),ph:ph*180/Math.PI+(s1<0?180:0)};
+  return {G,A,N,w,vi,voc1,v1,v2,vo,c1,c2,Av:vo/P.vs,P2:meanSquare(w.v2)/G.Z2,Pav:meanSquare(w.ref)/(4*G.Z1),Pmax:voc1*voc1/(8*G.Z1),ph:ph*180/Math.PI+(s1<0?180:0)};
 }
 
 /* ---------- Sơ đồ ---------- */
@@ -405,7 +438,7 @@ function drawScope(){
   if(ref)trace(ref,z2,s2,'#c9f7ff',true);
   trace(a,z1,s1,css('--ch1'));trace(b,z2,s2,css('--ch2'));
   x.fillStyle=css('--ch1');x.fillText(`CH1 vi1  ${eng(s1,'V')}/${t('ô','div')}`,8,14);
-  x.fillStyle=css('--ch2');x.fillText(`CH2 ${src}  ${eng(s2,'V')}/${t('ô','div')}${ref?t('  (nét đứt: voc1)','  (dashed: voc1)'):''}`,8,over?28:H/2+16);
+  x.fillStyle=css('--ch2');x.fillText(`CH2 ${src}  ${eng(s2,'V')}/${t('ô','div')}${ref?t('  (nét đứt: voc1 giới hạn)','  (dashed: limited voc1)'):''}`,8,over?28:H/2+16);
   x.fillStyle='#8fc7ae';x.textAlign='right';x.fillText(`${eng(0.3/P.f,'s')}/${t('ô','div')}   ${running?'● RUN':'❚❚ STOP'}`,W-8,14);
   if(cursor!==null){const X=cursor*W,u=cursor*3+(sweep?0:phase);line(x,[[X,0],[X,H]],'#ffffff88',1,[4,3]);
     x.fillStyle='#fff';x.fillText(`t=${eng(cursor*3/P.f,'s')}  vi1=${eng(at(a,u),'V')}  ${src}=${eng(at(b,u),'V')}`,W-8,H-8);}
@@ -452,19 +485,20 @@ function status(){
 function render(){
   const [st,c,m]=status();$('state').textContent=st;$('state').style.color=`var(${c})`;$('msg').textContent=m;
   const A=R.A,G=R.G;
+  const linear=t('tuyến tính','linear');
   const groups=[[t('Trở kháng','Impedance'),[[t('Zin phần ghép','Coupling Zin'),eng(mag(A.Zin),'Ω')],[t('Zout phần ghép','Coupling Zout'),eng(mag(A.Zout),'Ω')],['Zin/Zo1',sig(mag(A.Zin)/G.Z1)],['|Γ|',sig(A.gam)],['VSWR',isFinite(A.vswr)?sig(A.vswr):'∞']]],
-    [t('Truyền tín hiệu','Signal transfer'),[['v2/voc1',sig(A.h)],['v2/voc1 (dB)',dB(A.h)],['P2/Pmax',sig(A.eff*100)+' %'],[t('Công suất vào tầng 2','Power into stage 2'),eng(R.P2,'W')],[t('Độ lệch pha v2 so vs','Phase of v2 vs vs'),Math.round(((R.ph+540)%360)-180)+'°']]],
-    [t('Biên độ đỉnh','Peak amplitudes'),[['vi1',eng(R.vi,'V')],[t('voc1 (hở mạch)','voc1 (open circuit)'),eng(R.voc1,'V')],['v2',eng(R.v2,'V')],['vo',eng(R.vo,'V')],[t('Tổng vo/vs','Overall vo/vs'),sig(R.Av)+' ('+dB(R.Av)+')']]]];
+    [t('Truyền tín hiệu','Signal transfer'),[['v2/voc1 · '+linear,sig(A.h)],['v2/voc1 · '+linear+' (dB)',dB(A.h)],['P2/Pmax · '+linear,sig(A.eff*100)+' %'],[t('P2 vào tầng 2 · theo sóng','Stage 2 input P2 · waveform'),eng(R.P2,'W',4)],[t('Pav khả dụng · theo sóng','Available Pav · waveform'),eng(R.Pav,'W',4)],[t('Độ lệch pha v2 so vs','Phase of v2 vs vs'),Math.round(((R.ph+540)%360)-180)+'°']]],
+    [t('Biên độ đỉnh','Peak amplitudes'),[['vi1',eng(R.vi,'V')],[t('voc1 (trước xén)','voc1 (unclipped)'),eng(R.voc1,'V')],['v2',eng(R.v2,'V')],['vo',eng(R.vo,'V')],[t('Tổng vo/vs','Overall vo/vs'),sig(R.Av)+' ('+dB(R.Av)+')']]]];
   $('res').innerHTML=groups.map(([h,r])=>`<table><tr><th colspan="2" class="grp">${h}</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</table>`).join('');
-  $('scopeInfo').innerHTML=[['v2/voc1',dB(A.h)],['P2/Pmax',sig(A.eff*100)+'%'],['v2',eng(R.v2,'V')],['vo',eng(R.vo,'V')]].map(a=>`<span class="chip">${a[0]} <b>${a[1]}</b></span>`).join('');
-  $('cmp').innerHTML=`<tr><th>${t('Cách ghép','Method')}</th><th>Zin</th><th>Zout</th><th>v2/voc1</th><th>P2/Pmax</th></tr>`
+  $('scopeInfo').innerHTML=[['v2/voc1 · '+linear,dB(A.h)],[t('P2 theo sóng','Waveform P2'),eng(R.P2,'W',4)],['v2',eng(R.v2,'V')],['vo',eng(R.vo,'V')]].map(a=>`<span class="chip">${a[0]} <b>${a[1]}</b></span>`).join('');
+  $('cmp').innerHTML=`<tr><th>${t('Cách ghép','Method')}</th><th>Zin</th><th>Zout</th><th>v2/voc1 · ${linear}</th><th>P2/Pmax · ${linear}</th></tr>`
     +Object.keys(METHODS).map(k=>{const q=analyse(k,G);return `<tr class="${k===method?'on':''}"><td><button data-m="${k}">${mName(k)}</button></td><td>${eng(mag(q.Zin),'Ω')}</td><td>${eng(mag(q.Zout),'Ω')}</td><td>${dB(q.h)}</td><td>${sig(q.eff*100)} %</td></tr>`;}).join('');
   $('cmp').querySelectorAll('button').forEach(b=>b.onclick=()=>setMethod(b.dataset.m));
   formula();
 }
 function formula(){
   const G=R.G,A=R.A,o=v=>eng(v,'Ω');
-  let s=`${t('BƯỚC 1. Mô hình tương đương','STEP 1. Equivalent model')}
+  let s=`${t('BƯỚC 1. Mô hình tuyến tính trước xén','STEP 1. Linear model before clipping')}
 vi1  = vs·Zi1/(Rs + Zi1) = ${eng(R.vi,'V')}
 voc1 = |Av1|·vi1 = ${eng(R.voc1,'V')}     Zo1 = ${o(G.Z1)} ,  Zi2 = ${o(G.Z2)}
 Pmax = voc1²/(8·Zo1) = ${eng(R.Pmax,'W')}
@@ -499,8 +533,13 @@ ${t('Dải thông xấp xỉ','Approximate bandwidth')} ≈ 2·f0/Q = ${eng(2*P.
   s+=`
 
 ${t('BƯỚC 3. Kiểm tra','STEP 3. Check')}
-v2 = ${eng(R.v2,'V')} ,  P2/Pmax = ${sig(A.eff*100)} %
-vo = |Av2|·v2·RL/(Zo2 + RL) = ${eng(R.vo,'V')}${R.c2?t('  (bị giới hạn ở ±Vmax)','  (limited at ±Vmax)'):''}`;
+P2/Pmax (${t('tuyến tính trước xén','linear, before clipping')}) = ${sig(A.eff*100)} %
+${t('Dạng sóng mô hình · ⟨ ⟩ là trung bình một chu kỳ','Model waveform · ⟨ ⟩ is a cycle average')}
+${t('voc1 giới hạn (nét đứt)','Limited voc1 (dashed)')} = ±${eng(Math.max(...R.w.ref.map(Math.abs)),'V')} ${t('đỉnh','peak')}
+Pav = ⟨clip(voc1)²⟩/(4·Zo1) = ${eng(R.Pav,'W',4)}
+v2 = ${eng(R.v2,'V')} ${t('đỉnh','peak')}
+P2 = ⟨v2²⟩/Zi2 = ${eng(R.P2,'W',4)}
+vo = min(|Av2|·v2, Vmax)·RL/(Zo2 + RL) = ${eng(R.vo,'V')} ${t('đỉnh','peak')}`;
   if(method==='buffer')s+=`\n${t('P2/Pmax có thể lớn hơn 100 % vì tầng đệm cấp thêm công suất từ nguồn.','P2/Pmax may exceed 100 % because the buffer adds power from the supply.')}`;
   $('formula').textContent=s;
 }
@@ -508,10 +547,10 @@ function update(){R=compute();drawSchem();render();drawScope();drawMatch();drawF
 function setMethod(m){method=m;$('method').value=m;closePop();buildParams();update();}
 
 /* ---------- Bảng số liệu ---------- */
-const head=()=>[t('Cách ghép','Method'),'Zo1 (Ω)','Zi2 (Ω)','f (Hz)','Zin (Ω)','Zout (Ω)','v2/voc1','v2/voc1 (dB)','P2/Pmax (%)','vo/vs'];
+const head=()=>[t('Cách ghép','Method'),'Zo1 (Ω)','Zi2 (Ω)','f (Hz)','Zin (Ω)','Zout (Ω)',t('v2/voc1 tuyến tính','linear v2/voc1'),t('v2/voc1 tuyến tính (dB)','linear v2/voc1 (dB)'),t('P2/Pmax tuyến tính (%)','linear P2/Pmax (%)'),'vo/vs','vs (V)',t('Pmax tuyến tính (W)','linear Pmax (W)'),t('Pav theo sóng (W)','waveform Pav (W)'),t('P2 theo sóng (W)','waveform P2 (W)')];
 const rows=()=>logs.map(r=>[mName(r[0]),...r.slice(1)]);
 function drawLog(){$('logWrap').innerHTML=logs.length?`<table><tr>${head().map(h=>`<th>${h}</th>`).join('')}</tr>${rows().map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`:t('Chưa có số liệu.','No data yet.');}
-$('rec').onclick=()=>{logs.push([method,P.Zo1,P.Zi2,P.f,sig(mag(R.A.Zin)),sig(mag(R.A.Zout)),sig(R.A.h),sig(20*Math.log10(R.A.h+1e-12)),sig(R.A.eff*100),sig(R.Av)]);drawLog();};
+$('rec').onclick=()=>{logs.push([method,P.Zo1,P.Zi2,P.f,sig(mag(R.A.Zin)),sig(mag(R.A.Zout)),sig(R.A.h),sig(20*Math.log10(R.A.h+1e-12)),sig(R.A.eff*100),sig(R.Av),P.vs,sig(R.Pmax,8),sig(R.Pav,8),sig(R.P2,8)]);drawLog();};
 $('clr').onclick=()=>{logs=[];drawLog();};
 let dl=null;
 if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>dl=d);
@@ -550,6 +589,7 @@ function showExp(i){
 
 /* ---------- Ngôn ngữ, khởi động ---------- */
 function applyLang(){
+  $('schem').setAttribute('aria-label',t('Sơ đồ ghép tầng','Interstage coupling schematic'));
   document.documentElement.lang=lang;
   document.title=t('EIW · AMP-12 Phối hợp trở kháng giữa các tầng','EIW · AMP-12 Interstage impedance matching');
   document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.vi===undefined)e.dataset.vi=e.innerHTML;e.innerHTML=lang==='en'?e.dataset.en:e.dataset.vi;});
@@ -558,7 +598,7 @@ function applyLang(){
   $('method').innerHTML=Object.keys(METHODS).map(k=>`<option value="${k}">${mName(k)}</option>`).join('');$('method').value=method;
   closePop();buildParams();drawLog();showExp(exp);runLabel();
 }
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);applyLang();update();});
 $('method').onchange=e=>setMethod(e.target.value);
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();
 $('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
