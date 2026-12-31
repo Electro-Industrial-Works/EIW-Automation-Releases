@@ -27,8 +27,23 @@
 (function run(d){
 'use strict';
 const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
-let en=false;try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
-if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+let en = pageLanguage() === 'en';
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage() === 'en';
+  if (en !== next) { en = next; skeleton(); }
+});
 const T=(a,b)=>b!==undefined?(en?b:a):(String(a).split('~')[+en]??String(a).split('~')[0]);
 const fmt=(x,n=2)=>Number.isFinite(x)?String(+x.toFixed(n)).replace('.',en?'.':',').replace('-','−'):'—';
 const f=(v,u,n=2)=>fmt(v,n)+' '+u,volt=v=>f(v,'V',3),mv=v=>f(1000*v,'mV',2),ma=v=>f(v*1000,'mA',3),hz=v=>f(v,'Hz',2);
@@ -49,7 +64,7 @@ function skeleton(){
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
  <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
- for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
+ for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';rememberLanguage(i);skeleton()};
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
  $('ex').value=ex;$('ex').onchange=e=>{ex=+e.target.value;show=false;practice()};

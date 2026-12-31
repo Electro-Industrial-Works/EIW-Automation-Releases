@@ -52,7 +52,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-weight:600}
 dialog{width:min(680px,94vw);max-height:88vh;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 18px 14px}
 dialog::backdrop{background:#0008}dialog h3{font-size:14px;margin:14px 0 4px;color:var(--acc)}dialog ol,dialog ul{padding-left:20px;margin:4px 0}
 .ghead{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.ghead h2{margin:0}
-</style>
+main>.col[hidden]{display:none}</style>
 <style id="eiw-mobile-nav">
 #eiw-return{display:none}
 @media screen{
@@ -145,7 +145,40 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 const $=id=>document.getElementById(id);
 const VT=0.026,VSAT=0.2;
 const DEF={R:1600,C:0.1e-6,Rs:10,RL:1e7,Vs:1,f:1000,Vn:0.3,fn:50};
-let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; applyLang(); update(); }
+});
+let lang = pageLanguage();
+// Keep reading and keyboard order aligned on narrow screens.
+const narrow = matchMedia('(max-width:920px)');
+const [diagramCol, controlsCol] = document.querySelectorAll('main > .col');
+const [diagramPanel, scopePanel, resultsPanel] = diagramCol.children;
+const controlsPanel = controlsCol.firstElementChild;
+function arrangePanels() {
+  if (narrow.matches) {
+    diagramPanel.after(controlsPanel, resultsPanel, scopePanel);
+    controlsCol.hidden = true;
+  } else {
+    controlsCol.hidden = false;
+    controlsCol.append(controlsPanel);
+    diagramPanel.after(scopePanel, resultsPanel);
+  }
+}
+narrow.addEventListener('change', arrangePanels);
+if (narrow.matches) arrangePanels();
 const t=(a,b)=>lang==='en'?b:a;
 let P={...DEF},useRL=false,R=null,popK=null;
 const DEFS=[
@@ -328,7 +361,7 @@ function applyLang(){document.documentElement.lang=lang;document.title=t('EIW ·
  document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();showExp(exp);runLabel();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);applyLang();update();});
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
 $('showV').onchange=drawSchem;$('src').onchange=$('ins').onchange=drawScope;$('overlay').onchange=drawScope;
 $('reset').onclick=()=>{P={...DEF};$('ftype').value='lp';$('wave').value='sin';$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};
