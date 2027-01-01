@@ -27,8 +27,23 @@
 (function run(d){
 'use strict';
 const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
-let en=false;try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
-if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+let en=pageLanguage()==='en';
+window.addEventListener('hashchange',()=>{
+ const next=pageLanguage()==='en';
+ if(next!==en){en=next;translateMemory()}
+});
 const T=(a,b)=>b!==undefined?(en?b:a):(String(a).split('~')[+en]??String(a).split('~')[0]);
 const fmt=(x,n=2)=>Number.isFinite(x)?String(+x.toFixed(n)).replace('.',en?'.':',').replace('-','−'):'—';
 const f=(v,u,n=2)=>fmt(v,n)+' '+u,volt=v=>f(v,'V',3),mv=v=>f(1000*v,'mV',2),ma=v=>f(v*1000,'mA',3),hz=v=>f(v,'Hz',2);
@@ -37,6 +52,17 @@ const hex=(a,n=2)=>a===undefined?'X'.repeat(n):a.toString(16).toUpperCase().padS
 const fresh=()=>mem?{addr:rom?5:18,data:165,ce:0,oe:rom?0:1,pow:1}:Object.fromEntries(d.controls.map(c=>[c[0],c[6]]));
 let p=fresh(),ex=0,show=false,zoom=false,held=false,cur=.42,chartType=0,ref=null,hist=[],ram=new Map(),phase=0;
 const refText=()=>d.refs.map(([k,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${k} ↗</a>`).join(' ');
+let pendingField=null;
+function translateMemory(){
+ const field=pendingField||document.activeElement;pendingField=null;
+ const editing=fields.includes(field?.id);
+ const caret=editing?[field.selectionStart,field.selectionEnd]:null;
+ if(editing)field.onblur=null;
+ skeleton();
+ if(editing){
+  const input=$(field.id);input.focus({preventScroll:true});input.setSelectionRange(...caret);
+ }
+}
 function skeleton(){
  const opened=$('details')?.open;
  document.documentElement.lang=en?'en':'vi';document.title='EIW · '+id+' · '+T(d.title);
@@ -49,7 +75,10 @@ function skeleton(){
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
  <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
- for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
+ for(const i of ['vi','en']){
+  $(i).onmousedown=e=>{if(fields.includes(document.activeElement?.id))e.preventDefault()};
+  $(i).onclick=()=>{en=i==='en';rememberLanguage(i);translateMemory()};
+ }
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
  $('ex').value=ex;$('ex').onchange=e=>{ex=+e.target.value;show=false;practice()};
@@ -57,7 +86,7 @@ function skeleton(){
  $('explain').onclick=()=>{show=!show;practice()};practice();zoomUi();
  if(mem)memoryUI();else settings();refresh()
 }
-function resetData(){p=fresh();ram.clear();phase=0;hist=[]}
+function resetData(){draft={};p=fresh();ram.clear();phase=0;hist=[]}
 function practice(){let a=d.ex[ex];$('task').textContent=T(a[2]);$('answer').textContent=T(a[3]);$('answer').hidden=!show;$('explain').textContent=show?T('Ẩn giải thích','Hide answer'):T('Xem giải thích','Explain');$('explain').setAttribute('aria-expanded',show);$('xcount').textContent=(ex+1)+' / '+d.ex.length}
 function zoomUi(){$('board').classList.toggle('zoom',zoom);$('zoom').textContent=zoom?T('Thu nhỏ','Fit'):T('Phóng to','Zoom in')}
 function metrics(items,status,bad=false){$('readings').innerHTML=items.map(([n,x])=>`<div class="metric"><span>${T(n)}</span><b class="${String(x).length>13?'long':''}">${x}</b></div>`).join('');$('state').textContent=status;$('state').className='status'+(bad?' warn':'')}
@@ -87,7 +116,32 @@ const pair=(x,y,s,c='')=>tx(x,y,s,c,'start');
 const cap=rom?8192:32768,ad=rom?13:15,font=[63,6,91,79,102,109,125,7,127,111,119,124,57,94,121,113],dq=[11,12,13,15,16,17,18,19],ap=[10,9,8,7,6,5,4,3,25,24,21,23,2,26,1];
 const bit=(v,i)=>(v>>i)&1,get=a=>rom?(a<32?font[a%16]+(a>=16?128:0):0):ram.get(a),reading=()=>p.pow&&!p.ce&&!p.oe;
 const driving=()=>phase>=2,phaseName=['END','Z','SET','WR','HOLD'];
+let draft={};
+const fields=rom?['addr']:['addr','data'];
+function parseHex(k,raw){
+ const digits=raw.trim().replace(/^0x/i,'');
+ if(!(k==='addr'?/^[0-9a-f]{1,4}$/i:/^[0-9a-f]{1,2}$/i).test(digits))return null;
+ const value=parseInt(digits,16);
+ return value<(k==='addr'?cap:256)?value:null;
+}
+const invalid=k=>draft[k]!==undefined&&parseHex(k,draft[k])===null;
+function guard(){
+ const bad=fields.filter(invalid);
+ $('error').textContent=bad.map(k=>k==='addr'?T('Địa chỉ HEX','HEX address')+' 0000–'+hex(cap-1,4):T('Dữ liệu HEX 00–FF','HEX data 00–FF')).join(' · ')+
+  (bad.length?T('. Sửa ô sai hoặc nhấn Esc để hủy.','. Correct the field or press Esc to cancel.'):'');
+ for(const k of fields)$(k).setAttribute('aria-invalid',String(invalid(k)));
+ if(bad.length){
+  $('state').textContent=T('Kết quả trước. Chưa thực hiện lệnh mới.','Previous values. No new command executed.');
+  $('state').classList.add('warn');
+ }
+ $('readBtn').disabled=!!bad.length||!p.pow||!!phase;
+ if(!rom){
+  $('write').disabled=!!bad.length||!p.pow||!!p.ce||!!phase;
+  $('cycle').disabled=!!bad.length||!p.pow||!!p.ce;
+ }
+}
 function advance(silent=false){
+ if(fields.some(invalid))return;
  if(!p.pow||p.ce)return;
  p.oe=1;phase=(phase+1)%5;
  if(phase===4)ram.set(p.addr,p.data);
@@ -97,23 +151,42 @@ function memoryUI(){
  $('extra').innerHTML=`<p>A0…A${ad-1} → ${ap.slice(0,ad).join(', ')} · D0…D7 → ${dq.join(', ')}. /CE 20 · /OE 22 · /WE 27 · VCC 28 · GND 14.</p><p>${T('Mỗi công tắc địa chỉ','Each address switch')}${rom?'':T(' và dữ liệu',' and data switch')} ${T('chọn 0 V hoặc +5 V. Tụ gốm 100 nF sát mỗi IC. Dấu / chỉ chân tác động mức thấp.','selects 0 V or +5 V. Allow a 100 nF ceramic at each IC. A slash marks an active-low pin.')}</p>`+
  (rom?`<p>${T('U2 nhận D0…7 ở chân 2…9. Chân 18…11 qua 8 điện trở riêng 1 kΩ tới a…dp.','U2 receives D0…7 at pins 2…9. Pins 18…11 each feed a…dp through a separate 1 kΩ resistor.')}</p>`:
  `<p>${T('Bộ phát xung mô phỏng điều khiển /WE và /OE của U2. Mỗi pha dài 1 µs. U2 chỉ lái bus khi chuẩn bị, ghi và giữ dữ liệu. Không có cạnh đồng hồ đồng bộ.','A simulated pulse generator drives /WE and U2 /OE. Each phase lasts 1 µs. U2 drives the bus during setup, write and hold only. No synchronous clock is involved.')}</p>`);
- let bank=(k,n,label)=>`<div class="memrow"><label for="${k}">${label} · HEX</label><input id="${k}" type="text" maxlength="${k==='addr'?6:4}" spellcheck="false"></div><div class="bits ${k}">${Array.from({length:n},(_,i)=>`<button data-k="${k}" data-i="${n-1-i}"></button>`).join('')}</div>`;
+ let bank=(k,n,label)=>`<div class="memrow"><label for="${k}">${label} · HEX</label><input id="${k}" type="text" aria-describedby="error" spellcheck="false"></div><div class="bits ${k}">${Array.from({length:n},(_,i)=>`<button data-k="${k}" data-i="${n-1-i}"></button>`).join('')}</div>`;
  $('panel').innerHTML=bank('addr',ad,T('Địa chỉ','Address'))+(rom?'':bank('data',8,T('Dữ liệu ghi','Write byte')))+`<div class="flex ctrlbits"><button id="pow"></button><button id="ce"></button><button id="oe"></button></div><div class="flex tools"><button class="primary" id="readBtn">${T('Đọc','Read')}</button>${rom?`<button id="prev">− A</button><button id="next">+ A</button><button id="page">A4 ↕</button>`:`<button id="write">${T('Ghi 1 byte','Write one byte')}</button><button id="cycle"></button><button id="off">${T('Nhả bus','Release bus')}</button>`}</div>`;
  $('panel').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{p[b.dataset.k]^=1<<+b.dataset.i;step('SW')});
  for(let k of (rom?['addr']:['addr','data'])){
-  let el=$(k),n=k==='addr'?cap:256;
-  el.onfocus=()=>el.select();el.onblur=()=>{let s=el.value.trim().replace(/^0x/i,'');let v=parseInt(s,16);if(!/^[a-f0-9]+$/i.test(s)||v>=n){el.value=hex(p[k],k==='addr'?4:2);$('error').textContent='HEX 0 … '+hex(n-1);return}if(p[k]!==v){p[k]=v;step('SW')}else el.value=hex(v,k==='addr'?4:2)};
-  el.onkeydown=e=>{if(e.key==='Escape')el.value=hex(p[k],k==='addr'?4:2);if(e.key==='Enter'||e.key==='Escape')el.blur()}
+  const el=$(k);
+  el.onfocus=()=>el.select();
+  el.oninput=()=>{
+   const rejected=fields.some(invalid);
+   draft[k]=el.value;
+   if(rejected&&!fields.some(invalid))refresh();else guard();
+  };
+  el.onblur=()=>{
+   // Navigating to a language button can blur the editor before the URL event.
+   if(location.hash===(en?'#vi':'#en')){pendingField=el;return}
+   const value=parseHex(k,el.value);
+   if(value===null){draft[k]=el.value;guard();return}
+   delete draft[k];
+   el.value=hex(value,k==='addr'?4:2);
+   if(p[k]!==value){p[k]=value;step('SW')}else guard();
+  };
+  el.onkeydown=e=>{
+   if(e.key==='Escape'){
+    e.preventDefault();delete draft[k];el.value=hex(p[k],k==='addr'?4:2);refresh();
+   }
+   if(e.key==='Enter'||e.key==='Escape')el.blur();
+  };
  }
  $('pow').onclick=()=>{phase=0;p.pow^=1;if(!p.pow)ram.clear();step(p.pow?'ON':'OFF')};
  $('ce').onclick=()=>{p.ce^=1;step('/CE')};$('oe').onclick=()=>{p.oe^=1;step('/OE')};
- $('readBtn').onclick=()=>{p.ce=0;p.oe=0;step('RD')};
+ $('readBtn').onclick=()=>{if(fields.some(invalid)||phase||!p.pow)return;p.ce=0;p.oe=0;step('RD')};
  if(rom){
   $('next').onclick=()=>{p.addr=(p.addr+1)%cap;step('A+')};$('prev').onclick=()=>{p.addr=(p.addr+cap-1)%cap;step('A−')};$('page').onclick=()=>{p.addr^=16;step('A4')}
  }else{
   $('off').onclick=()=>{p.oe=1;step('Z')};
   $('write').onclick=()=>{
-   if(!p.pow||p.ce||phase)return;
+   if(fields.some(invalid)||!p.pow||p.ce||phase)return;
    for(let n=0;n<5;n++)advance(n!==4)
   };
   $('cycle').onclick=()=>advance()
@@ -154,7 +227,10 @@ function chipView(){
 function refresh(){
  const read=reading()||driving(),v=driving()?p.data:get(p.addr),h=read?hex(v):p.pow?'ZZ':'—',text=!p.pow?T('Mất nguồn','Power off'):p.ce?T('U1 không được chọn · Z','U1 deselected · Z'):p.oe?T('Ngõ ra U1 đang nhả bus · Z','U1 outputs released · Z'):v===undefined?T('X · Ô chưa ghi sau khi cấp nguồn.','X · Unwritten after power-up.'):rom?T('Đọc ROM · /WE cố định ở 1','ROM read · /WE tied high'):T('Đọc SRAM · U2 nhả bus','SRAM read · U2 released');
  chipView();
- for(let k of rom?['addr']:['addr','data'])$(k).value=hex(p[k],k==='addr'?4:2);
+ for(const k of fields){
+  const raw=draft[k]??hex(p[k],k==='addr'?4:2);
+  if($(k).value!==raw)$(k).value=raw;
+ }
  document.querySelectorAll('.bits button').forEach(b=>{let i=+b.dataset.i,k=b.dataset.k,n=bit(p[k],i);b.innerHTML=`<i>${k==='addr'?'A':'D'}${i}</i><b>${n}</b>`;b.className=n?'on':'';b.setAttribute('aria-pressed',!!n)});
  for(let k of ['pow','ce','oe']){$(k).textContent=k==='pow'?T('Nguồn ','Power ')+(p.pow?'ON':'OFF'):'/'+k.toUpperCase()+' = '+p[k];$(k).setAttribute('aria-pressed',!!(k==='pow'?p.pow:!p[k]))}
  $('readBtn').disabled=!p.pow||!!phase;
@@ -174,6 +250,7 @@ function refresh(){
  $('plot').querySelectorAll('[data-loc]').forEach(b=>{b.disabled=!!phase;b.onclick=()=>{p.addr=+b.dataset.loc;step('A')}});
  let rows=hist.length?hist:[[p.pow?'RD/Z':'OFF',hex(p.addr,4),p.ce,p.oe,1,rom?0:1,h]];
  $('log').innerHTML=`<table><thead><tr>${[T('Bước','Step'),'A (HEX)','/CE','/OE','/WE',...(rom?[]:['/EN']),'DQ'].map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===rows.length-1?'sel':''}">${r.map((x,j)=>rom&&j===5?'':'<td>'+((r.at(-1)==='—'&&j>1)?'—':x)+'</td>').join('')}</tr>`).join('')}</tbody></table>`
+ guard();
 }
 
 skeleton()

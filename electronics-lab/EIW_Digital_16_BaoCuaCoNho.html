@@ -220,7 +220,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 </main><script>'use strict';
 const $=k=>document.getElementById(k),ID='16';
 let lang='vi',S,m=0,V,task=0,logs=[],timer=null;
-try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange',()=>{
+ const next=pageLanguage();if(next!==lang)setLang(next);
+});
+
+lang=pageLanguage();
 const B=s=>String(s).split('|')[lang==='vi'?0:1]??String(s).split('|')[0];
 const seq=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i)),html=(n,f)=>seq(n,f).join(''),bit=(x,i)=>x>>i&1,bin=(x,n=4)=>x.toString(2).padStart(n,'0'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('.',lang==='vi'?',':'.');
@@ -498,11 +514,13 @@ function practice(){
  $('task').textContent=B(x[1]);$('ans').textContent=B(x[2]);$('ans').hidden=true
 }
 function setLang(l){
- lang=l;document.documentElement.lang=l;try{localStorage.setItem('eiw-lang',l)}catch{}
+ const openAnswer=!!S&&!$('ans').hidden;
+ lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=n.dataset[lang]});
  for(const id of ['vi','en'])$(id).setAttribute('aria-pressed',String(id===l));
  $('zoom').textContent=document.querySelector('.layout').classList.contains('large')?B('Thu nhỏ|Fit'):B('Phóng to|Zoom');
- paint(true)
+ if(!S)setup();else paint(true);
+ if(openAnswer)$('ans').hidden=false;
 }
 function entries(){return [logs.length+1,B(modes[m]),V.inputs,V.values.map(([k,v])=>B(k)+' = '+B(v)).join(' · ')]}
 
@@ -516,7 +534,7 @@ function csvText(){return '\ufeff'+[head(),...logs].map(a=>a.map(v=>'"'+String(v
 $('rec').onclick=()=>{logs.push(entries());logTable()};
 $('clr').onclick=()=>{logs=[];logTable()};
 $('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));a.download='EIW_Digital_'+ID+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
-$('vi').onclick=()=>setLang('vi');$('en').onclick=()=>setLang('en');
+for(const id of ['vi','en'])$(id).onclick=()=>{rememberLanguage(id);setLang(id)};
 $('setup').onclick=()=>{setup(task);$('modes').parentElement.scrollIntoView({block:'start'})};
 $('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
 $('zoom').onclick=()=>{const a=document.querySelector('.layout').classList.toggle('large');$('zoom').textContent=a?B('Thu nhỏ|Fit'):B('Phóng to|Zoom')};
@@ -548,5 +566,5 @@ $('params').onchange=e=>{if(e.target.type==='text'){stop();action('entry',e.targ
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 if(ID==='16'){$('speed').min=0.5;$('speed').max=2;$('speed').step=.5}
 if(typeof scrub==='function')$('aux').style.cursor='crosshair';
-setup();setLang(lang);
+setLang(lang);
 </script></body></html>
