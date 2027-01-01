@@ -150,7 +150,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <section id="controls" class="card"><h2><span data-en="Controls">Điều chỉnh</span><button id="reset" data-en="Reset circuit">Đặt lại mạch</button></h2>
 <div id="params"></div>
 <div class="row" id="runbar"><button id="step" class="primary"></button><button id="auto" data-en="Auto">Tự động</button><label for="speed" data-en="Speed">Tốc độ</label><input type="range" id="speed" min="1" max="8" value="2"><output id="rate"></output></div>
-<div id="status"></div></section>
+<div id="status" role="status"></div></section>
 <section class="card" id="results"><h2 id="resultName"></h2><div id="read" aria-live="polite"></div><div class="scroll" id="table"></div><div id="explain"></div></section>
 <section class="card" id="observe"><h2 id="obsName"></h2><div id="aux"></div><div id="caption"></div></section>
 </div>
@@ -167,7 +167,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 </main><script>'use strict';
 const $=k=>document.getElementById(k),ID='09';
 let lang='vi',S,m=0,V,task=0,logs=[],timer=null;
-try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange',()=>{
+ const next=pageLanguage();if(next!==lang)setLang(next);
+});
+
+lang=pageLanguage();
 const B=s=>String(s).split('|')[lang==='vi'?0:1]??String(s).split('|')[0];
 const seq=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i)),html=(n,f)=>seq(n,f).join(''),bit=(x,i)=>x>>i&1,bin=(x,n=4)=>x.toString(2).padStart(n,'0'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('.',lang==='vi'?',':'.');
@@ -239,7 +255,11 @@ function fsm(q,x,j){
 }
 function action(k,v){
  if(k==='logic')S.logic^=1;
- if(k==='entry'){if(/^[01]{1,24}$/.test(v)){S.word=v;S.pos=0;S.q=0;S.log=[];S.hits=0;S.err=false}else S.err=true}
+ if(S.err&&k!=='entry'&&k!=='logic')return;
+ if(k==='entry'){
+  S.err=!/^[01]{1,24}$/.test(v);S.draft=S.err?v:null;
+  if(!S.err){S.word=v;S.pos=0;S.q=0;S.log=[];S.hits=0}
+ }
  if(k==='flip'||k==='bitset'){
  const p=k==='flip'?S.pos:v;if(p>=S.pos&&p<S.word.length)S.word=S.word.slice(0,p)+(1-Number(S.word[p]))+S.word.slice(p+1)
  }
@@ -274,9 +294,9 @@ function view(){
  const {q,word,pos,hits,log}=S,end=pos>=word.length,x=end?0:+word[pos],u=fsm(q,x,m),rows=seq(m?3:4,i=>['S'+i,bin(i,2),...seq(2,k=>{let z=fsm(i,k,m);return 'S'+z.next+(m?'/'+z.z:'')}),...m?[]:[+(i===3)]]);
  const trail=log.slice(-5).map(r=>m?r.slice(0,5):r.slice(0,6));
  return {svg:S.logic?logic(q,x,m):diagram(q,x,m),hint:S.logic?'D0, D1 và Q cùng tên được nối với nhau. Hai D-FF dùng chung CLK.|Equal D and Q labels connect. Both D-FFs share CLK.':'Xanh lá chỉ trạng thái hiện tại và đường đi nếu nhận X.|Green indicates current state and the path for X.',
- controls:row(btn(S.logic?'Sơ đồ trạng thái|State diagram':'Xem mạch cổng|Gate circuit','logic')+btn('Đọc lại|Rewind','rewind'))+row('<label for="word">'+B('Chuỗi X|Input word')+'</label> <input id="word" type="text" data-key="word" maxlength="24" value="'+word+'">'+B('1–24 bit|1–24 bits'))+
+ controls:row(btn(S.logic?'Sơ đồ trạng thái|State diagram':'Xem mạch cổng|Gate circuit','logic')+btn('Đọc lại|Rewind','rewind'))+row('<label for="word">'+B('Chuỗi X|Input word')+'</label> <input id="word" type="text" data-key="word" aria-describedby="status" value="'+word+'">'+B('1–24 bit|1–24 bits'))+
  row(html(word.length,i=>`<button data-do="bitset:${i}" ${i<pos?'disabled':''} aria-pressed="${i===pos}">${word[i]}</button>`)),
- status:S.err?tag('Chỉ nhập 0 và 1.|Use 0 and 1 only.',false):end?'Hết chuỗi. Giữ X = 0, bấm Đọc lại để bắt đầu.|End. X held low. Rewind to restart.':'Đọc từ trái sang phải. Bấm bit chưa đọc để đổi giá trị.|Read left to right. Click an unread bit to flip it.',step:'↑ Nhận bit|↑ Read bit',
+ status:S.err?tag('Nhập 1–24 bit 0 hoặc 1. Sơ đồ và kết quả vẫn thuộc chuỗi trước '+word+'. Đã khóa chạy, ghi và tải CSV.|Enter 1–24 bits using 0 or 1. Diagram and results still refer to the previous word '+word+'. Run, record and CSV are disabled.',false):end?'Hết chuỗi. Giữ X = 0, bấm Đọc lại để bắt đầu.|End. X held low. Rewind to restart.':'Đọc từ trái sang phải. Bấm bit chưa đọc để đổi giá trị.|Read left to right. Click an unread bit to flip it.',step:'↑ Nhận bit|↑ Read bit',
  result:'Bảng chuyển trạng thái|Transition table',values:[['Q','S'+q],['X',x],['Z',u.z],['Khớp|Hits',hits]],table:table(['Q','Q1 Q0','X=0','X=1',...m?[]:['Z']],rows,q),
  explain:m?'Mỗi ô cho trạng thái kế / Z trước cạnh. Số lần khớp chỉ tăng khi đã nhận bit.|Cells show next state / pre-edge Z. Hits count only consumed bits.':'Z phụ thuộc vào Q. S3 báo vừa nhận đủ 101.|Z depends on Q. S3 means a complete 101.',
  obs:'Lịch sử lấy mẫu|Sampling history',aux:trail.length?table(['n','Q','X','Z⁻','Q⁺',...m?[]:['Z⁺']],trail,trail.length-1):svg(text(320,56,'S0   →   S1   →   S2   →   '+(m?'S1':'S3'),blue,21)+text(320,104,'X = 1    →    0    →    1',gold,19)+text(320,152,B('Bấm Nhận bit để lập bảng từng bước.|Press Read bit for a step-by-step table.'),ink,17),194),
@@ -286,6 +306,7 @@ function view(){
 function stop(){if(timer!==null)clearInterval(timer);timer=null;autoLabel()}
 function autoLabel(){$('auto').textContent=timer===null?B('Tự động|Auto'):B('Ⅱ Dừng|Ⅱ Pause');$('auto').setAttribute('aria-pressed',String(timer!==null));$('rate').textContent=$('speed').value+' '+B('bước/s|steps/s')}
 function play(){
+ if(S.err)return;
  stop();timer=setInterval(()=>{action('step');paint(false)},1000/+$('speed').value);autoLabel()
 }
 function setup(j=0,values={}){
@@ -313,6 +334,15 @@ function paint(all=false,sliding=false){
  $('sch').setAttribute('viewBox','0 0 640 '+(V.height||310));$('sch').innerHTML=V.svg;
  $('hint').innerHTML=B(V.hint);$('status').innerHTML=B(V.status);
  if(!sliding)$('params').innerHTML=V.controls;
+ else{
+  const temp=document.createElement('template');temp.innerHTML=V.controls;
+  $('params').lastElementChild.replaceWith(temp.content.lastElementChild);
+ }
+ const invalid=!!S.err;
+ if(invalid&&$('word').value!==S.draft)$('word').value=S.draft;
+ $('word').setAttribute('aria-invalid',String(invalid));
+ for(const id of ['step','auto','rec','csv'])$(id).disabled=invalid;
+ for(const b of $('params').querySelectorAll('[data-do^="bitset:"],[data-do="rewind"]'))if(invalid)b.disabled=true;
  $('runbar').hidden=!V.step;for(const node of $('runbar').children)node.hidden=node.id!=='step'&&!!V.single;$('step').textContent=B(V.step||'');autoLabel();
  $('resultName').textContent='1. '+B(V.result);$('obsName').textContent='2. '+B(V.obs);
  $('read').innerHTML=V.values.map(([k,v])=>'<span>'+B(k)+' <b>'+B(v)+'</b></span>').join('');
@@ -324,11 +354,13 @@ function practice(){
  $('task').textContent=B(x[3]);$('ans').textContent=B(x[4]);$('ans').hidden=true
 }
 function setLang(l){
- lang=l;document.documentElement.lang=l;try{localStorage.setItem('eiw-lang',l)}catch{}
+ const openAnswer=!!S&&!$('ans').hidden;
+ lang=l;document.documentElement.lang=l;
  document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=n.dataset[lang]});
  for(const id of ['vi','en'])$(id).setAttribute('aria-pressed',String(id===l));
  $('zoom').textContent=document.querySelector('.layout').classList.contains('large')?B('Thu nhỏ|Fit'):B('Phóng to|Zoom');
- paint(true)
+ if(!S)setup();else paint(true);
+ if(openAnswer)$('ans').hidden=false;
 }
 function entries(){return [logs.length+1,B(modes[m]),V.inputs,V.values.map(([k,v])=>B(k)+' = '+B(v)).join(' · ')]}
 const head=()=>['#',B('Mạch|Circuit'),B('Đầu vào và thiết lập|Inputs and settings'),B('Kết quả|Results')];
@@ -337,10 +369,10 @@ function logTable(){
  $('csv').disabled=$('clr').disabled=!logs.length
 }
 function csvText(){return '\ufeff'+[head(),...logs].map(a=>a.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')}
-$('rec').onclick=()=>{logs.push(entries());logTable()};
+$('rec').onclick=()=>{if(S.err)return;logs.push(entries());logTable()};
 $('clr').onclick=()=>{logs=[];logTable()};
-$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));a.download='EIW_Digital_'+ID+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
-$('vi').onclick=()=>setLang('vi');$('en').onclick=()=>setLang('en');
+$('csv').onclick=()=>{if(S.err)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));a.download='EIW_Digital_'+ID+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
+for(const id of ['vi','en'])$(id).onclick=()=>{rememberLanguage(id);setLang(id)};
 $('setup').onclick=()=>{const x=exercises[task];setup(x[1],x[2]);$('modes').parentElement.scrollIntoView({block:'start'})};
 $('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
 $('zoom').onclick=()=>{const a=document.querySelector('.layout').classList.toggle('large');$('zoom').textContent=a?B('Thu nhỏ|Fit'):B('Phóng to|Zoom')};
@@ -363,8 +395,14 @@ function edit(e){
  for(const el of document.querySelectorAll('[data-key="'+k+'"]'))el.value=S[k];
  paint(false,true)
 }
-$('params').oninput=e=>{if(e.target.type==='range')edit(e)};
-$('params').onchange=e=>{if(e.target.type==='text'){stop();action('entry',e.target.value);paint()}else edit(e)};
+$('params').oninput=e=>{
+ if(e.target.id==='word'){stop();action('entry',e.target.value);paint(false,true)}
+ else if(e.target.type==='range')edit(e);
+};
+$('params').onchange=e=>{
+ if(e.target.id!=='word')edit(e);
+ else if(e.target.value!==(S.err?S.draft:S.word))$('params').oninput(e);
+};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-setup();setLang(lang);
+setLang(lang);
 </script></body></html>

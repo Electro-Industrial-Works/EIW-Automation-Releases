@@ -80,7 +80,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <div>
  <div class="card">
   <h2 data-en="Circuit diagram (minimized)">Sơ đồ nguyên lý (đã rút gọn)</h2>
-  <svg id="sch" viewBox="0 0 420 200" role="img" aria-label="AND-OR circuit"></svg>
+  <svg id="sch" viewBox="0 0 420 200" role="img" aria-label="Mạch AND-OR"></svg>
   <p id="check" role="status" style="margin:6px 0 0"></p>
  </div>
  <div class="card">
@@ -94,7 +94,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <div>
  <div class="card">
   <h2 data-en="1. Truth table and K-map">1. Bảng chân lý và bảng Karnaugh</h2>
-  <div class="two"><table id="tt"></table><svg id="km" viewBox="0 0 276 240" role="img" aria-label="Karnaugh map"></svg></div>
+  <div class="two"><table id="tt"></table><svg id="km" viewBox="0 0 276 240" role="img" aria-label="Bản đồ Karnaugh"></svg></div>
  </div>
  <div class="card">
   <h2 data-en="2. Minimized expression">2. Biểu thức rút gọn</h2>
@@ -227,7 +227,11 @@ function render(){
   let ok=true,mt=0;
   for(let i=0;i<size;i++){const f=imps.some(p=>cov(p,i))?1:0;if(S.o[i]===1)mt++;if((S.o[i]===1&&!f)||(S.o[i]===0&&f))ok=false;}
   const L=imps.reduce((a,p)=>a+lits(p,S.n),0);
-  $('check').textContent=ok?t('Mạch khớp với bảng chân lý ở mọi tổ hợp.','The circuit matches the truth table for every input.'):'—';
+  const defined=S.o.slice(0,size).filter(v=>v===0||v===1).length;
+  $('check').textContent=!ok?'—':defined===0?
+    t('Tất cả ô đều là X. Không có giá trị bắt buộc để kiểm tra. Có thể chọn 0 hoặc 1 để rút gọn.','All cells are X. No required values to verify. Choose 0 or 1 to simplify the circuit.'):
+    defined<size?t('Mạch khớp ở các tổ hợp xác định 0/1. Mỗi ô X có thể chọn 0 hoặc 1 để rút gọn.','The circuit matches the specified 0/1 entries. Each X may be assigned 0 or 1 to simplify the circuit.'):
+    t('Mạch khớp với bảng chân lý ở mọi tổ hợp.','The circuit matches the truth table for every input.');
   $('check').style.color=ok?'#4ade80':'#f87171';
   $('cost').textContent=t(`Dạng chính tắc: ${mt} số hạng × ${S.n} biến = ${mt*S.n} literal. Sau rút gọn: ${imps.length} số hạng, ${L} literal.`,`Canonical form: ${mt} terms × ${S.n} variables = ${mt*S.n} literals. Minimized: ${imps.length} terms, ${L} literals.`);
   lawTable();
@@ -281,7 +285,7 @@ $('show').onclick=()=>$('ans').hidden=!$('ans').hidden;
 const APPS=[['Mạch điều khiển logic: đèn cầu thang, thang máy, máy giặt. Rút gọn hàm giúp dùng ít cổng hơn nên rẻ hơn và tiết kiệm điện.','Control logic: staircase lights, lifts, washing machines. Simplifying the function uses fewer gates, which is cheaper and saves power.'],
 ['Giải mã LED 7 đoạn từ BCD: mỗi đoạn là một hàm Boole 4 biến, và các tổ hợp 10–15 là X giúp rút gọn thêm.','BCD to 7-segment decoding: each segment is a 4-variable Boolean function, and the unused codes 10–15 act as X to simplify further.'],
 ['Bộ so sánh, bộ cộng, bộ chọn kênh trong CPU (các bài sau).','Comparators, adders and multiplexers inside a CPU (later lessons).'],
-['Thiết kế FPGA, CPLD và vi mạch: phần mềm tổng hợp dùng chính thuật toán Quine–McCluskey (như trong bài này) để tối ưu logic.','FPGA, CPLD and chip design: synthesis tools use the same Quine–McCluskey method as this lesson to optimize logic.'],
+['Bài này dùng Quine–McCluskey để minh họa tối thiểu hóa logic hai mức. Khi thiết kế FPGA, CPLD và vi mạch, công cụ tổng hợp có thể dùng nhiều thuật toán để tối ưu diện tích hoặc độ trễ. Ví dụ, Yosys có thể dùng ABC để ánh xạ logic lên kiến trúc đích.','This lesson uses Quine–McCluskey to illustrate two-level logic minimization. For FPGA, CPLD and IC design, synthesis tools can use different algorithms to optimize area or delay. For example, Yosys can use ABC to map logic to a target architecture.'],
 ['Hệ thống an toàn: biểu thức rút gọn dễ kiểm tra hơn khi xác nhận điều kiện kích hoạt còi báo, van hoặc lò hơi.','Safety systems: a minimized expression is easier to verify for the conditions that trigger alarms, valves or boilers.']];
 function apps(){$('apps').innerHTML=APPS.map(a=>`<li>${t(a[0],a[1])}</li>`).join('');}
 const rows=[],H=['n','F','Terms','Literals'];
@@ -290,29 +294,34 @@ $('rec').onclick=()=>{const im=minimize(S.o,S.n);rows.push([S.n,'"'+exprOf(im)+'
 $('clr2').onclick=()=>{rows.length=0;table();};
 $('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='EIW_Digital_03.csv';a.click();};
 function setLang(l){
+  $('sch').setAttribute('aria-label',l==='en'?'AND-OR circuit':'Mạch AND-OR');
+  $('km').setAttribute('aria-label',l==='en'?'Karnaugh map':'Bản đồ Karnaugh');
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(n=>{n.dataset.vi??=n.textContent;n.textContent=t(n.dataset.vi,n.dataset.en);});
   document.querySelectorAll('#pre button').forEach(b=>b.textContent=t(PRE[b.dataset.k][2],PRE[b.dataset.k][3]));
   document.title=document.querySelector('h1').textContent;
   $('vi').setAttribute('aria-pressed',l==='vi');$('en').setAttribute('aria-pressed',l==='en');practice();apps();render();
 }
-function labLanguage(){
-  // Prefer the referring catalog, including when two language tabs are open.
-  if(document.referrer && performance.getEntriesByType('navigation')[0]?.type!=='reload'){
-    const from=new URL(document.referrer);
-    const directory=from.pathname.replace(/index[.]html$/, '');
-    if(from.origin===location.origin){
-      if(directory===new URL('../en/electronics-lab/',location.href).pathname)return 'en';
-      if(directory===new URL('./',location.href).pathname)return 'vi';
-    }
-  }
-  try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi';}catch{return 'vi';}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
 }
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange',()=>{
+ const next=pageLanguage();if(next!==lang)setLang(next);
+});
 for(const id of ['vi','en'])$(id).onclick=()=>{
-  try{localStorage.setItem('eiw-lang',id);}catch{}
+  rememberLanguage(id);
   setLang(id);
 };
-table();loadP('maj');setLang(labLanguage());
+table();loadP('maj');setLang(pageLanguage());
 </script>
 </body>
 </html>
