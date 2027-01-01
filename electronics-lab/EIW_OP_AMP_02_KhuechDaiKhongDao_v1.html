@@ -57,7 +57,7 @@ dialog::backdrop{background:#0008}dialog h3{font-size:14px;margin:14px 0 4px;col
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.app{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
 .app h3{font-size:14px;margin:0 0 4px;color:var(--acc)}.app p{margin:4px 0}.mut{color:var(--mut);font-size:13px}
 #ld{height:240px;border:1px solid var(--line)}
-</style>
+main>.col[hidden]{display:none}#formula{overflow-wrap:anywhere;white-space:pre-wrap}</style>
 <style id="eiw-mobile-nav">
 #eiw-return{display:none}
 @media screen{
@@ -144,7 +144,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
     <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
     <div id="msg"></div><div id="res"></div>
     <details open><summary data-en="Transfer characteristic vo(vs)">Đặc tuyến truyền đạt vo(vs)</summary><canvas id="xfer"></canvas>
-      <div style="font-size:12px;color:var(--mut)" data-en="Grey dashed: ideal line vo = (1 + Rf/R1)·vs · Blue: real output with saturation · Orange: output limits ±Vlim · Thick blue: signal trajectory">Xám nét đứt: đường lý tưởng vo = (1 + Rf/R1)·vs · Xanh: ngõ ra thực có bão hòa · Cam: giới hạn ngõ ra ±Vlim · Xanh đậm: quỹ đạo tín hiệu</div></details>
+      <div style="font-size:12px;color:var(--mut)" data-en="Grey dashed: ideal line vo = Av·vs (buffer Av = 1) · Blue: selected output with saturation · Orange: output limits ±Vlim · Thick blue: signal trajectory">Xám nét đứt: đường lý tưởng vo = Av·vs (mạch đệm Av = 1) · Xanh: ngõ ra đang chọn có bão hòa · Cam: giới hạn ngõ ra ±Vlim · Xanh đậm: quỹ đạo tín hiệu</div></details>
     <details open><summary data-en="Comparison: buffer versus direct connection">So sánh: nối thẳng nguồn vào tải và qua mạch op-amp</summary><div id="cmp"></div></details>
     <details open><summary data-en="Comparison: non-inverting versus inverting (same R1, Rf)">So sánh: mạch không đảo và mạch đảo (cùng R1, Rf)</summary><div id="cmp2"></div></details>
     <details open><summary data-en="Source loading versus source resistance">Sụt áp trên nguồn theo nội trở Rs</summary><canvas id="ld"></canvas><div style="font-size:12px;color:var(--mut)" id="ldInfo"></div></details>
@@ -164,7 +164,40 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 "use strict";
 const $=id=>document.getElementById(id);
 const DEF={Vcc:12,Vdrop:1.5,A0:1e5,Isc:25e-3,Rout:75,Rid:2e6,R1:10e3,Rf:90e3,RL:10e3,Rs:10e3,Vs:0.2,Vdc:0,f:1000};
-let lang='vi';try{if(localStorage.getItem('eiw-lang')==='en')lang='en';}catch(e){}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; applyLang(); update(); }
+});
+let lang = pageLanguage();
+// Keep reading and keyboard order aligned on narrow screens.
+const narrow = matchMedia('(max-width:920px)');
+const [diagramCol, controlsCol] = document.querySelectorAll('main > .col');
+const [diagramPanel, scopePanel, resultsPanel] = diagramCol.children;
+const controlsPanel = controlsCol.firstElementChild;
+function arrangePanels() {
+  if (narrow.matches) {
+    diagramPanel.after(controlsPanel, resultsPanel, scopePanel);
+    controlsCol.hidden = true;
+  } else {
+    controlsCol.hidden = false;
+    controlsCol.append(controlsPanel);
+    diagramPanel.after(scopePanel, resultsPanel);
+  }
+}
+narrow.addEventListener('change', arrangePanels);
+if (narrow.matches) arrangePanels();
 const t=(a,b)=>lang==='en'?b:a;
 let P={...DEF},model='real',cfg='amp',R=null,popK=null,logs=[];
 const DEFS=[
@@ -239,7 +272,7 @@ function drawSchem(){if(!R)return;const v=$('showV').checked,buf=cfg==='buf';
  s+=part('RL',625,268,100,64,resV(640,270)+tx(655,296,'RL')+tx(655,314,eng(P.RL,'Ω'),'val'));
  s+=part('Vs',12,274,150,70,`<circle cx="50" cy="310" r="22" class="w"/><path class="w" d="M38 310q6-14 12 0t12 0"/>`+tx(80,306,'vs ∼')+tx(80,324,eng(P.Vs,'V')+t(' đỉnh',' peak'),'val'));
  s+=dot(300,255)+dot(560,220)+tx(335,172,'v+','','end')+tx(292,247,'v−','','end')+tx(650,212,'vo')+tx(560,244,t('ngõ ra','output'),'','middle');
- if(v)s+=tx(335,208,'Zin = '+engI(R.Zin,'Ω'),'volt','end')+tx(400,378,(buf?'Av = 1':'Av = 1 + Rf/R1 = '+sig(R.Af,4))+'  ('+t('thực','real')+' '+sig(R.G,4)+')','volt','middle')+tx(650,350,'Vo pk = '+eng(Math.max(...R.w.vo.map(Math.abs)),'V'),'cur');
+ if(v)s+=tx(335,208,'Zin = '+engI(R.Zin,'Ω'),'volt','end')+tx(400,378,(buf?'Av = 1':'Av = 1 + Rf/R1 = '+sig(R.Af,4))+'  ('+t('thực','real')+' '+sig(R.G,8)+')','volt','middle')+tx(650,350,'Vo pk = '+eng(Math.max(...R.w.vo.map(Math.abs)),'V'),'cur');
  $('schem').innerHTML=s;if(popK)$('schem').querySelectorAll(`[data-k="${popK}"]`).forEach(g=>g.classList.add('sel'));}
 function openPop(k,g){popK=k;const pop=$('pop');pop.innerHTML='';pop.appendChild(makeCtl(k));
  if(k==='A0'){['Rout','Rid','Vdrop','Isc'].forEach(q=>pop.appendChild(makeCtl(q)));}if(k==='Vs'){pop.appendChild(makeCtl('Vdc'));pop.appendChild(makeCtl('f'));}
@@ -314,16 +347,26 @@ function drawLd(){const c=$('ld');if(!c||!c.clientWidth||!c.clientHeight||!R)ret
  x.fillStyle=css('--bad');[[dir,ink],[buf,css('--bad')]].forEach(([f])=>{x.beginPath();x.arc(X(Math.min(1e7,Math.max(100,P.Rs))),Y(f(P.Rs)),5,0,7);x.fill();});
  $('ldInfo').textContent=t('Tỉ lệ tín hiệu còn lại sau khi qua nội trở nguồn Rs. Xám nét đứt: nối thẳng nguồn vào tải RL · Xanh: qua đầu + của op-amp (Zin rất lớn) · Chấm đỏ: Rs hiện tại.','Share of the signal left after the source resistance Rs. Grey dashed: source connected straight to RL · Blue: through the op-amp + input (very large Zin) · Red dots: current Rs.');}
 function drawErr(){const c=$('err');if(!c||!c.clientWidth||!c.clientHeight||!R)return;
- const [x,W,H]=ctxOf(c),L=44,B=24,ink=css('--mut'),e=(af,a0)=>100*af/(a0+af),a0=P.A0,ym=Math.max(e(1000,a0/10),e(1000,a0),0.01)*1.1;
+ const [x,W,H]=ctxOf(c),L=44,B=36,ink=css('--mut'),a0=P.A0;
+ // Sweep ideal gain at fixed output loading, including in buffer mode.
+ const k=R.RLe/(R.RLe+P.Rout),e=(af,a)=>100*af/(a*k+af);
+ const ym=Math.max(e(1000,a0/10),0.01)*1.1;
  const X=a=>L+Math.log10(a)/3*(W-L-10),Y=v=>H-B-v/ym*(H-B-8);
  line(x,[[L,6],[L,H-B],[W-4,H-B]],ink,1);x.fillStyle=ink;x.textAlign='center';
- [1,10,100,1000].forEach(a=>{line(x,[[X(a),6],[X(a),H-B]],css('--line'),1);x.fillText(a,Math.min(X(a),W-14),H-8);});
+ [1,10,100,1000].forEach(a=>{line(x,[[X(a),6],[X(a),H-B]],css('--line'),1);x.fillText(a,Math.min(X(a),W-18),H-20);});
  x.textAlign='right';for(let k=0;k<=4;k++){const v=ym*k/4;line(x,[[L,Y(v)],[W-6,Y(v)]],css('--line'),1);x.fillText(sig(v,2),L-4,Y(v)+4);}
- x.textAlign='left';x.fillText(t('sai số (%)','error (%)'),L+6,12);x.textAlign='right';x.fillText(t('độ lợi lý tưởng 1 + Rf/R1','ideal gain 1 + Rf/R1'),W-6,H-1);
+ x.textAlign='left';x.fillText(t('sai số (%)','error (%)'),L+6,12);x.textAlign='right';x.fillText(t('Av lý tưởng','Ideal Av'),W-6,H-3);
  const cv=(a,col,w,dash)=>{const p=[];for(let i=0;i<=120;i++){const af=Math.pow(10,3*i/120);p.push([X(af),Y(e(af,a))]);}line(x,p,col,w,dash);};
  cv(a0/10,ink,1.6,[5,4]);cv(a0,css('--acc'),2.8);
- const ad=Math.min(1000,Math.max(1,R.Af));x.fillStyle=css('--bad');x.beginPath();x.arc(X(ad),Y(e(ad,a0)),5,0,7);x.fill();
- $('errInfo').textContent=t('Xanh: A0 hiện tại · Xám nét đứt: A0 nhỏ hơn 10 lần · Chấm đỏ: mạch hiện tại. Sai số = Av/(A0 + Av) với Av = 1 + Rf/R1.','Blue: current A0 · Grey dashed: A0 ten times smaller · Red dot: current circuit. Error = Av/(A0 + Av) with Av = 1 + Rf/R1.');}
+ const visible=R.Af>=1&&R.Af<=1000;
+ if(visible){x.fillStyle=css('--bad');x.beginPath();x.arc(X(R.Af),Y(R.err),5,0,2*Math.PI);x.fill();}
+ const network=R.buf?t('Đệm','Buffer')+' · β = 1, Av = 1, RLe = RL. ':t('Không đảo','Non-inverting')+' · β = R1/(R1+Rf), Av = 1 + Rf/R1, RLe = RL ∥ (R1+Rf). ';
+ const point=visible?t('Chấm đỏ','Red dot'):t('Ngoài thang Av, ẩn chấm đỏ','Av outside scale, red dot hidden');
+ $('errInfo').textContent=network+point+' · Av = '+sig(R.Af,8)+', '+t('sai số','error')+' = '+sig(R.err,7)+' %. '+
+ t('Quét Av = 1/β, giữ RLe và Rout cố định. Xanh dùng A0 đã đặt, xám đứt dùng A0/10. ','Sweep Av = 1/β at fixed RLe and Rout. Blue uses the set A0, dashed grey uses A0/10. ')+
+ 'k = RLe/(RLe + Rout). '+t('Sai số tuyến tính (%)','Linear error (%)')+' = 100·(1 − G/Av) = 100·Av/(A0·k + Av), G = vo/v+. '+
+ (R.real?'':t('Lý tưởng có sai số 0 %. Hai đường chỉ để tham khảo với A0 hữu hạn.','Ideal error is 0%. Both curves are finite-A0 references.'));
+}
 
 /* ---------- Kết quả ---------- */
 function status(){
@@ -331,41 +374,42 @@ function status(){
  if(R.pos||R.neg)return [R.limI?t('GIỚI HẠN DÒNG RA','OUTPUT CURRENT LIMIT'):t('BÃO HÒA '+(R.pos?'DƯƠNG':'ÂM'),(R.pos?'POSITIVE':'NEGATIVE')+' SATURATION'),'--warn',R.limI?t('Dòng ra đạt Isc nên biên độ bị giới hạn. Hãy tăng RL hoặc giảm độ lợi.','The output current reaches Isc so the swing is limited. Increase RL or reduce the gain.'):t('Ngõ ra chạm điện áp bão hòa (VCC − sụt áp): vòng phản hồi mất tác dụng. Hãy giảm vs, giảm độ lợi hoặc tăng VCC.','The output reaches the saturation voltage (VCC minus the drop): the feedback loop stops working. Reduce vs or the gain, or raise VCC.')];
  if(R.real&&R.Lf<0.9)return [t('NGUỒN BỊ SỤT TẢI','SOURCE LOADED DOWN'),'--warn',t('Zin của op-amp không đủ lớn so với Rs nên tín hiệu bị suy giảm. Hãy tăng Rid hoặc dùng op-amp vào FET.','The op-amp Zin is not large enough compared with Rs so the signal is attenuated. Increase Rid or use a FET-input op-amp.')];
  if(R.real&&R.Aloop<100)return [t('ĐỘ LỢI VÒNG THẤP','LOW LOOP GAIN'),'--warn',t('A0·k·β nhỏ nên độ lợi thực lệch nhiều so với 1 + Rf/R1. Hãy giảm độ lợi vòng kín, tăng A0 hoặc tăng RL.','A0·k·β is small so the real gain differs a lot from 1 + Rf/R1. Reduce the closed-loop gain, raise A0 or raise RL.')];
- return [R.buf?t('MẠCH BÁM ĐIỆN ÁP','VOLTAGE FOLLOWER'):t('KHUẾCH ĐẠI KHÔNG ĐẢO TUYẾN TÍNH','LINEAR NON-INVERTING GAIN'),'--ok',R.buf?t('vo bám theo vs (Av = 1) nhưng Zin rất lớn và Zout rất nhỏ: mạch đệm lý tưởng.','vo follows vs (Av = 1) but Zin is very large and Zout very small: an ideal buffer.'):t('Phản hồi âm giữ v− bằng v+; độ lợi 1 + Rf/R1 ≥ 1, vo cùng pha với vs và nguồn gần như không bị tải.','Negative feedback keeps v− equal to v+; the gain 1 + Rf/R1 ≥ 1, vo is in phase with vs and the source is hardly loaded.')];}
+ return [R.buf?t('MẠCH BÁM ĐIỆN ÁP','VOLTAGE FOLLOWER'):t('KHUẾCH ĐẠI KHÔNG ĐẢO TUYẾN TÍNH','LINEAR NON-INVERTING GAIN'),'--ok',R.buf?t('Hồi tiếp trực tiếp. Av lý tưởng = 1. Xem G và vo/vs trong bảng.','Direct feedback. Ideal Av = 1. See G and vo/vs in the table.'):t('Phản hồi âm giữ v− bằng v+; độ lợi 1 + Rf/R1 ≥ 1, vo cùng pha với vs và nguồn gần như không bị tải.','Negative feedback keeps v− equal to v+; the gain 1 + Rf/R1 ≥ 1, vo is in phase with vs and the source is hardly loaded.')];}
 function render(){
  const [st,c,m]=status();$('state').textContent=st;$('state').style.color=`var(${c})`;$('msg').textContent=m;
  const dB=v=>sig(20*Math.log10(Math.abs(v)||1e-9),3)+' dB',inf=v=>isFinite(v)?sig(v,3):'∞',
- rows=[[t('Độ lợi','Gain')],[t('Độ lợi lý tưởng','Ideal gain'),R.buf?'1':'1 + Rf/R1 = '+sig(R.Af,4)+' ('+dB(R.Af)+')'],[t('Độ lợi thực vo/v+','Real gain vo/v+'),sig(R.G,4)],[t('Độ lợi từ nguồn vo/vs','Gain from source vo/vs'),sig(R.G*R.Lf,4)],[t('Sai số độ lợi','Gain error'),sig(R.err,3)+' %'],[t('Hệ số phản hồi β','Feedback factor β'),sig(R.beta,3)],[t('Độ lợi vòng A0·k·β','Loop gain A0·k·β'),inf(R.Aloop)],
+ rows=[[t('Độ lợi','Gain')],[t('Độ lợi lý tưởng','Ideal gain'),R.buf?'1':'1 + Rf/R1 = '+sig(R.Af,4)+' ('+dB(R.Af)+')'],[t('G tuyến tính vo/v+','Linear G vo/v+'),sig(R.G,8)],[t('Độ lợi từ nguồn vo/vs','Gain from source vo/vs'),sig(R.G*R.Lf,8)],[t('Sai số độ lợi','Gain error'),sig(R.err,3)+' %'],[t('Hệ số phản hồi β','Feedback factor β'),sig(R.beta,3)],[t('Độ lợi vòng A0·k·β','Loop gain A0·k·β'),inf(R.Aloop)],
   [t('Trở kháng','Impedance')],[t('Trở kháng vào Zin = Rid(1 + A0β)','Input impedance Zin = Rid(1 + A0β)'),engI(R.Zin,'Ω')],[t('Tín hiệu còn lại sau Rs','Signal left after Rs'),sig(100*R.Lf,5)+' %'],[t('Trở kháng ra Zout','Output impedance Zout'),eng(R.Zout,'Ω')],
   [t('Giới hạn ngõ ra','Output limits')],['Vsat = VCC − '+t('sụt áp','drop'),eng(R.Vsat,'V')],[t('Giới hạn do Isc','Isc limit'),eng(P.Isc*R.RLe,'V')],['Vlim',eng(R.Vlim,'V')],[t('vs đỉnh tối đa (Vdc = 0)','Max vs peak (Vdc = 0)'),eng(R.vsmax,'V')],
   [t('Đo trên dao động ký','Oscilloscope readings')],[t('Vs đỉnh-đỉnh','Vs peak-to-peak'),eng(R.vipp,'V')],[t('Vo đỉnh-đỉnh','Vo peak-to-peak'),eng(R.vopp,'V')],[t('Av đo được','Measured Av'),sig(R.Am,4)],['vd = v+ − v− '+t('đỉnh','peak'),eng(R.vdpk,'V')],[t('Dòng lấy từ nguồn (đỉnh)','Current from source (peak)'),eng(R.iin,'A')],[t('Công suất trên tải','Load power'),eng(R.Po,'W')],[t('Độ méo hài THD','THD'),sig(R.thd,3)+' %']];
  const g=[];rows.forEach(r=>r.length<2?g.push([r[0]]):g[g.length-1].push(r));
  $('res').innerHTML=g.map(([h,...r])=>`<table><tr><th colspan="2" class="grp">${h}</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</table>`).join('');
- $('scopeInfo').innerHTML=[['Av',sig(R.G*R.Lf,4)],['Vo(p-p)',eng(R.vopp,'V')],['vd pk',eng(R.vdpk,'V')],[t('Lệch pha','Phase'),'0°'],['THD',sig(R.thd,3)+'%']].map(q=>`<span class="chip">${q[0]} <b>${q[1]}</b></span>`).join('');
+ $('scopeInfo').innerHTML=[['Av',sig(R.G*R.Lf,8)],['Vo(p-p)',eng(R.vopp,'V')],['vd pk',eng(R.vdpk,'V')],[t('Lệch pha','Phase'),'0°'],['THD',sig(R.thd,3)+'%']].map(q=>`<span class="chip">${q[0]} <b>${q[1]}</b></span>`).join('');
  const row=(n,x,y)=>`<tr><td>${n}</td><td class="n">${x}</td><td class="n">${y}</td></tr>`,rt=P.RL/(P.RL+P.Rs),vd=2*P.Vs*rt,Pd=(P.Vs*rt)**2/(2*P.RL);
  $('cmp').innerHTML=`<table><tr><th></th><th>${t('Nối thẳng nguồn vào tải RL','Source straight to RL')}</th><th>${t('Qua mạch op-amp','Through the op-amp')}</th></tr>`
   +row(t('Điện áp trên tải (đỉnh-đỉnh)','Voltage on load (peak-to-peak)'),eng(vd,'V'),eng(R.vopp,'V'))+row(t('Hệ số truyền vo/vs','Transfer vo/vs'),sig(rt,3),sig(R.G*R.Lf,3))
   +row(t('Dòng lấy từ nguồn (đỉnh)','Current from source (peak)'),eng(P.Vs/(P.Rs+P.RL),'A'),eng(R.iin,'A'))+row(t('Công suất trên tải','Load power'),eng(Pd,'W'),eng(R.Po,'W'))+'</table>'
   +`<div style="font-size:12px;color:var(--mut)">${t('Khi nối thẳng, Rs và RL tạo bộ chia áp nên tải càng nặng thì tín hiệu càng mất. Mạch op-amp lấy dòng rất nhỏ từ nguồn nhưng cấp đủ dòng cho tải (tối đa Isc).','Connected directly, Rs and RL form a divider, so the heavier the load, the more signal is lost. The op-amp circuit draws a tiny current from the source yet supplies the load (up to Isc).')}</div>`;
  const ia=P.Rf/(P.R1+P.Rs);
- $('cmp2').innerHTML=`<table><tr><th></th><th>${t('Không đảo','Non-inverting')}</th><th>${t('Đảo (cùng R1, Rf)','Inverting (same R1, Rf)')}</th></tr>`
-  +row(t('Độ lợi','Gain'),R.buf?'1':'+'+sig(R.Af,4),'−'+sig(ia,4))+row(t('Pha vo so với vs','Phase of vo versus vs'),'0°','180°')+row(t('Trở kháng vào','Input impedance'),engI(R.Zin,'Ω'),eng(P.R1,'Ω'))
+ $('cmp2').innerHTML=`<table><tr><th></th><th>${R.buf?t('Mạch đệm','Buffer'):t('Không đảo','Non-inverting')}</th><th>${t('Đảo (cùng R1, Rf)','Inverting (same R1, Rf)')}</th></tr>`
+  +row(t('Độ lợi lý tưởng','Ideal gain'),R.buf?'1':'+'+sig(R.Af,4),'−'+sig(ia,4))+row(t('Pha vo so với vs','Phase of vo versus vs'),'0°','180°')+row(t('Trở kháng vào','Input impedance'),engI(R.Zin,'Ω'),eng(P.R1,'Ω'))
   +row(t('Độ lợi nhỏ nhất','Minimum gain'),t('1 (không thể nhỏ hơn)','1 (cannot be lower)'),t('có thể nhỏ hơn 1','can be below 1'))+row(t('Đất ảo ở đầu vào','Virtual ground at the input'),t('không (v− = v+ = vs)','no (v− = v+ = vs)'),t('có (v− ≈ 0)','yes (v− ≈ 0)'))+'</table>';
- $('formula').textContent=`Phản hồi âm ⇒ v− ≈ v+ ;   v− = β·vo,  β = R1/(R1 + Rf) = ${sig(R.beta,4)}
-Lý tưởng:  vo = (1 + Rf/R1)·v+ = ${sig(R.Af,4)}·v+     (mạch bám: β = 1 ⇒ Av = 1)
-Tải của ngõ ra: RLe = RL ∥ (R1 + Rf) = ${eng(R.RLe,'Ω')};  k = RLe/(RLe + Rout) = ${sig(R.k,4)}
-Thực:  vo = A0·k·(v+ − β·vo)  ⇒  G = A0·k/(1 + A0·k·β) = ${sig(R.G,4)}
-Sai số = 1/(1 + A0·k·β) = ${sig(R.err,3)} %      Độ lợi vòng A0·k·β = ${inf(R.Aloop)}
-Zin = Rid·(1 + A0·β) = ${engI(R.Zin,'Ω')}      Zout ≈ Rout/(1 + A0·β) = ${eng(R.Zout,'Ω')}
-v+ = vs·Zin/(Zin + Rs) = ${sig(R.Lf,6)}·vs      vo/vs = ${sig(R.G*R.Lf,4)}
-Vsat = VCC − ${eng(P.Vdrop,'V')} = ${eng(R.Vsat,'V')};   Vlim = min(Vsat, Isc·RLe) = ${eng(R.Vlim,'V')}
+ const network=R.buf?t('Mạch đệm hồi tiếp trực tiếp','Direct-feedback buffer')+'\nv− = vo, β = 1, Av '+t('lý tưởng','ideal')+' = 1\nRLe = RL = '+eng(R.RLe,'Ω'):
+  'v− = β·vo, β = R1/(R1 + Rf) = '+sig(R.beta,6)+'\nAv '+t('lý tưởng','ideal')+' = 1 + Rf/R1 = '+sig(R.Af,6)+'\nRLe = RL ∥ (R1 + Rf) = '+eng(R.RLe,'Ω',5);
+ $('formula').textContent=`${network}
+${R.real?'k = RLe/(RLe + Rout) = '+sig(R.k,7)+'\nG = A0·k/(1 + A0·k·β) = '+sig(R.G,8):'A0 = ∞, k = 1, G = Av = '+sig(R.Af,6)}
+${t('Sai số','Error')} = ${sig(R.err,4)} %   ${t('Độ lợi vòng','Loop gain')} = ${inf(R.Aloop)}
+Zin ≈ Rid·(1 + A0·β) = ${engI(R.Zin,'Ω')}   Zout ≈ Rout/(1 + A0·β) = ${eng(R.Zout,'Ω')}
+${t('Trong miền tuyến tính','In linear operation')} · v+ = ${sig(R.Lf,7)}·vs, vo = G·v+, vo/vs = ${sig(R.G*R.Lf,8)}
+Vsat = VCC − ${eng(P.Vdrop,'V')} = ${eng(R.Vsat,'V')}
+Vlim = min(Vsat, Isc·RLe) = ${eng(R.Vlim,'V')}
 ${t('(Bỏ qua băng thông hữu hạn, Vos, dòng phân cực và nhiễu: xem các bài OP_AMP 05 và 06.)','(Finite bandwidth, Vos, bias currents and noise are neglected: see lessons OP_AMP 05 and 06.)')}`;}
 function update(){R=compute(model==='real');drawSchem();render();drawScope();drawXfer();drawLd();drawErr();}
 
 /* ---------- Bảng số liệu nghiên cứu ---------- */
 const head=()=>[t('Mô hình','Model'),t('Cấu hình','Configuration'),'VCC (V)','A0','Rout (Ω)','Rid (MΩ)','Isc (mA)','R1 (kΩ)','Rf (kΩ)','RL (kΩ)','Rs (kΩ)','vs (V)','Vdc (V)','f (Hz)',t('Av lý tưởng','Ideal Av'),t('Av thực','Real Av'),t('Sai số (%)','Error (%)'),'Zin (Ω)','Zout (Ω)','Vo p-p (V)','vd pk (µV)','Vlim (V)','THD (%)'];
 function drawLog(){$('logWrap').innerHTML=logs.length?`<table><tr>${head().map(h=>`<th>${h}</th>`).join('')}</tr>${logs.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`:t('Chưa có số liệu.','No data yet.');}
-$('rec').onclick=()=>{logs.push([model==='real'?t('thực','real'):t('lý tưởng','ideal'),cfg==='buf'?t('mạch bám','follower'):t('không đảo','non-inverting'),P.Vcc,sig(P.A0),sig(P.Rout),sig(P.Rid/1e6),sig(P.Isc*1e3),sig(P.R1/1e3),sig(P.Rf/1e3),sig(P.RL/1e3),sig(P.Rs/1e3),sig(P.Vs),sig(P.Vdc),sig(P.f),sig(R.Af),sig(R.G),sig(R.err),isFinite(R.Zin)?sig(R.Zin):'∞',sig(R.Zout),sig(R.vopp),sig(R.vdpk*1e6),sig(R.Vlim),sig(R.thd)]);drawLog();};
+$('rec').onclick=()=>{logs.push([model==='real'?t('thực','real'):t('lý tưởng','ideal'),cfg==='buf'?t('mạch bám','follower'):t('không đảo','non-inverting'),P.Vcc,sig(P.A0),sig(P.Rout),sig(P.Rid/1e6),sig(P.Isc*1e3),sig(P.R1/1e3),sig(P.Rf/1e3),sig(P.RL/1e3),sig(P.Rs/1e3),sig(P.Vs),sig(P.Vdc),sig(P.f),sig(R.Af,8),sig(R.G,8),sig(R.err),isFinite(R.Zin)?sig(R.Zin):'∞',sig(R.Zout),sig(R.vopp),sig(R.vdpk*1e6),sig(R.Vlim),sig(R.thd)]);drawLog();};
 $('clr').onclick=()=>{logs=[];drawLog();};
 let dl=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>dl=d);
 $('csv').onclick=async()=>{if(!logs.length)return;
@@ -391,10 +435,10 @@ const EXPS=[
   q:['Zin của mạch không đảo lớn đến mức nào?','How large is the non-inverting input impedance?'],
   a:['Zin = Rid(1 + A0·β): phản hồi âm còn nhân Rid lên hàng nghìn lần (hiệu ứng bootstrap), thường vượt hàng GΩ.','Zin = Rid(1 + A0·β): negative feedback multiplies Rid by thousands (a bootstrap effect), often reaching gigaohms.']},
  {t:['4. Sai số do A0 hữu hạn','4. Error from finite A0'],set:{A0:300,R1:1e3,Rf:99e3,Vs:0.02},cfg:'amp',src:'vo',
-  goal:['Thấy độ lợi thực nhỏ hơn 1 + Rf/R1 khi A0·β nhỏ.','See the real gain fall below 1 + Rf/R1 when A0·β is small.'],
+  goal:['Thấy độ lợi thực nhỏ hơn 1 + Rf/R1 khi A0·k·β nhỏ.','See the real gain fall below 1 + Rf/R1 when A0·k·β is small.'],
   steps:[['Bấm "Thiết lập" (A0 = 300, Av lý tưởng = 100): sai số lớn.','Xem chấm đỏ trên đồ thị sai số.','Tăng A0 lên 10⁵ hoặc giảm Rf để giảm sai số.'],['Press "Set up" (A0 = 300, ideal Av = 100): the error is large.','Look at the red dot on the error graph.','Raise A0 to 10⁵ or lower Rf to cut the error.']],
-  q:['Khác với mạch đảo, công thức sai số ở đây là gì?','How does the error formula differ from the inverting circuit?'],
-  a:['Sai số = Av/(A0 + Av), Av = 1 + Rf/R1. Mạch bám (Av = 1) có sai số nhỏ nhất, chỉ 1/(A0 + 1).','Error = Av/(A0 + Av), Av = 1 + Rf/R1. The follower (Av = 1) has the smallest error, only 1/(A0 + 1).']},
+  q:['Tải ảnh hưởng thế nào đến sai số độ lợi tuyến tính?','How does loading affect the linear gain error?'],
+  a:['Với G = vo/v+, sai số (%) = 100·(1 − G/Av) = 100·Av/(A0·k + Av). Tải nặng làm giảm k = RLe/(RLe + Rout), nên sai số tăng. Khi thiết lập bài, Av = 1 + Rf/R1 = 100, RL = 10 kΩ, RLe ≈ 9,091 kΩ và k ≈ 0,99182 nên sai số ≈ 25,2 %. Mạch đệm có β = 1, Av = 1 và RLe = RL.','For G = vo/v+, error (%) = 100·(1 − G/Av) = 100·Av/(A0·k + Av). Heavier loading reduces k = RLe/(RLe + Rout), increasing the error. At setup, Av = 1 + Rf/R1 = 100, RL = 10 kΩ, RLe ≈ 9.091 kΩ and k ≈ 0.99182, giving about 25.2% error. A buffer has β = 1, Av = 1 and RLe = RL.']},
  {t:['5. Bão hòa theo nguồn','5. Saturation by the supply'],set:{Vs:2},cfg:'amp',src:'vo',
   goal:['Thấy ngõ ra không vượt quá Vsat.','See the output cannot exceed Vsat.'],
   steps:[['Bấm "Thiết lập" (vs = 2 V, Av = 10): ngõ ra bị cắt.','Đổi CH2 sang vd: khi bão hòa, vd tăng vọt.','Giảm vs hoặc tăng VCC cho đến hết cắt đỉnh.'],['Press "Set up" (vs = 2 V, Av = 10): the output is clipped.','Switch CH2 to vd: in saturation vd jumps up.','Reduce vs or raise VCC until the clipping stops.']],
@@ -437,12 +481,14 @@ function showApps(){const l=lang==='en'?1:0;
  $('apps').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const a=APPS[+b.dataset.i];setup(a.set,a.cfg,a.src);});}
 
 /* ---------- Ngôn ngữ ---------- */
-function applyLang(){document.documentElement.lang=lang;document.title=t('EIW · OP_AMP 02 Khuếch đại không đảo và mạch đệm','EIW · OP_AMP 02 Non-inverting amplifier and voltage follower');
+function applyLang(){
+ const opened=$('expBody').querySelector('details')?.open;
+ $('schem').setAttribute('aria-label',t('Mạch không đảo hoặc mạch đệm','Non-inverting amplifier or buffer'));document.documentElement.lang=lang;document.title=t('EIW · OP_AMP 02 Khuếch đại không đảo và mạch đệm','EIW · OP_AMP 02 Non-inverting amplifier and voltage follower');
  document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.vi===undefined)e.dataset.vi=e.innerHTML;e.innerHTML=lang==='en'?e.dataset.en:e.dataset.vi;});
  document.querySelectorAll('.ctl').forEach(e=>{e.querySelector('label').textContent=nm(D[e.dataset.k]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
- $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();drawLog();showExp(exp);showApps();runLabel();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang);}catch(e){}applyLang();update();});
+ $('guideBody').innerHTML=$(lang==='en'?'guideEn':'guideVi').innerHTML;closePop();fillDiv();drawLog();showExp(exp);if(opened)$('expBody').querySelector('details').open=true;showApps();runLabel();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);applyLang();update();});
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close();};
 $('showV').onchange=drawSchem;$('model').onchange=e=>{model=e.target.value;closePop();update();};$('cfg').onchange=e=>{cfg=e.target.value;closePop();update();};$('src').onchange=drawScope;$('overlay').onchange=drawScope;
 $('reset').onclick=()=>{P={...DEF};model='real';cfg='amp';$('model').value='real';$('cfg').value='amp';$('src').value='vo';$('overlay').checked=false;$('vd1').value=$('vd2').value='0';closePop();sync();update();};

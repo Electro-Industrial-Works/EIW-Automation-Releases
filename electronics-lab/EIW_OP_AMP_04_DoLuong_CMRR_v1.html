@@ -272,7 +272,7 @@ td.n{color:var(--acc);padding-left:.4em;white-space:normal}
 }
 @media(max-width:959px){
  #scenario,#schemaPanel,#wavePanel,#controls,#results{grid-area:auto}
- #scenario{grid-row:1}#schemaPanel{grid-row:2}#wavePanel{grid-row:3}#controls{grid-row:4}#results{grid-row:5}
+ #scenario{grid-row:1}#schemaPanel{grid-row:2}#controls{grid-row:3}#results{grid-row:4}#wavePanel{grid-row:5}
  #memory{grid-template-columns:1fr;gap:8px}
 }
 @media(max-width:650px){.apps{grid-template-columns:minmax(0,1fr)}#schemaPanel h2 .tools{flex-basis:100%}#wavePanel h2 .tools{flex-basis:100%}}
@@ -341,7 +341,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <div id="schemWrap"><svg id="schem" viewBox="0 0 740 358" role="group" aria-labelledby="schemTitle"></svg><div id="pop"></div></div>
 <div id="live"></div><div class="hint" data-en="Click an underlined value to edit. Green labels identify signal nodes.">Bấm trị số gạch chân để chỉnh. Nhãn xanh lục đánh dấu điểm đo.</div></section>
 <section id="controls"><h2><b>2</b><span data-en="Parameters">Thông số</span><span class="tools"><button id="back" data-en="Restore circuit">Đặt lại mạch</button></span></h2><div id="params"></div></section>
-<section id="results"><h2><b>3</b><span data-en="Measurements">Kết quả đo</span><span class="tools" id="model"></span></h2><div id="res"></div><div id="msg"></div></section>
+<section id="results" tabindex="0" aria-labelledby="resultsTitle"><h2 id="resultsTitle"><b>3</b><span data-en="Measurements">Kết quả đo</span><span class="tools" id="model"></span></h2><div id="res"></div><div id="msg"></div></section>
 <section id="wavePanel"><h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span><span class="tools"><label>CH1 <select id="src1"></select></label><label>CH2 <select id="src2"></select></label>
 <label><input type="checkbox" id="overlay"><span data-en="Overlay">Chồng kênh</span></label></span></h2>
 <div class="runbar"><button class="pri" id="run"></button>
@@ -417,7 +417,23 @@ function ctx(c){
 }
 const ID='04';
 let lang='vi',P={},L,A,m=0,logs=[],sel=0,elapsed=0,hover=null,last=null,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{lang=localStorage.getItem('eiw-lang')==='en'?'en':'vi'}catch{}
+function pageLanguage() {
+  if (location.hash === '#vi' || location.hash === '#en') return location.hash.slice(1);
+  try { return localStorage.getItem('eiw-lang') === 'en' ? 'en' : 'vi'; }
+  catch { return 'vi'; }
+}
+function rememberLanguage(value) {
+  try { localStorage.setItem('eiw-lang', value); } catch {}
+  if (!location.hash || location.hash === '#vi' || location.hash === '#en') {
+    try { history.replaceState(history.state, '', '#' + value); }
+    catch { location.hash = value; }
+  }
+}
+window.addEventListener('hashchange', () => {
+  const next = pageLanguage();
+  if (next !== lang) { lang = next; refresh(); }
+});
+lang = pageLanguage();
 const t=(vi,en)=>lang==='vi'?vi:en,B=s=>String(s).split('|')[lang==='vi'?0:1]??String(s).split('|')[0];
 const d=(k,name,unit,min,max,step,value)=>def(k,B(name),unit,min,max,step,value);
 const sin=u=>Math.sin(TAU*u),cos=u=>Math.cos(TAU*u),sq=u=>u%1<.5?1:-1,tri=u=>1-4*Math.abs(u%1-.5);
@@ -528,7 +544,7 @@ function refresh(reset=false){
  $('title').textContent='OP_AMP '+ID+' · '+B(title);document.title='EIW · '+$('title').textContent;
  options('cfg',modes.map(B),m);$('cfg').hidden=modes.length===1;
  $('params').replaceChildren(...L.params.map(control));
- renderText();example(sel);logRender();paint(reset)
+ const opened=$('answerBox').open;renderText();example(sel);if(opened&&!reset)$('answerBox').open=true;logRender();paint(reset)
 }
 const scales=[0,.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000];
 function paint(reset=false){
@@ -633,7 +649,7 @@ $('showV').onchange=()=>paint();
 $('back').onclick=()=>setup(m);
 $('reset').onclick=()=>{sel=0;$('showV').checked=true;$('zoom').checked=$('overlay').checked=false;$('mode').value='cursor';$('speed').value='4';$('math').open=true;setup(0)};
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang)}catch{}refresh()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;rememberLanguage(lang);refresh()});
 new ResizeObserver(draw).observe($('scope'));new ResizeObserver(plot).observe($('bode'));
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',plot);
 setup(0);requestAnimationFrame(tick);
