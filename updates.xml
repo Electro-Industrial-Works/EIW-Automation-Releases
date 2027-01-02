@@ -2,12 +2,88 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2027-01-02T15:00:07+07:00</updated>
+  <updated>2027-01-02T16:36:58+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="en">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
+    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
+    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_01_Da_hai_tu_dao_dong_dung_BJT.html</id>
+    <title>EIW · Pulse_01 · Đa hài tự dao động dùng hai BJT</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_01_Da_hai_tu_dao_dong_dung_BJT.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_13_CamBien_LM358.html</id>
+    <title>OP-AMP-13 · Đọc tín hiệu cảm biến một chiều | EIW Electronics Lab</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_13_CamBien_LM358.html" rel="alternate" />
+    <summary>LM358P · Mô phỏng khuếch đại điện áp nhỏ, sai số điểm 0 và bão hòa.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_12_NguonDong_VI_v1.html</id>
+    <title>EIW · OP_AMP 12 · Nguồn dòng và chuyển đổi điện áp – dòng điện</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_12_NguonDong_VI_v1.html" rel="alternate" />
+    <summary>Mô phỏng nguồn dòng 5 mA và mạch chuyển điện áp thành dòng điện bằng op-amp. Thay đổi điện trở tải để quan sát giới hạn giữ dòng và hiện tượng xén.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_11_ChinhLuuChinhXac_v1.html</id>
+    <title>EIW · OP_AMP 11 · Chỉnh lưu chính xác</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_11_ChinhLuuChinhXac_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_10_TaoDaoDong_v1.html</id>
+    <title>EIW · OP_AMP 10 · Bộ tạo dao động cầu Wien và đa hài</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_10_TaoDaoDong_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_09_LocTichCuc_v1.html</id>
+    <title>EIW · OP_AMP 09 · Bộ lọc tích cực Sallen-Key</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_09_LocTichCuc_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_08_SoSanh_Schmitt_v1.html</id>
+    <title>EIW · OP_AMP 08 · Bộ so sánh và Schmitt trigger</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_08_SoSanh_Schmitt_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_07_TichPhan_ViPhan_v1.html</id>
+    <title>EIW · OP_AMP 07 · Bộ tích phân và bộ vi phân</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_07_TichPhan_ViPhan_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_06_GBW_SlewRate_v1.html</id>
+    <title>EIW · OP_AMP 06 · Đáp ứng tần số, GBW và tốc độ quay (slew rate)</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_06_GBW_SlewRate_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_05_SaiSoMotChieu_v1.html</id>
+    <title>EIW · OP_AMP 05 · Sai số một chiều của op-amp thực</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_05_SaiSoMotChieu_v1.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2027-01-02T16:36:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html</id>
     <title>POWER-17 · Nguồn chuẩn điều chỉnh kiểu song song | EIW Electronics Lab</title>
@@ -118,82 +194,5 @@
     <title>EIW · OSC_03 · Dao động LC · Colpitts và Hartley</title>
     <updated>2027-01-02T13:10:26+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_03_DaoDongLC_Colpitts_Hartley_v1.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html</id>
-    <title>EIW · OSC_02 Dao động RC: dịch pha và cầu Wien</title>
-    <updated>2027-01-02T13:10:26+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_01_DieuKienDaoDong_Barkhausen_v1.html</id>
-    <title>EIW · OSC_01 Điều kiện dao động Barkhausen</title>
-    <updated>2027-01-02T13:10:26+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_01_DieuKienDaoDong_Barkhausen_v1.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/</id>
-    <title>EIW ET38 - Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</title>
-    <updated>2027-01-02T12:07:17+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/" rel="alternate" />
-    <summary>Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
-    <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2027-01-01T17:02:37+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
-    <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_04_DoLuong_CMRR_v1.html</id>
-    <title>EIW · OP_AMP 04 · Khuếch đại đo lường và CMRR</title>
-    <updated>2027-01-01T17:02:37+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_04_DoLuong_CMRR_v1.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_03_MachCongVaTru_v1.html</id>
-    <title>EIW · OP_AMP 03 · Mạch cộng và mạch trừ</title>
-    <updated>2027-01-01T17:02:37+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_03_MachCongVaTru_v1.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_02_KhuechDaiKhongDao_v1.html</id>
-    <title>EIW · OP_AMP 02 Khuếch đại không đảo và mạch đệm</title>
-    <updated>2027-01-01T17:02:37+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_02_KhuechDaiKhongDao_v1.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_01_KhuechDaiDao_v1.html</id>
-    <title>EIW · OP_AMP 01 Khuếch đại đảo và đất ảo</title>
-    <updated>2027-01-01T17:02:37+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_01_KhuechDaiDao_v1.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
-    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
-    <updated>2027-01-01T17:02:37+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
-    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_20_ROM_AT28C64B.html</id>
-    <title>DIGITAL-20 · Giải mã LED 7 đoạn bằng bảng tra ROM | EIW Electronics Lab</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_20_ROM_AT28C64B.html" rel="alternate" />
-    <summary>AT28C64B · Đọc bảng mã HEX từ EEPROM đã nạp, qua bộ đệm đến từng đoạn LED.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_19_SRAM_AS6C62256.html</id>
-    <title>DIGITAL-19 · Ghi và đọc bộ nhớ SRAM 32K × 8 | EIW Electronics Lab</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_19_SRAM_AS6C62256.html" rel="alternate" />
-    <summary>AS6C62256-55PCN · Đặt địa chỉ, phát một xung ghi và phân biệt bus thả nổi với dữ liệu 00.</summary>
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html</id>
-    <title>EIW · Đếm sản phẩm 00–99 bằng hai LED 7 đoạn</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html" rel="alternate" />
   </entry>
 </feed>
