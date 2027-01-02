@@ -3,7 +3,7 @@
    QUAN TRỌNG: ID công cụ (ETxx) được gán tự động theo thứ tự add().
    Tệp này phải được nạp SAU mechanics.js để không làm lệch ID ET01-ET20 hiện có. */
 (() => {
-const {add,pos,num,select,check,result,positiveSeries,local}=EIW;
+const {add,pos,num,select,check,result,positiveSeries,fitsComputed,local}=EIW;
 const phase=()=>select('ph','Nguồn AC|AC supply',3,{1:'1 pha|Single phase',3:'3 pha cân bằng|Balanced three-phase'});
 const k=ph=>ph==='3'?Math.sqrt(3):1;
 const tan=pf=>Math.sqrt(Math.max(0,1-pf*pf))/pf;
@@ -21,8 +21,8 @@ add(0,'Bù công suất phản kháng|Power factor correction','Tính dung lư�
     const q=p*(tan(pf1)-tan(pf2)), a=k(ph)*u;
     const i1=1000*p/(a*pf1), i2=1000*p/(a*pf2);
     const rows=[['Dung lượng bù cần thiết Q꜀|Required correction Q꜀',q,'kVAr']];
-    const step=positiveSeries(q,[2.5,5,7.5,10,12.5,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500,600]);
-    const bank=step<=p*tan(pf1)?step:null;
+    const step=positiveSeries(q,[2.5,5,7.5,10,12.5,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500,600],fitsComputed);
+    const bank=step!==undefined && fitsComputed(step,p*tan(pf1))?step:null;
     if(bank) rows.push(['Cấp tụ bù tham khảo (làm tròn lên)|Reference bank size (rounded up)',bank,'kVAr']);
     rows.push(['Công suất biểu kiến trước bù|Apparent power before',p/pf1,'kVA'],['Công suất biểu kiến mục tiêu|Target apparent power',p/pf2,'kVA'],
       ['Dòng dây trước bù|Line current before',i1,'A'],['Dòng dây tại cos φ mục tiêu|Line current at target PF',i2,'A'],['Dòng giảm tại mục tiêu|Current reduction at target',100*(1-i2/i1),'%']);

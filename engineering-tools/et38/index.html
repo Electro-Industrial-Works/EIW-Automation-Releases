@@ -193,7 +193,10 @@ var TY={INT:{b:16,base:10,min:-32768,max:32767},UINT:{b:16,base:10,min:0,max:655
 function parseI(s,base){
   s=String(s).trim().replace(/[_\s]/g,'');var neg=false;
   if(s.charAt(0)==='-'){neg=true;s=s.slice(1)}else if(s.charAt(0)==='+')s=s.slice(1);
-  var m;if(m=/^(0x|16#)(.*)$/i.exec(s)){base=16;s=m[2]}else if(m=/^(2#|0b)(.*)$/i.exec(s)){base=2;s=m[2]}else if(m=/^10#(.*)$/i.exec(s)){base=10;s=m[1]}
+  // In WORD/DWORD, 0B is a pair of hex digits. Only 2# switches them to binary.
+  if(/^(0x|16#)/i.test(s)){base=16;s=s.replace(/^(0x|16#)/i,'')}
+  else if(/^2#/.test(s)||(base!==16&&/^0b/i.test(s))){base=2;s=s.slice(2)}
+  else if(/^10#/.test(s)){base=10;s=s.slice(3)}
   var re=base===16?/^[0-9a-f]+$/i:(base===2?/^[01]+$/:/^[0-9]+$/);
   if(!re.test(s))return NaN;var n=parseInt(s,base);return neg?-n:n}
 function hexp(n,d){var s=(n>>>0).toString(16).toUpperCase();while(s.length<d)s='0'+s;return s}

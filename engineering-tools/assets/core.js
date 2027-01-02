@@ -53,6 +53,9 @@ globalThis.EIW = (() => {
   }
   const result=(rows,warning='',extra={})=>({rows,warning,...extra});
   const signed=(id,label,unit,v)=>num(id,label,unit,v,-1e12);
-  const positiveSeries = (target,series) => series.find(v=>v>=target);
-  return {catalog,groups,local,num,pos,select,choices,shown,defaults,add,check,parse,run,result,signed,positiveSeries};
+  // Only use this tolerance for computed positive targets, never for an entered cable limit.
+  const fitsComputed = (target,limit) => target<=limit || target-limit<=4*Number.EPSILON*limit;
+  const positiveSeries = (target,series,fits=(value,limit)=>value<=limit) =>
+    series.find(limit=>fits(target,limit));
+  return {catalog,groups,local,num,pos,select,choices,shown,defaults,add,check,parse,run,result,signed,positiveSeries,fitsComputed};
 })();

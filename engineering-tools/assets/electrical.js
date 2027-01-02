@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-const {add,pos,num,select,check,result,positiveSeries}=EIW;
+const {add,pos,num,select,check,result,positiveSeries,fitsComputed}=EIW;
 const phase=()=>select('ph','Nguồn AC|AC supply',3,{1:'1 pha|Single phase',3:'3 pha cân bằng|Balanced three-phase'});
 const k=ph=>ph==='3'?Math.sqrt(3):1;
 const volt='Điện áp nguồn U|Supply voltage U', current='Dòng dây I|Line current I', power='Công suất tác dụng P|Active power P', factor='Hệ số công suất cos φ|Power factor cos φ';
@@ -75,8 +75,8 @@ add(0,'CB, contactor và relay nhiệt|Breaker, contactor & overload','Ước t�
   'Động cơ 12 A, hệ số 1,25 và 1,1, cáp 25 A cho mốc CB 15 A → 16 A, AC-3 13,2 A → 18 A và relay chứa 12 A.|For 12 A, factors 1.25 and 1.1 and cable rating 25 A, CB target 15 A → 16 A, AC-3 13.2 A → 18 A. Overload range includes 12 A.',
   'Không dùng để quyết định lắp đặt. Xác minh điện áp, công suất AC-3, dòng và thời gian khởi động, đặc tuyến, khả năng cắt, cấp tác động relay và bảng phối hợp của hãng.|Do not install on this basis. Verify voltage, AC-3 motor power, starting current and duration, trip curve, breaking capacity, overload class and manufacturer coordination tables.',
   ({i,iz,kb,kc})=>{
-    const b=positiveSeries(i*kb,[1,2,4,6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,320,400,500,630]);
-    const c=positiveSeries(i*kc,[6,9,12,18,25,32,38,40,50,65,80,95,115,150,185,225,265,330,400,500,630]);
+    const b=positiveSeries(i*kb,[1,2,4,6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,320,400,500,630],fitsComputed);
+    const c=positiveSeries(i*kc,[6,9,12,18,25,32,38,40,50,65,80,95,115,150,185,225,265,330,400,500,630],fitsComputed);
     const rows=[['Dòng dự tính cho CB|Breaker target',i*kb,'A'],['Dòng dự tính cho AC-3|AC-3 target',i*kc,'A']];
     if(b&&b<=iz) rows.push(['Cấp CB tham khảo|Reference breaker rating',b,'A']);
     if(c) rows.push(['Contactor AC-3 tham khảo|Reference AC-3 rating',c,'A']);
