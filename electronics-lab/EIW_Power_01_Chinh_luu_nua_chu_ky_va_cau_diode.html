@@ -160,7 +160,27 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  }
 }
 @media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+<noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
 </head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · POWER-01</b>
+<h2>Chỉnh lưu nửa chu kỳ và cầu diode</h2>
+<p>Một diode chỉ dẫn trong một bán kỳ. Cầu diode dùng cả hai bán kỳ, tăng nhịp xung từ 50 lên 100 Hz. Với tải thuần trở không tụ, điện áp ngược đỉnh (PIV) của diode chỉnh lưu nửa chu kỳ bằng đỉnh nguồn.</p>
+<strong>9 V RMS · PIV = 9√2 ≈ 12.73 V · Vout(pk) ≈ 12.03 V · VDC ≈ 3.71 V</strong>
+<section lang="en"><h2>Half-wave and bridge rectifiers</h2>
+<p>One diode passes only one half-cycle. A bridge uses both, doubling the pulse rate from 50 to 100 Hz. With a resistive load and no capacitor, the half-wave diode sees the full input peak in reverse.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+
 
 
 <div class="eiw-line"><span class="logo">EIW</span><span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
@@ -184,7 +204,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
 <div id="res" aria-live="polite"></div><div id="msg"></div></section>
 <section id="display"><h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span><span class="tools"><label><input type="checkbox" id="overlay"> <span data-en="Overlay channels">Chồng 2 kênh</span></label></span></h2>
-<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback">Minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
+<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback speed">Tốc độ minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
 <canvas tabindex="0" aria-label="Dao động ký / Oscilloscope" id="scope"></canvas><div class="chips" id="scopeInfo"></div>
 </section>
 <section id="analysis"><h2 id="chartTitle"></h2><canvas id="plot"></canvas><div id="caption"></div></section>
@@ -352,7 +372,8 @@ const refs=[['Half-wave rectifier','https://www.electronics-tutorials.ws/diode/d
 const limit='Nguồn thứ cấp cách ly hình sin 50 Hz, tải thuần trở, không có tụ. Mỗi diode dẫn sụt 0,70 V, bỏ qua điện trở nguồn.|Isolated 50 Hz sinusoidal secondary, resistive load and no capacitor. Each conducting diode drops 0.70 V. Source resistance is ignored.';
 const facts=['Vac đo từ A đến B. Trị hiệu dụng cho cùng công suất nhiệt trên điện trở như nguồn DC cùng số vôn. Đỉnh hình sin lớn hơn √2 lần.|Vac is measured from A to B. RMS gives the same heating in a resistor as that DC voltage. Sine peak equals √2 times RMS.',
 'Bán kỳ dương, dòng cầu đi từ A qua D1, RL, D2 về B. Bán kỳ âm, dòng đi từ B qua D3, RL, D4 về A.|On a positive half-cycle current flows from A through D1, RL and D2 to B. On the negative half it flows from B through D3, RL and D4 to A.',
-'Vout luôn cùng cực tính nhưng còn nhấp nhô. Gần điểm qua 0, điện áp chưa đủ làm diode dẫn.|Vout is unipolar but pulsating. Near each zero crossing there is too little voltage to forward bias the diodes.'];
+'Vout luôn cùng cực tính nhưng còn nhấp nhô. Gần điểm qua 0, điện áp chưa đủ làm diode dẫn.|Vout is unipolar but pulsating. Near each zero crossing there is too little voltage to forward bias the diodes.',
+'PIV là điện áp ngược lớn nhất trên một diode. Không có tụ lọc, diode nửa chu kỳ chịu đỉnh nguồn. Trong cầu, một diode đang dẫn làm điện áp ngược trên diode đối diện giảm khoảng 0,7 V so với đỉnh nguồn.|PIV is the peak inverse voltage across one diode. Without a filter capacitor, the half-wave diode sees the full source peak. In a bridge, a conducting diode reduces the reverse voltage on the opposite diode by about 0.7 V.'];
 const lesson=['Chọn Nửa chu kỳ rồi bấm Bán kỳ âm. Chuyển sang Cầu diode và vẫn giữ con trỏ ở 15 ms.|Choose Half-wave and Negative half. Switch to Bridge and keep the cursor at 15 ms.',
 'Nhìn diode xanh và Vout màu lam. So sánh số đỉnh trong 20 ms và chiều dòng qua RL.|Watch the green diodes and cyan Vout. Compare the peaks in 20 ms and current direction in RL.',
 'Một diode chặn bán kỳ âm. Cầu dùng cặp khác để đảo đường đi của dòng, giữ đầu trên RL dương.|One diode blocks the negative half. The bridge uses the other pair to keep the upper end of RL positive.',
@@ -378,7 +399,7 @@ function model(){
  moments:[['Bán kỳ dương|Positive half',.25],['Qua 0|Zero',.5],['Bán kỳ âm|Negative half',.75]],read,wave,unit:'ms',span:20,ch:['Vac','Vout'],both:[-pk,pk],scales:[[-pk,pk],[0,pk]],
  rows:[['Vac RMS',vlt(P.ac)],['Vac '+B('đỉnh|peak'),vlt(pk)],['Vout '+B('đỉnh|peak'),vlt(peak)],['Vout DC',vlt(mean)],['IL '+B('đỉnh|peak'),ma(peak/P.rl)],['Nhịp xung|Pulse rate',dual?'100 Hz':'50 Hz']],
  msg:dual?'Hai đỉnh ra trong 20 ms. Hai diode nối tiếp làm mất tổng cộng 1,40 V khi dẫn.|Two output peaks in 20 ms. Two series diodes drop 1.40 V when on.':'Một đỉnh ra trong 20 ms. Bấm Cầu diode để so sánh tại cùng thời điểm.|One output peak in 20 ms. Select Bridge to compare at the same instant.',
- formula:'Vac(pk) = √2 × '+N(P.ac)+' = '+vlt(pk)+'\nVout(t) = max(0, '+(dual?'abs(Vac(t))':'Vac(t)')+' − '+N(vf)+')\nVout(pk) = '+vlt(peak)+'\nIL(pk) = Vout(pk)/RL = '+ma(peak/P.rl)+'\nVout(DC) = ⟨Vout(t)⟩ = '+vlt(mean),
+ formula:'Vac(pk) = √2 × '+N(P.ac)+' = '+vlt(pk)+'\nVout(t) = max(0, '+(dual?'abs(Vac(t))':'Vac(t)')+' − '+N(vf)+')\nVout(pk) = '+vlt(peak)+'\nIL(pk) = Vout(pk)/RL = '+ma(peak/P.rl)+'\nVout(DC) = ⟨Vout(t)⟩ = '+vlt(mean)+'\nPIV ≈ '+(dual?'Vac(pk) − '+vlt(0.7)+'':'Vac(pk)')+' ≈ '+vlt(pk-(dual ? 0.7 : 0)),
  plot:{title:'Dòng qua tải RL|Load current',x:[0,20],y:[0,peak/P.rl*1100],xl:'t (ms)',yl:'IL (mA)',fns:[x=>wave(x/20)[1]*1e3/P.rl],marks:[[5,peak/P.rl*1e3,B('Đỉnh|Peak')]],cap:'So sánh với Vout cùng trục thời gian. Tăng RL làm dòng giảm. Với nguồn lý tưởng, đỉnh Vout giữ nguyên.|Compare with Vout on the same time base. Higher RL reduces current. The ideal source keeps peak Vout unchanged.'}}
 }
 

@@ -23,7 +23,27 @@
  }
 }
 @media print{#eiw-return{display:none}}
-</style></head><body><script>
+</style><noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
+</head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · POWER-17</b>
+<h2>Giới hạn tải của TL431ACP</h2>
+<p>Dòng qua Rs chia cho tải, cầu chia và cathode. Với nguồn 9 V, Rs = 330 Ω và R1 = R2 = 2,2 kΩ, cần tải khoảng 498,13 Ω trở lên để giữ IK ít nhất 1 mA trong mô hình bỏ qua dòng REF.</p>
+<strong>Vset ≈ 2.495 × (1 + R1/R2) = 4.99 V · RL = 1 kΩ → IK ≈ 6.027 mA</strong>
+<section lang="en"><h2>TL431ACP load limit</h2>
+<p>Current through Rs splits between the load, divider and cathode. With 9 V, Rs = 330 Ω and R1 = R2 = 2.2 kΩ, the model requires about 498.13 Ω or more for at least 1 mA of cathode current, neglecting REF current.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+<script>
 (function run(d){
 'use strict';
 const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
@@ -116,8 +136,24 @@ function plot(z){
   return yt
  });
  for(let i=0;i<=4;i++)s+=tx(i===4?880:84+794*i/4,222,fmt(at(i/4),3)+(i===4?' '+unit:''),'',i===4?'end':'middle');
+ const targetV=2.495*(1+p.r1/2.2),divider=1000*(p.r1+2.2);
+ const imax=(p.vi-targetV)/p.rs-targetV/divider-0.001;
+ const limit=imax>0?targetV/imax:Infinity;
+ const mark=limit>=from && limit<=to;
+ if(mark){
+  const x=84+794*(limit-from)/(to-from);
+  s+='<path id="load-limit" d="M'+x+' 21V199" stroke="#63e3bd" stroke-width="2.5" stroke-dasharray="7 4"/>'+dot(x,yy[1](1),'#63e3bd',5);
+ }
  if(sel!==null){cur=logx?log(sel/from)/log(to/from):(sel-from)/(to-from);cur=clamp(cur,0,1)}
  $('plot').innerHTML=`<div class="scope"><svg id="traces" data-plot viewBox="0 0 900 230">${s}<g id="cursor"></g></svg></div><div class="scopeRead" id="read"></div>`;
+ const caption=document.createElement('div');
+ caption.id='limit-note';
+ caption.style.cssText='font-size:0.9rem;line-height:1.45;padding:6px 10px;border-left:4px solid #159578';
+ caption.textContent=mark
+  ? T('Vạch xanh ngọc · RL tối thiểu ≈ ','Teal line · Minimum RL ≈ ')+fmt(limit,2)+' Ω · IK = 1 mA · '+T('Tải nặng hơn ở bên trái.','Heavier loads lie to the left.')
+  : limit<from ? T('IK ≥ 1 mA trên toàn dải tải.','IK ≥ 1 mA throughout this sweep.')
+  : T('Không đạt IK ≥ 1 mA trong dải tải này.','IK stays below 1 mA throughout this sweep.');
+ $('plot').append(caption);
  function move(u){cur=clamp(u,0,1);let x=84+794*cur,v=func(at(cur));if(id==="PULSE-05"&&!held){let t=at(cur);$("d1").style.opacity=v[1]>1?1:.22;$("sw1").innerHTML=line(65,209,t>=0&&t<p.tw?65:41,239)}$('cursor').innerHTML=`<path d="M${x} 21V199" stroke="#e3edf8" stroke-dasharray="3 3"/>`+dot(x,yy[0](v[0]),'#60cfff',4)+dot(x,yy[1](v[1]),'#ffca69',4);
  $('read').textContent='↳ '+fmt(at(cur),4)+' '+unit+'     ·     '+a+' = '+fmt(v[0],4)+'     ·     '+b+' = '+fmt(v[1],4)}
  $('traces').setAttribute('tabindex','0');$('traces').setAttribute('aria-label',T('Đầu đo, dùng phím mũi tên','Cursor, use arrow keys'));

@@ -160,7 +160,27 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  }
 }
 @media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+<noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
 </head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · POWER-04</b>
+<h2>Nguồn 5 V dùng L7805CV</h2>
+<p>Đáy điện áp vào quyết định khả năng giữ 5 V. Mô hình dùng độ sụt 2 V. Giới hạn tuyệt đối 35 V không phải điện áp vận hành khuyến nghị. Phải xét nhiệt do công suất tiêu tán.</p>
+<strong>Vin(min) = 10.39 V · P ≈ (10.88 − 5) × 0.1 + 10.88 × 0.008 ≈ 0.675 W</strong>
+<section lang="en"><h2>L7805CV 5 V supply</h2>
+<p>The minimum input voltage determines whether the output holds at 5 V. The model assumes 2 V dropout. The 35 V absolute maximum is not a recommended operating point. Check thermal dissipation.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+
 
 
 <div class="eiw-line"><span class="logo">EIW</span><span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
@@ -184,7 +204,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
 <div id="res" aria-live="polite"></div><div id="msg"></div></section>
 <section id="display"><h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span><span class="tools"><label><input type="checkbox" id="overlay"> <span data-en="Overlay channels">Chồng 2 kênh</span></label></span></h2>
-<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback">Minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
+<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback speed">Tốc độ minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
 <canvas tabindex="0" aria-label="Dao động ký / Oscilloscope" id="scope"></canvas><div class="chips" id="scopeInfo"></div>
 </section>
 <section id="analysis"><h2 id="chartTitle"></h2><canvas id="plot"></canvas><div id="caption"></div></section>
@@ -384,7 +404,8 @@ const refs=[['ST · L7805CV · DS0422, Table 10','https://www.st.com/resource/en
 const limit='Nguồn cách ly 9 V RMS, 50 Hz. Mỗi diode sụt 0,70 V. Giả sử sụt áp cần thiết 2 V và dòng tĩnh 8 mA cố định. Tính theo bước 5 µs với CF + Ci. Bỏ qua đáp ứng nhanh của Co, ESR và nhiệt. Mô hình dưới 7 V chỉ là ước tính.|Isolated 9 V RMS, 50 Hz. Each diode drops 0.70 V. Assume 2 V headroom and a constant 8 mA ground current. The 5 µs simulation uses CF + Ci and ignores Co transients, ESR and heating. Below 7 V the result is illustrative.';
 const facts=['Vin đo tại chân 1 so với chân 2. Vout đo tại chân 3. CF dự trữ điện tích. Ci và Co là các tụ nhỏ đặt gần IC.|Vin is pin 1 relative to pin 2. Vout is pin 3. CF stores charge. Ci and Co are local bypass capacitors.',
 'ST L7805CV thuộc nhóm L7805C. Bảng 10 nêu Vout từ 4,75 đến 5,25 V với Vin 7–18 V và tải 5 mA–1 A theo điều kiện thử. Mô hình dùng giá trị danh định 5 V.|ST L7805CV is an L7805C variant. Table 10 specifies 4.75–5.25 V for inputs of 7–18 V and loads of 5 mA–1 A under test conditions. The model uses nominal 5 V.',
-'Điện áp rơi 2 V là giá trị điển hình tại 1 A, 25 °C. Ngưỡng thật thay đổi theo dòng và nhiệt độ. Công suất biến thành nhiệt nên phải xét tản nhiệt khi lắp mạch.|The 2 V dropout is typical at 1 A and 25 °C. Actual headroom varies with current and temperature. Dissipated power heats the regulator.'];
+'Điện áp rơi 2 V là giá trị điển hình tại 1 A, 25 °C. Ngưỡng thật thay đổi theo dòng và nhiệt độ. Công suất biến thành nhiệt nên phải xét tản nhiệt khi lắp mạch.|The 2 V dropout is typical at 1 A and 25 °C. Actual headroom varies with current and temperature. Dissipated power heats the regulator.',
+'35 V là giới hạn đầu vào tuyệt đối của L7805CV. Bảng 10 kiểm tra ổn áp ở 7–18 V với tải 5 mA–1 A. Trước khi chọn tải, hãy tính công suất hao và kiểm tra nhiệt độ mối nối với phương án tản nhiệt thực tế.|35 V is the absolute maximum input for the L7805CV. Table 10 tests regulation at 7–18 V with a 5 mA–1 A load. Check dissipation and junction temperature with the actual cooling arrangement before choosing a load.'];
 const lesson=['Chọn Nguồn ra ổn định, sau đó chọn Tụ lọc quá nhỏ. Hai nút cùng đặt RL = 50 Ω.|Select Stable output and then Capacitor too small. Both set RL to 50 Ω.',
 'Đọc Vin nhỏ nhất ở mục 3. Trên dao động ký, tìm nơi Vin màu vàng đi xuống qua vạch 7 V. Bấm Bắt đầu sụt để đặt con trỏ.|Read minimum Vin. Find where yellow Vin falls through 7 V. Select Dropout onset to position the cursor.',
 'Khi Vin xuống dưới 7 V, mô hình không còn đủ 2 V chênh áp để giữ 5 V. Vout giảm trong vùng đỏ rồi phục hồi khi cầu nạp lại tụ.|Below 7 V the model lacks the 2 V headroom needed for 5 V. Vout falls in the shaded region and recovers on recharge.',

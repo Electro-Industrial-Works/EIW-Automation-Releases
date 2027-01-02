@@ -160,7 +160,27 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  }
 }
 @media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+<noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
 </head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · POWER-06</b>
+<h2>Buck hạ áp</h2>
+<p>Khi khóa đóng, dòng cuộn cảm tăng. Khi khóa mở, dòng tiếp tục qua diode. Ví dụ lý tưởng ở chế độ dòng liên tục, tần số 50 kHz và L = 220 µH.</p>
+<strong>Vout = D × Vin = 0.5 × 12 V = 6 V · ΔIL ≈ (Vin − Vout) × D/(fL) ≈ 273 mA</strong>
+<section lang="en"><h2>Buck converter</h2>
+<p>Inductor current rises while the switch is on and continues through the diode when it turns off. This ideal continuous-current example uses 50 kHz and 220 µH.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+
 
 
 <div class="eiw-line"><span class="logo">EIW</span><span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
@@ -184,7 +204,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
 <div id="res" aria-live="polite"></div><div id="msg"></div></section>
 <section id="display"><h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span><span class="tools"><label><input type="checkbox" id="overlay"> <span data-en="Overlay channels">Chồng 2 kênh</span></label></span></h2>
-<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback">Minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
+<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback speed">Tốc độ minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
 <canvas tabindex="0" aria-label="Dao động ký / Oscilloscope" id="scope"></canvas><div class="chips" id="scopeInfo"></div>
 </section>
 <section id="analysis"><h2 id="chartTitle"></h2><canvas id="plot"></canvas><div id="caption"></div></section>

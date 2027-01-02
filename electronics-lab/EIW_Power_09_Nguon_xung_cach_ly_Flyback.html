@@ -165,7 +165,27 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  }
 }
 @media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+<noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
 </head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · POWER-09</b>
+<h2>Nguồn cách ly Flyback</h2>
+<p>Khi khóa mở, năng lượng truyền sang thứ cấp. Điện áp phản xạ cộng với nguồn vào tạo mức điện áp trên khóa. Mô hình lý tưởng ở chế độ dòng liên tục bỏ qua xung do điện cảm rò.</p>
+<strong>n = Ns/Np = 0.5 · D = 50% · Vout ≈ Vin × nD/(1 − D) = 6 V · Vsw ≈ 12 V + 6 V/n = 24 V</strong>
+<section lang="en"><h2>Isolated flyback converter</h2>
+<p>Energy transfers to the secondary when the switch turns off. The reflected voltage adds to the input across the switch. This ideal continuous-current model omits leakage spikes.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+
 
 
 <div class="eiw-line"><span class="logo">EIW</span><span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
@@ -189,7 +209,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <h2><b>3</b><span data-en="Measurements">Kết quả đo</span></h2>
 <div id="res" aria-live="polite"></div><div id="msg"></div></section>
 <section id="display"><h2><b>4</b><span data-en="Oscilloscope">Dao động ký</span><span class="tools"><label><input type="checkbox" id="overlay"> <span data-en="Overlay channels">Chồng 2 kênh</span></label></span></h2>
-<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback">Minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
+<div class="runbar"><button id="run" class="pri"></button><span id="moments"></span><label id="speedbox"><span data-en="Playback speed">Tốc độ minh họa</span> <input type="range" id="speed" min=".1" max="1" step=".1" value=".2"><output id="rate"></output></label></div>
 <canvas tabindex="0" aria-label="Dao động ký / Oscilloscope" id="scope"></canvas><div class="chips" id="scopeInfo"></div>
 </section>
 <section id="analysis"><h2 id="chartTitle"></h2><canvas id="plot" tabindex="0" aria-label="Dòng điện / Currents Ip, Is"></canvas><div id="caption"></div></section>
@@ -334,7 +354,8 @@ const refs=[['Texas Instruments · SNVA761A','https://www.ti.com/lit/an/snva761a
 const facts=[
 'Hai cuộn của biến áp xung T1 ghép với nhau bằng từ trường, không nối điện. Hai chấm đánh dấu các đầu cùng cực tính. Khi S đóng, cả hai đầu có chấm đều dương so với đầu kia của mỗi cuộn nên đầu nối D1 âm so với GNDs.|The windings of flyback transformer T1 are coupled magnetically and electrically isolated. The dots mark ends of matching polarity relative to the opposite end of each winding. With S on, both dotted ends are positive, so the end connected to D1 is negative relative to GNDs.',
 'Khi S mở, điện áp trên cả hai cuộn đảo cực. D1 dẫn, năng lượng từ trường tích trong T1 chuyển sang tải. Tụ C nạp khi Is lớn hơn dòng tải, ngược lại tụ cấp phần còn thiếu.|When S opens, both winding voltages reverse. D1 conducts and T1 releases magnetic energy to the load. C charges when Is exceeds load current and supplies the difference when Is is lower.',
-'GNDp và GNDs tách biệt. Mô phỏng đo Vsw so với GNDp và Vout so với GNDs bằng hai kênh độc lập. Chồng hai đường sóng chỉ đổi thang hiển thị.|GNDp and GNDs are separate. The simulation measures Vsw relative to GNDp and Vout relative to GNDs on independent channels. Overlay only changes the display scale.'];
+'GNDp và GNDs tách biệt. Mô phỏng đo Vsw so với GNDp và Vout so với GNDs bằng hai kênh độc lập. Chồng hai đường sóng chỉ đổi thang hiển thị.|GNDp and GNDs are separate. The simulation measures Vsw relative to GNDp and Vout relative to GNDs on independent channels. Overlay only changes the display scale.',
+'Khi khóa ngắt, mức áp lý tưởng trên khóa xấp xỉ Vin + Vout/n. Trong mạch thật, điện cảm rò có thể tạo thêm xung áp ngắn vượt mức này. Mạch dập xung (snubber) giúp hạn chế đỉnh áp và dao động. Mô hình không tính xung rò hay snubber, nên không dùng riêng Vsw đỉnh ở đây để chọn điện áp chịu đựng của khóa.|At turn-off the ideal switch voltage is about Vin + Vout/n. In hardware, leakage inductance can add a brief spike above this level. A snubber helps limit overshoot and ringing. This model omits both effects, so the displayed peak alone cannot determine the switch voltage rating.'];
 const lesson=[
 'Bấm Khóa đóng rồi Khóa mở. Giữ D = 50%, tăng số vòng thứ cấp Ns từ 10 lên 20 và xem lại hai trạng thái.|Select Switch on, then Switch off. Keep D at 50%, change secondary turns Ns from 10 to 20 and compare both states again.',
 'Lần theo mũi tên xanh ở từng phía của T1. So sánh Vout DC, đỉnh Vsw và hai dòng Ip, Is trước và sau khi đổi Ns.|Follow the green arrows on each side of T1 and at D1. Compare DC Vout, peak Vsw and the currents Ip and Is before and after changing Ns.',
