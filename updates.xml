@@ -2,218 +2,197 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2026-12-29T19:29:10+07:00</updated>
+  <updated>2027-01-02T13:10:26+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/btnc-01-wash-and-dip/</id>
-    <title>BTNC-01 · Rửa chi tiết và nhúng sơn · EIW PLCWork</title>
-    <updated>2026-12-29T19:29:10+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/btnc-01-wash-and-dip/" rel="alternate" />
-    <summary>Theo một phôi qua 9 bước, đọc 43 mạng Ladder và thử hai bộ định thời cùng bộ đếm C0 trên PLCWork S7-200.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html</id>
+    <title>PULSE-05 · Kéo dài xung nút nhấn để báo sáng | EIW Electronics Lab</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html" rel="alternate" />
+    <summary>NE555P · Kích bộ định thời, giữ nút hoặc dùng RESET để tìm nguyên nhân xung dài bất thường.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/</id>
-    <title>Thư viện bài học EIW · EIW Automation Community</title>
-    <updated>2026-12-29T19:29:10+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/knowledge/" rel="alternate" />
-    <summary>Thực hành PLC Ladder và mô phỏng mạch điện với PLCWork, RelayWork. Tìm bài theo chủ đề, rồi tải miễn phí tệp thực hành đi kèm.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/btnc-01-wash-and-dip/</id>
-    <title>BTNC-01 · Parts washing and dip coating · EIW PLCWork</title>
-    <updated>2026-12-29T19:29:10+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/btnc-01-wash-and-dip/" rel="alternate" />
-    <summary>Follow one part through 9 steps, read 43 Ladder networks and test two timers and counter C0 in PLCWork for the S7-200.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/</id>
-    <title>EIW Lesson Library · EIW Automation Community</title>
-    <updated>2026-12-29T19:29:10+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/knowledge/" rel="alternate" />
-    <summary>Practise PLC Ladder and electrical circuit simulation with PLCWork and RelayWork. Find a topic, then download the free practice files.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_04_Tao_xung_vuong_bang_op_amp.html</id>
+    <title>EIW · Pulse_04 · Tạo xung vuông bằng op-amp</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_04_Tao_xung_vuong_bang_op_amp.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/split/</id>
-    <title>Tách PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/split/" rel="alternate" />
-    <summary>Xem trước, giữ, bỏ hoặc trích xuất trang.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_03_Tao_mot_xung_bang_NE555.html</id>
+    <title>EIW · Pulse_03 · Tạo một xung bằng NE555</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_03_Tao_mot_xung_bang_NE555.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/pdf-to-image/</id>
-    <title>PDF sang ảnh | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/pdf-to-image/" rel="alternate" />
-    <summary>Xuất trang PDF thành PNG hoặc JPG.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html</id>
+    <title>OSC-07 · Tạo nhịp bằng hồi tiếp Schmitt | EIW Electronics Lab</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_07_DaoDong_LM358.html" rel="alternate" />
+    <summary>LM358P · Đo hai ngưỡng và thời gian nạp xả khi op-amp có biên ra bất đối xứng.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/organize/</id>
-    <title>Tổ chức trang PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/organize/" rel="alternate" />
-    <summary>Xoay, xóa, sắp xếp hoặc chèn trang.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_06_SongTamGiac_Sin_VCO_v1.html</id>
+    <title>EIW · OSC_06 · Sóng tam giác, lọc sin từ xung vuông và VCO</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_06_SongTamGiac_Sin_VCO_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/</id>
-    <title>Ghép PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/merge/" rel="alternate" />
-    <summary>Gộp nhiều tệp PDF theo thứ tự bạn chọn.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_05_DaHai_IC555_v1.html</id>
+    <title>EIW · OSC_05 · Đa hài và IC 555</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_05_DaHai_IC555_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/image-to-pdf/</id>
-    <title>Ảnh sang PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/image-to-pdf/" rel="alternate" />
-    <summary>Ghép ảnh JPG, PNG, WebP thành PDF.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_04_DaoDongThachAnh_DoOnDinhTanSo_v1.html</id>
+    <title>EIW · OSC_04 · Dao động thạch anh và độ ổn định tần số</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_04_DaoDongThachAnh_DoOnDinhTanSo_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/compress/</id>
-    <title>Nén PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/pdf-tools/compress/" rel="alternate" />
-    <summary>Tối ưu tệp PDF, tùy chọn giảm chất lượng ảnh.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_03_DaoDongLC_Colpitts_Hartley_v1.html</id>
+    <title>EIW · OSC_03 · Dao động LC · Colpitts và Hartley</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_03_DaoDongLC_Colpitts_Hartley_v1.html" rel="alternate" />
   </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/split/</id>
-    <title>Split PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/split/" rel="alternate" />
-    <summary>Preview, keep, remove or extract pages.</summary>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html</id>
+    <title>EIW · OSC_02 Dao động RC: dịch pha và cầu Wien</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_02_DaoDongRC_DichPha_CauWien_v2.html" rel="alternate" />
   </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/pdf-to-image/</id>
-    <title>PDF to Image | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/pdf-to-image/" rel="alternate" />
-    <summary>Export PDF pages as PNG or JPG.</summary>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_01_DieuKienDaoDong_Barkhausen_v1.html</id>
+    <title>EIW · OSC_01 Điều kiện dao động Barkhausen</title>
+    <updated>2027-01-02T13:10:26+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OSC_01_DieuKienDaoDong_Barkhausen_v1.html" rel="alternate" />
   </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/organize/</id>
-    <title>Organize PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/organize/" rel="alternate" />
-    <summary>Rotate, delete, reorder or insert pages.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/</id>
-    <title>Merge PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/merge/" rel="alternate" />
-    <summary>Combine PDF files in your chosen order.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/image-to-pdf/</id>
-    <title>Image to PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/image-to-pdf/" rel="alternate" />
-    <summary>Combine JPG, PNG and WebP images into a PDF.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/compress/</id>
-    <title>Compress PDF | EIW Tools</title>
-    <updated>2026-12-29T15:36:56+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/pdf-tools/compress/" rel="alternate" />
-    <summary>Optimize PDFs with optional image quality reduction.</summary>
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/</id>
-    <title>Microcontroller Practice – 18 Interactive Lessons | EIW Electronics Lab</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/mcu/" rel="alternate" />
-    <summary>Open a lesson, edit the code or change a setting and watch the simulation in your browser. Learn for free without an account or a physical board.</summary>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/</id>
+    <title>EIW ET38 - Quy đổi kiểu dữ liệu PLC (INT, DINT, REAL, WORD)</title>
+    <updated>2027-01-02T12:07:17+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/engineering-tools/et38/" rel="alternate" />
+    <summary>Quy đổi và đối chiếu kiểu dữ liệu INT, DINT, REAL, WORD giữa Siemens, Omron, Mitsubishi.</summary>
   </entry>
   <entry xml:lang="en">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/</id>
     <title>Free electronic circuit simulation exercises | EIW Electronics Lab</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
+    <updated>2027-01-01T17:02:37+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/electronics-lab/" rel="alternate" />
     <summary>Simulate electronic circuits in your browser with EIW Electronics Lab. Try a BJT amplifier or download the HTML for offline practice. Free, no account required.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/</id>
-    <title>Thực hành vi điều khiển – 18 bài tương tác | EIW Electronics Lab</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/mcu/" rel="alternate" />
-    <summary>Mở bài, sửa mã hoặc thay đổi tham số theo hướng dẫn và xem mô phỏng ngay trong trình duyệt. Học miễn phí, không cần tài khoản hay bo vật lý.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_04_DoLuong_CMRR_v1.html</id>
+    <title>EIW · OP_AMP 04 · Khuếch đại đo lường và CMRR</title>
+    <updated>2027-01-01T17:02:37+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_04_DoLuong_CMRR_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf</id>
-    <title>Thực hành vi điều khiển · v1.3 (PDF)</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-VI.pdf" rel="alternate" />
-  </entry>
-  <entry xml:lang="en">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf</id>
-    <title>Microcontroller Practice · v1.3 (PDF)</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/docs/EIW-MCU-EN.pdf" rel="alternate" />
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_03_MachCongVaTru_v1.html</id>
+    <title>EIW · OP_AMP 03 · Mạch cộng và mạch trừ</title>
+    <updated>2027-01-01T17:02:37+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_03_MachCongVaTru_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_18_Nhieu_bao_thuc_ESP32.html</id>
-    <title>EIW MCU_18 · Nhiều giờ báo thức</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_18_Nhieu_bao_thuc_ESP32.html" rel="alternate" />
-    <summary>Đặt sáu lịch báo thức độc lập bằng điện thoại, thử đồng hồ ESP32 với RTC DS3231, Wi-Fi và giờ địa phương.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_02_KhuechDaiKhongDao_v1.html</id>
+    <title>EIW · OP_AMP 02 Khuếch đại không đảo và mạch đệm</title>
+    <updated>2027-01-01T17:02:37+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_02_KhuechDaiKhongDao_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_17_Bao_thuc_ESP32_bang_dien_thoai.html</id>
-    <title>EIW MCU_17 · Báo thức theo ngày trong tuần</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_17_Bao_thuc_ESP32_bang_dien_thoai.html" rel="alternate" />
-    <summary>Đặt báo thức hằng tuần bằng điện thoại, thử đồng hồ ESP32 với RTC DS3231, Wi-Fi và giờ địa phương.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_01_KhuechDaiDao_v1.html</id>
+    <title>EIW · OP_AMP 01 Khuếch đại đảo và đất ảo</title>
+    <updated>2027-01-01T17:02:37+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_OP_AMP_01_KhuechDaiDao_v1.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_16_Mui_gio_thanh_pho_DST_ESP32.html</id>
-    <title>EIW MCU_16 · Múi giờ theo thành phố và giờ mùa hè</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_16_Mui_gio_thanh_pho_DST_ESP32.html" rel="alternate" />
-    <summary>Chọn thành phố trên điện thoại, xem ESP32 đổi giờ theo mùa và so sánh với UTC trên DS3231.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/</id>
+    <title>Bài thực hành mô phỏng mạch điện tử miễn phí | EIW Electronics Lab</title>
+    <updated>2027-01-01T17:02:37+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/" rel="alternate" />
+    <summary>Mô phỏng mạch điện tử miễn phí ngay trong trình duyệt với EIW Electronics Lab. Thử mạch khuếch đại BJT hoặc tải HTML để học ngoại tuyến, không cần tài khoản.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_15_Chon_mui_gio_ESP32_bang_dien_thoai.html</id>
-    <title>EIW MCU_15 · Chọn múi giờ cho đồng hồ ESP32 bằng điện thoại</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_15_Chon_mui_gio_ESP32_bang_dien_thoai.html" rel="alternate" />
-    <summary>Chọn múi giờ trên điện thoại, lưu vào ESP32 và xem đồng hồ LED đổi giờ mà không nạp lại firmware.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_20_ROM_AT28C64B.html</id>
+    <title>DIGITAL-20 · Giải mã LED 7 đoạn bằng bảng tra ROM | EIW Electronics Lab</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_20_ROM_AT28C64B.html" rel="alternate" />
+    <summary>AT28C64B · Đọc bảng mã HEX từ EEPROM đã nạp, qua bộ đệm đến từng đoạn LED.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_14_Cai_WiFi_ESP32_bang_dien_thoai.html</id>
-    <title>EIW MCU_14 · Cài Wi-Fi cho đồng hồ ESP32 bằng điện thoại</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_14_Cai_WiFi_ESP32_bang_dien_thoai.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Cấu hình Wi-Fi bằng điện thoại, lưu mạng vào ESP32 và đồng bộ đồng hồ DS3231.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_19_SRAM_AS6C62256.html</id>
+    <title>DIGITAL-19 · Ghi và đọc bộ nhớ SRAM 32K × 8 | EIW Electronics Lab</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_19_SRAM_AS6C62256.html" rel="alternate" />
+    <summary>AS6C62256-55PCN · Đặt địa chỉ, phát một xung ghi và phân biệt bus thả nổi với dữ liệu 00.</summary>
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_13_Dong_ho_ESP32_WiFi_DS3231.html</id>
-    <title>EIW MCU_13 · Đồng hồ Wi-Fi với ESP32 và DS3231</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_13_Dong_ho_ESP32_WiFi_DS3231.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Đồng bộ giờ Internet, chỉnh giờ bằng ba nút nhấn và giữ giờ với DS3231 trên ESP32 qua Wi-Fi.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html</id>
+    <title>EIW · Đếm sản phẩm 00–99 bằng hai LED 7 đoạn</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_12_Dong_ho_Internet_NTP.html</id>
-    <title>EIW MCU_12 · Đồng hồ Internet và ba nút chỉnh giờ</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_12_Dong_ho_Internet_NTP.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Đồng bộ giờ Internet, chỉnh giờ bằng ba nút nhấn và giữ giờ với DS3231 trên Arduino Uno R3.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html</id>
+    <title>EIW · Đèn giao thông mô hình dùng CD4017B</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_11_Chinh_gio_3_nut_DS3231.html</id>
-    <title>EIW MCU_11 · Chỉnh giờ DS3231 bằng ba nút nhấn</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_11_Chinh_gio_3_nut_DS3231.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Chỉnh giờ, phút bằng nút nhấn trên Arduino Uno R3, lưu vào RTC DS3231 và thử mất điện.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html</id>
+    <title>EIW · Báo cửa mở có nhớ bằng cổng NAND</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html" rel="alternate" />
   </entry>
   <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_10_Dong_ho_RTC_DS3231.html</id>
-    <title>EIW MCU_10 · Đồng hồ RTC DS3231 có pin dự phòng</title>
-    <updated>2026-12-27T20:53:55+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_MCU_10_Dong_ho_RTC_DS3231.html" rel="alternate" />
-    <summary>EIW Electronics Lab · Ngắt nguồn chính, quan sát RTC DS3231 giữ giờ bằng pin và cấp nguồn lại cho đồng hồ LED trên Uno R3.</summary>
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html</id>
+    <title>EIW · Đếm sản phẩm bằng LED 7 đoạn</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html</id>
+    <title>EIW · Một nút nhấn bật và tắt đèn</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html</id>
+    <title>EIW · Đèn báo nhấp nháy dùng cổng Schmitt</title>
+    <updated>2027-01-01T12:31:21+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_12_ADC_DAC.html</id>
+    <title>EIW · Chuyển đổi ADC và DAC 4 bit</title>
+    <updated>2027-01-01T10:12:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_12_ADC_DAC.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_11_BoNho_ROM_RAM.html</id>
+    <title>EIW · Bộ nhớ ROM và RAM</title>
+    <updated>2027-01-01T10:12:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_11_BoNho_ROM_RAM.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_10_HoLogicVaGiaoTiep.html</id>
+    <title>EIW · Họ logic và giao tiếp TTL, CMOS</title>
+    <updated>2027-01-01T10:12:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_10_HoLogicVaGiaoTiep.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_09_MayTrangThai.html</id>
+    <title>EIW · Máy trạng thái hữu hạn Moore và Mealy</title>
+    <updated>2027-01-01T10:12:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_09_MayTrangThai.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_08_ThanhGhiDich.html</id>
+    <title>EIW · Thanh ghi dịch và bộ đếm vòng</title>
+    <updated>2027-01-01T10:12:58+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_08_ThanhGhiDich.html" rel="alternate" />
   </entry>
 </feed>
