@@ -321,8 +321,28 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  }
 }
 @media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+<noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
 </head>
 <body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · PULSE-03</b>
+<h2>Một lần nhấn, một xung</h2>
+<p>Nút S1 kéo chân TRIG xuống thấp trong 50 ms. Đầu ra NE555 vẫn ở mức cao cho đến khi tụ nạp tới 2/3 điện áp nguồn.</p>
+<strong>t ≈ RC ln(3) ≈ 1.099 s  (RC = 1 s)</strong>
+<section lang="en"><h2>One press, one pulse</h2>
+<p>S1 pulls TRIG low for 50 ms. The NE555 output stays high until the capacitor reaches two thirds of the supply voltage.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+
 
 
 <div class="eiw-line"><span class="logo">EIW</span><span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
@@ -355,7 +375,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 <output id="readout"></output><div class="chips" id="scopeInfo"></div>
 </section>
 <section id="controls"><h2><b>3</b><span data-en="Parameters">Thông số</span></h2><div id="params"></div>
-<div id="events"><button id="trigger" class="pri" data-en="Press S1 · Trigger once">Nhấn S1 · Kích một lần</button><span id="remaining"></span></div>
+<div id="events"><button id="trigger" class="pri" data-en="Press S1 · Trigger once">Nhấn S1 · Kích một lần</button><span data-en="S1 is the pushbutton. Press once to produce one pulse at pin 3.">S1 là nút nhấn. Nhấn một lần để tạo một xung ở chân 3.</span><span id="remaining"></span></div>
 <div id="actionbar"><button id="testBtn"></button><button id="back" data-en="Restore baseline">Về giá trị gốc</button></div>
 </section>
 <section id="results">

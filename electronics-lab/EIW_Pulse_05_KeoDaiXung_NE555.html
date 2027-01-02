@@ -23,7 +23,27 @@
  }
 }
 @media print{#eiw-return{display:none}}
-</style></head><body><script>
+</style><noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
+</head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · PULSE-05</b>
+<h2>Kéo dài xung bằng NE555</h2>
+<p>Một lần nhấn ngắn làm đầu ra lên cao. Tụ định thời giữ xung lâu hơn lần nhấn. Nếu giữ nút quá lâu, xung có thể kéo dài đến khi nhả nút.</p>
+<strong>t₀ ≈ RAC₁ ln(3) ≈ 1.099 s  (100 kΩ, 10 µF)</strong>
+<section lang="en"><h2>NE555 pulse stretcher</h2>
+<p>A brief press starts a high pulse. The timing capacitor extends it beyond the press. Holding the button down can keep the output high until release.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+<script>
 (function run(d){
 'use strict';
 const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);

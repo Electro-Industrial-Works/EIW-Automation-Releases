@@ -111,8 +111,28 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
  }
 }
 @media screen{.eiw-line~header{padding-block:6px}.eiw-line~header .sp{display:none}.eiw-line~header #state{margin-left:auto}.eiw-line~header>h1{flex:1 1 auto;text-align:center}.eiw-line~header>div:first-child{flex:1 1 300px}}</style>
+<noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
 </head>
 <body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · OSC-01</b>
+<h2>Khi nào mạch tự dao động?</h2>
+<p>Tại 1 kHz, tín hiệu hồi tiếp cùng pha với đầu vào. Nhiễu nhỏ tăng dần khi độ lợi vòng lớn hơn 1. Khi biên độ ổn định, độ lợi vòng hiệu dụng về 1.</p>
+<strong>∠Aβ = 0° · A = 15 · β = 0.1 · |Aβ| = 1.5</strong>
+<section lang="en"><h2>When does oscillation start?</h2>
+<p>At 1 kHz the feedback is in phase with the input. Small disturbances grow when the loop gain exceeds unity. At steady amplitude the effective loop gain settles at unity.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+
 
 
 <div class="eiw-line"><span class="logo">EIW</span><span role="group" aria-label="Ngôn ngữ / Language" class="lang"><button data-lang="vi">Việt</button><button data-lang="en">English</button></span><div id="eiw-return"><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/">Trang chủ</a><a href="https://electro-industrial-works.github.io/EIW-Automation-Releases/en/">Home</a></div></div>
@@ -157,7 +177,7 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
     <details open><summary data-en="Loop gain L(f): magnitude and phase">Độ lợi vòng L(f): biên độ và pha</summary><canvas id="lp"></canvas>
       <div style="font-size:12px;color:var(--mut)" data-en="Blue: |L| (left axis) · Orange dashed: phase (right axis) · Red dashed: 0 dB · Red dot: where the phase is 0°">Xanh: |L| (trục trái) · Cam nét đứt: pha (trục phải) · Đỏ nét đứt: 0 dB · Chấm đỏ: nơi pha bằng 0°</div></details>
     <details open><summary data-en="Start-up envelope (peak per cycle)">Đường bao khởi động (đỉnh mỗi chu kỳ)</summary><canvas id="en"></canvas>
-      <div style="font-size:12px;color:var(--mut)" data-en="Yellow: vf · Cyan: vo · Grey dotted: ideal exponential growth · Red dashed: ±Vsat">Vàng: vf · Lam: vo · Xám chấm: tăng theo hàm mũ lý tưởng · Đỏ nét đứt: ±Vsat</div></details>
+      <div style="font-size:12px;color:var(--mut)" data-en="Yellow: feedback voltage vf · Cyan: output voltage vo · Grey dotted: ideal exponential growth · Red dashed: ±Vsat">Vàng: điện áp hồi tiếp vf · Lam: điện áp đầu ra vo · Xám chấm: tăng theo hàm mũ lý tưởng · Đỏ nét đứt: ±Vsat</div></details>
     <details open><summary data-en="Calculation, step by step">Tính toán từng bước</summary><div class="f" id="formula"></div></details>
     <details><summary data-en="Research data table">Bảng số liệu nghiên cứu</summary>
       <p style="margin:6px 0"><button class="pri" id="rec" data-en="＋ Record data">＋ Ghi số liệu</button> <button id="csv" data-en="Download CSV">Tải CSV</button> <button id="clr" data-en="Clear table">Xóa bảng</button></p><div id="logWrap"></div></details>

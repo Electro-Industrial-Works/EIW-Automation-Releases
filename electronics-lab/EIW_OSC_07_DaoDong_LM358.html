@@ -23,7 +23,27 @@
  }
 }
 @media print{#eiw-return{display:none}}
-</style></head><body><script>
+</style><noscript><style>
+body > :not(noscript){display:none!important}
+body{display:block!important;height:auto!important;overflow:auto!important}
+.lab-reading{max-width:42rem;margin:1rem auto;padding:1.25rem;background:white;color:#18334d;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.lab-reading h2{font-size:1.25rem;line-height:1.35}
+.lab-reading strong{display:block;padding:.75rem;background:#eef5ff;border-left:4px solid #2264ad}
+</style></noscript>
+</head><body>
+<noscript>
+<article class="lab-reading" lang="vi">
+<b>EIW Electronics Lab · OSC-07</b>
+<h2>Hai ngưỡng của mạch LM358P</h2>
+<p>Mô hình dùng hai mức ra +4,5 V và −5,95 V. Với β = 0,5, tụ đi giữa −2,975 V và +2,25 V. Hai khoảng nạp và xả dài khác nhau.</p>
+<strong>T = tH + tL ≈ 5.643 ms + 4.765 ms = 10.408 ms · f = 1/T ≈ 96.08 Hz (47 kΩ, 100 nF)</strong>
+<section lang="en"><h2>LM358P switching thresholds</h2>
+<p>The model uses output levels of +4.5 V and −5.95 V. With β = 0.5 the capacitor travels between −2.975 V and +2.25 V. Charging and discharging take different times.</p></section>
+<hr>
+<small>Bật JavaScript để chạy mô phỏng. <span lang="en">Enable JavaScript to run the simulation.</span></small>
+</article>
+</noscript>
+<script>
 (function run(d){
 'use strict';
 const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
