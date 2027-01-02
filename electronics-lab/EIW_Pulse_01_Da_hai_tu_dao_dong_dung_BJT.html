@@ -375,7 +375,23 @@ html:not(:lang(en)) #eiw-return>a:first-child,html:lang(en) #eiw-return>a:last-c
 "use strict";
 const id=1,mono=id===3,$=k=>document.getElementById(k);
 let lang='vi';
-try{if(localStorage.getItem('eiw-lang')==='en')lang='en'}catch{}
+function requestedLanguage(){
+ if(location.hash==='#vi'||location.hash==='#en')return location.hash.slice(1);
+ try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi'}catch{return 'vi'}
+}
+function chooseLanguage(value){
+ try{localStorage.setItem('eiw-lang',value)}catch{}
+ if(location.hash!=='#'+value)location.hash=value;
+ syncLanguage();
+}
+function syncLanguage(){
+ const value=requestedLanguage();
+ if(document.documentElement.lang===value)return;
+ lang=value;
+ localize();
+}
+window.addEventListener('hashchange',syncLanguage);
+lang=requestedLanguage();
 const t=(a,b)=>lang==='en'?b:a;
 const num=(x,n=3)=>String(+x.toFixed(n)).replace('.',t(',','.')).replace('-','−');
 const time=x=>num(x)+' s',volt=x=>num(x,2)+' V',percent=x=>num(x,1)+' %';
@@ -653,7 +669,7 @@ function schemaAndLive(){schema();redraw()}
 $('testBtn').onclick=()=>preset(true);$('back').onclick=()=>preset(false);
 $('reset').onclick=()=>{$('showV').checked=true;$('zoom').checked=false;$('speed').value='1';$('answerBox').open=false;$('calc').open=true;preset(false)};
 $('help').onclick=()=>$('guide').showModal();$('gclose').onclick=()=>$('guide').close();
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('eiw-lang',lang)}catch{}localize()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>chooseLanguage(b.dataset.lang));
 window.addEventListener('resize',()=>{closePop();redraw()});
 new ResizeObserver(()=>draw()).observe(canvas);
 P=defaults();M=compute(P);base=compute(P);

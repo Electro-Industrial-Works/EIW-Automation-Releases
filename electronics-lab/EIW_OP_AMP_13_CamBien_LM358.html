@@ -27,8 +27,23 @@
 (function run(d){
 'use strict';
 const id=d.id,rom=id==='DIGITAL-20',mem=id.startsWith('DIGITAL'),$=s=>document.getElementById(s);
-let en=false;try{en=localStorage.getItem('eiw-lang')==='en'}catch{}
-if(['#en','#vi'].includes(location.hash))en=location.hash==='#en';
+function requestedLanguage(){
+ if(location.hash==='#vi'||location.hash==='#en')return location.hash.slice(1);
+ try{return localStorage.getItem('eiw-lang')==='en'?'en':'vi'}catch{return 'vi'}
+}
+function chooseLanguage(value){
+ try{localStorage.setItem('eiw-lang',value)}catch{}
+ if(location.hash!=='#'+value)location.hash=value;
+ syncLanguage();
+}
+function syncLanguage(){
+ const value=requestedLanguage();
+ if(document.documentElement.lang===value)return;
+ en=value==='en';
+ skeleton(true);
+}
+window.addEventListener('hashchange',syncLanguage);
+let en=requestedLanguage()==='en';
 const T=(a,b)=>b!==undefined?(en?b:a):(String(a).split('~')[+en]??String(a).split('~')[0]);
 const fmt=(x,n=2)=>Number.isFinite(x)?String(+x.toFixed(n)).replace('.',en?'.':',').replace('-','−'):'—';
 const f=(v,u,n=2)=>fmt(v,n)+' '+u,volt=v=>f(v,'V',3),mv=v=>f(1000*v,'mV',2),ma=v=>f(v*1000,'mA',3),hz=v=>f(v,'Hz',2);
@@ -37,7 +52,7 @@ const hex=(a,n=2)=>a===undefined?'X'.repeat(n):a.toString(16).toUpperCase().padS
 const fresh=()=>mem?{addr:rom?5:18,data:165,ce:0,oe:rom?0:1,pow:1}:Object.fromEntries(d.controls.map(c=>[c[0],c[6]]));
 let p=fresh(),ex=0,show=false,zoom=false,held=false,cur=.42,chartType=0,ref=null,hist=[],ram=new Map(),phase=0;
 const refText=()=>d.refs.map(([k,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${k} ↗</a>`).join(' ');
-function skeleton(){
+function skeleton(keepCursor=false){
  const opened=$('details')?.open;
  document.documentElement.lang=en?'en':'vi';document.title='EIW · '+id+' · '+T(d.title);
  document.body.className=mem?'memory':'';
@@ -49,13 +64,13 @@ function skeleton(){
  <section class="card ex"><div class="tops"><h2>${T('Thực hành','Practice')}</h2><span class="mute" id="xcount"></span></div><select id="ex" aria-label="${T('Thí nghiệm','Experiment')}">${d.ex.map((a,i)=>`<option value="${i}">${i+1}. ${T(a[1])}</option>`).join('')}</select><p style="margin-top:10px" id="task"></p><div class="flex"><button id="load" class="primary">${T('Nạp cấu hình','Load setup')}</button><button id="explain"></button></div><p class="answer" id="answer"></p></section></div></main>
  <details id="details" ${opened?'open':''}><summary>${T('Chân linh kiện, công thức và giới hạn','Pin connections, equations and limits')}</summary><p>${T(d.pins)}</p><div id="extra"></div><p class="formula">${d.formula}</p><p>${T(d.lim)}</p>${refText()}</details>
  <div class="foot"><span>EIW Electronics Lab · ${id} · v1.0</span><span>${T('Mô hình giáo dục gần đúng · Chạy ngoại tuyến','Approximate teaching model · Works offline')}</span></div>`;
- for(let i of ['vi','en'])$(i).onclick=()=>{en=i==='en';try{localStorage.setItem('eiw-lang',i)}catch{}skeleton()};
+ for(let i of ['vi','en'])$(i).onclick=()=>chooseLanguage(i);
  $('reset').onclick=()=>{ex=0;show=zoom=held=false;cur=.42;chartType=0;ref=null;resetData();skeleton()};
  $('zoom').onclick=()=>{zoom=!zoom;zoomUi()};
  $('ex').value=ex;$('ex').onchange=e=>{ex=+e.target.value;show=false;practice()};
  $('load').onclick=()=>{resetData();for(let pair of d.ex[ex][0].split(',')){let [key,v]=pair.split('=');p[key]=Number(v)}show=false;held=false;ref=null;chartType=0;cur=.42;skeleton()};
  $('explain').onclick=()=>{show=!show;practice()};practice();zoomUi();
- if(mem)memoryUI();else settings();refresh()
+ if(mem)memoryUI();else settings();refresh(keepCursor)
 }
 function resetData(){p=fresh();ram.clear();phase=0;hist=[]}
 function practice(){let a=d.ex[ex];$('task').textContent=T(a[2]);$('answer').textContent=T(a[3]);$('answer').hidden=!show;$('explain').textContent=show?T('Ẩn giải thích','Hide answer'):T('Xem giải thích','Explain');$('explain').setAttribute('aria-expanded',show);$('xcount').textContent=(ex+1)+' / '+d.ex.length}
@@ -101,7 +116,7 @@ function led(x,y,on){return path(`M${x-12} ${y-10}h24l-12 20Z`,'wire',`style="fi
 const signal=(a,b,func,from,to,unit='ms',sel=null,logx=false)=>({a,b,func,from,to,unit,sel,logx});
 const AC=(names,fun,freq,cycles=2)=>signal(names[0],names[1],t=>fun(t*tau*freq/1000),0,cycles*1000/freq);
 
-function plot(z){
+function plot(z,keepCursor=false){
  let {a,b,from,to,unit,func,sel,logx}=z;
  function at(v){return logx?from*(to/from)**v:from+v*(to-from)}
  let N=2400,pts=Array.from({length:N+1},(_,i)=>func(at(i/N)));
@@ -116,7 +131,7 @@ function plot(z){
   return yt
  });
  for(let i=0;i<=4;i++)s+=tx(i===4?880:84+794*i/4,222,fmt(at(i/4),3)+(i===4?' '+unit:''),'',i===4?'end':'middle');
- if(sel!==null){cur=logx?log(sel/from)/log(to/from):(sel-from)/(to-from);cur=clamp(cur,0,1)}
+ if(!keepCursor&&sel!==null){cur=logx?log(sel/from)/log(to/from):(sel-from)/(to-from);cur=clamp(cur,0,1)}
  $('plot').innerHTML=`<div class="scope"><svg id="traces" data-plot viewBox="0 0 900 230">${s}<g id="cursor"></g></svg></div><div class="scopeRead" id="read"></div>`;
  function move(u){cur=clamp(u,0,1);let x=84+794*cur,v=func(at(cur));if(id==="PULSE-05"&&!held){let t=at(cur);$("d1").style.opacity=v[1]>1?1:.22;$("sw1").innerHTML=line(65,209,t>=0&&t<p.tw?65:41,239)}$('cursor').innerHTML=`<path d="M${x} 21V199" stroke="#e3edf8" stroke-dasharray="3 3"/>`+dot(x,yy[0](v[0]),'#60cfff',4)+dot(x,yy[1](v[1]),'#ffca69',4);
  $('read').textContent='↳ '+fmt(at(cur),4)+' '+unit+'     ·     '+a+' = '+fmt(v[0],4)+'     ·     '+b+' = '+fmt(v[1],4)}
@@ -125,7 +140,7 @@ function plot(z){
  $('traces').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(cur+(e.key==='ArrowLeft'?-1:1)/200)}};
  $('traces')._point=move;move(cur)
 }
-function refresh(){
+function refresh(keepCursor=false){
  let {s,h=330,items,bad=false,msg,note,graphs}=simulate();
  svg(s,h);if($('ceTap'))$('ceTap').onclick=()=>$('p_ce').click();if($('sTap'))$('sTap').onclick=()=>$('press').click();metrics(items,msg,bad);$('schemNote').textContent=note||T(d.pins);
  if(!graphs.length){$('graphTitle').textContent=T('Dao động ký','Oscilloscope');$('plot').textContent=msg;$('gbtn').innerHTML='';held=false;return}
@@ -135,7 +150,7 @@ function refresh(){
    $('press').onclick=()=>{held=false;cur=0.0741;refresh();let a=$('traces'),begin=performance.now(),length=2200;
     requestAnimationFrame(function tick(now){if(a!==$('traces'))return;let x=0.0741+.9259*min(1,(now-begin)/length);a._point(x);if(x<1)requestAnimationFrame(tick)})}
  }
- if(!held){ref=graphs[chartType][1];plot(ref)}else{plot(ref);$('graphTitle').textContent+=' · '+T('đã giữ','frozen')}
+ if(!held){ref=graphs[chartType][1];plot(ref,keepCursor)}else{plot(ref,true);$('graphTitle').textContent+=' · '+T('đã giữ','frozen')}
  $('freeze').onclick=()=>{held=!held;refresh()};if($('swap'))$('swap').onclick=()=>{held=false;chartType=1-chartType;refresh()}
 }
 function speaker(vpk,ph,freq,co,rl,boost){
