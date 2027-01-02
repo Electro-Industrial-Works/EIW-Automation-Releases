@@ -2,12 +2,73 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml</id>
   <title>EIW Tools — Nội dung mới / Updates</title>
-  <updated>2027-01-02T13:10:26+07:00</updated>
+  <updated>2027-01-02T15:00:07+07:00</updated>
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/updates.xml" rel="self" type="application/atom+xml" />
   <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/catalog/" rel="alternate" type="text/html" />
   <author>
     <name>EIW Tools</name>
   </author>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html</id>
+    <title>POWER-17 · Nguồn chuẩn điều chỉnh kiểu song song | EIW Electronics Lab</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_17_OnAp_TL431.html" rel="alternate" />
+    <summary>TL431ACP · Chọn điện trở cấp dòng cho TL431 và tìm giới hạn tải.</summary>
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_09_Nguon_xung_cach_ly_Flyback.html</id>
+    <title>EIW · Power_09 · Nguồn xung cách ly Flyback</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_09_Nguon_xung_cach_ly_Flyback.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_08_Nguon_xung_tang_giam_ap_Buck_Boost.html</id>
+    <title>EIW · Power_08 · Nguồn xung tăng giảm áp Buck-Boost</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_08_Nguon_xung_tang_giam_ap_Buck_Boost.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_07_Nguon_xung_tang_ap_Boost.html</id>
+    <title>EIW · Power_07 · Nguồn xung tăng áp Boost</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_07_Nguon_xung_tang_ap_Boost.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_06_Nguon_xung_ha_ap_Buck.html</id>
+    <title>EIW · Power_06 · Nguồn xung hạ áp Buck</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_06_Nguon_xung_ha_ap_Buck.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_05_Nguon_dieu_chinh_LM317.html</id>
+    <title>EIW · Power_05 · Nguồn điều chỉnh LM317</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_05_Nguon_dieu_chinh_LM317.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_04_Nguon_5V_dung_7805.html</id>
+    <title>EIW · Power_04 · Nguồn 5 V dùng 7805</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_04_Nguon_5V_dung_7805.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_03_On_ap_Zener.html</id>
+    <title>EIW · Power_03 · Ổn áp Zener</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_03_On_ap_Zener.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_02_Tu_loc_va_dien_ap_gon_song.html</id>
+    <title>EIW · Power_02 · Tụ lọc và điện áp gợn sóng</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_02_Tu_loc_va_dien_ap_gon_song.html" rel="alternate" />
+  </entry>
+  <entry xml:lang="vi">
+    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_01_Chinh_luu_nua_chu_ky_va_cau_diode.html</id>
+    <title>EIW · Power_01 · Chỉnh lưu nửa chu kỳ và cầu diode</title>
+    <updated>2027-01-02T15:00:07+07:00</updated>
+    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Power_01_Chinh_luu_nua_chu_ky_va_cau_diode.html" rel="alternate" />
+  </entry>
   <entry xml:lang="vi">
     <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Pulse_05_KeoDaiXung_NE555.html</id>
     <title>PULSE-05 · Kéo dài xung nút nhấn để báo sáng | EIW Electronics Lab</title>
@@ -134,65 +195,5 @@
     <title>EIW · Đếm sản phẩm 00–99 bằng hai LED 7 đoạn</title>
     <updated>2027-01-01T12:31:21+07:00</updated>
     <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_18_DemSanPham00Den99.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html</id>
-    <title>EIW · Đèn giao thông mô hình dùng CD4017B</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_17_DenGiaoThong.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html</id>
-    <title>EIW · Báo cửa mở có nhớ bằng cổng NAND</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_16_BaoCuaCoNho.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html</id>
-    <title>EIW · Đếm sản phẩm bằng LED 7 đoạn</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_15_DemSanPhamLED7Doan.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html</id>
-    <title>EIW · Một nút nhấn bật và tắt đèn</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_14_NutNhanBatTatChongDoi.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html</id>
-    <title>EIW · Đèn báo nhấp nháy dùng cổng Schmitt</title>
-    <updated>2027-01-01T12:31:21+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_13_DenNhayDungCongSchmitt.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_12_ADC_DAC.html</id>
-    <title>EIW · Chuyển đổi ADC và DAC 4 bit</title>
-    <updated>2027-01-01T10:12:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_12_ADC_DAC.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_11_BoNho_ROM_RAM.html</id>
-    <title>EIW · Bộ nhớ ROM và RAM</title>
-    <updated>2027-01-01T10:12:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_11_BoNho_ROM_RAM.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_10_HoLogicVaGiaoTiep.html</id>
-    <title>EIW · Họ logic và giao tiếp TTL, CMOS</title>
-    <updated>2027-01-01T10:12:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_10_HoLogicVaGiaoTiep.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_09_MayTrangThai.html</id>
-    <title>EIW · Máy trạng thái hữu hạn Moore và Mealy</title>
-    <updated>2027-01-01T10:12:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_09_MayTrangThai.html" rel="alternate" />
-  </entry>
-  <entry xml:lang="vi">
-    <id>https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_08_ThanhGhiDich.html</id>
-    <title>EIW · Thanh ghi dịch và bộ đếm vòng</title>
-    <updated>2027-01-01T10:12:58+07:00</updated>
-    <link href="https://electro-industrial-works.github.io/EIW-Automation-Releases/electronics-lab/EIW_Digital_08_ThanhGhiDich.html" rel="alternate" />
   </entry>
 </feed>
